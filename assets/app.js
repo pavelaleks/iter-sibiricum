@@ -249,7 +249,7 @@ async function home() {
   let first = !reduce;
   (async () => {
     const el = document.getElementById('homeMap'); if (!el) return;
-    if (!window.Atlas2) { try { await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/atlas2.js?v=84'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); } catch (x) { return; } }
+    if (!window.Atlas2) { try { await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/atlas2.js?v=85'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); } catch (x) { return; } }
     if (!el.isConnected) return;
     const pv = await Atlas2.preview(el, {routes, works, ind, areaGeo: AGEO, onWork: (w) => location.hash = 'book-' + toH(w)});
     if (!el.isConnected) { pv.destroy(); return; }
@@ -369,15 +369,15 @@ async function illustrations() {
 
 // ---------------- атлас ----------------
 async function research(page) {
-  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=84'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=85'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Research[page](V, {get, esc, toH, fmt, PER, NAT, EN, cites, citeDialog, reportLinks, SITE_URL, pad5, project});
 }
 async function concordance() {
-  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=84'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=85'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Concordance.render(V, {get, esc, toH, fmt, PER, NAT, EN, citeDialog, pageRef, SITE_URL, pad5});
 }
 async function atlas2() {
-  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=84'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=85'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   const d = await window.Atlas2.render(V, {get, getRoutes, esc, toH, PER, NAT});
   if (/^#atlas(\?|$)/.test(location.hash)) atlasDestroy = d; else d();
 }
@@ -502,7 +502,7 @@ function seriesChart(el, s) {
 // ---------- библиотека, страница книги, читалка: assets/library.js ----------
 const libLoad = async () => {
   if (window.Lib) return;
-  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=84'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=85'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   window.Lib = window.LibInit({V, get, esc, toH, fmt, yr, PER, NAT, EN, C, getRoutes, inBox, ruOf, NAT_RU, ROLE_RU, crumbs, citeDialog, reportLinks, SITE_URL, pad5, setDestroy: (f) => { atlasDestroy = f; }});
 };
 async function library() { await libLoad(); return window.Lib.library(); }
@@ -570,7 +570,7 @@ async function book(id, par) { await libLoad(); if (par === 'read') return windo
 
 // ---------------- связи (assets/links.js) ----------------
 async function links() {
-  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=84'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=85'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Links.render(V, {get, esc, toH, fmt, PER, NAT, EN, CATC});
 }
 function loadScript(src) { return new Promise((res, rej) => { if (window.ForceGraph3D) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
@@ -758,7 +758,7 @@ async function method() {
   const steps = [
     ['Формирование корпуса', 'экспертная работа и цифровой поиск', `Корпус формировался с опорой на библиографические справочники (прежде всего A. G. Cross, «In the Lands of the Romanovs»), национальные библиографии и каталоги, фонды электронных библиотек и репозиториев (Internet Archive, Project Gutenberg и др.) и исследовательскую литературу о травелогах. Каждое издание проверялось на соответствие критериям отбора: европейский автор, собственная поездка или пребывание в Сибири, 1800–1930 годы. Из 168 рассмотренных изданий отобрано ${works.length}; сверка с библиографией Cross показывает охват 76% её европейских позиций.`],
     ['Паспорт издания', 'экспертная работа', 'Для каждой книги установлены автор, его страна и род занятий, тип пребывания в Сибири, годы поездки (отдельно от года издания) и надёжность датировки. На этих сведениях основаны все сравнения по периодам и странам.'],
-    ['Подготовка текстов', 'цифровая обработка с выборочным контролем', 'Распознанный текст очищен от колонтитулов, номеров страниц, переносов, подписей к иллюстрациям и служебных страниц и разделён на главы и абзацы. Каждый абзац получил постоянный номер, по которому на него можно сослаться.'],
+    ['Подготовка текстов', 'цифровая обработка с выборочным контролем', 'Распознанный текст очищен от колонтитулов, номеров страниц, переносов, подписей к иллюстрациям и служебных страниц и разделён на главы и абзацы. Абзацы, разорванные границей страницы (около 11,7 тыс.), соединены: продолжение, отделённое колонтитулом, сноской или подписью к иллюстрации, присоединено к началу абзаца. Оставшиеся в тексте колонтитулы, оглавления и предметные указатели (около 8,9 тыс. строк) исключены из подсчётов. Каждый абзац получил постоянный номер, по которому на него можно сослаться.'],
     ['Названия народов и мест', 'экспертная работа и цифровая обработка', `Словарь этнонимов на 10 языках составлен и выверен по текстам: исторические и иноязычные формы (Ostiaken, Tongouses, Bratski) сведены к современным названиям народов, неоднозначные случаи разобраны по контексту. Для автоматического поиска упоминаний составлен справочник из 101 места с координатами; по нему и по словарю этнонимов упоминания выявлены во всех текстах. Вместе с остановками маршрутов газеттир проекта включает ${fmt(PC.attested)} мест: в него входят только места, названные хотя бы в одном абзаце корпуса (проверка повторяется автоматически при каждом обновлении данных).`],
     ['Маршруты', 'цифровая обработка с автоматической проверкой', 'Маршрут восстанавливается по тексту книги. Сначала автоматически отбираются места, о посещении которых пишет автор; затем языковая модель прочитывает книгу целиком и оставляет в маршруте лишь места, где автор действительно побывал, в порядке следования и с дословной цитатой. На карте показываются только остановки, для которых проверка нашла эту цитату в указанном абзаце и название места в ней.'],
     ['Иллюстрации', 'цифровая обработка с проверкой', 'Страницы с графикой отбираются в сканах Internet Archive автоматически: вклейки и пробелы в наборе определяются по разметке распознанного текста, графическая область — по изображению страницы. Альбомные вклейки поворачиваются так, чтобы подпись распознавалась наиболее надёжно. Подписью считаются строки под изображением; иллюстрация привязывается к абзацу библиотеки по совпадению текста соседних страниц. Для книг из Project Gutenberg изображения и набранные подписи берутся прямо из HTML-издания, а сканы целых вклеек делятся на отдельные снимки. Подписи переведены на русский язык. Народы и места указываются, только если они названы в подписи источника; регион определяется по местам из подписи, а если их нет — по соседнему абзацу.'],

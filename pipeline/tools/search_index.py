@@ -117,7 +117,7 @@ def main():
             continue
         name = f's{i}'          # имена файлов без букв словаря: не зависят от файловой системы и регистра
         keys[k] = name
-        json.dump(D, open(OUT / 'ix' / f'{name}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        json.dump(dict(sorted(D.items())), open(OUT / 'ix' / f'{name}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))   # порядок — по алфавиту: одинаковые данные дают одинаковые файлы
     bits = bytearray((len(sib_bits) + 7) // 8)
     for i, b in enumerate(sib_bits):
         if b:

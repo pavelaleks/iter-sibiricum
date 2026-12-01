@@ -396,6 +396,20 @@ def recrop():
         wr = csv.DictWriter(f, list(rows[0])); wr.writeheader(); wr.writerows(rows)
     print('пересоздано', len(rows))
 
+DONE_LIST = ROOT / 'data' / 'illustrations_processed.txt'   # книги, сканы которых уже разобраны (для режима --new)
+
 if __name__ == '__main__':
     if sys.argv[1:2] == ['--recrop']: recrop()
-    else: main(set(sys.argv[1:]))
+    elif sys.argv[1:2] == ['--new']:
+        # только книги, добавленные после прошлого разбора сканов (полный разбор всех сканов — несколько часов)
+        done = set(DONE_LIST.read_text().split()) if DONE_LIST.exists() else set()
+        new = {w['work_id'] for w in csv.DictReader(open(ROOT / 'data' / 'works.csv', encoding='utf-8'))} - done
+        if new:
+            main(new)
+            DONE_LIST.write_text('\n'.join(sorted(done | new)) + '\n')
+        else:
+            print('новых книг для разбора иллюстраций нет')
+    else:
+        main(set(sys.argv[1:]))
+        if not sys.argv[1:]:
+            DONE_LIST.write_text('\n'.join(sorted(w['work_id'] for w in csv.DictReader(open(ROOT / 'data' / 'works.csv', encoding='utf-8')))) + '\n')

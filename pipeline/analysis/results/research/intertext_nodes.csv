@@ -1,43 +1,43 @@
 id,kind,label,period,nat,year,cited_by,pagerank
-auth:Pallas,authority,Pallas,,,,347,0.0723
-atkinson1858,work,Atkinson 1858,P1 до 1855,british,1858.0,211,0.0274
-castren1856,work,Castrén 1856,P1 до 1855,finnish,1856.0,201,0.0238
-auth:Humboldt,authority,Humboldt,,,,183,0.0327
-auth:Schrenck,authority,Schrenck,,,,156,0.011
-erman1833,work,Erman 1833,P1 до 1855,german,1833.0,149,0.0148
-auth:Middendorff,authority,Middendorff,,,,148,0.0315
-auth:Gmelin,authority,Gmelin,,,,115,0.0197
-auth:Wrangell,authority,Wrangell,,,,114,0.0402
-auth:Kennan,authority,Kennan,,,,85,0.0276
-auth:Knox,authority,Knox,,,,72,0.0222
-auth:Ahlqvist,authority,Ahlqvist,,,,51,0.0077
-auth:Hansteen,authority,Hansteen,,,,45,0.0099
-nansen1914,work,Nansen 1914,P4 1905–1917,scandinavian,1914.0,44,0.0216
-auth:Nansen,authority,Nansen,,,,36,0.025
-cochrane1829,work,Cochrane 1829,P1 до 1855,british,1829.0,33,0.0221
-auth:Cochrane,authority,Cochrane,,,,30,0.0149
-auth:Strahlenberg,authority,Strahlenberg,,,,25,0.0067
-auth:Huc,authority,Huc,,,,23,0.0132
-auth:Steller,authority,Steller,,,,22,0.0104
-auth:Ravenstein,authority,Ravenstein,,,,22,0.0073
-lansdell1883,work,Lansdell 1883,P2 1856–1880,british,1883.0,22,0.016
-auth:Lansdell,authority,Lansdell,,,,21,0.0072
-auth:Krapotkin,authority,Krapotkin,,,,18,0.0181
+auth:Pallas,authority,Pallas,,,,343,0.0725
+atkinson1858,work,Atkinson 1858,P1 до 1855,british,1858.0,211,0.0277
+castren1856,work,Castrén 1856,P1 до 1855,finnish,1856.0,201,0.024
+auth:Humboldt,authority,Humboldt,,,,183,0.0329
+auth:Schrenck,authority,Schrenck,,,,156,0.0111
+auth:Middendorff,authority,Middendorff,,,,147,0.03
+erman1833,work,Erman 1833,P1 до 1855,german,1833.0,147,0.0145
+auth:Gmelin,authority,Gmelin,,,,115,0.0202
+auth:Wrangell,authority,Wrangell,,,,113,0.0402
+auth:Kennan,authority,Kennan,,,,85,0.0278
+auth:Knox,authority,Knox,,,,70,0.0223
+auth:Ahlqvist,authority,Ahlqvist,,,,48,0.0074
+auth:Hansteen,authority,Hansteen,,,,45,0.0098
+nansen1914,work,Nansen 1914,P4 1905–1917,scandinavian,1914.0,40,0.021
+auth:Nansen,authority,Nansen,,,,34,0.0249
+cochrane1829,work,Cochrane 1829,P1 до 1855,british,1829.0,33,0.0224
+auth:Cochrane,authority,Cochrane,,,,30,0.015
+auth:Strahlenberg,authority,Strahlenberg,,,,24,0.0066
+auth:Huc,authority,Huc,,,,22,0.013
+auth:Ravenstein,authority,Ravenstein,,,,22,0.0074
+auth:Steller,authority,Steller,,,,22,0.0111
+lansdell1883,work,Lansdell 1883,P2 1856–1880,british,1883.0,22,0.0161
+auth:Lansdell,authority,Lansdell,,,,21,0.0073
+auth:Krapotkin,authority,Krapotkin,,,,17,0.0179
 auth:Radloff,authority,Radloff,,,,15,0.0072
-auth:Dostoevsky,authority,Dostoevsky,,,,14,0.0207
-dobell1830,work,Dobell 1830,P1 до 1855,british,1830.0,13,0.0064
-radloff1893,work,Radloff 1893,P2 1856–1880,german,1893.0,12,0.0086
-auth:Maack,authority,Maack,,,,11,0.006
+auth:Dostoevsky,authority,Dostoevsky,,,,14,0.0209
+dobell1830,work,Dobell 1830,P1 до 1855,british,1830.0,13,0.0065
+radloff1893,work,Radloff 1893,P2 1856–1880,german,1893.0,12,0.0087
 auth:de Windt,authority,de Windt,,,,11,0.0152
+auth:Maack,authority,Maack,,,,10,0.0059
 hansteen1857,work,Hansteen 1857,P1 до 1855,scandinavian,1857.0,9,0.0056
-meignan1877,work,Meignan 1877,P2 1856–1880,french,1877.0,9,0.0125
+meignan1877,work,Meignan 1877,P2 1856–1880,french,1877.0,9,0.0124
 auth:Beniowski,authority,Beniowski,,,,9,0.011
 auth:Krasheninnikov,authority,Krasheninnikov,,,,6,0.0067
-nansen1914_no,work,Nansen 1914,P4 1905–1917,scandinavian,1914.0,6,0.0083
-michie1864,work,Michie 1864,P2 1856–1880,british,1864.0,5,0.0074
-auth:Atkinson,authority,Atkinson,,,,2,0.0071
+nansen1914_no,work,Nansen 1914,P4 1905–1917,scandinavian,1914.0,6,0.0082
+michie1864,work,Michie 1864,P2 1856–1880,british,1864.0,5,0.0078
+auth:Atkinson,authority,Atkinson,,,,2,0.007
 auth:Dobell,authority,Dobell,,,,2,0.0057
-auth:Castrén,authority,Castrén,,,,1,0.0068
+auth:Castrén,authority,Castrén,,,,1,0.007
 auth:Erman,authority,Erman,,,,1,0.0052
 kotzebue1802,work,Kotzebue 1802,P1 до 1855,german,1802.0,0,0.0049
 hill1854,work,Hill 1854,P1 до 1855,british,1854.0,0,0.0049

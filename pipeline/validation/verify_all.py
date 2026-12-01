@@ -25,11 +25,13 @@ from check_places import fold, named, para, skel, conv  # noqa: E402
 
 J = lambda p: json.load(open(ROOT / p, encoding='utf-8'))
 W = {w['id']: w for w in J('data/works.json')}
+sys.path.insert(0, str(ROOT / 'pipeline' / 'tools'))
+from textsio import merged  # noqa: E402
 TXT = {}
 def paras(w):
     if w not in TXT:
         f = ROOT / 'texts' / f'{w}.json'
-        TXT[w] = J(f'texts/{w}.json')['p'] if f.exists() else []
+        TXT[w] = merged(J(f'texts/{w}.json')['p']) if f.exists() else []   # склеенные абзацы целиком (tools/textsio.py)
     return TXT[w]
 def surname(a):
     a = re.sub(r'\s*\(.*?\)', '', a or '').strip()

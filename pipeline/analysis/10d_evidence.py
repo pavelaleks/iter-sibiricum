@@ -4,7 +4,7 @@ site/data/evidence/g/<group>.json, site/data/evidence/p/<place>.json:
 Фрагмент — до ~360 знаков вокруг первого упоминания, по границам слов; в строке группы — места абзаца, в строке места — группы."""
 import json, pathlib, collections, re
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SITE = ROOT.parent / 'site'
+SITE = (ROOT.parent if (ROOT.parent / 'index.html').exists() else ROOT.parent / 'site')
 TX = SITE / 'texts'; GEO = SITE / 'data' / 'geo'; OUT = SITE / 'data' / 'evidence'
 (OUT / 'g').mkdir(parents=True, exist_ok=True); (OUT / 'p').mkdir(parents=True, exist_ok=True)
 G = collections.defaultdict(list); P = collections.defaultdict(list)
@@ -20,16 +20,24 @@ for f in sorted(TX.glob('*.json')):
     gf = GEO / f'{w}.json'
     if gf.exists():
         for n, pl, a, b in json.load(open(gf))['m']: pm[n].append((a, b, pl))
+    # «другие сущности абзаца» — по всему абзацу: у склеенного (тип c, номер головы в p[6]) собираются со всех частей
+    head = {int(p[0]): int(p[6]) for p in d['p'] if p[1] == 'c' and len(p) > 6}
+    allpl, allg = collections.defaultdict(dict), collections.defaultdict(dict)
+    for p in d['p']:
+        h = head.get(int(p[0]), int(p[0]))
+        for a, b, pl in pm.get(int(p[0]), []): allpl[h][pl] = 1
+        for a, b, g in (p[5] or []): allg[h][g] = 1
     for p in d['p']:
         n = int(p[0]); text = p[4]; sib = 1 if str(p[3]) in ('1', 'True', 'true') else 0
+        h = head.get(n, n)
         gm = collections.defaultdict(list)
         for a, b, g in (p[5] or []): gm[g].append((a, b))
         pls = collections.defaultdict(list)
         for a, b, pl in pm.get(n, []): pls[pl].append((a, b))
         for g, sp in gm.items():
-            s, rel = snip(text, sp); G[g].append([w, n, sib, s, rel, list(pls)[:10]])
+            s, rel = snip(text, sp); G[g].append([w, n, sib, s, rel, list(allpl[h])[:10]])
         for pl, sp in pls.items():
-            s, rel = snip(text, sp); P[pl].append([w, n, sib, s, rel, list(gm)[:10]])
+            s, rel = snip(text, sp); P[pl].append([w, n, sib, s, rel, list(allg[h])[:10]])
 for k, rows in G.items(): json.dump({'r': rows}, open(OUT / 'g' / f'{k}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 for k, rows in P.items(): json.dump({'r': rows}, open(OUT / 'p' / f'{k}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(G), 'групп,', sum(map(len, G.values())), 'строк;', len(P), 'мест,', sum(map(len, P.values())), 'строк')

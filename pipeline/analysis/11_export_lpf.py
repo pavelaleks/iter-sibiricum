@@ -13,7 +13,7 @@ import csv, json, pathlib, collections, datetime
 import pandas as pd
 import reverse_geocoder as rg
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SITE = ROOT.parent / 'site'; OUT = SITE / 'data' / 'export'; OUT.mkdir(parents=True, exist_ok=True)
+SITE = (ROOT.parent if (ROOT.parent / 'index.html').exists() else ROOT.parent / 'site'); OUT = SITE / 'data' / 'export'; OUT.mkdir(parents=True, exist_ok=True)
 BASE = 'https://iter-sibiricum.ru/'
 PID = BASE + 'data/export/iter-sibiricum-places.lpf.jsonld#'  # постоянные идентификаторы мест
 W = {r['work_id']: r for r in csv.DictReader(open(ROOT / 'data/works.csv', encoding='utf-8'))}

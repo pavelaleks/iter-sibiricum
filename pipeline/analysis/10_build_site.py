@@ -18,7 +18,7 @@ import pandas as pd, numpy as np
 import sys; sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from research_common import ROOT, works, groups, PERIOD_RU, NAT_RU, STAY_RU
 
-SITE = ROOT.parent / 'site'; D = SITE / 'data'; TX = SITE / 'texts'
+SITE = (ROOT.parent if (ROOT.parent / 'index.html').exists() else ROOT.parent / 'site'); D = SITE / 'data'; TX = SITE / 'texts'
 D.mkdir(parents=True, exist_ok=True); TX.mkdir(parents=True, exist_ok=True)
 R = ROOT / 'analysis/results/research'; SD = ROOT / 'site_data'
 def _clean(o):
@@ -168,15 +168,40 @@ for r in RP.itertuples():
 dump('reuse.json', sorted(reuse, key=lambda x: -x['n']))
 
 # ---------- texts ----------
+# v0.6: в texts/<id>.json абзацы лежат так, как в источнике (по частям), чтобы читалка показывала отметки страниц и якоря:
+#   t / h / n — текст, заголовок, сноска; у склеенного абзаца здесь только головная часть;
+#   c — продолжение после разрыва страницы, [6] — номер головного абзаца (читалка и поиск склеивают их);
+#   x — служебная строка (колонтитул, указатель, оглавление); b — служебный текст оцифровщика.
+# Упоминания посчитаны по склеенному тексту и раскладываются по частям (смещения — внутри части).
 mm = collections.defaultdict(list)
 for r in M.itertuples(): mm[r.pid].append([int(r.start), int(r.end), r.group_id])
+REC = {}
+for l in open(ROOT / 'corpus/paragraphs.jsonl', encoding='utf-8'):
+    x = json.loads(l)
+    if x.get('parts'): REC[x['pid']] = x
+part_spans = collections.defaultdict(list)
+for pid, x in REC.items():
+    wid = x['work_id']
+    for a, b, g in mm.pop(pid, []):
+        for n, s0, s1 in x['parts']:
+            if s0 <= a < s1 or n == x['parts'][-1][0]:
+                part_spans[f'{wid}_p{n}'].append([a - s0, min(b, s1) - s0, g])
+                break
 cur, buf = None, []
 def flush():
     if cur: json.dump(dict(id=cur, p=buf), open(TX / f'{cur}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+HEADREG = {}
 for l in open(ROOT / 'corpus/paragraphs.jsonl', encoding='utf-8'):
     x = json.loads(l)
     if x['work_id'] != cur: flush(); cur, buf = x['work_id'], []
-    if x['type'] not in ('text', 'heading', 'note'): continue
-    buf.append([x['pid'].rsplit('_p', 1)[1], x['type'][0], x['region'], 1 if x['in_siberia'] else 0, x['text'], mm.get(x['pid'], [])])
+    n = x['pid'].rsplit('_p', 1)[1]
+    if x['type'] in ('text', 'heading', 'note'):
+        HEADREG[x['pid']] = (x['region'], 1 if x['in_siberia'] else 0)
+        buf.append([n, x['type'][0], x['region'], 1 if x['in_siberia'] else 0, x.get('frag', x['text']), mm.get(x['pid'], []) + part_spans.get(x['pid'], [])])
+    elif x['type'] == 'cont':
+        reg, sib = HEADREG.get(x['head'], (x.get('region'), 0))
+        buf.append([n, 'c', reg, sib, x['text'], part_spans.get(x['pid'], []), x['head'].rsplit('_p', 1)[1]])
+    elif x['type'] in ('aux', 'boiler'):
+        buf.append([n, 'x' if x['type'] == 'aux' else 'b', x.get('region'), 1 if x.get('in_siberia') else 0, x['text'], []])
 flush()
 print('works', len(wrows), 'groups', len(grows), 'places', len(prows), 'routes', len(routes))

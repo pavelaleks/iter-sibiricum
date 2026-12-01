@@ -142,9 +142,10 @@ for r in EN.itertuples():
 for g, c in by.items():
     s = sum(c.values())
     if s >= 30: cnt[g] = s
-with gzip.open(RES / 'ngram_en_siberia.csv.gz', 'wt', encoding='utf-8') as f:
+import io
+with io.TextIOWrapper(gzip.GzipFile(RES / 'ngram_en_siberia.csv.gz', 'wb', mtime=0), encoding='utf-8') as f:   # mtime=0: одинаковые данные — одинаковый файл
     f.write('ngram,n,year,count\n')
-    for g in cnt:
+    for g in sorted(cnt):
         for y, c in sorted(by[g].items()): f.write(f'"{g}",{g.count(" ") + 1},{y},{c}\n')
 yw = EN.assign(y=EN.work_id.map(W.edition_year)).groupby('y').words.sum()
 yw.rename('words').to_csv(RES / 'ngram_en_year_totals.csv')

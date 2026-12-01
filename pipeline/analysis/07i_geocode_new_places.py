@@ -19,8 +19,15 @@ import pandas as pd
 from unidecode import unidecode
 from research_common import ROOT
 
-REVF = pathlib.Path('/home/claude/site/data/review/journeys_review.json')
-GN = sorted(glob.glob('/home/claude/gn/[A-Z][A-Z].txt'))
+import os, sys
+REVF = (ROOT.parent if (ROOT.parent / 'index.html').exists() else ROOT.parent / 'site') / 'data/review/journeys_review.json'
+GN = sorted(glob.glob(os.path.join(os.environ.get('GN_DIR', '/home/claude/gn'), '[A-Z][A-Z].txt')))
+REVIEW_OUT = os.environ.get('REVIEW_OUT', '/home/claude/review/out')
+# шаг разовый: сверка новых мест проверки маршрутов с дампами GeoNames и таблицами проверяющих. Если этих файлов нет,
+# шаг пропускается — data/places_new.csv остаётся как есть (координаты новых мест затем уточняет 07j_manual_coords.py)
+if not GN or not glob.glob(REVIEW_OUT + '/stops_b*.csv'):
+    print('07i: нет дампов GeoNames ($GN_DIR) или таблиц проверки ($REVIEW_OUT) — шаг пропущен, data/places_new.csv без изменений')
+    sys.exit(0)
 QUAL = r'^(р\.|оз\.|ст\.|о\.|о-ва|мыс|бухта|залив|зал\.|пролив|г\.|с\.|д\.|пос\.|станция|хребет|перевал|устье|долина)\s+'
 def nk(s):  # ключ для точного сравнения названий
     s = str(s).lower().replace('ё', 'е').strip()
@@ -45,7 +52,7 @@ for w, v in R.items():
                 if 0 <= j < len(v['stops']) and v['stops'][j]['lat'] is not None and not str(v['stops'][j]['place']).startswith('new:'):
                     e['ctx'].append((v['stops'][j]['lat'], v['stops'][j]['lon']))
 # оценки проверяющих берутся из сырых таблиц проверки (а не из уже сверенных значений)
-raw = pd.concat([pd.read_csv(f) for f in glob.glob('/home/claude/review/out/stops_b*.csv')])
+raw = pd.concat([pd.read_csv(f) for f in glob.glob(REVIEW_OUT + '/stops_b*.csv')])
 for pid, d in raw[raw.place_id.str.startswith('new:', na=False)].groupby('place_id'):
     if pid in NEW:
         ll = d.dropna(subset=['lat', 'lon']); NEW[pid]['est'] = list(zip(ll.lat, ll.lon))

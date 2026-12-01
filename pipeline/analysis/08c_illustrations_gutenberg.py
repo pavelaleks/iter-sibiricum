@@ -13,12 +13,12 @@
 Вход: ../raw_repos/{pg_id}/{pg_id}-h/*.htm, corpus/paragraphs.jsonl, data/works.csv.
 Выход: data/illustrations_gutenberg.csv (те же поля, что у 08a, source=gutenberg).
 """
-import csv, json, pathlib, re, collections
+import os, csv, json, pathlib, re, collections
 from bs4 import BeautifulSoup
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-RAW = ROOT.parent / 'raw_repos'
+RAW = pathlib.Path(os.environ.get('RAW_PG', ROOT.parent / 'raw_repos'))   # клоны GITenberg (как в 01_clean.py)
 OUT = ROOT / 'site_data' / 'img' / 'ill'
 SKIP = re.compile(r'cover|title|deco|logo|signet|finis|enlarge|ornament|vignet|illo\.|tailpiece|headpiece|dropcap|initial|border|line\.|rule', re.I)
 SKIP_ALT = re.compile(r'^(decorative|deco|logo|signet|cover|book cover|title|enlarge|ornament|illustration|image|picture|hand drawing|\d+\s*)$', re.I)
@@ -83,9 +83,14 @@ def main():
         q = json.loads(line)
         if q['work_id'] in pg and q['type'] == 'text' and q['words'] >= 12: paras[q['work_id']].append((q['pid'], shingles(q['text'])))
     rows = []
+    out_csv = ROOT / 'data' / 'illustrations_gutenberg.csv'
+    prev_rows = collections.defaultdict(list)
+    if out_csv.exists():
+        for r in csv.DictReader(open(out_csv, encoding='utf-8')): prev_rows[r['work_id']].append(r)
     for wid, pid in sorted(pg.items()):
         hs = sorted((RAW / pid).glob(f'{pid}-h/*.htm*'))
-        if not hs: print(wid, pid, 'нет HTML'); continue
+        # нет HTML-издания на этом компьютере — прежние строки книги сохраняются (иначе иллюстрации пропали бы с сайта)
+        if not hs: print(wid, pid, 'нет HTML — оставлены прежние', len(prev_rows[wid])); rows += prev_rows[wid]; continue
         html = hs[0]; soup = BeautifulSoup(open(html, encoding='utf-8', errors='replace').read(), 'html.parser')
         idx = collections.defaultdict(set)
         for p, sh in paras[wid]:

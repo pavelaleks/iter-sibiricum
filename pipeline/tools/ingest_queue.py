@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from fetch_corpus import get  # noqa: E402
 
 CORPUS = pathlib.Path(__import__('os').environ.get('CORPUS_DIR', ROOT.parent / 'siberia_corpus'))
-RAW_PG = ROOT.parent / 'raw_repos'
+RAW_PG = pathlib.Path(__import__('os').environ.get('RAW_PG', ROOT.parent / 'raw_repos'))
 NAT = {'брит': 'UK', 'англ': 'UK', 'шотл': 'UK', 'франц': 'France', 'нем': 'Germany', 'австр': 'Austria', 'итал': 'Italy', 'пол': 'Poland',
        'фин': 'Finland', 'швед': 'Sweden', 'норв': 'Norway', 'дат': 'Denmark', 'голл': 'Netherlands', 'чеш': 'Czech', 'венг': 'Hungary',
        'амер': 'USA', 'швейц': 'Switzerland', 'бельг': 'Belgium'}

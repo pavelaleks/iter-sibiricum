@@ -16,6 +16,9 @@
 
 Запуск из корня сайта после verify_all.py: python3 pipeline/tools/network_data.py
 """
+import sys, pathlib as _pl
+sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from textsio import merged  # noqa: E402
 import collections, json, pathlib, re, csv
 
 SITE = pathlib.Path(__file__).resolve().parents[2]
@@ -33,7 +36,7 @@ def main():
     def para(w, pid):
         if w not in texts:
             f = SITE / f'texts/{w}.json'
-            texts[w] = {p[0]: ws(p[4]) for p in J(f'texts/{w}.json')['p']} if f.exists() else {}
+            texts[w] = {p[0]: ws(p[4]) for p in merged(J(f'texts/{w}.json')['p'])} if f.exists() else {}   # склеенные абзацы целиком
         return texts[w].get(pid, '')
 
     # ---------- 1. сеть групп ----------

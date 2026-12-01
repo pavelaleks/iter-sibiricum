@@ -9,7 +9,7 @@ estimate_manual, на карте такие остановки помечены 
 import csv, json, pathlib
 import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-REVF = ROOT.parent / 'site' / 'data' / 'review' / 'journeys_review.json'
+REVF = (ROOT.parent if (ROOT.parent / 'index.html').exists() else ROOT.parent / 'site') / 'data' / 'review' / 'journeys_review.json'
 M = {r['place_id']: r for r in csv.DictReader(open(ROOT / 'data/places_manual_coords.csv', encoding='utf-8'))}
 T = pd.read_csv(ROOT / 'data/places_new.csv')
 n = 0

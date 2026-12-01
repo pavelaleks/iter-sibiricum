@@ -9,7 +9,7 @@
 import csv, json, pathlib, re, collections, random
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SITE = ROOT.parent / 'site'  # как в 10_build_site.py
+SITE = (ROOT.parent if (ROOT.parent / 'index.html').exists() else ROOT.parent / 'site')  # как в 10_build_site.py
 
 def good_caption(c):
     c = c or ''
@@ -109,16 +109,25 @@ def main():
     out = None
     import shutil
     src = ROOT / 'site_data' / 'img' / 'ill'; dst = SITE / 'img' / 'ill'
-    if dst.exists(): shutil.rmtree(dst)
-    keep = {x['t'] for x in items}
+    # обновление без потерь: изображение берётся из site_data (свежая вырезка), а если её нет — остаётся уже лежащее на сайте
+    # (кэш сканов есть не на каждом компьютере); изображения, которых больше нет в данных, удаляются
+    have = []
     for x in items:
         (dst / x['w']).mkdir(parents=True, exist_ok=True)
+        if not (ROOT / 'site_data' / x['t']).exists():
+            if (SITE / x['t']).exists(): have.append(x)
+            continue
+        have.append(x)
         if x['vrot']:
             from PIL import Image
             im = Image.open(ROOT / 'site_data' / x['t']).rotate(-x['vrot'], expand=True)
             im.save(SITE / x['t'], 'WEBP', quality=68, method=6); x['tw'], x['th'] = im.size; x['r'] = 1
         else:
             shutil.copy2(ROOT / 'site_data' / x['t'], SITE / x['t'])
+    items = have; keep = {x['t'] for x in items}
+    hero = [h for h in hero if h in {x['id'] for x in items}]
+    for f in dst.glob('*/*'):
+        if f.relative_to(SITE).as_posix() not in keep: f.unlink()
     for x in items: x.pop('vrot', None); x.pop('hero', None); x['a'] = round(x['a'], 2)
     out = dict(method='ia_djvu_layout_v1', items=items, hero=hero)
     json.dump(out, open(SITE / 'data' / 'illustrations.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

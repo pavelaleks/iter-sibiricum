@@ -8,9 +8,18 @@
   toc      – оглавление, списки иллюстраций, указатели (исключается)
   editorial– примечания транскрибера/издателя PG (исключается)
   synopsis – краткое содержание главы («Arrival--Mongols--…»), дублирует текст (исключается)
+  boiler   – служебный текст оцифровщика (Google Books, Internet Archive) и всё до него в начале книги (исключается)
+  cont     – продолжение абзаца после разрыва страницы (исключается: его текст вошёл в головной абзац, поле head)
+  aux      – колонтитул, номер страницы, строка оглавления или предметного указателя, найденные segfix.py (исключается)
+
+v0.6 (01.12.2026): уточнение сегментации распознанных книг — analysis/segfix.py (тот же модуль использует читалка сайта).
+Номера абзацев не меняются: у головного абзаца текст склеен из частей (поле parts: [[номер, начало, конец], …] — где
+каждая часть лежит в склеенном тексте), продолжения остаются записями типа cont со своим текстом.
 """
-import re, json, csv, pathlib, unicodedata
+import re, json, csv, pathlib, unicodedata, sys
 from xml.sax.saxutils import escape
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from segfix import boilerplate, joins_aux, join_text
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 works = {r['work_id']: r for r in csv.DictReader(open(ROOT/'data/works.csv', encoding='utf-8'))}
@@ -97,6 +106,31 @@ def segment(wid):
                          chapter=chap, chapter_title=chap_title[:120], para_n=pn, type=t,
                          words=len(s.split()), text=s.replace('\n', ' ')))
     # всё до первой главы, что похоже на оглавление/титул, уже отмечено; прозу предисловия оставляем (chapter 0)
+    return refine(recs)
+
+TL = {'text': 't', 'heading': 'h', 'note': 'n'}
+
+def refine(recs):
+    """Склейка разорванных абзацев, служебные строки и служебный текст оцифровщика (segfix.py). Номера абзацев сохраняются."""
+    byn = {r['pid'].rsplit('_p', 1)[1]: r for r in recs}
+    P = [[r['pid'].rsplit('_p', 1)[1], TL[r['type']], None, None, r['text']] for r in recs if r['type'] in TL]
+    skip = set(boilerplate(P))
+    join, aux = joins_aux(P, skip)
+    for n in skip: byn[n]['type'] = 'boiler'
+    for n in aux: byn[n]['type'] = 'aux'
+    heads = {}
+    for c, h in sorted(join.items()): heads.setdefault(h, []).append(c)
+    for h, cs in heads.items():
+        H = byn[h]; parts, txt = [], ''
+        H['frag'] = H['text']            # текст головной части как в источнике — для читалки
+        for n in [h] + cs:
+            t = byn[n]['text'] if n != h else H['text']
+            new = join_text([txt, t]) if txt else t
+            parts.append([n, len(new) - len(t.lstrip()) if txt else 0, len(new)]); txt = new
+        for i in range(len(parts) - 1): parts[i][2] = parts[i + 1][1]
+        H['text'], H['parts'], H['words'] = txt, parts, len(txt.split())
+        for n in cs:
+            C = byn[n]; C['type'], C['head'] = 'cont', H['pid']
     return recs
 
 def to_tei(recs, w):
@@ -125,7 +159,8 @@ def to_tei(recs, w):
         if r['type'] == 'heading': out.append(f'   <head xml:id="{r["pid"]}">{t}</head>\n')
         elif r['type'] == 'figure': out.append(f'   <figure xml:id="{r["pid"]}"><figDesc>{t}</figDesc></figure>\n')
         elif r['type'] == 'note': out.append(f'   <note xml:id="{r["pid"]}">{t}</note>\n')
-        elif r['type'] in ('toc', 'editorial'): out.append(f'   <ab type="{r["type"]}" xml:id="{r["pid"]}">{t}</ab>\n')
+        elif r['type'] == 'cont': continue          # текст продолжения уже в головном абзаце
+        elif r['type'] in ('toc', 'editorial', 'boiler', 'aux'): out.append(f'   <ab type="{r["type"]}" xml:id="{r["pid"]}">{t}</ab>\n')
         else: out.append(f'   <p xml:id="{r["pid"]}">{t}</p>\n')
     out.append('  </div>\n </body></text>\n</TEI>\n')
     return ''.join(out)

@@ -13,7 +13,7 @@ import csv, json, pathlib, re, collections, sys, importlib.util
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('a08', ROOT / 'analysis' / '08a_illustrations.py')
 A = importlib.util.module_from_spec(spec); sys.argv = [sys.argv[0]]; spec.loader.exec_module(A)
-OUT = ROOT.parent / 'site' / 'data' / 'pages'
+OUT = (ROOT.parent if (ROOT.parent / 'index.html').exists() else ROOT.parent / 'site') / 'data' / 'pages'
 
 def toks(t): return re.findall(r'[^\W\d_]{2,}', t.lower())
 def grams(w, n=3): return {' '.join(w[i:i + n]) for i in range(max(0, len(w) - n + 1))}

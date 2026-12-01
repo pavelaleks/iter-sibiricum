@@ -21,7 +21,7 @@ L['i'] = L.i.astype(int)
 E = S.join(L.set_index('i'), how='inner')
 E['annotator'] = 'model'
 # экспертная проверка из рабочего места заменяет предварительные метки (pipeline/validation/ANNOTATION_PROTOCOL.md)
-_rv = ROOT.parent / 'site' / 'data' / 'review' / 'annotation_review.json'
+_rv = (ROOT.parent if (ROOT.parent / 'index.html').exists() else ROOT.parent / 'site') / 'data' / 'review' / 'annotation_review.json'
 if _rv.exists():
     import json as _j
     for _uid, _x in _j.load(open(_rv, encoding='utf-8')).items():

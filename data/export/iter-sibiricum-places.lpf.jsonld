@@ -5,7 +5,7 @@
   "title": "Iter Sibiricum: места европейских травелогов о Сибири, 1800–1930",
   "creator": "Коллектив проекта РНФ № 25-28-20397",
   "license": "CC BY-NC 4.0",
-  "created": "2026-11-27",
+  "created": "2026-12-01",
   "homepage": "https://iter-sibiricum.ru/",
   "description": "Места, упомянутые в корпусе травелогов (газеттир) и остановки маршрутов, восстановленных по тексту. Формы названий даны так, как они встречаются в книгах, со ссылкой на абзац. certainty=less-certain — координаты приблизительные (≈ на сайте)."
  },
@@ -132,7 +132,7 @@
      "citations": [
       {
        "label": "Thomas Witlam Atkinson, 1858",
-       "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p00511"
+       "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p00509"
       },
       {
        "label": "Thomas Witlam Atkinson, 1860",
@@ -161,7 +161,7 @@
       },
       {
        "label": "Albert Bordeaux, 1904",
-       "@id": "https://iter-sibiricum.ru/#book-bordeaux1904-p00232"
+       "@id": "https://iter-sibiricum.ru/#book-bordeaux1904-p00230"
       },
       {
        "label": "Edgar Boulangier, 1891",
@@ -236,7 +236,7 @@
      "citations": [
       {
        "label": "Henry Asselin, 1911",
-       "@id": "https://iter-sibiricum.ru/#book-asselin1911-p00122"
+       "@id": "https://iter-sibiricum.ru/#book-asselin1911-p00120"
       },
       {
        "label": "Thomas Witlam Atkinson, 1858",
@@ -314,10 +314,6 @@
      "toponym": "Helsingfors",
      "citations": [
       {
-       "label": "Douglas Carruthers, 1914",
-       "@id": "https://iter-sibiricum.ru/#book-carruthers1914-p02357"
-      },
-      {
        "label": "M. A. Castrén, 1856",
        "@id": "https://iter-sibiricum.ru/#book-castren1856-p00042"
       },
@@ -332,6 +328,10 @@
       {
        "label": "Christopher Hansteen, 1857",
        "@id": "https://iter-sibiricum.ru/#book-hansteen1857-p00255"
+      },
+      {
+       "label": "F. H. von Kittlitz, 1858",
+       "@id": "https://iter-sibiricum.ru/#book-kittlitz1858-p00437"
       }
      ]
     },
@@ -427,7 +427,7 @@
      "citations": [
       {
        "label": "Henry Norman, 1902",
-       "@id": "https://iter-sibiricum.ru/#book-norman1902-p00380"
+       "@id": "https://iter-sibiricum.ru/#book-norman1902-p00377"
       }
      ]
     },
@@ -534,7 +534,7 @@
       },
       {
        "label": "Erich Pistor, 1905",
-       "@id": "https://iter-sibiricum.ru/#book-pistor1905-p00172"
+       "@id": "https://iter-sibiricum.ru/#book-pistor1905-p00170"
       }
      ]
     },
@@ -685,7 +685,7 @@
       },
       {
        "label": "Thomas Witlam Atkinson, 1860",
-       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p02343"
+       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p02341"
       },
       {
        "label": "Douglas Carruthers, 1914",
@@ -760,7 +760,7 @@
       },
       {
        "label": "John Dundas Cochrane, 1829",
-       "@id": "https://iter-sibiricum.ru/#book-cochrane1829-p00116"
+       "@id": "https://iter-sibiricum.ru/#book-cochrane1829-p00115"
       },
       {
        "label": "Peter Dobell, 1830",
@@ -822,7 +822,7 @@
       },
       {
        "label": "Christopher Hansteen, 1857",
-       "@id": "https://iter-sibiricum.ru/#book-hansteen1857-p00082"
+       "@id": "https://iter-sibiricum.ru/#book-hansteen1857-p00079"
       }
      ]
     },
@@ -912,19 +912,19 @@
      ]
     },
     {
-     "toponym": "St. Petersborg",
+     "toponym": "Pietarista",
      "citations": [
       {
-       "label": "M. A. Castrén, 1856",
-       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00165"
+       "label": "Kai Donner, 1915",
+       "@id": "https://iter-sibiricum.ru/#book-donner1915-p00236"
       },
       {
-       "label": "Sigurd Patursson, 1901",
-       "@id": "https://iter-sibiricum.ru/#book-patursson1901-p00666"
+       "label": "Johannes Granö, 1893",
+       "@id": "https://iter-sibiricum.ru/#book-grano1893-p00019"
       },
       {
-       "label": "Holger Rosenberg, 1904",
-       "@id": "https://iter-sibiricum.ru/#book-rosenberg1904-p00148"
+       "label": "P. E. Svinhufvud, 1928",
+       "@id": "https://iter-sibiricum.ru/#book-svinhufvud1928-p00116"
       }
      ]
     }
@@ -1109,7 +1109,7 @@
       },
       {
        "label": "Arnaldo Cipolla, 1919",
-       "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00056"
+       "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00052"
       },
       {
        "label": "Johannes Granö, 1893",
@@ -1209,7 +1209,7 @@
       },
       {
        "label": "Charles Herbert Cottrell, 1842",
-       "@id": "https://iter-sibiricum.ru/#book-cottrell1842-p00130"
+       "@id": "https://iter-sibiricum.ru/#book-cottrell1842-p00128"
       }
      ]
     },
@@ -1334,7 +1334,7 @@
      "citations": [
       {
        "label": "Henry Johnson (Joseph Wiggins), 1907",
-       "@id": "https://iter-sibiricum.ru/#book-johnson1907-p01736"
+       "@id": "https://iter-sibiricum.ru/#book-johnson1907-p01733"
       }
      ]
     },
@@ -1435,7 +1435,7 @@
       },
       {
        "label": "M. A. Castrén, 1856",
-       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00051"
+       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00158"
       },
       {
        "label": "Charles Herbert Cottrell, 1842",
@@ -1447,7 +1447,7 @@
       },
       {
        "label": "Adolph Erman, 1833",
-       "@id": "https://iter-sibiricum.ru/#book-erman1833-p00737"
+       "@id": "https://iter-sibiricum.ru/#book-erman1833-p00734"
       }
      ]
     },
@@ -1556,11 +1556,11 @@
      ]
     },
     {
-     "toponym": "Kasanische",
+     "toponym": "Kasanskijn",
      "citations": [
       {
-       "label": "Adolph Erman, 1833",
-       "@id": "https://iter-sibiricum.ru/#book-erman1833-p00750"
+       "label": "P. E. Svinhufvud, 1928",
+       "@id": "https://iter-sibiricum.ru/#book-svinhufvud1928-p00061"
       }
      ]
     },
@@ -1573,7 +1573,7 @@
       },
       {
        "label": "Gustav Rose, 1837",
-       "@id": "https://iter-sibiricum.ru/#book-rose1837-p00393"
+       "@id": "https://iter-sibiricum.ru/#book-rose1837-p00391"
       }
      ]
     }
@@ -1716,7 +1716,7 @@
       },
       {
        "label": "Hereward Thimbleby Price, 1919",
-       "@id": "https://iter-sibiricum.ru/#book-hprice1919-p00311"
+       "@id": "https://iter-sibiricum.ru/#book-hprice1919-p00309"
       }
      ]
     },
@@ -1795,15 +1795,11 @@
      ]
     },
     {
-     "toponym": "Permiak",
+     "toponym": "Permiacy",
      "citations": [
       {
-       "label": "Charles Rabot, 1894",
-       "@id": "https://iter-sibiricum.ru/#book-rabot1894-p00475"
-      },
-      {
-       "label": "Jonas Stadling, 1901",
-       "@id": "https://iter-sibiricum.ru/#book-stadling1901-p00277"
+       "label": "Agaton Giller, 1866",
+       "@id": "https://iter-sibiricum.ru/#book-giller1866-p01440"
       }
      ]
     }
@@ -1941,7 +1937,7 @@
      "citations": [
       {
        "label": "Adolph Erman, 1833",
-       "@id": "https://iter-sibiricum.ru/#book-erman1833-p00038"
+       "@id": "https://iter-sibiricum.ru/#book-erman1833-p00124"
       },
       {
        "label": "Sigurd Patursson, 1901",
@@ -1966,7 +1962,7 @@
       },
       {
        "label": "Erich Pistor, 1905",
-       "@id": "https://iter-sibiricum.ru/#book-pistor1905-p00189"
+       "@id": "https://iter-sibiricum.ru/#book-pistor1905-p00187"
       },
       {
        "label": "Wilhelm Radloff, 1893",
@@ -2049,7 +2045,7 @@
      "citations": [
       {
        "label": "Christopher Hansteen, 1857",
-       "@id": "https://iter-sibiricum.ru/#book-hansteen1857-p00172"
+       "@id": "https://iter-sibiricum.ru/#book-hansteen1857-p00170"
       }
      ]
     }
@@ -2342,7 +2338,7 @@
       },
       {
        "label": "Thomas Witlam Atkinson, 1860",
-       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p00193"
+       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p00191"
       },
       {
        "label": "Albert Bordeaux, 1904",
@@ -2472,7 +2468,7 @@
       },
       {
        "label": "Arnaldo Cipolla, 1919",
-       "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00148"
+       "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00146"
       },
       {
        "label": "Archibald R. Colquhoun, 1900",
@@ -2526,11 +2522,11 @@
       },
       {
        "label": "Charles Herbert Cottrell, 1842",
-       "@id": "https://iter-sibiricum.ru/#book-cottrell1842-p00285"
+       "@id": "https://iter-sibiricum.ru/#book-cottrell1842-p00283"
       },
       {
        "label": "Peter Dobell, 1830",
-       "@id": "https://iter-sibiricum.ru/#book-dobell1830-p01814"
+       "@id": "https://iter-sibiricum.ru/#book-dobell1830-p01810"
       },
       {
        "label": "Ewa Felińska, 1854",
@@ -2551,11 +2547,11 @@
       },
       {
        "label": "Pierre Leroy-Beaulieu, 1900",
-       "@id": "https://iter-sibiricum.ru/#book-leroybeaulieu1900-p00249"
+       "@id": "https://iter-sibiricum.ru/#book-leroybeaulieu1900-p00247"
       },
       {
        "label": "Rufin Piotrowski, 1863",
-       "@id": "https://iter-sibiricum.ru/#book-piotrowski1863-p00438"
+       "@id": "https://iter-sibiricum.ru/#book-piotrowski1863-p00436"
       },
       {
        "label": "Charles Rabot, 1894",
@@ -2820,11 +2816,11 @@
      "citations": [
       {
        "label": "M. A. Castrén, 1856",
-       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00287"
+       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00282"
       },
       {
        "label": "Wilhelm Radloff, 1893",
-       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00092"
+       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00089"
       }
      ]
     },
@@ -2851,7 +2847,7 @@
      "citations": [
       {
        "label": "M. A. Castrén, 1856",
-       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00518"
+       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00516"
       }
      ]
     },
@@ -2936,7 +2932,7 @@
      "citations": [
       {
        "label": "Henry Asselin, 1911",
-       "@id": "https://iter-sibiricum.ru/#book-asselin1911-p00103"
+       "@id": "https://iter-sibiricum.ru/#book-asselin1911-p00101"
       },
       {
        "label": "Thomas Witlam Atkinson, 1858",
@@ -3159,7 +3155,7 @@
      "citations": [
       {
        "label": "M. A. Castrén, 1856",
-       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00287"
+       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00282"
       },
       {
        "label": "Carl Friedrich von Ledebour, 1829",
@@ -3248,11 +3244,11 @@
       },
       {
        "label": "Adolph Erman, 1833",
-       "@id": "https://iter-sibiricum.ru/#book-erman1833-p03394"
+       "@id": "https://iter-sibiricum.ru/#book-erman1833-p03391"
       },
       {
        "label": "Wilhelm Radloff, 1893",
-       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00099"
+       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00096"
       }
      ]
     },
@@ -3261,7 +3257,7 @@
      "citations": [
       {
        "label": "Adolph Erman, 1833",
-       "@id": "https://iter-sibiricum.ru/#book-erman1833-p04712"
+       "@id": "https://iter-sibiricum.ru/#book-erman1833-p04709"
       },
       {
        "label": "Wilhelm Joest, 1883",
@@ -3434,7 +3430,7 @@
       },
       {
        "label": "M. A. Castrén, 1856",
-       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00905"
+       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00901"
       },
       {
        "label": "Egon von Kapherr, 1925",
@@ -3720,31 +3716,6 @@
      ]
     },
     {
-     "toponym": "Kolyvan",
-     "citations": [
-      {
-       "label": "Thomas Witlam Atkinson, 1858",
-       "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p00891"
-      },
-      {
-       "label": "John Dundas Cochrane, 1829",
-       "@id": "https://iter-sibiricum.ru/#book-cochrane1829-p00523"
-      },
-      {
-       "label": "Charles Herbert Cottrell, 1842",
-       "@id": "https://iter-sibiricum.ru/#book-cottrell1842-p00669"
-      },
-      {
-       "label": "George Bassett Digby, 1928",
-       "@id": "https://iter-sibiricum.ru/#book-digby1928-p00696"
-      },
-      {
-       "label": "Charles H. Eden, 1879",
-       "@id": "https://iter-sibiricum.ru/#book-eden1879-p00711"
-      }
-     ]
-    },
-    {
      "toponym": "Kolywan",
      "citations": [
       {
@@ -3766,6 +3737,31 @@
       {
        "label": "Wilhelm Radloff, 1893",
        "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00952"
+      }
+     ]
+    },
+    {
+     "toponym": "Kolyvan",
+     "citations": [
+      {
+       "label": "Thomas Witlam Atkinson, 1858",
+       "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p00891"
+      },
+      {
+       "label": "John Dundas Cochrane, 1829",
+       "@id": "https://iter-sibiricum.ru/#book-cochrane1829-p00521"
+      },
+      {
+       "label": "Charles Herbert Cottrell, 1842",
+       "@id": "https://iter-sibiricum.ru/#book-cottrell1842-p00669"
+      },
+      {
+       "label": "George Bassett Digby, 1928",
+       "@id": "https://iter-sibiricum.ru/#book-digby1928-p00696"
+      },
+      {
+       "label": "Charles H. Eden, 1879",
+       "@id": "https://iter-sibiricum.ru/#book-eden1879-p00711"
       }
      ]
     },
@@ -3988,7 +3984,7 @@
      "citations": [
       {
        "label": "John Dundas Cochrane, 1829",
-       "@id": "https://iter-sibiricum.ru/#book-cochrane1829-p00616"
+       "@id": "https://iter-sibiricum.ru/#book-cochrane1829-p00614"
       }
      ]
     },
@@ -4019,7 +4015,7 @@
      "citations": [
       {
        "label": "Thomas Witlam Atkinson, 1858",
-       "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p01417"
+       "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p01415"
       },
       {
        "label": "Gustav Rose, 1837",
@@ -4165,7 +4161,7 @@
      "citations": [
       {
        "label": "Wilhelm Radloff, 1893",
-       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00365"
+       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00363"
       }
      ]
     },
@@ -4282,7 +4278,7 @@
      "citations": [
       {
        "label": "Thomas Witlam Atkinson, 1858",
-       "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p01032"
+       "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p01030"
       },
       {
        "label": "Edgar Boulangier, 1891",
@@ -4290,7 +4286,7 @@
       },
       {
        "label": "M. A. Castrén, 1856",
-       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00065"
+       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00070"
       },
       {
        "label": "John Dundas Cochrane, 1829",
@@ -4333,7 +4329,7 @@
      "citations": [
       {
        "label": "M. A. Castrén, 1856",
-       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00373"
+       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00371"
       },
       {
        "label": "Carl Friedrich von Ledebour, 1829",
@@ -4423,7 +4419,7 @@
      "citations": [
       {
        "label": "John Dundas Cochrane, 1829",
-       "@id": "https://iter-sibiricum.ru/#book-cochrane1829-p00597"
+       "@id": "https://iter-sibiricum.ru/#book-cochrane1829-p00595"
       },
       {
        "label": "Carl Friedrich von Ledebour, 1829",
@@ -4436,7 +4432,7 @@
      "citations": [
       {
        "label": "M. A. Castrén, 1856",
-       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00513"
+       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00511"
       }
      ]
     },
@@ -4589,7 +4585,7 @@
      "citations": [
       {
        "label": "M. A. Castrén, 1856",
-       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00667"
+       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00664"
       }
      ]
     },
@@ -4670,7 +4666,7 @@
      "citations": [
       {
        "label": "Ewa Felińska, 1854",
-       "@id": "https://iter-sibiricum.ru/#book-felinska1854-p00047"
+       "@id": "https://iter-sibiricum.ru/#book-felinska1854-p00045"
       },
       {
        "label": "Otto Heller, 1930",
@@ -4686,7 +4682,7 @@
       },
       {
        "label": "Ludwik Niemojowski, 1883",
-       "@id": "https://iter-sibiricum.ru/#book-niemojowski1883-p00343"
+       "@id": "https://iter-sibiricum.ru/#book-niemojowski1883-p00341"
       }
      ]
     },
@@ -4788,11 +4784,11 @@
      "citations": [
       {
        "label": "M. A. Castrén, 1856",
-       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00065"
+       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00348"
       },
       {
        "label": "Charles Herbert Cottrell, 1842",
-       "@id": "https://iter-sibiricum.ru/#book-cottrell1842-p00346"
+       "@id": "https://iter-sibiricum.ru/#book-cottrell1842-p00344"
       },
       {
        "label": "Ewa Felińska, 1854",
@@ -4834,7 +4830,7 @@
      "citations": [
       {
        "label": "M. A. Castrén, 1856",
-       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00351"
+       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00348"
       }
      ]
     },
@@ -4950,7 +4946,7 @@
       },
       {
        "label": "Charles Herbert Cottrell, 1842",
-       "@id": "https://iter-sibiricum.ru/#book-cottrell1842-p00346"
+       "@id": "https://iter-sibiricum.ru/#book-cottrell1842-p00344"
       },
       {
        "label": "Harry de Windt, 1889",
@@ -5060,7 +5056,7 @@
      "citations": [
       {
        "label": "Otto Finsch, 1879",
-       "@id": "https://iter-sibiricum.ru/#book-finsch1879-p02554"
+       "@id": "https://iter-sibiricum.ru/#book-finsch1879-p02552"
       }
      ]
     },
@@ -5144,7 +5140,7 @@
       },
       {
        "label": "Otto Finsch, 1879",
-       "@id": "https://iter-sibiricum.ru/#book-finsch1879-p00765"
+       "@id": "https://iter-sibiricum.ru/#book-finsch1879-p00763"
       },
       {
        "label": "Wirt Gerrare (W. O. Greener), 1903",
@@ -5362,7 +5358,7 @@
       },
       {
        "label": "Robert L. Jefferson, 1897",
-       "@id": "https://iter-sibiricum.ru/#book-jefferson1897-p00329"
+       "@id": "https://iter-sibiricum.ru/#book-jefferson1897-p00328"
       }
      ]
     },
@@ -5521,10 +5517,6 @@
      "toponym": "Obi",
      "citations": [
       {
-       "label": "Thomas Witlam Atkinson, 1860",
-       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p00085"
-      },
-      {
        "label": "Albert Bordeaux, 1904",
        "@id": "https://iter-sibiricum.ru/#book-bordeaux1904-p00089"
       },
@@ -5539,6 +5531,10 @@
       {
        "label": "Harry de Windt, 1889",
        "@id": "https://iter-sibiricum.ru/#book-dewindt1889-p00057"
+      },
+      {
+       "label": "Harry de Windt, 1892",
+       "@id": "https://iter-sibiricum.ru/#book-dewindt1892-p00268"
       }
      ]
     },
@@ -5643,11 +5639,11 @@
      "citations": [
       {
        "label": "Thomas Witlam Atkinson, 1858",
-       "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p00150"
+       "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p00830"
       },
       {
        "label": "Thomas Witlam Atkinson, 1860",
-       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p00084"
+       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p00200"
       },
       {
        "label": "Joseph de Baye, 1897",
@@ -5684,7 +5680,7 @@
       },
       {
        "label": "Egon von Kapherr, 1925",
-       "@id": "https://iter-sibiricum.ru/#book-drei1925-p00129"
+       "@id": "https://iter-sibiricum.ru/#book-drei1925-p00127"
       }
      ]
     },
@@ -5765,7 +5761,7 @@
      "citations": [
       {
        "label": "Rufin Piotrowski, 1863",
-       "@id": "https://iter-sibiricum.ru/#book-piotrowski1863-p00262"
+       "@id": "https://iter-sibiricum.ru/#book-piotrowski1863-p00260"
       }
      ]
     },
@@ -6045,7 +6041,7 @@
      "citations": [
       {
        "label": "Thomas Witlam Atkinson, 1860",
-       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p00083"
+       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p00195"
       },
       {
        "label": "Luigi Barzini, 1908",
@@ -6070,7 +6066,7 @@
      "citations": [
       {
        "label": "Wilhelm Radloff, 1893",
-       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00462"
+       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00460"
       }
      ]
     },
@@ -6079,7 +6075,7 @@
      "citations": [
       {
        "label": "Wilhelm Radloff, 1893",
-       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00076"
+       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00074"
       }
      ]
     },
@@ -6448,7 +6444,7 @@
       },
       {
        "label": "Harry de Windt, 1896",
-       "@id": "https://iter-sibiricum.ru/#book-dewindt1896-p00350"
+       "@id": "https://iter-sibiricum.ru/#book-dewindt1896-p00348"
       }
      ]
     },
@@ -6457,7 +6453,7 @@
      "citations": [
       {
        "label": "Albert Bordeaux, 1904",
-       "@id": "https://iter-sibiricum.ru/#book-bordeaux1904-p00116"
+       "@id": "https://iter-sibiricum.ru/#book-bordeaux1904-p00112"
       },
       {
        "label": "Edgar Boulangier, 1891",
@@ -6569,7 +6565,7 @@
      "citations": [
       {
        "label": "Adolph Erman, 1833",
-       "@id": "https://iter-sibiricum.ru/#book-erman1833-p04740"
+       "@id": "https://iter-sibiricum.ru/#book-erman1833-p04739"
       }
      ]
     },
@@ -6662,7 +6658,7 @@
       },
       {
        "label": "Harry de Windt, 1892",
-       "@id": "https://iter-sibiricum.ru/#book-dewindt1892-p01199"
+       "@id": "https://iter-sibiricum.ru/#book-dewindt1892-p01197"
       },
       {
        "label": "Harry de Windt, 1903",
@@ -6708,11 +6704,11 @@
       },
       {
        "label": "M. A. Castrén, 1856",
-       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00079"
+       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00536"
       },
       {
        "label": "Egon von Kapherr, 1925",
-       "@id": "https://iter-sibiricum.ru/#book-drei1925-p00636"
+       "@id": "https://iter-sibiricum.ru/#book-drei1925-p00634"
       },
       {
        "label": "Otto Finsch, 1879",
@@ -6754,7 +6750,7 @@
       },
       {
        "label": "Charles Herbert Cottrell, 1842",
-       "@id": "https://iter-sibiricum.ru/#book-cottrell1842-p00360"
+       "@id": "https://iter-sibiricum.ru/#book-cottrell1842-p00358"
       },
       {
        "label": "Jules Legras, 1899",
@@ -6814,7 +6810,7 @@
      "citations": [
       {
        "label": "M. A. Castrén, 1856",
-       "@id": "https://iter-sibiricum.ru/#book-castren1856-p01086"
+       "@id": "https://iter-sibiricum.ru/#book-castren1856-p01083"
       }
      ]
     },
@@ -6924,7 +6920,7 @@
       },
       {
        "label": "Harry de Windt, 1896",
-       "@id": "https://iter-sibiricum.ru/#book-dewindt1896-p00350"
+       "@id": "https://iter-sibiricum.ru/#book-dewindt1896-p00348"
       }
      ]
     },
@@ -6933,7 +6929,7 @@
      "citations": [
       {
        "label": "Douglas Carruthers, 1914",
-       "@id": "https://iter-sibiricum.ru/#book-carruthers1914-p00108"
+       "@id": "https://iter-sibiricum.ru/#book-carruthers1914-p00995"
       },
       {
        "label": "Harry de Windt, 1903",
@@ -6962,7 +6958,7 @@
       },
       {
        "label": "M. A. Castrén, 1856",
-       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00250"
+       "@id": "https://iter-sibiricum.ru/#book-castren1856-p00248"
       },
       {
        "label": "Arnaldo Cipolla, 1919",
@@ -6987,7 +6983,7 @@
       },
       {
        "label": "Adolph Erman, 1833",
-       "@id": "https://iter-sibiricum.ru/#book-erman1833-p04740"
+       "@id": "https://iter-sibiricum.ru/#book-erman1833-p04739"
       },
       {
        "label": "Johannes Granö, 1893",
@@ -7046,7 +7042,7 @@
       },
       {
        "label": "Edgar Boulangier, 1891",
-       "@id": "https://iter-sibiricum.ru/#book-boulangier1891-p00815"
+       "@id": "https://iter-sibiricum.ru/#book-boulangier1891-p00813"
       },
       {
        "label": "Charles Herbert Cottrell, 1842",
@@ -7207,7 +7203,7 @@
       },
       {
        "label": "Lionel F. Gowing, 1889",
-       "@id": "https://iter-sibiricum.ru/#book-gowing1889-p00818"
+       "@id": "https://iter-sibiricum.ru/#book-gowing1889-p00816"
       },
       {
        "label": "Maud D. Haviland, 1915",
@@ -7271,7 +7267,7 @@
      "citations": [
       {
        "label": "John Dundas Cochrane, 1829",
-       "@id": "https://iter-sibiricum.ru/#book-cochrane1829-p00549"
+       "@id": "https://iter-sibiricum.ru/#book-cochrane1829-p00546"
       }
      ]
     },
@@ -7404,20 +7400,20 @@
      ]
     },
     {
-     "toponym": "Kanskoï",
-     "citations": [
-      {
-       "label": "N.-A. Kubalski, 1856",
-       "@id": "https://iter-sibiricum.ru/#book-kubalski1856-p00096"
-      }
-     ]
-    },
-    {
      "toponym": "Kanskoy",
      "citations": [
       {
        "label": "John Dundas Cochrane, 1829",
        "@id": "https://iter-sibiricum.ru/#book-cochrane1829-p00665"
+      }
+     ]
+    },
+    {
+     "toponym": "Kanskoï",
+     "citations": [
+      {
+       "label": "N.-A. Kubalski, 1856",
+       "@id": "https://iter-sibiricum.ru/#book-kubalski1856-p00096"
       }
      ]
     },
@@ -7453,20 +7449,20 @@
      ]
     },
     {
-     "toponym": "Kanskiacben",
-     "citations": [
-      {
-       "label": "M. A. Castrén, 1856",
-       "@id": "https://iter-sibiricum.ru/#book-castren1856-p01628"
-      }
-     ]
-    },
-    {
      "toponym": "Kanskiscbcii",
      "citations": [
       {
        "label": "M. A. Castrén, 1856",
        "@id": "https://iter-sibiricum.ru/#book-castren1856-p01656"
+      }
+     ]
+    },
+    {
+     "toponym": "Kanskiacben",
+     "citations": [
+      {
+       "label": "M. A. Castrén, 1856",
+       "@id": "https://iter-sibiricum.ru/#book-castren1856-p01628"
       }
      ]
     },
@@ -7542,7 +7538,7 @@
       },
       {
        "label": "Charles H. Eden, 1879",
-       "@id": "https://iter-sibiricum.ru/#book-eden1879-p00234"
+       "@id": "https://iter-sibiricum.ru/#book-eden1879-p00232"
       },
       {
        "label": "Lodewijk H. Grondijs, 1922",
@@ -7754,20 +7750,20 @@
      ]
     },
     {
-     "toponym": "Nishni Udinsk",
-     "citations": [
-      {
-       "label": "Jonas Stadling, 1901",
-       "@id": "https://iter-sibiricum.ru/#book-stadling1901-p00191"
-      }
-     ]
-    },
-    {
      "toponym": "Nischne Udinsk",
      "citations": [
       {
        "label": "Wilhelm Joest, 1883",
        "@id": "https://iter-sibiricum.ru/#book-joest1883-p01111"
+      }
+     ]
+    },
+    {
+     "toponym": "Nishni Udinsk",
+     "citations": [
+      {
+       "label": "Jonas Stadling, 1901",
+       "@id": "https://iter-sibiricum.ru/#book-stadling1901-p00191"
       }
      ]
     }
@@ -7834,7 +7830,7 @@
       },
       {
        "label": "Douglas Carruthers, 1914",
-       "@id": "https://iter-sibiricum.ru/#book-carruthers1914-p00264"
+       "@id": "https://iter-sibiricum.ru/#book-carruthers1914-p00262"
       },
       {
        "label": "M. A. Castrén, 1856",
@@ -7859,11 +7855,11 @@
       },
       {
        "label": "Thomas Witlam Atkinson, 1858",
-       "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p00826"
+       "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p00824"
       },
       {
        "label": "Thomas Witlam Atkinson, 1860",
-       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p00147"
+       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p00250"
       },
       {
        "label": "Albert Bordeaux, 1904",
@@ -7920,7 +7916,7 @@
       },
       {
        "label": "Ferdinand Müller, 1882",
-       "@id": "https://iter-sibiricum.ru/#book-muller1882-p00246"
+       "@id": "https://iter-sibiricum.ru/#book-muller1882-p00244"
       },
       {
        "label": "Erich Pistor, 1905",
@@ -8036,7 +8032,7 @@
       },
       {
        "label": "Thomas Witlam Atkinson, 1860",
-       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p00146"
+       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p00494"
       },
       {
        "label": "Luigi Barzini, 1908",
@@ -8065,7 +8061,7 @@
       },
       {
        "label": "Edgar Boulangier, 1891",
-       "@id": "https://iter-sibiricum.ru/#book-boulangier1891-p00815"
+       "@id": "https://iter-sibiricum.ru/#book-boulangier1891-p00813"
       },
       {
        "label": "Edmond Cotteau, 1885",
@@ -8213,15 +8209,11 @@
      ]
     },
     {
-     "toponym": "Baikalgebirge",
+     "toponym": "Bajkalského",
      "citations": [
       {
-       "label": "Wilhelm Joest, 1883",
-       "@id": "https://iter-sibiricum.ru/#book-joest1883-p00970"
-      },
-      {
-       "label": "Ferdinand Müller, 1882",
-       "@id": "https://iter-sibiricum.ru/#book-muller1882-p00065"
+       "label": "Otto Heller, 1930",
+       "@id": "https://iter-sibiricum.ru/#book-heller1930-p00106"
       }
      ]
     },
@@ -8251,11 +8243,15 @@
      ]
     },
     {
-     "toponym": "Bajkalského",
+     "toponym": "Baikalgebirge",
      "citations": [
       {
-       "label": "Otto Heller, 1930",
-       "@id": "https://iter-sibiricum.ru/#book-heller1930-p00106"
+       "label": "Wilhelm Joest, 1883",
+       "@id": "https://iter-sibiricum.ru/#book-joest1883-p00970"
+      },
+      {
+       "label": "Ferdinand Müller, 1882",
+       "@id": "https://iter-sibiricum.ru/#book-muller1882-p00065"
       }
      ]
     }
@@ -8322,7 +8318,7 @@
       },
       {
        "label": "Thomas Witlam Atkinson, 1860",
-       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p01976"
+       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p01974"
       },
       {
        "label": "Luigi Barzini, 1908",
@@ -8344,10 +8340,6 @@
       {
        "label": "Sigurd Patursson, 1901",
        "@id": "https://iter-sibiricum.ru/#book-patursson1901-p00733"
-      },
-      {
-       "label": "Holger Rosenberg, 1904",
-       "@id": "https://iter-sibiricum.ru/#book-rosenberg1904-p01978"
       }
      ]
     },
@@ -8494,11 +8486,11 @@
      ]
     },
     {
-     "toponym": "Listvenitchnoe",
+     "toponym": "Listvinichnaya",
      "citations": [
       {
-       "label": "Lodewijk H. Grondijs, 1922",
-       "@id": "https://iter-sibiricum.ru/#book-grondijs1922-p03378"
+       "label": "Lionel F. Gowing, 1889",
+       "@id": "https://iter-sibiricum.ru/#book-gowing1889-p00747"
       }
      ]
     },
@@ -8512,11 +8504,15 @@
      ]
     },
     {
-     "toponym": "Listvinichnaya",
+     "toponym": "Listvenitchnaïa",
      "citations": [
       {
-       "label": "Lionel F. Gowing, 1889",
-       "@id": "https://iter-sibiricum.ru/#book-gowing1889-p00747"
+       "label": "Joseph Lasies, 1920",
+       "@id": "https://iter-sibiricum.ru/#book-lasies1920-p01100"
+      },
+      {
+       "label": "Pierre Leroy-Beaulieu, 1900",
+       "@id": "https://iter-sibiricum.ru/#book-leroybeaulieu1900-p00505"
       }
      ]
     },
@@ -8530,15 +8526,11 @@
      ]
     },
     {
-     "toponym": "Listvenitchnaïa",
+     "toponym": "Listvenitchnoe",
      "citations": [
       {
-       "label": "Joseph Lasies, 1920",
-       "@id": "https://iter-sibiricum.ru/#book-lasies1920-p01100"
-      },
-      {
-       "label": "Pierre Leroy-Beaulieu, 1900",
-       "@id": "https://iter-sibiricum.ru/#book-leroybeaulieu1900-p00505"
+       "label": "Lodewijk H. Grondijs, 1922",
+       "@id": "https://iter-sibiricum.ru/#book-grondijs1922-p03378"
       }
      ]
     },
@@ -8649,7 +8641,7 @@
      "citations": [
       {
        "label": "Charles Herbert Cottrell, 1842",
-       "@id": "https://iter-sibiricum.ru/#book-cottrell1842-p00914"
+       "@id": "https://iter-sibiricum.ru/#book-cottrell1842-p00912"
       },
       {
        "label": "Wirt Gerrare (W. O. Greener), 1903",
@@ -8683,7 +8675,7 @@
       },
       {
        "label": "Holger Rosenberg, 1904",
-       "@id": "https://iter-sibiricum.ru/#book-rosenberg1904-p01438"
+       "@id": "https://iter-sibiricum.ru/#book-rosenberg1904-p01436"
       }
      ]
     },
@@ -8811,16 +8803,16 @@
        "@id": "https://iter-sibiricum.ru/#book-barzini1908-p00043"
       },
       {
-       "label": "M. A. Castrén, 1856",
-       "@id": "https://iter-sibiricum.ru/#book-castren1856-p01817"
-      },
-      {
        "label": "Archibald R. Colquhoun, 1900",
        "@id": "https://iter-sibiricum.ru/#book-colquhoun1900-p00228"
       },
       {
        "label": "Peter Dobell, 1830",
-       "@id": "https://iter-sibiricum.ru/#book-dobell1830-p01075"
+       "@id": "https://iter-sibiricum.ru/#book-dobell1830-p01073"
+      },
+      {
+       "label": "Charles H. Eden, 1879",
+       "@id": "https://iter-sibiricum.ru/#book-eden1879-p00143"
       }
      ]
     },
@@ -8858,7 +8850,7 @@
       },
       {
        "label": "Adolph Erman, 1833",
-       "@id": "https://iter-sibiricum.ru/#book-erman1833-p00047"
+       "@id": "https://iter-sibiricum.ru/#book-erman1833-p02088"
       },
       {
        "label": "Wilhelm Joest, 1883",
@@ -8947,7 +8939,7 @@
      "citations": [
       {
        "label": "Péter Vay de Vaya, 1906",
-       "@id": "https://iter-sibiricum.ru/#book-vaydevaya1906-p00357"
+       "@id": "https://iter-sibiricum.ru/#book-vaydevaya1906-p00355"
       }
      ]
     }
@@ -9044,7 +9036,7 @@
      "citations": [
       {
        "label": "M. A. Castrén, 1856",
-       "@id": "https://iter-sibiricum.ru/#book-castren1856-p01971"
+       "@id": "https://iter-sibiricum.ru/#book-castren1856-p01969"
       }
      ]
     }
@@ -9136,7 +9128,7 @@
       },
       {
        "label": "Edgar Boulangier, 1891",
-       "@id": "https://iter-sibiricum.ru/#book-boulangier1891-p00815"
+       "@id": "https://iter-sibiricum.ru/#book-boulangier1891-p00813"
       },
       {
        "label": "Edmond Cotteau, 1885",
@@ -9173,7 +9165,7 @@
       },
       {
        "label": "Wilhelm Radloff, 1893",
-       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00799"
+       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00797"
       }
      ]
     },
@@ -9249,7 +9241,7 @@
      "citations": [
       {
        "label": "Thomas Witlam Atkinson, 1858",
-       "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p00826"
+       "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p00824"
       },
       {
        "label": "Thomas Witlam Atkinson, 1860",
@@ -9282,7 +9274,7 @@
       },
       {
        "label": "Otto Finsch, 1879",
-       "@id": "https://iter-sibiricum.ru/#book-finsch1879-p00307"
+       "@id": "https://iter-sibiricum.ru/#book-finsch1879-p00305"
       },
       {
        "label": "Christopher Hansteen, 1857",
@@ -9311,7 +9303,7 @@
       },
       {
        "label": "Charles H. Eden, 1879",
-       "@id": "https://iter-sibiricum.ru/#book-eden1879-p00556"
+       "@id": "https://iter-sibiricum.ru/#book-eden1879-p00552"
       },
       {
        "label": "Wirt Gerrare (W. O. Greener), 1903",
@@ -9479,7 +9471,7 @@
      "citations": [
       {
        "label": "Robert L. Jefferson, 1897",
-       "@id": "https://iter-sibiricum.ru/#book-jefferson1897-p00378"
+       "@id": "https://iter-sibiricum.ru/#book-jefferson1897-p00376"
       },
       {
        "label": "Henry Lansdell, 1883",
@@ -9496,7 +9488,7 @@
      "citations": [
       {
        "label": "Pierre Leroy-Beaulieu, 1900",
-       "@id": "https://iter-sibiricum.ru/#book-leroybeaulieu1900-p00492"
+       "@id": "https://iter-sibiricum.ru/#book-leroybeaulieu1900-p00491"
       }
      ]
     },
@@ -9974,7 +9966,7 @@
       },
       {
        "label": "M. A. Castrén, 1856",
-       "@id": "https://iter-sibiricum.ru/#book-castren1856-p01078"
+       "@id": "https://iter-sibiricum.ru/#book-castren1856-p01076"
       }
      ]
     }
@@ -10120,7 +10112,7 @@
       },
       {
        "label": "John Dundas Cochrane, 1829",
-       "@id": "https://iter-sibiricum.ru/#book-cochrane1829-p00126"
+       "@id": "https://iter-sibiricum.ru/#book-cochrane1829-p00124"
       },
       {
        "label": "Archibald R. Colquhoun, 1900",
@@ -10141,7 +10133,7 @@
      "citations": [
       {
        "label": "Thomas Witlam Atkinson, 1858",
-       "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p01421"
+       "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p01419"
       },
       {
        "label": "Thomas Witlam Atkinson, 1860",
@@ -10182,7 +10174,7 @@
       },
       {
        "label": "James Holman, 1825",
-       "@id": "https://iter-sibiricum.ru/#book-holman1825-p02244"
+       "@id": "https://iter-sibiricum.ru/#book-holman1825-p02242"
       }
      ]
     },
@@ -10601,7 +10593,7 @@
      "citations": [
       {
        "label": "John Dundas Cochrane, 1829",
-       "@id": "https://iter-sibiricum.ru/#book-cochrane1829-p00126"
+       "@id": "https://iter-sibiricum.ru/#book-cochrane1829-p00124"
       },
       {
        "label": "Archibald R. Colquhoun, 1900",
@@ -10761,15 +10753,6 @@
      ]
     },
     {
-     "toponym": "Blagoviestchenk",
-     "citations": [
-      {
-       "label": "Albert Bordeaux, 1904",
-       "@id": "https://iter-sibiricum.ru/#book-bordeaux1904-p00294"
-      }
-     ]
-    },
-    {
      "toponym": "Blagovetschensk",
      "citations": [
       {
@@ -10778,7 +10761,16 @@
       },
       {
        "label": "Charles Tytgat, 1901",
-       "@id": "https://iter-sibiricum.ru/#book-tytgat1901-p00385"
+       "@id": "https://iter-sibiricum.ru/#book-tytgat1901-p00383"
+      }
+     ]
+    },
+    {
+     "toponym": "Blagoviestchenk",
+     "citations": [
+      {
+       "label": "Albert Bordeaux, 1904",
+       "@id": "https://iter-sibiricum.ru/#book-bordeaux1904-p00294"
       }
      ]
     },
@@ -10809,7 +10801,7 @@
      "citations": [
       {
        "label": "Pierre Leroy-Beaulieu, 1900",
-       "@id": "https://iter-sibiricum.ru/#book-leroybeaulieu1900-p00419"
+       "@id": "https://iter-sibiricum.ru/#book-leroybeaulieu1900-p00417"
       }
      ]
     },
@@ -10944,7 +10936,7 @@
       },
       {
        "label": "Helen Peel, 1894",
-       "@id": "https://iter-sibiricum.ru/#book-peel1894-p00242"
+       "@id": "https://iter-sibiricum.ru/#book-peel1894-p00240"
       },
       {
        "label": "Julius M. Price, 1892",
@@ -11005,7 +10997,7 @@
      "citations": [
       {
        "label": "Charles Tytgat, 1901",
-       "@id": "https://iter-sibiricum.ru/#book-tytgat1901-p00385"
+       "@id": "https://iter-sibiricum.ru/#book-tytgat1901-p00383"
       }
      ]
     },
@@ -11108,7 +11100,7 @@
       },
       {
        "label": "Edgar Boulangier, 1891",
-       "@id": "https://iter-sibiricum.ru/#book-boulangier1891-p00815"
+       "@id": "https://iter-sibiricum.ru/#book-boulangier1891-p00813"
       },
       {
        "label": "Arnaldo Cipolla, 1919",
@@ -11172,7 +11164,7 @@
      "citations": [
       {
        "label": "Holger Rosenberg, 1904",
-       "@id": "https://iter-sibiricum.ru/#book-rosenberg1904-p01637"
+       "@id": "https://iter-sibiricum.ru/#book-rosenberg1904-p01635"
       }
      ]
     },
@@ -11186,6 +11178,15 @@
       {
        "label": "Erich Pistor, 1905",
        "@id": "https://iter-sibiricum.ru/#book-pistor1905-p01399"
+      }
+     ]
+    },
+    {
+     "toponym": "Vladivostoklagtoniraade",
+     "citations": [
+      {
+       "label": "Holger Rosenberg, 1904",
+       "@id": "https://iter-sibiricum.ru/#book-rosenberg1904-p01642"
       }
      ]
     },
@@ -11266,7 +11267,7 @@
      "citations": [
       {
        "label": "Archibald R. Colquhoun, 1900",
-       "@id": "https://iter-sibiricum.ru/#book-colquhoun1900-p00371"
+       "@id": "https://iter-sibiricum.ru/#book-colquhoun1900-p00369"
       },
       {
        "label": "Joseph de Baye, 1898",
@@ -11354,7 +11355,7 @@
       },
       {
        "label": "Alan Bourchier Lethbridge, 1915",
-       "@id": "https://iter-sibiricum.ru/#book-lethbridge1915-p00905"
+       "@id": "https://iter-sibiricum.ru/#book-lethbridge1915-p00902"
       }
      ]
     },
@@ -11499,7 +11500,7 @@
       },
       {
        "label": "Peter Dobell, 1830",
-       "@id": "https://iter-sibiricum.ru/#book-dobell1830-p00296"
+       "@id": "https://iter-sibiricum.ru/#book-dobell1830-p00293"
       },
       {
        "label": "George Simpson, 1847",
@@ -11559,7 +11560,7 @@
      "citations": [
       {
        "label": "Wilhelm Joest, 1883",
-       "@id": "https://iter-sibiricum.ru/#book-joest1883-p00024"
+       "@id": "https://iter-sibiricum.ru/#book-joest1883-p00022"
       }
      ]
     },
@@ -11577,7 +11578,7 @@
      "citations": [
       {
        "label": "Wilhelm Radloff, 1893",
-       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00613"
+       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00611"
       }
      ]
     },
@@ -11716,7 +11717,7 @@
       },
       {
        "label": "Egon von Kapherr, 1925",
-       "@id": "https://iter-sibiricum.ru/#book-drei1925-p00315"
+       "@id": "https://iter-sibiricum.ru/#book-drei1925-p00313"
       },
       {
        "label": "Otto Finsch, 1879",
@@ -11809,7 +11810,7 @@
      "citations": [
       {
        "label": "Charles Herbert Cottrell, 1842",
-       "@id": "https://iter-sibiricum.ru/#book-cottrell1842-p00493"
+       "@id": "https://iter-sibiricum.ru/#book-cottrell1842-p00491"
       },
       {
        "label": "Harry de Windt, 1889",
@@ -11966,7 +11967,7 @@
      "citations": [
       {
        "label": "Thomas Witlam Atkinson, 1860",
-       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p00082"
+       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p00186"
       },
       {
        "label": "Douglas Carruthers, 1914",
@@ -12049,7 +12050,7 @@
       },
       {
        "label": "Edgar Boulangier, 1891",
-       "@id": "https://iter-sibiricum.ru/#book-boulangier1891-p00815"
+       "@id": "https://iter-sibiricum.ru/#book-boulangier1891-p00813"
       },
       {
        "label": "Edmond Cotteau, 1885",
@@ -12062,15 +12063,6 @@
       {
        "label": "Lodewijk H. Grondijs, 1922",
        "@id": "https://iter-sibiricum.ru/#book-grondijs1922-p01286"
-      }
-     ]
-    },
-    {
-     "toponym": "Oussourie",
-     "citations": [
-      {
-       "label": "Lodewijk H. Grondijs, 1922",
-       "@id": "https://iter-sibiricum.ru/#book-grondijs1922-p03535"
       }
      ]
     },
@@ -12327,7 +12319,7 @@
      "citations": [
       {
        "label": "F. H. H. Guillemard, 1889",
-       "@id": "https://iter-sibiricum.ru/#book-guillemard1889-p00104"
+       "@id": "https://iter-sibiricum.ru/#book-guillemard1889-p00493"
       },
       {
        "label": "Paul Niedieck, 1909",
@@ -12340,7 +12332,7 @@
      "citations": [
       {
        "label": "J. M. Tronson, 1859",
-       "@id": "https://iter-sibiricum.ru/#book-tronson1859-p00447"
+       "@id": "https://iter-sibiricum.ru/#book-tronson1859-p00445"
       }
      ]
     },
@@ -12383,20 +12375,11 @@
      ]
     },
     {
-     "toponym": "Petropavalovsk",
-     "citations": [
-      {
-       "label": "Thomas Witlam Atkinson, 1860",
-       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p01438"
-      }
-     ]
-    },
-    {
      "toponym": "Petropavlosk",
      "citations": [
       {
        "label": "Thomas Witlam Atkinson, 1858",
-       "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p01515"
+       "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p01511"
       },
       {
        "label": "Harry de Windt, 1892",
@@ -12404,7 +12387,16 @@
       },
       {
        "label": "Wirt Gerrare (W. O. Greener), 1903",
-       "@id": "https://iter-sibiricum.ru/#book-gerrare1903-p01089"
+       "@id": "https://iter-sibiricum.ru/#book-gerrare1903-p01087"
+      }
+     ]
+    },
+    {
+     "toponym": "Petropavalovsk",
+     "citations": [
+      {
+       "label": "Thomas Witlam Atkinson, 1860",
+       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p01438"
       }
      ]
     },
@@ -12440,24 +12432,20 @@
      ]
     },
     {
+     "toponym": "Petropaulosk",
+     "citations": [
+      {
+       "label": "George Simpson, 1847",
+       "@id": "https://iter-sibiricum.ru/#book-gsimpson1847-p00786"
+      }
+     ]
+    },
+    {
      "toponym": "Petropalovsk",
      "citations": [
       {
        "label": "John Ward, 1920",
        "@id": "https://iter-sibiricum.ru/#book-ward1920-p00246"
-      }
-     ]
-    },
-    {
-     "toponym": "Petropavlofsk",
-     "citations": [
-      {
-       "label": "Henry Lansdell, 1883",
-       "@id": "https://iter-sibiricum.ru/#book-lansdell1883-p00559"
-      },
-      {
-       "label": "Henry Norman, 1902",
-       "@id": "https://iter-sibiricum.ru/#book-norman1902-p00478"
       }
      ]
     }
@@ -12553,7 +12541,7 @@
       },
       {
        "label": "John Dundas Cochrane, 1829",
-       "@id": "https://iter-sibiricum.ru/#book-cochrane1829-p00037"
+       "@id": "https://iter-sibiricum.ru/#book-cochrane1829-p00034"
       },
       {
        "label": "Edmond Cotteau, 1885",
@@ -12562,31 +12550,6 @@
       {
        "label": "Charles Herbert Cottrell, 1842",
        "@id": "https://iter-sibiricum.ru/#book-cottrell1842-p00022"
-      }
-     ]
-    },
-    {
-     "toponym": "Kamschatka",
-     "citations": [
-      {
-       "label": "Adolph Erman, 1833",
-       "@id": "https://iter-sibiricum.ru/#book-erman1833-p06923"
-      },
-      {
-       "label": "John Foster Fraser, 1902",
-       "@id": "https://iter-sibiricum.ru/#book-fraser1902-p01433"
-      },
-      {
-       "label": "George Simpson, 1847",
-       "@id": "https://iter-sibiricum.ru/#book-gsimpson1847-p00117"
-      },
-      {
-       "label": "F. H. H. Guillemard, 1889",
-       "@id": "https://iter-sibiricum.ru/#book-guillemard1889-p00032"
-      },
-      {
-       "label": "James Holman, 1825",
-       "@id": "https://iter-sibiricum.ru/#book-holman1825-p01178"
       }
      ]
     },
@@ -12616,15 +12579,27 @@
      ]
     },
     {
-     "toponym": "Kamschatkan",
+     "toponym": "Kamschatka",
      "citations": [
       {
-       "label": "F. H. H. Guillemard, 1889",
-       "@id": "https://iter-sibiricum.ru/#book-guillemard1889-p00126"
+       "label": "Adolph Erman, 1833",
+       "@id": "https://iter-sibiricum.ru/#book-erman1833-p06923"
       },
       {
-       "label": "Paul Niedieck, 1909",
-       "@id": "https://iter-sibiricum.ru/#book-niedieck1909-p00370"
+       "label": "John Foster Fraser, 1902",
+       "@id": "https://iter-sibiricum.ru/#book-fraser1902-p01433"
+      },
+      {
+       "label": "George Simpson, 1847",
+       "@id": "https://iter-sibiricum.ru/#book-gsimpson1847-p00117"
+      },
+      {
+       "label": "F. H. H. Guillemard, 1889",
+       "@id": "https://iter-sibiricum.ru/#book-guillemard1889-p00032"
+      },
+      {
+       "label": "James Holman, 1825",
+       "@id": "https://iter-sibiricum.ru/#book-holman1825-p01178"
       }
      ]
     },
@@ -12634,6 +12609,19 @@
       {
        "label": "Félix Maynard, 1859",
        "@id": "https://iter-sibiricum.ru/#book-maynard1859-p00411"
+      }
+     ]
+    },
+    {
+     "toponym": "Kamschatkan",
+     "citations": [
+      {
+       "label": "F. H. H. Guillemard, 1889",
+       "@id": "https://iter-sibiricum.ru/#book-guillemard1889-p00494"
+      },
+      {
+       "label": "Paul Niedieck, 1909",
+       "@id": "https://iter-sibiricum.ru/#book-niedieck1909-p00370"
       }
      ]
     },
@@ -12770,15 +12758,15 @@
       },
       {
        "label": "Charles H. Eden, 1879",
-       "@id": "https://iter-sibiricum.ru/#book-eden1879-p00624"
-      },
-      {
-       "label": "Adolph Erman, 1833",
-       "@id": "https://iter-sibiricum.ru/#book-erman1833-p00052"
+       "@id": "https://iter-sibiricum.ru/#book-eden1879-p00622"
       },
       {
        "label": "F. H. H. Guillemard, 1889",
        "@id": "https://iter-sibiricum.ru/#book-guillemard1889-p00644"
+      },
+      {
+       "label": "F. H. von Kittlitz, 1858",
+       "@id": "https://iter-sibiricum.ru/#book-kittlitz1858-p01327"
       }
      ]
     },
@@ -12866,7 +12854,7 @@
       },
       {
        "label": "Charles Herbert Cottrell, 1842",
-       "@id": "https://iter-sibiricum.ru/#book-cottrell1842-p00490"
+       "@id": "https://iter-sibiricum.ru/#book-cottrell1842-p00488"
       }
      ]
     },
@@ -12891,7 +12879,7 @@
       },
       {
        "label": "William Hulme Hooper, 1853",
-       "@id": "https://iter-sibiricum.ru/#book-hooper1853-p00166"
+       "@id": "https://iter-sibiricum.ru/#book-hooper1853-p00164"
       }
      ]
     },
@@ -12900,7 +12888,7 @@
      "citations": [
       {
        "label": "Peter Dobell, 1830",
-       "@id": "https://iter-sibiricum.ru/#book-dobell1830-p00566"
+       "@id": "https://iter-sibiricum.ru/#book-dobell1830-p00564"
       },
       {
        "label": "Ernest John Harrison, 1910",
@@ -13225,7 +13213,7 @@
       },
       {
        "label": "Peter Dobell, 1830",
-       "@id": "https://iter-sibiricum.ru/#book-dobell1830-p00566"
+       "@id": "https://iter-sibiricum.ru/#book-dobell1830-p00564"
       },
       {
        "label": "Ewa Felińska, 1854",
@@ -13267,7 +13255,7 @@
      "citations": [
       {
        "label": "Archibald R. Colquhoun, 1900",
-       "@id": "https://iter-sibiricum.ru/#book-colquhoun1900-p00159"
+       "@id": "https://iter-sibiricum.ru/#book-colquhoun1900-p00157"
       },
       {
        "label": "Harry de Windt, 1903",
@@ -13335,15 +13323,6 @@
       {
        "label": "Jonas Stadling, 1901",
        "@id": "https://iter-sibiricum.ru/#book-stadling1901-p00381"
-      }
-     ]
-    },
-    {
-     "toponym": "Bering's Straits",
-     "citations": [
-      {
-       "label": "Jonas Stadling, 1901",
-       "@id": "https://iter-sibiricum.ru/#book-stadling1901-p00981"
       }
      ]
     }
@@ -13590,7 +13569,7 @@
      "citations": [
       {
        "label": "Thomas Witlam Atkinson, 1860",
-       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p01887"
+       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p01885"
       },
       {
        "label": "Charles Herbert Cottrell, 1842",
@@ -13641,7 +13620,7 @@
      "citations": [
       {
        "label": "Thomas Witlam Atkinson, 1860",
-       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p01933"
+       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p01931"
       }
      ]
     },
@@ -13985,7 +13964,7 @@
       },
       {
        "label": "Charles Herbert Cottrell, 1842",
-       "@id": "https://iter-sibiricum.ru/#book-cottrell1842-p00325"
+       "@id": "https://iter-sibiricum.ru/#book-cottrell1842-p00322"
       }
      ]
     },
@@ -14002,7 +13981,7 @@
       },
       {
        "label": "John Dundas Cochrane, 1829",
-       "@id": "https://iter-sibiricum.ru/#book-cochrane1829-p00590"
+       "@id": "https://iter-sibiricum.ru/#book-cochrane1829-p00588"
       },
       {
        "label": "Archibald R. Colquhoun, 1900",
@@ -14256,7 +14235,7 @@
       },
       {
        "label": "Pierre Leroy-Beaulieu, 1900",
-       "@id": "https://iter-sibiricum.ru/#book-leroybeaulieu1900-p00064"
+       "@id": "https://iter-sibiricum.ru/#book-leroybeaulieu1900-p00063"
       },
       {
        "label": "Victor Meignan, 1877",
@@ -14334,16 +14313,16 @@
        "@id": "https://iter-sibiricum.ru/#book-bergman1927-p00457"
       },
       {
-       "label": "Douglas Carruthers, 1914",
-       "@id": "https://iter-sibiricum.ru/#book-carruthers1914-p02422"
-      },
-      {
        "label": "Arnaldo Cipolla, 1919",
-       "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00372"
+       "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00370"
       },
       {
        "label": "Archibald R. Colquhoun, 1900",
        "@id": "https://iter-sibiricum.ru/#book-colquhoun1900-p00393"
+      },
+      {
+       "label": "Harry de Windt, 1889",
+       "@id": "https://iter-sibiricum.ru/#book-dewindt1889-p00020"
       }
      ]
     },
@@ -14540,7 +14519,7 @@
      "citations": [
       {
        "label": "Henry Asselin, 1911",
-       "@id": "https://iter-sibiricum.ru/#book-asselin1911-p00115"
+       "@id": "https://iter-sibiricum.ru/#book-asselin1911-p00112"
       },
       {
        "label": "Albert Bordeaux, 1904",
@@ -14586,7 +14565,7 @@
      "citations": [
       {
        "label": "Thomas Witlam Atkinson, 1858",
-       "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p00274"
+       "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p00272"
       },
       {
        "label": "Thomas Witlam Atkinson, 1860",
@@ -14654,7 +14633,7 @@
      "citations": [
       {
        "label": "Ernest John Harrison, 1910",
-       "@id": "https://iter-sibiricum.ru/#book-harrison1910-p00731"
+       "@id": "https://iter-sibiricum.ru/#book-harrison1910-p00729"
       }
      ]
     },
@@ -14863,7 +14842,7 @@
       },
       {
        "label": "Pierre Leroy-Beaulieu, 1900",
-       "@id": "https://iter-sibiricum.ru/#book-leroybeaulieu1900-p00100"
+       "@id": "https://iter-sibiricum.ru/#book-leroybeaulieu1900-p00098"
       },
       {
        "label": "H. G. C. Perry-Ayscough & R. B. Otter-Barry, 1914",
@@ -15010,7 +14989,7 @@
       },
       {
        "label": "Arnaldo Cipolla, 1919",
-       "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00196"
+       "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00192"
       },
       {
        "label": "Archibald R. Colquhoun, 1900",
@@ -15085,7 +15064,7 @@
       },
       {
        "label": "Ernest John Harrison, 1910",
-       "@id": "https://iter-sibiricum.ru/#book-harrison1910-p00708"
+       "@id": "https://iter-sibiricum.ru/#book-harrison1910-p00706"
       },
       {
        "label": "Pierre Leroy-Beaulieu, 1900",
@@ -15210,7 +15189,7 @@
      "citations": [
       {
        "label": "Lionel F. Gowing, 1889",
-       "@id": "https://iter-sibiricum.ru/#book-gowing1889-p00173"
+       "@id": "https://iter-sibiricum.ru/#book-gowing1889-p00171"
       },
       {
        "label": "Ernest John Harrison, 1910",
@@ -15222,7 +15201,7 @@
       },
       {
        "label": "Henry Norman, 1902",
-       "@id": "https://iter-sibiricum.ru/#book-norman1902-p01074"
+       "@id": "https://iter-sibiricum.ru/#book-norman1902-p01072"
       },
       {
        "label": "Péter Vay de Vaya, 1906",
@@ -15327,7 +15306,7 @@
       },
       {
        "label": "Albert Bordeaux, 1904",
-       "@id": "https://iter-sibiricum.ru/#book-bordeaux1904-p00080"
+       "@id": "https://iter-sibiricum.ru/#book-bordeaux1904-p00078"
       },
       {
        "label": "Douglas Carruthers, 1914",
@@ -15504,7 +15483,7 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1833"
+       "earliest": "1837"
       },
       "end": {
        "latest": "1919"
@@ -15540,7 +15519,7 @@
       },
       {
        "label": "Arnaldo Cipolla, 1919",
-       "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00586"
+       "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00582"
       },
       {
        "label": "Harry de Windt, 1889",
@@ -15610,10 +15589,6 @@
        "@id": "https://iter-sibiricum.ru/#book-bordeaux1904-p00301"
       },
       {
-       "label": "Douglas Carruthers, 1914",
-       "@id": "https://iter-sibiricum.ru/#book-carruthers1914-p02444"
-      },
-      {
        "label": "Archibald R. Colquhoun, 1900",
        "@id": "https://iter-sibiricum.ru/#book-colquhoun1900-p00567"
       },
@@ -15624,6 +15599,10 @@
       {
        "label": "Harry de Windt, 1892",
        "@id": "https://iter-sibiricum.ru/#book-dewindt1892-p00223"
+      },
+      {
+       "label": "Harry de Windt, 1903",
+       "@id": "https://iter-sibiricum.ru/#book-dewindt1903-p00010"
       }
      ]
     }
@@ -15649,7 +15628,7 @@
    "properties": {
     "title": "Болгары",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "geonames",
     "precision": "",
     "fclasses": [
      "P"
@@ -15690,15 +15669,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     49.04972,
-     54.98472
+     49.06667,
+     54.96667
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q20501157"
+     "identifier": "gn:575370"
     }
    ]
   },
@@ -16286,7 +16265,7 @@
    "properties": {
     "title": "Ичан",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "geonames",
     "precision": "",
     "fclasses": [
      "P"
@@ -16327,15 +16306,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     111.28028,
-     30.70833
+     111.28472,
+     30.71444
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q71266"
+     "identifier": "gn:1786764"
     }
    ]
   },
@@ -16635,7 +16614,7 @@
    "properties": {
     "title": "Туркестан",
     "src": "route_stop",
-    "coord_source": "geonames",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "P"
@@ -16676,15 +16655,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     68.25685,
-     43.29458
+     68.26917,
+     43.30194
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:1517945"
+     "identifier": "wd:Q848638"
     }
    ]
   },
@@ -16694,7 +16673,7 @@
    "properties": {
     "title": "Ташкент",
     "src": "route_stop",
-    "coord_source": "geonames",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "P"
@@ -16743,15 +16722,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     69.25,
-     41.33333
+     69.27972,
+     41.31111
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:1484839"
+     "identifier": "wd:Q269"
     }
    ]
   },
@@ -16761,7 +16740,7 @@
    "properties": {
     "title": "Ходжент",
     "src": "route_stop",
-    "coord_source": "estimate",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "P"
@@ -16806,12 +16785,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     69.62,
-     40.28
+     69.63194,
+     40.27944
     ],
-    "certainty": "less-certain"
+    "certainty": "certain"
    },
-   "links": []
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q373808"
+    }
+   ]
   },
   {
    "type": "Feature",
@@ -18886,7 +18870,7 @@
    "properties": {
     "title": "Айгунь",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "geonames",
     "precision": "",
     "fclasses": [
      "P"
@@ -18935,15 +18919,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     127.48466,
-     49.97686
+     127.48119,
+     49.97946
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q404795"
+     "identifier": "gn:2038670"
     }
    ]
   },
@@ -19012,7 +18996,7 @@
    "properties": {
     "title": "Хакодате",
     "src": "route_stop",
-    "coord_source": "geonames",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "P"
@@ -19069,15 +19053,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     140.72641,
-     41.774
+     140.72892,
+     41.76867
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:2130187"
+     "identifier": "wd:Q26418"
     }
    ]
   },
@@ -20309,7 +20293,7 @@
    "properties": {
     "title": "Усть-Каменогорск",
     "src": "route_stop",
-    "coord_source": "geonames",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "P"
@@ -20358,15 +20342,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     82.59316,
-     49.94858
+     82.61667,
+     49.95
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:1537286"
+     "identifier": "wd:Q162548"
     }
    ]
   },
@@ -20484,7 +20468,7 @@
    "properties": {
     "title": "Уймон",
     "src": "route_stop",
-    "coord_source": "estimate",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "P"
@@ -20529,12 +20513,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     85.98,
-     50.24
+     85.92778,
+     50.20306
     ],
-    "certainty": "less-certain"
+    "certainty": "certain"
    },
-   "links": []
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q15224790"
+    }
+   ]
   },
   {
    "type": "Feature",
@@ -20833,7 +20822,7 @@
    "properties": {
     "title": "Архангельск",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "geonames",
     "precision": "",
     "fclasses": [
      "P"
@@ -20882,15 +20871,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     40.5375,
-     64.54306
+     40.55183,
+     64.5461
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q1851"
+     "identifier": "gn:581049"
     }
    ]
   },
@@ -21018,7 +21007,7 @@
    "properties": {
     "title": "Кандалакша",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "geonames",
     "precision": "",
     "fclasses": [
      "P"
@@ -21059,15 +21048,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     32.41167,
-     67.15694
+     32.41284,
+     67.15123
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q144264"
+     "identifier": "gn:553190"
     }
    ]
   },
@@ -21077,7 +21066,7 @@
    "properties": {
     "title": "Умба",
     "src": "route_stop",
-    "coord_source": "geonames",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "P"
@@ -21118,15 +21107,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     34.34291,
-     66.68706
+     34.34556,
+     66.68139
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:479071"
+     "identifier": "wd:Q2306836"
     }
    ]
   },
@@ -21136,7 +21125,7 @@
    "properties": {
     "title": "Великий Устюг",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "geonames",
     "precision": "",
     "fclasses": [
      "P"
@@ -21177,15 +21166,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     46.30389,
-     60.75889
+     46.31352,
+     60.76186
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q111048"
+     "identifier": "gn:476062"
     }
    ]
   },
@@ -21569,7 +21558,7 @@
    "properties": {
     "title": "Алеппо",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "estimate",
     "precision": "",
     "fclasses": [
      "P"
@@ -21590,7 +21579,7 @@
        "earliest": "1904"
       },
       "end": {
-       "latest": "1904"
+       "latest": "1925"
       }
      }
     ]
@@ -21603,6 +21592,10 @@
       {
        "label": "Earl of Ronaldshay, 1904: «Accordingly, after a short rest in Aleppo, I set out on the morning of the 15th January»",
        "@id": "https://iter-sibiricum.ru/#book-ronaldshay1904-p00334"
+      },
+      {
+       "label": "Paul Fuchs, 1925: «Nach einigen weiteren Stunden waren wir in Aleppo.»",
+       "@id": "https://iter-sibiricum.ru/#book-fuchs1925-p00416"
       }
      ]
     }
@@ -21613,14 +21606,9 @@
      37.16,
      36.2
     ],
-    "certainty": "certain"
+    "certainty": "less-certain"
    },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "wd:Q41183"
-    }
-   ]
+   "links": []
   },
   {
    "type": "Feature",
@@ -21649,7 +21637,7 @@
        "earliest": "1904"
       },
       "end": {
-       "latest": "1904"
+       "latest": "1925"
       }
      }
     ]
@@ -21662,6 +21650,10 @@
       {
        "label": "Earl of Ronaldshay, 1904: «On the morning of the seventh day after embarking at Mossul,»",
        "@id": "https://iter-sibiricum.ru/#book-ronaldshay1904-p00421"
+      },
+      {
+       "label": "Paul Fuchs, 1925: «In Mosul führte uns’ ein Unteroffizier der Kolonne auf das deutsche Garnisonkommando, wo wir einige Zeit…»",
+       "@id": "https://iter-sibiricum.ru/#book-fuchs1925-p00399"
       }
      ]
     }
@@ -21682,7 +21674,7 @@
    "properties": {
     "title": "Багдад",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "estimate",
     "precision": "",
     "fclasses": [
      "P"
@@ -21723,17 +21715,12 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     44.36611,
-     33.31528
+     44.37,
+     33.31
     ],
-    "certainty": "certain"
+    "certainty": "less-certain"
    },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "wd:Q1530"
-    }
-   ]
+   "links": []
   },
   {
    "type": "Feature",
@@ -21741,7 +21728,7 @@
    "properties": {
     "title": "Керманшах",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "estimate",
     "precision": "",
     "fclasses": [
      "P"
@@ -21782,17 +21769,12 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     47.06861,
-     34.31667
+     47.07,
+     34.31
     ],
-    "certainty": "certain"
+    "certainty": "less-certain"
    },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "wd:Q180078"
-    }
-   ]
+   "links": []
   },
   {
    "type": "Feature",
@@ -21800,7 +21782,7 @@
    "properties": {
     "title": "Тегеран",
     "src": "route_stop",
-    "coord_source": "estimate",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "P"
@@ -21841,12 +21823,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     51.42,
-     35.69
+     51.4,
+     35.68333
     ],
-    "certainty": "less-certain"
+    "certainty": "certain"
    },
-   "links": []
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q643031"
+    }
+   ]
   },
   {
    "type": "Feature",
@@ -21908,7 +21895,7 @@
    "properties": {
     "title": "Баку",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "estimate",
     "precision": "",
     "fclasses": [
      "P"
@@ -21953,17 +21940,12 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     49.8533,
-     40.3725
+     49.87,
+     40.41
     ],
-    "certainty": "certain"
+    "certainty": "less-certain"
    },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "wd:Q17004958"
-    }
-   ]
+   "links": []
   },
   {
    "type": "Feature",
@@ -22361,7 +22343,7 @@
    "properties": {
     "title": "Уфа",
     "src": "route_stop",
-    "coord_source": "geonames",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "P"
@@ -22418,15 +22400,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     55.96779,
-     54.74306
+     55.9475,
+     54.72611
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:479561"
+     "identifier": "wd:Q911"
     }
    ]
   },
@@ -22481,15 +22463,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     131.37847,
-     44.41041
+     131.37312,
+     44.4067
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:2017851"
+     "identifier": "gn:2023860"
     }
    ]
   },
@@ -23565,7 +23547,7 @@
    "properties": {
     "title": "Урумчи",
     "src": "route_stop",
-    "coord_source": "geonames",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "P"
@@ -23606,15 +23588,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     87.60046,
-     43.80096
+     87.6125,
+     43.8225
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:1529102"
+     "identifier": "wd:Q16959"
     }
    ]
   },
@@ -23741,7 +23723,7 @@
    "properties": {
     "title": "Боготол",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "geonames",
     "precision": "",
     "fclasses": [
      "P"
@@ -23782,15 +23764,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     89.5279,
-     56.21279
+     89.53317,
+     56.20449
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q16274511"
+     "identifier": "gn:1509852"
     }
    ]
   },
@@ -25164,7 +25146,7 @@
    "properties": {
     "title": "Улала (миссия)",
     "src": "route_stop",
-    "coord_source": "geonames",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "P"
@@ -25209,15 +25191,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     85.91892,
-     51.96056
+     85.96,
+     51.96
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:1506271"
+     "identifier": "wd:Q6025"
     }
    ]
   },
@@ -25286,7 +25268,7 @@
    "properties": {
     "title": "Телецкое озеро",
     "src": "route_stop",
-    "coord_source": "estimate",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "H"
@@ -25327,12 +25309,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     87.7,
-     51.6
+     87.71472,
+     51.52917
     ],
-    "certainty": "less-certain"
+    "certainty": "certain"
    },
-   "links": []
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q217109"
+    }
+   ]
   },
   {
    "type": "Feature",
@@ -25532,7 +25519,7 @@
    "properties": {
     "title": "Токмак",
     "src": "route_stop",
-    "coord_source": "geonames",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "P"
@@ -25577,15 +25564,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     75.30149,
-     42.84194
+     75.291,
+     42.839
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:1527199"
+     "identifier": "wd:Q854333"
     }
    ]
   },
@@ -25948,7 +25935,7 @@
    "properties": {
     "title": "Киев",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "geonames",
     "precision": "",
     "fclasses": [
      "P"
@@ -25997,7 +25984,7 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     30.52361,
+     30.53333,
      50.45
     ],
     "certainty": "certain"
@@ -26005,7 +25992,7 @@
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q1899"
+     "identifier": "gn:703447"
     }
    ]
   },
@@ -27001,7 +26988,7 @@
    "properties": {
     "title": "Зилово",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "geonames",
     "precision": "",
     "fclasses": [
      "P"
@@ -27042,15 +27029,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     117.50444,
-     53.06528
+     117.50545,
+     53.06649
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q4191852"
+     "identifier": "gn:2012485"
     }
    ]
   },
@@ -27454,15 +27441,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     26.53333,
-     55.88333
+     26.53889,
+     55.88139
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:460413"
+     "identifier": "gn:460414"
     }
    ]
   },
@@ -27719,7 +27706,7 @@
    "properties": {
     "title": "ст. Екатерино-Никольская",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "estimate",
     "precision": "",
     "fclasses": [
      "S"
@@ -27760,17 +27747,12 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     130.9675,
-     47.75167
+     130.97,
+     47.73
     ],
-    "certainty": "certain"
+    "certainty": "less-certain"
    },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "wd:Q4174383"
-    }
-   ]
+   "links": []
   },
   {
    "type": "Feature",
@@ -28448,7 +28430,7 @@
    "properties": {
     "title": "Усть-Каменогорск",
     "src": "route_stop",
-    "coord_source": "geonames",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "P"
@@ -28505,15 +28487,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     82.59316,
-     49.94858
+     82.61667,
+     49.95
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:1537286"
+     "identifier": "wd:Q162548"
     }
    ]
   },
@@ -28754,7 +28736,7 @@
    "properties": {
     "title": "ст. Карымская",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "geonames",
     "precision": "",
     "fclasses": [
      "S"
@@ -28803,15 +28785,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.35032,
-     51.62443
+     114.33681,
+     51.62679
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q20077521"
+     "identifier": "gn:2023094"
     }
    ]
   },
@@ -29052,7 +29034,7 @@
    "properties": {
     "title": "Тетюхе (Дальнегорск)",
     "src": "route_stop",
-    "coord_source": "geonames",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "P"
@@ -29093,15 +29075,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     135.6209,
-     44.55745
+     135.56611,
+     44.55389
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:2051471"
+     "identifier": "wd:Q7054"
     }
    ]
   },
@@ -29174,7 +29156,7 @@
    "properties": {
     "title": "Усть-Кан (Ouskam)",
     "src": "route_stop",
-    "coord_source": "geonames",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "P"
@@ -29215,15 +29197,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     84.76608,
-     50.93254
+     84.76111,
+     50.9275
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:1488190"
+     "identifier": "wd:Q918970"
     }
    ]
   },
@@ -29233,7 +29215,7 @@
    "properties": {
     "title": "Усть-Кокса (Koksa)",
     "src": "route_stop",
-    "coord_source": "geonames",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "P"
@@ -29274,15 +29256,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     85.62613,
-     50.27246
+     85.61083,
+     50.26972
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:1488167"
+     "identifier": "wd:Q1019141"
     }
    ]
   },
@@ -29292,7 +29274,7 @@
    "properties": {
     "title": "Уймон",
     "src": "route_stop",
-    "coord_source": "estimate",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "P"
@@ -29337,12 +29319,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     85.91,
-     50.24
+     85.92778,
+     50.20306
     ],
-    "certainty": "less-certain"
+    "certainty": "certain"
    },
-   "links": []
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q15224790"
+    }
+   ]
   },
   {
    "type": "Feature",
@@ -29350,7 +29337,7 @@
    "properties": {
     "title": "Катанда (Katunda)",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "geonames",
     "precision": "",
     "fclasses": [
      "P"
@@ -29395,15 +29382,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     86.17556,
-     50.1675
+     86.17702,
+     50.16772
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q4217148"
+     "identifier": "gn:1504231"
     }
    ]
   },
@@ -29821,7 +29808,7 @@
    "properties": {
     "title": "Телецкое озеро (Altin-Kool)",
     "src": "route_stop",
-    "coord_source": "estimate",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "H"
@@ -29862,12 +29849,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     87.7,
-     51.6
+     87.71472,
+     51.52917
     ],
-    "certainty": "less-certain"
+    "certainty": "certain"
    },
-   "links": []
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q217109"
+    }
+   ]
   },
   {
    "type": "Feature",
@@ -30390,7 +30382,7 @@
    "properties": {
     "title": "Александровский централ",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "estimate",
     "precision": "",
     "fclasses": [
      "P"
@@ -30431,17 +30423,12 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     103.83322,
-     52.79891
+     104.0,
+     52.6
     ],
-    "certainty": "certain"
+    "certainty": "less-certain"
    },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "wd:Q4061498"
-    }
-   ]
+   "links": []
   },
   {
    "type": "Feature",
@@ -30977,7 +30964,7 @@
    "properties": {
     "title": "р. Анабар",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "estimate",
     "precision": "",
     "fclasses": [
      "H"
@@ -31018,17 +31005,12 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     113.9,
-     71.632
+     113.0,
+     71.5
     ],
-    "certainty": "certain"
+    "certainty": "less-certain"
    },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "wd:Q82187"
-    }
-   ]
+   "links": []
   },
   {
    "type": "Feature",
@@ -31095,7 +31077,7 @@
    "properties": {
     "title": "Дудинка",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "geonames",
     "precision": "",
     "fclasses": [
      "P"
@@ -31148,15 +31130,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     86.18333,
-     69.4
+     86.16361,
+     69.39667
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q135482"
+     "identifier": "gn:1507115"
     }
    ]
   },
@@ -31397,7 +31379,7 @@
    "properties": {
     "title": "о. Вайгач (бухта Варнека)",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "geonames",
     "precision": "",
     "fclasses": [
      "T"
@@ -31438,15 +31420,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     59.55,
-     70.01667
+     60.0529,
+     69.7142
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q207677"
+     "identifier": "gn:1487762"
     }
    ]
   },
@@ -31863,7 +31845,7 @@
    "properties": {
     "title": "ст. Тайга",
     "src": "route_stop",
-    "coord_source": "geonames",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "S"
@@ -31912,15 +31894,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     85.62179,
-     56.06541
+     85.62528,
+     56.0625
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:1489907"
+     "identifier": "wd:Q4449828"
     }
    ]
   },
@@ -33073,7 +33055,7 @@
    "properties": {
     "title": "Тифлис",
     "src": "route_stop",
-    "coord_source": "estimate",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "P"
@@ -33114,12 +33096,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     44.79,
-     41.72
+     44.7925,
+     41.7225
     ],
-    "certainty": "less-certain"
+    "certainty": "certain"
    },
-   "links": []
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q994"
+    }
+   ]
   },
   {
    "type": "Feature",
@@ -33127,7 +33114,7 @@
    "properties": {
     "title": "Джульфа",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "estimate",
     "precision": "",
     "fclasses": [
      "P"
@@ -33168,17 +33155,12 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     45.63069,
-     38.93778
+     45.63,
+     38.95
     ],
-    "certainty": "certain"
+    "certainty": "less-certain"
    },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "wd:Q43401146"
-    }
-   ]
+   "links": []
   },
   {
    "type": "Feature",
@@ -33186,7 +33168,7 @@
    "properties": {
     "title": "Тебриз",
     "src": "route_stop",
-    "coord_source": "estimate",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "P"
@@ -33227,12 +33209,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     46.29,
-     38.08
+     46.28333,
+     38.08333
     ],
-    "certainty": "less-certain"
+    "certainty": "certain"
    },
-   "links": []
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q1286247"
+    }
+   ]
   },
   {
    "type": "Feature",
@@ -33294,7 +33281,7 @@
    "properties": {
     "title": "Константинополь",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "estimate",
     "precision": "",
     "fclasses": [
      "P"
@@ -33336,16 +33323,11 @@
     "type": "Point",
     "coordinates": [
      28.98,
-     41.0125
+     41.01
     ],
-    "certainty": "certain"
+    "certainty": "less-certain"
    },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "wd:Q16869"
-    }
-   ]
+   "links": []
   },
   {
    "type": "Feature",
@@ -34303,7 +34285,7 @@
    "properties": {
     "title": "Александровский централ",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "estimate",
     "precision": "",
     "fclasses": [
      "P"
@@ -34356,17 +34338,12 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     103.83322,
-     52.79891
+     104.1,
+     52.8
     ],
-    "certainty": "certain"
+    "certainty": "less-certain"
    },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "wd:Q4061498"
-    }
-   ]
+   "links": []
   },
   {
    "type": "Feature",
@@ -35546,7 +35523,7 @@
    "properties": {
     "title": "о. Диксон",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "geonames",
     "precision": "",
     "fclasses": [
      "T"
@@ -35587,15 +35564,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     80.54639,
-     73.50694
+     80.52918,
+     73.50819
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q1225369"
+     "identifier": "gn:1507390"
     }
    ]
   },
@@ -36011,7 +35988,7 @@
    "properties": {
     "title": "ст. Талдан",
     "src": "route_stop",
-    "coord_source": "geonames",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "S"
@@ -36052,15 +36029,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     124.81704,
-     53.69052
+     124.8,
+     53.66667
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:2015646"
+     "identifier": "wd:Q4450388"
     }
    ]
   },
@@ -37416,7 +37393,7 @@
    "properties": {
     "title": "Каменский завод",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "estimate",
     "precision": "",
     "fclasses": [
      "P"
@@ -37457,17 +37434,12 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     61.93333,
-     56.4
+     61.92,
+     56.42
     ],
-    "certainty": "certain"
+    "certainty": "less-certain"
    },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "wd:Q105444"
-    }
-   ]
+   "links": []
   },
   {
    "type": "Feature",
@@ -37475,7 +37447,7 @@
    "properties": {
     "title": "Телецкое озеро (Алтын-Куль)",
     "src": "route_stop",
-    "coord_source": "estimate",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "H"
@@ -37516,12 +37488,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     87.7,
-     51.5
+     87.71472,
+     51.52917
     ],
-    "certainty": "less-certain"
+    "certainty": "certain"
    },
-   "links": []
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "wd:Q217109"
+    }
+   ]
   },
   {
    "type": "Feature",
@@ -38861,7 +38838,7 @@
    "properties": {
     "title": "Великий Устюг",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "geonames",
     "precision": "",
     "fclasses": [
      "P"
@@ -38902,15 +38879,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     46.30389,
-     60.75889
+     46.31352,
+     60.76186
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q111048"
+     "identifier": "gn:476062"
     }
    ]
   },
@@ -39196,15 +39173,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     31.11066,
-     70.37048
+     31.10866,
+     70.3704
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:777019"
+     "identifier": "gn:6453313"
     }
    ]
   },
@@ -39779,7 +39756,7 @@
    "properties": {
     "title": "Аксу",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "geonames",
     "precision": "",
     "fclasses": [
      "P"
@@ -39820,15 +39797,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     80.25,
-     41.16639
+     80.27921,
+     41.18418
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q421648"
+     "identifier": "gn:1529660"
     }
    ]
   },
@@ -40736,7 +40713,7 @@
    "properties": {
     "title": "Усть-Каменогорск",
     "src": "route_stop",
-    "coord_source": "geonames",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "P"
@@ -40777,15 +40754,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     82.59316,
-     49.94858
+     82.61667,
+     49.95
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:1537286"
+     "identifier": "wd:Q162548"
     }
    ]
   },
@@ -40913,7 +40890,7 @@
    "properties": {
     "title": "Хамар-Дабан (перевал)",
     "src": "route_stop",
-    "coord_source": "geonames",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "P"
@@ -40954,15 +40931,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     105.0,
-     51.25
+     104.32528,
+     51.28611
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:2022808"
+     "identifier": "wd:Q942698"
     }
    ]
   },
@@ -41270,7 +41247,7 @@
    "properties": {
     "title": "Александровский пост (Сахалин)",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "estimate",
     "precision": "",
     "fclasses": [
      "P"
@@ -41323,17 +41300,12 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     142.15,
+     142.16,
      50.9
     ],
-    "certainty": "certain"
+    "certainty": "less-certain"
    },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "wd:Q103406"
-    }
-   ]
+   "links": []
   },
   {
    "type": "Feature",
@@ -41611,15 +41583,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     131.37847,
-     44.41041
+     131.37312,
+     44.4067
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:2017851"
+     "identifier": "gn:2023860"
     }
    ]
   },
@@ -41751,7 +41723,7 @@
    "properties": {
     "title": "Карымская",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "geonames",
     "precision": "",
     "fclasses": [
      "P"
@@ -41800,15 +41772,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.35032,
-     51.62443
+     114.33681,
+     51.62679
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q20077521"
+     "identifier": "gn:2023094"
     }
    ]
   },
@@ -42489,7 +42461,7 @@
    "properties": {
     "title": "Дудинка",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "geonames",
     "precision": "",
     "fclasses": [
      "P"
@@ -42538,15 +42510,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     86.18333,
-     69.4
+     86.16361,
+     69.39667
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q135482"
+     "identifier": "gn:1507115"
     }
    ]
   },
@@ -42791,7 +42763,7 @@
    "properties": {
     "title": "о. Диксон (гавань)",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "geonames",
     "precision": "",
     "fclasses": [
      "T"
@@ -42836,15 +42808,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     80.54639,
-     73.50694
+     80.52918,
+     73.50819
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q1225369"
+     "identifier": "gn:1507390"
     }
    ]
   },
@@ -45936,7 +45908,7 @@
    "properties": {
     "title": "Албазин",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "geonames",
     "precision": "",
     "fclasses": [
      "P"
@@ -45977,15 +45949,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     124.095,
-     53.38333
+     124.08289,
+     53.38087
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q2994707"
+     "identifier": "gn:2027977"
     }
    ]
   },
@@ -46054,7 +46026,7 @@
    "properties": {
     "title": "Тайга (станция)",
     "src": "route_stop",
-    "coord_source": "geonames",
+    "coord_source": "wikidata",
     "precision": "",
     "fclasses": [
      "S"
@@ -46099,15 +46071,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     85.62179,
-     56.06541
+     85.62528,
+     56.0625
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:1489907"
+     "identifier": "wd:Q4449828"
     }
    ]
   },
@@ -46695,7 +46667,7 @@
    "properties": {
     "title": "залив Анива (Сахалин)",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "geonames",
     "precision": "",
     "fclasses": [
      "H"
@@ -46736,15 +46708,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     142.6,
-     46.6
+     142.53683,
+     46.7167
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q716044"
+     "identifier": "gn:2127152"
     }
    ]
   },
@@ -46985,7 +46957,7 @@
    "properties": {
     "title": "Дорогобуж",
     "src": "route_stop",
-    "coord_source": "wikidata",
+    "coord_source": "geonames",
     "precision": "",
     "fclasses": [
      "P"
@@ -47026,15 +46998,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     33.30778,
-     54.92
+     33.29877,
+     54.91511
     ],
     "certainty": "certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "wd:Q135446"
+     "identifier": "gn:565202"
     }
    ]
   },

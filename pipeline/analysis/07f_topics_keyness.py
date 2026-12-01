@@ -72,7 +72,7 @@ def ll_table(a, b, name, n=40):
         e1 = A * (x + y) / (A + B); e2 = B * (x + y) / (A + B)
         g2 = 2 * ((x * math.log(x / e1) if x else 0) + (y * math.log(y / e2) if y else 0))
         out.append(dict(contrast=name, word=w, a=x, b=y, a_per10k=round(x / A * 1e4, 1), b_per10k=round(y / B * 1e4, 1), g2=round(g2, 1), direction='+' if x / A > y / B else '-'))
-    d = pd.DataFrame(out); return d[d.direction == '+'].nlargest(n, 'g2')
+    d = pd.DataFrame(out); d = d[d.direction == '+'].sort_values(['g2', 'word'], ascending=[False, True], kind='mergesort'); return d.head(n)   # при равных G² — по алфавиту (воспроизводимый порядок)
 U['nat'] = U.work_id.map(W.nat_group)
 kw = [ll_table(window_counts(U[U.nat == 'british']), window_counts(U[U.nat != 'british']), 'британцы против переводов')]
 for per in sorted(U.period.unique()):
