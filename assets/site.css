@@ -769,9 +769,9 @@ html:not([lang=en]) .en-only,html[lang=en] .ru-only{display:none}
 .cc-ex{margin:10px 0 0;font-size:14px;line-height:1.7}.cc-ex a{white-space:nowrap}
 .cc .wrap{max-width:1440px}
 .cc-grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:26px;align-items:start}
-.cc-grid:has(.cc-facets:empty){grid-template-columns:minmax(0,1fr)}
+.cc-grid.nof{grid-template-columns:minmax(0,1fr)}
 .cc-facets{position:sticky;top:80px;max-height:calc(100vh - 96px);overflow:auto;font-size:14px;padding-right:4px}
-.cc-facets:empty{display:none}
+.cc-grid.nof>.cc-facets{display:none}
 .cc-fc{margin-bottom:16px}.cc-fc h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:0 0 6px;font-family:var(--sans)}
 .cc-fc ul{list-style:none;margin:0;padding:0}
 .cc-fc button{display:flex;justify-content:space-between;gap:8px;width:100%;min-height:30px;padding:3px 8px;border:0;border-radius:6px;background:none;text-align:left;font-size:14px}

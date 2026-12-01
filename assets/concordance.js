@@ -137,7 +137,7 @@ window.Concordance = (() => {
         </ul></details></div>
       <div class="cc-modes" role="tablist"><button role="tab" data-m="e">${T('Народ или место', 'People or place')}</button><button role="tab" data-m="w">${T('Слово или фраза', 'Word or phrase')}</button></div>
       <div class="cc-q" id="ccQ"></div>
-      <div class="cc-grid"><aside class="cc-facets" id="ccF" aria-label="${T('Фильтры', 'Filters')}"></aside><div class="cc-main" id="ccOut"></div></div>
+      <div class="cc-grid nof" id="ccG"><aside class="cc-facets" id="ccF" aria-label="${T('Фильтры', 'Filters')}"></aside><div class="cc-main" id="ccOut"></div></div>
     </div></section>`;
     const $ = (i) => document.getElementById(i);
     const out = $('ccOut');
@@ -212,7 +212,7 @@ window.Concordance = (() => {
     function facets() {
       const cnt = (f) => { const C = {}; const ex = {}; ALL.forEach((r) => { const w = W[r.w]; if (!w || (st.w && w.id !== st.w) || (st.sib && !r.sib)) return; if (!FACETS.every((g) => g === f || !st[g] || DIM[g][3](w) === st[g])) return; const k = DIM[f][3](w); C[k] = (C[k] || 0) + 1; }); return C; };
       const bookC = {}; select({}).forEach((r) => (bookC[r.w] = (bookC[r.w] || 0) + 1));
-      $('ccF').innerHTML = FACETS.map((f) => { const C = cnt(f); const vals = DIM[f][1].filter((k) => C[k] || st[f] === k); if (f !== 'per') vals.sort((a, b) => (C[b] || 0) - (C[a] || 0));   // периоды — по хронологии
+      $('ccG').classList.remove('nof'); $('ccF').innerHTML = FACETS.map((f) => { const C = cnt(f); const vals = DIM[f][1].filter((k) => C[k] || st[f] === k); if (f !== 'per') vals.sort((a, b) => (C[b] || 0) - (C[a] || 0));   // периоды — по хронологии
           return vals.length ? `<div class="cc-fc"><h3>${esc(DIM[f][0])}</h3><ul>${vals.map((k) => `<li><button data-f="${f}" data-v="${esc(k)}" class="${st[f] === k ? 'on' : ''}"><span>${esc(DIM[f][2](k))}</span><b>${fmt(C[k] || 0)}</b></button></li>`).join('')}</ul></div>` : ''; }).join('')
         + `<div class="cc-fc"><h3>${T('Книга', 'Book')}</h3><select id="fW"><option value="">${T('все книги', 'all books')}</option>${opt(Object.entries(bookC).sort((a, b) => W[a[0]].year - W[b[0]].year).map(([w, n]) => [w, `${W[w].label} (${n})`]).concat(st.w && !bookC[st.w] ? [[st.w, W[st.w].label]] : []), st.w)}</select></div>
         <label class="chk cc-sib"><input type="checkbox" id="fSib"${st.sib ? ' checked' : ''}> ${T('только абзацы о Сибири', 'only paragraphs about Siberia')}</label>
@@ -225,7 +225,7 @@ window.Concordance = (() => {
 
     // ---------------- стартовая страница режима ----------------
     function landing() {
-      url(); $('ccF').innerHTML = '';
+      url(); $('ccF').innerHTML = ''; $('ccG').classList.add('nof');
       if (st.m === 'e' && st.w) {
         const w = W[st.w], tg = (w.top_groups || []).map((g) => [groups.find((x) => x.name === g[0]), g[1]]).filter((x) => x[0]);
         out.innerHTML = `<h2 class="cc-h2">${esc(w.label)}: ${T('народы в книге', 'peoples in the book')}</h2><p class="small mute">${T('Выберите народ, чтобы увидеть все его контексты в этой книге, или переключитесь на поиск по словам.', 'Choose a people to see all its contexts in this book, or switch to word search.')}</p>
