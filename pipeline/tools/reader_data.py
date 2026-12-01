@@ -114,6 +114,82 @@ def toc(P, skip):
     return res if len(res) >= 4 else []
 
 
+# ---------- абзацы, разорванные границей страницы, и служебные строки ----------
+# Распознанный текст делится на абзацы и по разрывам страниц: абзац обрывается на полуслове, продолжение
+# начинается со строчной буквы (иногда между ними — колонтитул или номер страницы). Номера абзацев не меняются:
+# продолжение остаётся отдельным абзацем со своим номером, но приписывается к «головному» (join: {продолжение: голова}).
+# Читалка показывает их одним абзацем, поиск и конкорданс считают одним абзацем; ссылки на номер продолжения работают.
+TERM = set('.!?:;…»"”’)]\'')
+LOWSTART = re.compile(r'^[\s"“„«\'‘(\[—–-]*([^\W\d_])', re.U)
+NUMW = re.compile(r'\b\d{1,4}\b')
+TOC_LEAD = re.compile(r'^\s*(?:\d{1,3}|[IVXLC]{1,6})[.)]\s+\S')
+IDX_ENTRY = re.compile(r'[^\W\d_]{3,}[^,.;]{0,40},\s*(?:[IVX]+,\s*)?\d{1,4}\b', re.U)
+
+
+def nwords(t):
+    return len(t.split())
+
+
+def page_artefact(p):
+    """Колонтитул или номер страницы между частями абзаца: до 8 слов, с числом, заглавными буквами или без букв."""
+    t = p[4].strip()
+    if p[1] == 'h' or nwords(t) > 8:
+        return False
+    letters = [c for c in t if c.isalpha()]
+    return (not letters) or bool(NUMW.search(t)) or sum(c.isupper() for c in letters) / len(letters) > 0.8
+
+
+def joins_aux(P, skip):
+    P = [p for p in P if p[0] not in skip]
+    join, aux = {}, set()
+    i = 0
+    while i < len(P) - 1:
+        A, t = P[i], P[i][4].rstrip()
+        if A[1] != 't' or nwords(t) < 12:
+            i += 1
+            continue
+        j, arts = i + 1, []
+        while j < len(P) and len(arts) < 2 and page_artefact(P[j]):
+            arts.append(P[j][0]); j += 1
+        if j >= len(P):
+            break
+        B = P[j]
+        m = LOWSTART.match(B[4])
+        hyph = t.endswith('-') and not t.endswith('--')
+        if B[1] == 't' and (hyph or (t[-1] not in TERM and m and m.group(1).islower())):
+            head = join.get(A[0], A[0])
+            join[B[0]] = head
+            aux.update(arts)
+            i = j
+            continue
+        i += 1
+    n = len(P)
+    # предметный указатель в конце книги: «Слово, 12, 45.» — много чисел, записи кончаются номером страницы
+    for k, p in enumerate(P):
+        if k < n * 0.8 or p[0] in join:
+            continue
+        t = p[4]; w = nwords(t)
+        if w and w <= 160 and len(NUMW.findall(t)) / w >= 0.18 and len(IDX_ENTRY.findall(t)) >= 3:
+            segs = [x for x in re.split(r'\.\s+', t) if x.strip()]
+            if segs and sum(1 for x in segs if re.search(r'\d\W*$', x.strip())) / len(segs) >= 0.5:
+                aux.add(p[0])
+    # оглавления и списки иллюстраций в начале книги: от четырёх коротких строк подряд с номером в начале или в конце
+    run = []
+    for p in P[:max(40, int(n * 0.15))] + [None]:
+        ok = p is not None and nwords(p[4]) <= 30 and (TOC_LEAD.match(p[4]) or re.search(r'\b\d{1,4}\s*$', p[4]))
+        if ok:
+            run.append(p[0])
+        else:
+            if len(run) >= 4:
+                aux.update(run)
+            run = []
+    # продолжение служебной строки — тоже служебное (и не склеивается)
+    for c, h in list(join.items()):
+        if h in aux:
+            aux.add(c); del join[c]
+    return join, sorted(aux)
+
+
 def ia_files(ids, fetch):
     cache = json.load(open(CACHE, encoding='utf-8')) if CACHE.exists() else {}
     for i in ids:
@@ -146,12 +222,14 @@ def main():
         for w in p.get('works') or []:
             pubs[w].append(i)
     (SITE / 'data/books').mkdir(exist_ok=True)
-    books = {}
+    books, JN, AUX = {}, {}, {}
     for w in W:
         P = J(f'texts/{w["id"]}.json')['p']
         skip = boilerplate(P)
         T = toc(P, set(skip))
-        json.dump({'toc': T, 'skip': skip}, open(SITE / f'data/books/{w["id"]}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        jn, aux = joins_aux(P, set(skip))
+        JN[w['id']], AUX[w['id']] = len(jn), len(aux)
+        json.dump({'toc': T, 'skip': skip, 'join': jn, 'aux': aux}, open(SITE / f'data/books/{w["id"]}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         src = []
         for s in w['sources']:
             if 'archive.org/details/' in s:
@@ -175,7 +253,7 @@ def main():
     json.dump(books, open(SITE / 'data/books.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     c = collections.Counter(b['ocr'] for b in books.values())
     print(f'книг: {len(books)}; с оглавлением: {sum(1 for b in books.values() if b["toc"])}; служебных абзацев скрыто: '
-          f'{sum(len(J(f"data/books/{k}.json")["skip"]) for k in books)}; качество: {dict(c)}; с PDF: {sum(1 for b in books.values() if any(s.get("pdf") for s in b["src"]))}')
+          f'{sum(len(J(f"data/books/{k}.json")["skip"]) for k in books)}; склеено продолжений абзацев: {sum(JN.values())}; служебных строк (оглавления, указатели, колонтитулы): {sum(AUX.values())}; качество: {dict(c)}; с PDF: {sum(1 for b in books.values() if any(s.get("pdf") for s in b["src"]))}')
 
 
 if __name__ == '__main__':

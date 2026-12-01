@@ -249,7 +249,7 @@ async function home() {
   let first = !reduce;
   (async () => {
     const el = document.getElementById('homeMap'); if (!el) return;
-    if (!window.Atlas2) { try { await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/atlas2.js?v=81'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); } catch (x) { return; } }
+    if (!window.Atlas2) { try { await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/atlas2.js?v=82'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); } catch (x) { return; } }
     if (!el.isConnected) return;
     const pv = await Atlas2.preview(el, {routes, works, ind, areaGeo: AGEO, onWork: (w) => location.hash = 'book-' + toH(w)});
     if (!el.isConnected) { pv.destroy(); return; }
@@ -369,15 +369,15 @@ async function illustrations() {
 
 // ---------------- атлас ----------------
 async function research(page) {
-  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=81'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=82'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Research[page](V, {get, esc, toH, fmt, PER, NAT, EN, cites, citeDialog, reportLinks, SITE_URL, pad5, project});
 }
 async function concordance() {
-  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=81'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=82'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Concordance.render(V, {get, esc, toH, fmt, PER, NAT, EN, citeDialog, pageRef, SITE_URL, pad5});
 }
 async function atlas2() {
-  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=81'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=82'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   const d = await window.Atlas2.render(V, {get, getRoutes, esc, toH, PER, NAT});
   if (/^#atlas(\?|$)/.test(location.hash)) atlasDestroy = d; else d();
 }
@@ -502,7 +502,7 @@ function seriesChart(el, s) {
 // ---------- библиотека, страница книги, читалка: assets/library.js ----------
 const libLoad = async () => {
   if (window.Lib) return;
-  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=81'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=82'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   window.Lib = window.LibInit({V, get, esc, toH, fmt, yr, PER, NAT, EN, C, getRoutes, inBox, ruOf, NAT_RU, ROLE_RU, crumbs, citeDialog, reportLinks, SITE_URL, pad5, setDestroy: (f) => { atlasDestroy = f; }});
 };
 async function library() { await libLoad(); return window.Lib.library(); }
@@ -561,7 +561,7 @@ async function book(id, par) { await libLoad(); if (par === 'read') return windo
 
 // ---------------- связи (assets/links.js) ----------------
 async function links() {
-  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=81'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=82'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Links.render(V, {get, esc, toH, fmt, PER, NAT, EN, CATC});
 }
 function loadScript(src) { return new Promise((res, rej) => { if (window.ForceGraph3D) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }

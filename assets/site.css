@@ -705,6 +705,9 @@ html:not([lang=en]) .en-only,html[lang=en] .ru-only{display:none}
 .rd-text mark.q{background:color-mix(in srgb,#e0b100 45%,transparent);color:inherit;outline:1px solid color-mix(in srgb,#b08a00 60%,transparent)}
 .rd-text .pid{position:absolute;left:-46px;top:.25em;min-height:0;width:38px;padding:2px 0;border:0;background:none;font:11px var(--sans);color:var(--mute);text-align:right;opacity:0;cursor:pointer;font-variant-numeric:tabular-nums}
 .rd-text p:hover .pid,.rdx.show-pid .rd-text .pid,.rd-text .pid:focus-visible{opacity:1}.rd-text .pid:hover{color:var(--acc)}
+/* продолжение абзаца после разрыва страницы — внутри головного абзаца; его номер — маленькая метка в строке */
+.rd-text .jc .pid{position:static;display:none;width:auto;padding:0 2px;margin:0 2px;vertical-align:.15em;font-size:10px;opacity:1}.rdx.show-pid .rd-text .jc .pid{display:inline}
+.rd-text p.aux{font-size:calc(var(--rd-fs) * .82);color:var(--mute)}
 .rd-text p.sib .pid{left:-30px}
 .rd-text .pgm{float:right;margin:0 0 4px 10px;font-family:var(--sans);font-size:11px;color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:0 5px;line-height:1.6}
 .rdx.no-pg .rd-text .pgm{display:none}

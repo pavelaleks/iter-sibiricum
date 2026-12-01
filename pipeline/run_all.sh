@@ -38,6 +38,7 @@ python3 "$SITE"/pipeline/validation/check_places.py --filter-export   # в га�
 python3 "$SITE"/pipeline/validation/verify_all.py   # белый список данных, сверенных с текстами (сайт показывает только его)
 python3 "$SITE"/pipeline/tools/network_data.py   # сети вкладки «Связи» с предложениями и абзацами-доказательствами (после verify_all)
 python3 "$SITE"/pipeline/tools/reader_data.py   # библиотека и читалка: оглавления, служебные абзацы, файлы изданий в Internet Archive (--fetch — обновить)
+python3 "$SITE"/pipeline/tools/evidence_joins.py   # свидетельства конкорданса: продолжения абзацев → головной абзац, без служебных строк (после reader_data)
 python3 "$SITE"/pipeline/tools/search_index.py   # полнотекстовый индекс конкорданса (data/search/), после reader_data
 python3 "$SITE"/pipeline/validation/check_numbers.py   # числа в текстах сайта против данных (ошибка при расхождении)
 python3 ../site/pipeline/tools/route_gaps.py   # перегоны > 800 км с местами по пути — очередь проверки в рабочем месте

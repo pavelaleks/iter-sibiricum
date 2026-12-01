@@ -14,7 +14,8 @@ data/search/t/<книга>-<k>.json — блоки по 100 абзацев: [[pi
 («l'homme» — одно слово). Слова из одной буквы не индексируются. Стемминга нет: исторические тексты
 с ошибками распознавания дают при нём больше ложных совпадений, чем пользы; формы ищутся по префиксу (слово*).
 
-Служебный текст оцифровщиков (data/books/<id>.json → skip) в индекс не входит.
+Служебный текст оцифровщиков (data/books/<id>.json → skip) и служебные строки (aux: оглавления, указатели, колонтитулы) в индекс не входят;
+продолжения абзацев, разорванных границей страницы (join), присоединяются к головной части.
 Запуск из корня сайта после reader_data.py: python3 pipeline/tools/search_index.py
 """
 import base64, collections, json, pathlib, re, shutil, unicodedata
@@ -58,11 +59,24 @@ def main():
     post = collections.defaultdict(list)
     books, sib_bits, gi = [], [], 0
     for w in works:
-        skip = set()
+        skip, join = set(), {}
         f = SITE / f'data/books/{w["id"]}.json'
         if f.exists():
-            skip = set(json.load(open(f, encoding='utf-8')).get('skip', []))
-        P = [p for p in json.load(open(SITE / f'texts/{w["id"]}.json', encoding='utf-8'))['p'] if p[0] not in skip]
+            BK = json.load(open(f, encoding='utf-8'))
+            skip = set(BK.get('skip', [])) | set(BK.get('aux', []))     # служебные строки: оглавления, указатели, колонтитулы
+            join = BK.get('join', {})
+        P0 = [list(p) for p in json.load(open(SITE / f'texts/{w["id"]}.json', encoding='utf-8'))['p'] if p[0] not in skip]
+        # абзац, разорванный границей страницы, индексируется целиком под номером головной части
+        P, byid = [], {}
+        for p in P0:
+            h = join.get(p[0])
+            if h and h in byid:
+                H = byid[h]
+                H[4] = H[4].rstrip()[:-1] + p[4].lstrip() if H[4].rstrip().endswith('-') and not H[4].rstrip().endswith('--') else H[4].rstrip() + ' ' + p[4].lstrip()
+                H[3] = H[3] or p[3]
+                continue
+            byid[p[0]] = p
+            P.append(p)
         # номера абзацев в книге почти всегда идут подряд: хранятся отрезками [первый, длина]
         runs = []
         for p in P:

@@ -189,7 +189,7 @@ window.LibInit = (X) => {
       const pad = (a, b, k) => [Math.min(...a) - k, Math.max(...a) + k];
       const [lx0, lx1] = pad(xs, xs, 4), [ly0, ly1] = pad(ys, ys, 3);
       try {
-        if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=81'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+        if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=82'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
         if (!el.isConnected) return;
         const pv = await window.Atlas2.preview(el, {routes: [r0], works, ind: [], areaGeo: null, bounds: [[lx0, ly0], [lx1, ly1]], onWork: () => { location.hash = 'atlas?work=' + id; }});
         setDestroy(() => pv.destroy());
@@ -204,6 +204,9 @@ window.LibInit = (X) => {
     const w = works.find((x) => x.id === id); if (!w) return library();
     const b = B[id] || {}, BK = await get('books/' + id + '.json').catch(() => ({toc: [], skip: []}));
     const SKIP = new Set(BK.skip || []);
+    // абзацы, разорванные границей страницы: продолжение показывается внутри головного абзаца (номер продолжения сохраняется как якорь);
+    // служебные строки — оглавления, предметные указатели, колонтитулы — приглушены
+    const JOIN = BK.join || {}, AUX = new Set(BK.aux || []);
     const GN = Object.fromEntries(groups.map((g) => [g.id, g.name])), GE = Object.fromEntries(groups.map((g) => [g.id, EN ? g.name_en : g.name]));
     const r0 = routes.find((x) => x.work === id);
     const S = {...RDEF, ...LS.get('is:reader', {})};
@@ -272,8 +275,10 @@ window.LibInit = (X) => {
         out += esc(text.slice(pos));
         const pg = starts.has(+n) ? pageOf(n) : null;
         const mk = pg ? `<a class="pgm" href="https://archive.org/details/${encodeURIComponent(PG.v[pg[1]])}/page/n${pg[2]}/mode/1up" target="_blank" rel="noopener" data-v="${pg[1]}" data-n="${pg[2]}" title="${T('Страница скана в Internet Archive', 'Scanned page in the Internet Archive')}">${PG.v.length > 1 ? T('т.', 'v.') + (pg[1] + 1) + ' ' : ''}${T('с.', 'p.')} ${pg[2] + 1}</a>` : '';
-        return `${FRONT.has(n) && n === [...FRONT][0] ? `<details class="rd-front" id="rdFront"><summary>${T('Титульные листы, штампы библиотек, посвящение', 'Title pages, library stamps, dedication')} (${FRONT.size} ${T('абз.', 'para.')})</summary>` : ''}<p id="p${n}" class="${type === 'h' ? 'h' : ''}${sib ? ' sib' : ''}"><button class="pid" data-p="${n}" aria-label="${T('Абзац', 'Paragraph')} ${+n}: ${T('ссылка, цитирование', 'link, citation')}">${+n}</button>${mk}${out}</p>${FRONT.has(n) && n === [...FRONT][FRONT.size - 1] ? '</details>' : ''}`;
-      }).join('');
+        if (JOIN[n]) return `\u0001<span id="p${n}" class="jc${sib ? ' sib' : ''}"><button class="pid" data-p="${n}" aria-label="${T('Абзац', 'Paragraph')} ${+n} (${T('продолжение после разрыва страницы', 'continued after a page break')}): ${T('ссылка, цитирование', 'link, citation')}">${+n}</button>${mk}${out}</span>`;
+        return `${FRONT.has(n) && n === [...FRONT][0] ? `<details class="rd-front" id="rdFront"><summary>${T('Титульные листы, штампы библиотек, посвящение', 'Title pages, library stamps, dedication')} (${FRONT.size} ${T('абз.', 'para.')})</summary>` : ''}<p id="p${n}" class="${type === 'h' ? 'h' : ''}${sib ? ' sib' : ''}${AUX.has(n) ? ' aux' : ''}"><button class="pid" data-p="${n}" aria-label="${T('Абзац', 'Paragraph')} ${+n}: ${T('ссылка, цитирование', 'link, citation')}">${+n}</button>${mk}${out}</p>${FRONT.has(n) && n === [...FRONT][FRONT.size - 1] ? '</details>' : ''}`;
+      }).reduce((acc, h) => { if (h[0] !== '\u0001') { acc.push(h); return acc; } const c = h.slice(1), i = acc.length - 1, k = i >= 0 ? acc[i].lastIndexOf('</p>') : -1;
+        if (k >= 0 && !acc[i].slice(k).includes('<p')) acc[i] = acc[i].slice(0, k) + ' ' + c + acc[i].slice(k); else acc.push(`<p>${c}</p>`); return acc; }, []).join('');
       txtEl.innerHTML = html || `<p class="mute">${T('Нет абзацев.', 'No paragraphs.')}</p>`;
       $('rdEnd').hidden = false;
       if (q) markQuery();
@@ -357,7 +362,7 @@ window.LibInit = (X) => {
       if (a) a.scrollIntoView({block: 'center'});
       if (!on) { if (RD) { RD.destroy(); RD = null; } if (curP) { curP.classList.remove('cur'); curP = null; } watchMap(); return; }
       if (scanOn) toggleScan(false);
-      if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=81'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+      if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=82'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
       if (!mapOn) return;
       RD = await window.Atlas2.reader(mapEl, {work: id, route: r0, PL: Object.fromEntries((await get('places.json')).map((p) => [p.id, p])), bookgeo: (await get('bookgeo.json'))[id], period: w.period,
         onClose: () => toggleMap(false),
