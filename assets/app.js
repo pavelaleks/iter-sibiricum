@@ -79,9 +79,9 @@ let atlasDestroy = null;
 const ORIG = [['atlas', 'к карте', 'to the map'], ['evidence', 'к свидетельствам', 'to the evidence'], ['people-', 'к народу', 'to the people'], ['peoples', 'к народам', 'to the peoples'], ['illustrations', 'к иллюстрациям', 'to the illustrations'], ['links', 'к связям', 'to the networks'], ['analytics', 'к аналитике', 'to the analytics'], ['publications', 'к публикациям', 'to the publications'], ['home', 'на главную', 'to the home page']];
 function noteOrigin(e) {
   const h = location.hash.slice(1), old = e && e.oldURL ? (new URL(e.oldURL).hash || '#home').slice(1) : '';
-  const key = h.startsWith('book-') ? 'book-' + h.slice(5).replace(/-p\d+$/, '') : h.startsWith('people-') ? h.split('?')[0] : '';
+  const key = h.startsWith('book-') ? 'book-' + h.slice(5).replace(/-(p\d+|read)$/, '') : h.startsWith('people-') ? h.split('?')[0] : '';
   if (!key || !old) return;
-  const oldKey = old.startsWith('book-') ? 'book-' + old.slice(5).replace(/-p\d+$/, '') : old.split('?')[0];
+  const oldKey = old.startsWith('book-') ? 'book-' + old.slice(5).replace(/-(p\d+|read)$/, '') : old.split('?')[0];
   if (oldKey === key) return; // листание абзацев той же книги — источник не меняется
   if (ORIG.some(([p]) => old.startsWith(p)) || old.startsWith('book-')) { try { sessionStorage.setItem('from:' + key, '#' + old); } catch (x) {} }
   else { try { sessionStorage.removeItem('from:' + key); } catch (x) {} }
@@ -109,8 +109,8 @@ async function route(e) {
     else if (h === 'atlas-classic' || h.startsWith('atlas-classic?')) await atlas();
     else if (h === 'peoples') await peoples();
     else if (h.startsWith('people-')) await people(fromH(h.slice(7)));
-    else if (h === 'library') await library();
-    else if (h.startsWith('book-')) { const m = h.slice(5).match(/^(.*?)(?:-p(\d+))?$/); await book(fromH(m[1]), m[2]); }
+    else if (h === 'library' || h.startsWith('library?')) await library();
+    else if (h.startsWith('book-')) { const m = h.slice(5).match(/^(.*?)(?:-(p\d+|read))?$/); await book(fromH(m[1]), m[2]); }
     else if (h === 'illustrations' || h.startsWith('illustrations?')) await illustrations();
     else if (h === 'links' || h.startsWith('links?')) await links();
     else if (h.startsWith('analytics')) await analytics();
@@ -121,7 +121,7 @@ async function route(e) {
     else if (h === 'scope') await scope();
     else await home();
     const hb = h.split('?')[0], tk = Object.keys(TITLES).find((k) => hb === k || hb.startsWith(k + '-')); document.title = tk ? TITLES[tk] + ' — Iter Sibiricum' : 'Iter Sibiricum — европейские травелоги о Сибири, 1800–1930';
-    if (!/^book-.*-p\d+$/.test(h) && !h.startsWith('analytics-')) window.scrollTo(0, 0);
+    if (!/^book-.*-(p\d+|read)$/.test(h) && !h.startsWith('analytics-')) window.scrollTo(0, 0);
   } catch (e) { V.innerHTML = `<div class="wrap band"><h2>Не удалось загрузить данные</h2><p class="mute">${esc(e.message)}. Сайт читает файлы из папки data/; откройте его через веб-сервер (GitHub Pages или python -m http.server).</p></div>`; }
 }
 window.addEventListener('hashchange', route);
@@ -249,7 +249,7 @@ async function home() {
   let first = !reduce;
   (async () => {
     const el = document.getElementById('homeMap'); if (!el) return;
-    if (!window.Atlas2) { try { await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/atlas2.js?v=73'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); } catch (x) { return; } }
+    if (!window.Atlas2) { try { await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/atlas2.js?v=74'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); } catch (x) { return; } }
     if (!el.isConnected) return;
     const pv = await Atlas2.preview(el, {routes, works, ind, areaGeo: AGEO, onWork: (w) => location.hash = 'book-' + toH(w)});
     if (!el.isConnected) { pv.destroy(); return; }
@@ -296,6 +296,7 @@ async function illustrations() {
   // сначала изображения с подписью (по году издания), затем без подписи
   const I = [...D.items].sort((a, b) => (!a.c) - (!b.c)), nb = new Set(I.map((x) => x.w)).size;
   const st = {k: '', w: '', g: '', per: '', rg: '', q: ''}; let lim = 96, cur = [];
+  { const q0 = new URLSearchParams(location.hash.split('?')[1] || ''); for (const k of Object.keys(st)) if (q0.get(k)) st[k] = q0.get(k); }   // #illustrations?w=<книга> — со страницы книги
   const RG = {sib: 'Сибирь и Дальний Восток', eur: 'Урал и Европейская Россия', casia: 'Средняя Азия и Туркестан', china: 'Монголия, Маньчжурия, Китай', other: 'Другие страны', '?': 'не определён'};
   const rgOf = (x) => x.rg || '?';
   const cnt = (f) => I.filter(f).length;
@@ -328,6 +329,7 @@ async function illustrations() {
     document.getElementById('fN').textContent = cur.length === I.length ? '' : `Показано: ${pl(cur.length, ['изображение', 'изображения', 'изображений'])}`;
   };
   document.querySelectorAll('#fK button').forEach((b) => b.addEventListener('click', () => { st.k = b.dataset.k; document.querySelectorAll('#fK button').forEach((o) => o.classList.toggle('on', o === b)); lim = 96; draw(); }));
+  [['fW', 'w'], ['fG', 'g'], ['fP', 'per'], ['fR', 'rg']].forEach(([id, k]) => { if (st[k]) document.getElementById(id).value = st[k]; });
   [['fW', 'w'], ['fG', 'g'], ['fP', 'per'], ['fR', 'rg']].forEach(([id, k]) => document.getElementById(id).addEventListener('change', (e) => { st[k] = e.target.value; lim = 96; draw(); }));
   let qt; document.getElementById('fQ').addEventListener('input', (e) => { clearTimeout(qt); qt = setTimeout(() => { st.q = e.target.value.trim(); lim = 96; draw(); }, 200); });
   more.addEventListener('click', () => { lim += 96; draw(); });
@@ -367,11 +369,11 @@ async function illustrations() {
 
 // ---------------- атлас ----------------
 async function research(page) {
-  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=73'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=74'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Research[page](V, {get, esc, toH, fmt, PER, NAT, EN, cites, citeDialog, reportLinks, SITE_URL, pad5, project});
 }
 async function atlas2() {
-  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=73'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=74'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   const d = await window.Atlas2.render(V, {get, getRoutes, esc, toH, PER, NAT});
   if (/^#atlas(\?|$)/.test(location.hash)) atlasDestroy = d; else d();
 }
@@ -493,29 +495,13 @@ function seriesChart(el, s) {
 }
 
 // ---------------- библиотека и чтение ----------------
-async function library() {
-  const works = await get('works.json');
-  const st = {q: '', lang: '', nat: '', per: '', sort: 'year'};
-  V.innerHTML = `<section class="band"><div class="wrap"><h1>Библиотека</h1>
-    <p>${works.length} изданий. Тексты очищены от колонтитулов, номеров страниц и переносов; в режиме чтения выделены названия народов, абзацы о Сибири отмечены синей чертой.</p>
-    <div class="ctl"><input type="search" id="lq" placeholder="Автор, название, роль…" aria-label="Поиск"><select id="ll" aria-label="Язык"><option value="">все языки</option>${[...new Set(works.map((w) => w.lang))].map((l) => `<option>${l}</option>`).join('')}</select>
-    <select id="ln" aria-label="Страна"><option value="">все страны</option>${[...new Set(works.map((w) => w.nat))].map((n) => `<option value="${n}">${NAT[n] || n}</option>`).join('')}</select>
-    <select id="lp" aria-label="Период"><option value="">все периоды</option>${Object.entries(PER).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
-    <select id="ls" aria-label="Сортировка"><option value="year">по году издания</option><option value="per10k">по частоте этнонимов</option><option value="words_sib">по объёму текста о Сибири</option></select></div>
-    <div class="scroll"><table class="stack"><thead><tr><th>Книга</th><th>Автор</th><th>Страна</th><th>Поездка</th><th>Тип</th><th>Язык</th><th class="n">Слов о Сибири</th><th class="n">Этнонимов на 10 тыс.</th></tr></thead><tbody id="lb"></tbody></table></div>
-    <p class="small mute" id="lc"></p></div></section>`;
-  const render = () => {
-    const q = st.q.toLowerCase();
-    const rows = works.filter((w) => (!q || [w.label, w.author, w.role, w.nationality, w.title || ''].join(' ').toLowerCase().includes(q)) && (!st.lang || w.lang === st.lang) && (!st.nat || w.nat === st.nat) && (!st.per || w.period === st.per))
-      .sort((a, b) => st.sort === 'year' ? a.year - b.year : (b[st.sort] || 0) - (a[st.sort] || 0));
-    document.getElementById('lb').innerHTML = rows.map((w) => `<tr class="click" data-id="${esc(w.id)}"><td><a href="#book-${toH(w.id)}">${esc(w.label)}</a>${w.core ? '' : ' <span class="small mute">на проверке</span>'}${w.title_short ? `<br><span class="small mute lib-t" lang="${esc(w.lang)}" data-noi18n>${esc(w.title_short)}</span>` : ''}</td><td>${esc(w.author)}</td><td>${esc(w.nat_ru)}</td><td>${w.j0 ? yr(w.j0) : '—'}</td><td>${esc(w.stay_ru)}</td><td>${esc(w.lang)}${w.translation ? ' (пер.)' : ''}</td><td class="n">${fmt(w.words_sib)}</td><td class="n">${fmt(w.per10k, 1)}</td></tr>`).join('');
-    document.getElementById('lc').textContent = `Показано ${rows.length} из ${works.length}.`;
-  };
-  document.getElementById('lq').addEventListener('input', (e) => { st.q = e.target.value; render(); });
-  [['ll', 'lang'], ['ln', 'nat'], ['lp', 'per'], ['ls', 'sort']].forEach(([i, k]) => document.getElementById(i).addEventListener('change', (e) => { st[k] = e.target.value; render(); }));
-  document.getElementById('lb').addEventListener('click', (e) => { const tr = e.target.closest('tr[data-id]'); if (tr && e.target.tagName !== 'A') location.hash = 'book-' + toH(tr.dataset.id); });
-  render();
-}
+// ---------- библиотека, страница книги, читалка: assets/library.js ----------
+const libLoad = async () => {
+  if (window.Lib) return;
+  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=74'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  window.Lib = window.LibInit({V, get, esc, toH, fmt, yr, PER, NAT, EN, C, getRoutes, inBox, ruOf, NAT_RU, ROLE_RU, crumbs, citeDialog, reportLinks, SITE_URL, pad5, setDestroy: (f) => { atlasDestroy = f; }});
+};
+async function library() { await libLoad(); return window.Lib.library(); }
 // ---------- цитирование, сообщение об ошибке ----------
 const SITE_URL = 'https://iter-sibiricum.ru/';
 const REPO_ISSUES = 'https://github.com/pavelaleks/iter-sibiricum/issues/new';
@@ -554,137 +540,12 @@ function reportLinks(title, lines) {
 }
 
 window.__reportLinks = (...a) => reportLinks(...a);
-async function book(id, par) {
-  const [works, groups, routes, SN] = await Promise.all([get('works.json'), get('groups.json'), getRoutes(), get('source_notes.json').catch(() => ({}))]);
-  const w = works.find((x) => x.id === id); if (!w) return library();
-  const GN = Object.fromEntries(groups.map((g) => [g.id, g.name])), GE = Object.fromEntries(groups.map((g) => [g.id, EN ? g.name_en : g.name]));
-  const r0 = routes.find((x) => x.work === id); const r = r0 && {...r0, stops: r0.stops.filter(inBox)};
-  V.innerHTML = `<section class="band"><div class="wrap">${crumbs([['Библиотека', '#library'], [w.label]], 'book-' + toH(id))}
-    <div class="reader"><aside>
-      <h2 style="font-size:24px">${esc(w.label)}</h2>${w.title ? `<p class="book-title" lang="${esc(w.lang)}" data-noi18n>${esc(w.title)}</p>` : ''}
-      <span class="Z3988" title="${esc('ctx_ver=Z39.88-2004&rft_val_fmt=info:ofi/fmt:kev:mtx:book&rft.genre=book&rft.btitle=' + encodeURIComponent(w.title || w.label) + '&rft.au=' + encodeURIComponent(w.author) + '&rft.date=' + w.year + '&rft.place=' + encodeURIComponent(w.place || '') + '&rft.pub=' + encodeURIComponent(w.publisher || '') + '&rft_id=' + encodeURIComponent(SITE_URL + '#book-' + toH(w.id)))}"></span>
-      <p><b>${esc(w.author)}</b><br><span class="small mute">${esc(ruOf(NAT_RU, w.nationality || ''))}${w.role ? ' · ' + esc(ruOf(ROLE_RU, w.role)) : ''}${w.gender === 'f' ? ' · женщина-автор' : ''}</span></p>
-      <p class="small">Издание: ${yr(w.year)}${w.place ? ', ' + esc(w.place) : ''} · язык текста: ${esc(w.lang)}${w.translation ? ' (перевод с ' + esc(w.orig_lang) + ')' : ''}<br>Поездка: ${w.j0 ? yr(w.j0) : '?'}${w.j1 && w.j1 !== w.j0 ? '–' + yr(w.j1) : ''} · ${esc(w.stay_ru)}<br>Период: ${esc(w.period_ru)}</p>
-      <p class="small">${fmt(w.words)} слов, из них о Сибири ${fmt(w.words_sib)}; ${fmt(w.mentions)} упоминаний народов (${fmt(w.per10k, 1)} на 10 тыс.)</p>
-      <div class="chips">${w.top_groups.map((g) => `<span class="chip"><span>${esc(g[0])}</span> · ${g[1]}</span>`).join('')}</div>
-      <p class="small">${w.sources.map((s) => `<a href="${esc(s)}" rel="noopener">${esc(s.replace('https://', ''))}</a>`).join('<br>')}</p>
-      ${r ? `<p class="small"><span>${r.method === 'draft' ? 'Черновик маршрута, на проверке' : 'Маршрут, восстановленный по тексту'}</span>: ${r.stops.map((s) => esc(s[1])).join(r.method === 'draft' ? ', ' : ' → ')}. <a href="#atlas?work=${esc(id)}">Показать на карте</a></p>` : `<p class="small"><a href="#atlas?work=${esc(id)}">география книги на карте</a></p>`}
-      <div class="ctl"><button id="onlySib">только о Сибири</button><button id="scanBtn" hidden aria-pressed="false">скан рядом с текстом</button><button id="mapBtn" aria-pressed="false">карта рядом с текстом</button></div>
-      <div class="ctl"><button id="citeBtn" title="${EN ? 'Citation of the book and of the paragraph being read' : 'Библиографическая ссылка на книгу и текущий абзац'}">цитировать</button><a class="btnlike" href="#evidence?w=${esc(id)}">свидетельства</a></div>
-      <p class="small" id="repLn"></p>
-      <label class="small mute">Найти в тексте <input type="search" id="tq" aria-label="Поиск в тексте"></label>
-      <p class="small mute" id="tqn"></p>
-      <label class="small mute">Подсветить народ <select id="tg"><option value="">все</option>${[...new Set(w.top_groups.map((g) => g[0]))].map((n) => `<option>${esc(n)}</option>`).join('')}</select></label>
-      ${SN[w.id] ? `<p class="small src-note"><b>Критика источника.</b> ${esc(SN[w.id])}</p>` : ''}
-    </aside><div class="text" id="txt"><p class="mute">${EN ? 'Loading the text…' : 'Загрузка текста…'}</p></div><figure class="scan" id="scan" hidden aria-live="polite"></figure><figure class="bookmap" id="bmap" hidden data-noi18n></figure></div></div></section>
-    <button class="fab-map" id="mapFab" type="button" aria-label="${EN ? 'Show the map beside the text' : 'Показать карту рядом с текстом'}" data-noi18n>${EN ? 'Map' : 'Карта'}</button>`;
-  let T;
-  try { T = await (C['t:' + id] ||= fetch('texts/' + id + '.json').then((x) => x.json())); } catch (e) { document.getElementById('txt').innerHTML = EN ? '<p class="mute">Text not found.</p>' : '<p class="mute">Текст не найден.</p>'; return; }
-  let only = false, q = '', hg = '';
-  // страницы сканов Internet Archive: [номер абзаца, том, страница] — с каких абзацев начинается новая страница (08d)
-  let PG = null; try { const r = await fetch('data/pages/' + id + '.json', {cache: 'no-cache'}); if (r.ok) PG = await r.json(); } catch (e) { PG = null; }
-  const pageOf = (n) => { if (!PG) return null; const k = +n; let lo = 0, hi = PG.s.length - 1, a = null; while (lo <= hi) { const m = (lo + hi) >> 1; if (PG.s[m][0] <= k) { a = m; lo = m + 1; } else hi = m - 1; } return a == null ? PG.s[0] : PG.s[a]; };
-  const starts = new Set(PG ? PG.s.map((x) => x[0]) : []);
-  // упоминания мест по абзацам (10b): номер абзаца → [[начало, конец, место]]
-  const PM = {}; try { const r = await fetch('data/geo/' + id + '.json'); if (r.ok) (await r.json()).m.forEach(([n, pl, a, b]) => (PM[n] ||= []).push([a, b, pl])); } catch (e) {}
-  let scanOn = false, shown = '';
-  const scanEl = document.getElementById('scan'), btn = document.getElementById('scanBtn');
-  const showScan = (v, n) => {
-    if (!scanOn || !PG) return; const key = v + ':' + n; if (key === shown) return; shown = key;
-    const ia = PG.v[v], url = `https://archive.org/details/${encodeURIComponent(ia)}/page/n${n}/mode/1up`;
-    scanEl.innerHTML = `<div class="scan-bar"><button type="button" data-s="-1" aria-label="Предыдущая страница">←</button><span class="small">страница скана ${n + 1}${PG.v.length > 1 ? ', том ' + (v + 1) : ''}</span><button type="button" data-s="1" aria-label="Следующая страница">→</button><button type="button" class="x" aria-label="Закрыть скан">×</button></div>
-      <a href="${url}" target="_blank" rel="noopener" class="scan-img"><span class="small mute">Загрузка скана…</span><img alt="Скан страницы ${n + 1}" src="https://archive.org/download/${encodeURIComponent(ia)}/page/n${n}_w900.jpg" onload="this.previousElementSibling.remove()" onerror="this.previousElementSibling.textContent='Скан не загрузился — откройте страницу в Internet Archive'"></a>
-      <figcaption class="small mute"><a href="${url}" target="_blank" rel="noopener">Открыть в Internet Archive</a> · соответствие страницы тексту установлено автоматически</figcaption>`;
-    scanEl.querySelectorAll('[data-s]').forEach((b) => b.addEventListener('click', () => showScan(v, Math.max(0, n + +b.dataset.s))));
-    scanEl.querySelector('.x').addEventListener('click', () => toggleScan(false));
-  };
-  let io = null;
-  const watch = () => {
-    if (io) io.disconnect(); if (!scanOn) return;
-    io = new IntersectionObserver((es) => { const e = es.filter((x) => x.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]; if (e) { const pg = pageOf(e.target.id.slice(1)); if (pg) showScan(pg[1], pg[2]); } }, {rootMargin: '-20% 0px -60% 0px'});
-    document.querySelectorAll('#txt p[id]').forEach((el) => io.observe(el));
-  };
-  const anchorP = () => { const ps = [...document.querySelectorAll('#txt p[id]')]; const y = innerHeight * 0.3; return ps.find((el) => el.getBoundingClientRect().bottom > y) || ps[0]; };
-  const toggleScan = (on) => {
-    // абзац, который читатель видит сейчас, остаётся на месте после перестройки колонок
-    const a = anchorP(); scanOn = on; shown = ''; btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on); scanEl.hidden = !on;
-    document.querySelector('.reader').classList.toggle('with-scan', on);
-    if (a) a.scrollIntoView({block: 'center'});
-    if (on) { const pg = pageOf(a ? a.id.slice(1) : (PG.s[0] || [0])[0]); if (pg) showScan(pg[1], pg[2]); setTimeout(watch, 400); } else watch();
-  };
-  if (PG) { btn.hidden = false; btn.addEventListener('click', () => { if (!scanOn && mapOn) toggleMap(false); toggleScan(!scanOn); }); }
-  // ---- карта рядом с текстом: путь доезжает до абзаца, который читается сейчас; места абзаца подсвечены ----
-  let mapOn = false, RD = null, vis = new Set(), io2 = null, rafR = 0, curP = null;
-  const mapEl = document.getElementById('bmap'), mbtn = document.getElementById('mapBtn');
-  const plOf = (el) => [...new Set((PM[+el.id.slice(1)] || []).map((x) => x[2]))];
-  const track = () => { cancelAnimationFrame(rafR); rafR = requestAnimationFrame(() => {
-    if (!mapOn || !RD) return; const y = innerWidth <= 960 ? mapEl.getBoundingClientRect().bottom + 48 : innerHeight * 0.4; // на телефоне карта сверху: читается то, что под ней
-    const ps = [...vis].filter((el) => el.isConnected).sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
-    const cur = ps.find((el) => el.getBoundingClientRect().bottom > y) || ps[ps.length - 1]; if (!cur) return;
-    if (curP !== cur) { curP && curP.classList.remove('cur'); cur.classList.add('cur'); curP = cur; }
-    RD.setPara(+cur.id.slice(1), plOf(cur));
-  }); };
-  const watchMap = () => { if (io2) io2.disconnect(); vis = new Set(); if (!mapOn) return;
-    io2 = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? vis.add(e.target) : vis.delete(e.target))); track(); });
-    document.querySelectorAll('#txt p[id]').forEach((el) => io2.observe(el)); };
-  addEventListener('scroll', track, {passive: true});
-  const goPara = (n, pl) => { const el = document.getElementById('p' + String(n).padStart(5, '0')); if (!el) return; el.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-    if (pl) el.querySelectorAll(`.plm[data-pl="${CSS.escape(pl)}"]`).forEach((m) => { m.classList.add('flash'); setTimeout(() => m.classList.remove('flash'), 1600); }); };
-  const toggleMap = async (on) => {
-    const a = anchorP(); mapOn = on; mbtn.classList.toggle('on', on); mbtn.setAttribute('aria-pressed', on); mapEl.hidden = !on; document.getElementById('mapFab').hidden = on;
-    document.querySelector('.reader').classList.toggle('with-map', on); try { localStorage.setItem('bookmap', on ? '1' : '0'); } catch (e) {}
-    if (a) a.scrollIntoView({block: 'center'});
-    if (!on) { if (RD) { RD.destroy(); RD = null; } if (curP) { curP.classList.remove('cur'); curP = null; } watchMap(); return; }
-    if (scanOn) toggleScan(false);
-    if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=73'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
-    if (!mapOn) return;
-    RD = await window.Atlas2.reader(mapEl, {work: id, route: r0, PL: Object.fromEntries((await get('places.json')).map((p) => [p.id, p])), bookgeo: (await get('bookgeo.json'))[id], period: w.period,
-      onClose: () => toggleMap(false),
-      onStop: (i) => { const s = r0.stops[i]; if (s && s[4]) goPara(+s[4].split('_p')[1], s[0]); },
-      onPlace: (pl) => { const ns = Object.keys(PM).map(Number).filter((k) => PM[k].some((x) => x[2] === pl)).sort((a, b) => a - b); if (!ns.length) return; const c = curP ? +curP.id.slice(1) : 0; goPara(ns.find((k) => k > c) ?? ns[0], pl); }});
-    if (!mapOn) { RD.destroy(); RD = null; return; }
-    watchMap(); track();
-  };
-  mbtn.addEventListener('click', () => toggleMap(!mapOn));
-  const curPara = () => { const a = curP || anchorP(); return a ? +a.id.slice(1) : 0; };
-  document.getElementById('citeBtn').addEventListener('click', () => citeDialog(w, curPara()));
-  const repUpd = () => { const n = curPara(); document.getElementById('repLn').innerHTML = reportLinks(`${w.label}, ${EN ? 'para.' : 'абз.'} ${n}`, [`${EN ? 'Book' : 'Книга'}: ${w.label} (${w.id})`, `${EN ? 'Paragraph' : 'Абзац'}: ${n}`, `${SITE_URL}#book-${toH(w.id)}-p${pad5(n)}`]); };
-  let repT = 0; const repS = () => { clearTimeout(repT); repT = setTimeout(repUpd, 400); }; addEventListener('scroll', repS, {passive: true}); setTimeout(repUpd, 600);
-  // на телефоне кнопка карты всегда под рукой, читатель не листает к началу книги
-  document.getElementById('mapFab').addEventListener('click', () => toggleMap(true));
-  document.getElementById('txt').addEventListener('mouseover', (e) => { if (!RD) return; const m = e.target.closest('.plm'); RD.hover(m ? m.dataset.pl : null); });
-  atlasDestroy = () => { removeEventListener('scroll', track); removeEventListener('scroll', repS); if (io2) io2.disconnect(); if (RD) RD.destroy(); };
-  let fromMap = null; try { fromMap = sessionStorage.getItem('from:book-' + toH(id)); } catch (e) {}
-  const wantMap = (fromMap && /^#atlas(\?|$)/.test(fromMap)) || (() => { try { return localStorage.getItem('bookmap') === '1'; } catch (e) { return false; } })();
-  const render = () => {
-    const re = q.length > 2 ? new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi') : null; let hits = 0;
-    const html = T.p.filter((p) => (p[4].match(/\p{L}/gu) || []).length >= 4 && (!only || p[3] || p[1] === 'h')).map((p) => {
-      const [n, type, reg, sib, text, ms] = p; let out = '', pos = 0;
-      ms.map(([a, b, g]) => [a, b, 0, g]).concat((PM[+n] || []).map(([a, b, pl]) => [a, b, 1, pl])).sort((x, y) => x[0] - y[0] || x[2] - y[2]).forEach(([a, b, k, g]) => { if (a < pos) return;
-        out += esc(text.slice(pos, a)) + (k ? `<span class="plm" data-pl="${esc(g)}">${esc(text.slice(a, b))}</span>` : `<mark class="${hg && GN[g] === hg ? 'sel' : ''}" title="${esc(GE[g] || GN[g] || g)}">${esc(text.slice(a, b))}</mark>`); pos = b; });
-      out += esc(text.slice(pos));
-      if (re) { const c = (text.match(re) || []).length; if (!c) return ''; hits += c; }
-      const pg = starts.has(+n) ? pageOf(n) : null;
-      const mk = pg ? `<a class="pgm" href="https://archive.org/details/${encodeURIComponent(PG.v[pg[1]])}/page/n${pg[2]}/mode/1up" target="_blank" rel="noopener" data-v="${pg[1]}" data-n="${pg[2]}" title="${EN ? 'Scanned page in the Internet Archive' : 'Страница скана в Internet Archive'}">${EN ? 'scan' : 'скан'} ${pg[2] + 1}</a>` : '';
-      return `<p id="p${n}" class="${type === 'h' ? 'h' : ''}${sib ? ' sib' : ''}">${mk}<a class="pid" href="#book-${toH(id)}-p${n}" title="${EN ? 'Permanent link to this paragraph' : 'Постоянная ссылка на абзац'}">${n}</a>${out}</p>`;
-    }).join('');
-    document.getElementById('txt').innerHTML = html || (EN ? '<p class="mute">No matches.</p>' : '<p class="mute">Ничего не найдено.</p>');
-    document.getElementById('tqn').textContent = re ? `Совпадений: ${hits}` : '';
-    watch(); if (mapOn) { curP = null; watchMap(); }
-  };
-  document.getElementById('txt').addEventListener('click', (e) => { const a = e.target.closest('a.pgm'); if (a && scanOn && !e.metaKey && !e.ctrlKey) { e.preventDefault(); showScan(+a.dataset.v, +a.dataset.n); } });
-  render();
-  if (par) par = String(par).padStart(5, '0'); // ссылки вида -p163 и -p00163 ведут к одному абзацу
-  if (par) { const el = document.getElementById('p' + par); if (el) { el.scrollIntoView({block: 'center'}); el.style.background = 'color-mix(in srgb, var(--acc) 12%, transparent)'; } }
-  if (wantMap && innerWidth > 960) toggleMap(true);
-  document.getElementById('onlySib').addEventListener('click', (e) => { only = !only; e.target.classList.toggle('on', only); render(); });
-  let tmr; document.getElementById('tq').addEventListener('input', (e) => { clearTimeout(tmr); tmr = setTimeout(() => { q = e.target.value.trim(); render(); }, 250); });
-  document.getElementById('tg').addEventListener('change', (e) => { hg = e.target.value; render(); });
-}
+// #book-<id> — страница книги; #book-<id>-read — чтение с места, где читатель остановился; #book-<id>-p<NNNNN> — чтение с абзаца
+async function book(id, par) { await libLoad(); if (par === 'read') return window.Lib.reader(id, null, true); if (par) return window.Lib.reader(id, par.replace(/^p/, ''), false); return window.Lib.bookPage(id); }
 
 // ---------------- связи (assets/links.js) ----------------
 async function links() {
-  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=73'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=74'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Links.render(V, {get, esc, toH, fmt, PER, NAT, EN, CATC});
 }
 function loadScript(src) { return new Promise((res, rej) => { if (window.ForceGraph3D) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }

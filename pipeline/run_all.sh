@@ -37,6 +37,7 @@ python3 analysis/11_export_lpf.py           # газеттир в Linked Places 
 python3 "$SITE"/pipeline/validation/check_places.py --filter-export   # в газеттир — только места, названные в абзацах корпуса
 python3 "$SITE"/pipeline/validation/verify_all.py   # белый список данных, сверенных с текстами (сайт показывает только его)
 python3 "$SITE"/pipeline/tools/network_data.py   # сети вкладки «Связи» с предложениями и абзацами-доказательствами (после verify_all)
+python3 "$SITE"/pipeline/tools/reader_data.py   # библиотека и читалка: оглавления, служебные абзацы, файлы изданий в Internet Archive (--fetch — обновить)
 python3 "$SITE"/pipeline/validation/check_numbers.py   # числа в текстах сайта против данных (ошибка при расхождении)
 python3 ../site/pipeline/tools/route_gaps.py   # перегоны > 800 км с местами по пути — очередь проверки в рабочем месте
 python3 tools/ingest_queue.py "$SITE" --finalize   # отметить в очереди книги, попавшие в библиотеку

@@ -8,7 +8,10 @@
   "venue": "Журнал фронтирных исследований",
   "pages": "Т. 11, № 2. С. 291–322",
   "doi": "10.46539/jfs.v11i2.723",
-  "title_en": "Representation of ethnic images of Siberian space in M. Philips Price’s travelogue"
+  "title_en": "Representation of ethnic images of Siberian space in M. Philips Price’s travelogue",
+  "works": [
+   "mpprice1912"
+  ]
  },
  {
   "type": "article",
@@ -19,7 +22,10 @@
   "venue": "Научный диалог",
   "pages": "Т. 15, № 8. С. 291–315",
   "doi": "10.24224/2227-1295-2026-15-8-291-315",
-  "title_en": "“The Great Change”: images of Siberia and Siberians in the travelogue of M. and A. Lethbridge"
+  "title_en": "“The Great Change”: images of Siberia and Siberians in the travelogue of M. and A. Lethbridge",
+  "works": [
+   "lethbridge1915"
+  ]
  },
  {
   "type": "conference",
@@ -52,7 +58,10 @@
   "venue": "Интерэкспо ГЕО-Сибирь : сб. материалов XXII Междунар. науч. конгр. Т. 5. Новосибирск : СГУГиТ",
   "pages": "С. 3–15",
   "doi": "10.33764/2618-981X-2026-5-3-15",
-  "title_en": "Ethnic images of Siberia in P. T. Etherton’s travelogue *Across the Roof of the World*"
+  "title_en": "Ethnic images of Siberia in P. T. Etherton’s travelogue *Across the Roof of the World*",
+  "works": [
+   "etherton1911"
+  ]
  },
  {
   "type": "conference",

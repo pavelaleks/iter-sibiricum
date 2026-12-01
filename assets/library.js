@@ -1,0 +1,457 @@
+/* Библиотека: каталог (#library), страница книги (#book-<id>) и читалка (#book-<id>-read, #book-<id>-p<NNNNN>).
+   Общие функции app.js передаются в LibInit(X): V, get, esc, toH, fmt, yr, PER, NAT, EN, C, getRoutes, inBox,
+   ruOf, NAT_RU, ROLE_RU, crumbs, citeDialog, reportLinks, SITE_URL, pad5, setDestroy.
+   Данные: data/works.json, data/books.json и data/books/<id>.json (pipeline/tools/reader_data.py), texts/<id>.json,
+   data/pages/<id>.json (страницы сканов), data/geo/<id>.json (места в абзацах). */
+window.LibInit = (X) => {
+  // общие функции app.js (он обёрнут в блок, поэтому они передаются сюда явно)
+  const {V, get, esc, toH, fmt, yr, PER, NAT, EN, C, getRoutes, inBox, ruOf, NAT_RU, ROLE_RU, crumbs, citeDialog, reportLinks, SITE_URL, pad5} = X;
+  const setDestroy = X.setDestroy;
+  const T = (ru, en) => (EN ? en : ru);
+  const LS = {get: (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+  const POS = () => LS.get('is:pos', {});
+  const STAY = {transit: ['транзит', 'transit'], expedition: ['экспедиция', 'expedition'], voyage: ['морское плавание', 'sea voyage'], exile: ['ссылка', 'exile'], war: ['война', 'war'],
+    residence: ['долгое проживание', 'long residence'], pow: ['военный плен', 'prisoner of war'], compilation: ['компиляция', 'compilation']};
+  const LANG = {en: ['английский', 'English'], fr: ['французский', 'French'], de: ['немецкий', 'German'], fi: ['финский', 'Finnish'], it: ['итальянский', 'Italian'], da: ['датский', 'Danish'],
+    no: ['норвежский', 'Norwegian'], pl: ['польский', 'Polish'], cs: ['чешский', 'Czech'], sv: ['шведский', 'Swedish'], ru: ['русский', 'Russian'], nl: ['нидерландский', 'Dutch'], hu: ['венгерский', 'Hungarian']};
+  const stay = (k) => (STAY[k] ? T(...STAY[k]) : k), lang = (k) => (LANG[k] ? T(...LANG[k]) : k);
+  const OCR = {pg: [T('выверенный текст', 'proofread text'), T('Текст Project Gutenberg, выверенный добровольцами.', 'Project Gutenberg text, proofread by volunteers.')],
+    good: [T('хорошее распознавание', 'good OCR'), T('Текст получен автоматическим распознаванием скана; ошибки редки.', 'Text produced by optical character recognition; errors are rare.')],
+    fair: [T('распознавание с ошибками', 'OCR with errors'), T('Текст получен автоматическим распознаванием скана и местами содержит ошибки; сверяйте со сканом страницы.', 'Text produced by optical character recognition; it contains errors in places — check against the scanned page.')]};
+  const PERK = () => Object.keys(PER);
+  const perIdx = (w) => PERK().indexOf(w.period);
+  // подборки: правило отбора + короткое пояснение, на чём оно основано
+  const COLS = [
+    {id: 'women', ru: 'Женщины-путешественницы', en: 'Women travellers', f: (w) => w.gender === 'f',
+      d: ['Книги, написанные женщинами или в соавторстве с ними.', 'Books written by women or co-written by them.']},
+    {id: 'exile', ru: 'Ссылка и каторга', en: 'Exile and penal servitude', f: (w) => w.stay === 'exile' || w.top_groups.slice(0, 2).some((g) => g[0] === 'ссыльные и каторжные' || g[0] === 'политические ссыльные'),
+      d: ['Авторы — ссыльные, или ссыльные и каторжные среди двух групп, которые в книге упоминаются чаще всего.', 'The authors were exiles, or exiles and convicts are among the two groups the book mentions most often.']},
+    {id: 'science', ru: 'Экспедиции учёных', en: 'Scholarly expeditions', f: (w) => w.stay === 'expedition',
+      d: ['Поездки с исследовательской целью: естествоиспытатели, лингвисты, этнографы, географы.', 'Journeys with a research purpose: naturalists, linguists, ethnographers, geographers.']},
+    {id: 'sea', ru: 'К берегам Сибири морем', en: 'To Siberia by sea', f: (w) => w.stay === 'voyage',
+      d: ['Плавания к Камчатке, Охотскому побережью и Амуру.', 'Voyages to Kamchatka, the Okhotsk coast and the Amur.']},
+    {id: 'transsib', ru: 'Эпоха Транссиба', en: 'The Trans-Siberian era', f: (w) => w.j0 >= 1891 && w.j0 <= 1916,
+      d: ['Поездки 1891–1916 годов: строительство и первые годы работы Транссибирской магистрали.', 'Journeys of 1891–1916: the construction and first years of the Trans-Siberian Railway.']},
+    {id: 'war', ru: 'Война и революция', en: 'War and revolution', f: (w) => w.j0 >= 1914 && w.j0 <= 1922,
+      d: ['Поездки 1914–1922 годов: Первая мировая война, плен, революция и Гражданская война.', 'Journeys of 1914–1922: the First World War, captivity, revolution and civil war.']},
+    {id: 'pubs', ru: 'О них написаны статьи проекта', en: 'Studied in the project’s articles', f: (w, B) => (B[w.id] || {}).pubs && B[w.id].pubs.length,
+      d: ['Книги, которым посвящены статьи участников проекта.', 'Books to which articles by the project team are devoted.']},
+  ];
+  // типографская обложка: миниатюры Internet Archive — это чаще переплёт или страница-предупреждение Google, а не титул
+  const coverHTML = (w, B, cls = '', img = false) => {
+    const b = B[w.id] || {}, i = perIdx(w) + 1;
+    return `<div class="cv ${cls}" style="--cvc:var(--p${i || 1})"><div class="cv-t"><span>${esc(w.author)}</span><b lang="${esc(w.lang)}">${esc(w.title_short || w.label)}</b><i>${yr(w.year)}</i></div>${img && b.cover ? `<img loading="lazy" alt="" src="https://archive.org/services/img/${encodeURIComponent(b.cover)}" onerror="this.remove()">` : ''}</div>`;
+  };
+  const pct = (id) => { const p = POS()[id]; return p && p.pct ? Math.round(p.pct) : 0; };
+
+  // ===================================================== каталог =====================================================
+  async function library() {
+    const [works, B] = await Promise.all([get('works.json'), get('books.json').catch(() => ({}))]);
+    const q0 = new URLSearchParams(location.hash.split('?')[1] || '');
+    const st = {q: q0.get('q') || '', lang: q0.get('lang') || '', nat: q0.get('nat') || '', per: q0.get('per') || '', stay: q0.get('stay') || '', col: q0.get('col') || '',
+      f: q0.get('f') === '1', tr: q0.get('tr') || '', sort: q0.get('sort') || 'year', v: ['cards', 'table', 'time'].includes(q0.get('v')) ? q0.get('v') : 'cards'};
+    const save = () => { const o = Object.entries({q: st.q, lang: st.lang, nat: st.nat, per: st.per, stay: st.stay, col: st.col, f: st.f ? '1' : '', tr: st.tr, sort: st.sort === 'year' ? '' : st.sort, v: st.v === 'cards' ? '' : st.v}).filter(([, v]) => v);
+      history.replaceState(null, '', '#library' + (o.length ? '?' + new URLSearchParams(o) : '')); };
+    const opts = (arr, cur) => arr.map(([v, t]) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`).join('');
+    const reading = works.filter((w) => pct(w.id) > 0).sort((a, b) => (POS()[b.id].t || 0) - (POS()[a.id].t || 0)).slice(0, 4);
+    V.innerHTML = `<section class="band lib"><div class="wrap">
+      <h1>${T('Библиотека', 'Library')}</h1>
+      <p class="lede">${T(`${works.length} изданий европейских путешественников о Сибири, 1802–1930. Тексты можно читать с подсветкой народов и мест, рядом со сканом страницы или с картой маршрута; оригиналы изданий — в Internet Archive.`, `${works.length} editions by European travellers to Siberia, 1802–1930. Read the texts with peoples and places highlighted, beside the scanned page or with the route map; the original editions are in the Internet Archive.`)}</p>
+      ${reading.length ? `<div class="lib-cont"><h2 class="lib-h">${T('Продолжить чтение', 'Continue reading')}</h2><div class="lib-cont-row">${reading.map((w) => `<a class="lib-cont-i" href="#book-${toH(w.id)}-read">${coverHTML(w, B, 'sm')}<span><b>${esc(w.label)}</b><span class="mute small">${pct(w.id)} %</span><i class="lib-pr"><i style="width:${pct(w.id)}%"></i></i></span></a>`).join('')}</div></div>` : ''}
+      <h2 class="lib-h">${T('Подборки', 'Collections')}</h2>
+      <div class="lib-cols" role="list">${COLS.map((c) => { const n = works.filter((w) => c.f(w, B)).length; return n ? `<button role="listitem" class="lib-col" data-col="${c.id}"><b>${esc(T(c.ru, c.en))}</b><span>${n} ${T(n % 10 === 1 && n % 100 !== 11 ? 'книга' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'книги' : 'книг', n === 1 ? 'book' : 'books')}</span></button>` : ''; }).join('')}</div>
+      <div class="lib-colnote" id="colNote" hidden></div>
+      <div class="lib-bar">
+        <input type="search" id="lq" value="${esc(st.q)}" placeholder="${T('Автор, название, роль…', 'Author, title, role…')}" aria-label="${T('Поиск по каталогу', 'Search the catalogue')}">
+        <select id="lLang" aria-label="${T('Язык', 'Language')}">${opts([['', T('все языки', 'all languages')], ...[...new Set(works.map((w) => w.lang))].sort().map((l) => [l, lang(l)])], st.lang)}</select>
+        <select id="lNat" aria-label="${T('Страна', 'Country')}">${opts([['', T('все страны', 'all countries')], ...[...new Set(works.map((w) => w.nat))].map((n) => [n, EN && window.I18N ? I18N.tr(NAT[n] || n) || n : NAT[n] || n])], st.nat)}</select>
+        <select id="lPer" aria-label="${T('Период поездки', 'Period of journey')}">${opts([['', T('все периоды', 'all periods')], ...Object.entries(PER)], st.per)}</select>
+        <select id="lStay" aria-label="${T('Тип поездки', 'Type of journey')}">${opts([['', T('все типы поездок', 'all types of journey')], ...Object.keys(STAY).filter((k) => works.some((w) => w.stay === k)).map((k) => [k, stay(k)])], st.stay)}</select>
+        <select id="lTr" aria-label="${T('Оригинал или перевод', 'Original or translation')}">${opts([['', T('оригиналы и переводы', 'originals and translations')], ['o', T('только оригиналы', 'originals only')], ['t', T('только переводы', 'translations only')]], st.tr)}</select>
+        <label class="chk"><input type="checkbox" id="lF"${st.f ? ' checked' : ''}> ${T('автор — женщина', 'woman author')}</label>
+        <select id="lSort" aria-label="${T('Порядок', 'Order')}">${opts([['year', T('по году издания', 'by year of publication')], ['j0', T('по году поездки', 'by year of journey')], ['author', T('по автору', 'by author')], ['words_sib', T('по объёму текста о Сибири', 'by length of text on Siberia')], ['per10k', T('по частоте названий народов', 'by frequency of ethnonyms')]], st.sort)}</select>
+        <div class="seg lib-view" role="group" aria-label="${T('Вид', 'View')}"><button data-v="cards">${T('карточки', 'cards')}</button><button data-v="table">${T('таблица', 'table')}</button><button data-v="time">${T('на шкале времени', 'timeline')}</button></div>
+      </div>
+      <p class="small mute" id="lc" aria-live="polite"></p>
+      <div id="lv"></div>
+    </div></section>`;
+    const $ = (i) => document.getElementById(i);
+    const rows = () => {
+      const q = st.q.toLowerCase(), col = COLS.find((c) => c.id === st.col);
+      return works.filter((w) => (!q || [w.label, w.author, w.role, w.nationality, w.title || '', w.place || ''].join(' ').toLowerCase().includes(q)) && (!st.lang || w.lang === st.lang) && (!st.nat || w.nat === st.nat)
+        && (!st.per || w.period === st.per) && (!st.stay || w.stay === st.stay) && (!st.f || w.gender === 'f') && (!st.tr || (st.tr === 't') === !!w.translation) && (!col || col.f(w, B)))
+        .sort((a, b) => st.sort === 'author' ? a.author.localeCompare(b.author) : st.sort === 'year' ? a.year - b.year : st.sort === 'j0' ? (a.j0 || a.year) - (b.j0 || b.year) : (b[st.sort] || 0) - (a[st.sort] || 0));
+    };
+    const card = (w) => { const b = B[w.id] || {}, p = pct(w.id);
+      return `<a class="lib-card" href="#book-${toH(w.id)}">${coverHTML(w, B)}<div class="lib-ci"><b class="lib-l">${esc(w.label)}</b><span class="lib-t" lang="${esc(w.lang)}" data-noi18n>${esc(w.title_short || '')}</span>
+        <span class="lib-m">${esc(w.author)} · ${esc(EN && window.I18N ? I18N.tr(w.nat_ru) || w.nat_ru : w.nat_ru)}</span><span class="lib-m">${T('поездка', 'journey')} ${w.j0 ? yr(w.j0) + (w.j1 && w.j1 !== w.j0 ? '–' + yr(w.j1) : '') : '—'} · ${esc(stay(w.stay))}</span>
+        <span class="lib-tags"><span>${esc(lang(w.lang))}${w.translation ? T(', перевод', ', transl.') : ''}</span>${b.ocr === 'pg' ? `<span>${T('выверенный текст', 'proofread')}</span>` : ''}${(b.pubs || []).length ? `<span class="acc">${T('статья проекта', 'project article')}</span>` : ''}</span>
+        ${p ? `<i class="lib-pr" title="${T('прочитано', 'read')} ${p} %"><i style="width:${p}%"></i></i>` : ''}</div></a>`; };
+    const table = (R) => `<div class="scroll"><table class="stack lib-table"><thead><tr><th>${T('Книга', 'Book')}</th><th>${T('Автор', 'Author')}</th><th>${T('Страна', 'Country')}</th><th>${T('Поездка', 'Journey')}</th><th>${T('Тип', 'Type')}</th><th>${T('Язык', 'Language')}</th><th class="n">${T('Слов о Сибири', 'Words on Siberia')}</th><th class="n">${T('Названий народов на 10 тыс. слов', 'Ethnonyms per 10,000 words')}</th></tr></thead><tbody>
+      ${R.map((w) => `<tr class="click" data-id="${esc(w.id)}"><td><a href="#book-${toH(w.id)}">${esc(w.label)}</a>${w.title_short ? `<br><span class="small mute lib-t" lang="${esc(w.lang)}" data-noi18n>${esc(w.title_short)}</span>` : ''}</td><td>${esc(w.author)}</td><td>${esc(EN && window.I18N ? I18N.tr(w.nat_ru) || w.nat_ru : w.nat_ru)}</td><td>${w.j0 ? yr(w.j0) : '—'}</td><td>${esc(stay(w.stay))}</td><td>${esc(w.lang)}${w.translation ? T(' (пер.)', ' (tr.)') : ''}</td><td class="n">${fmt(w.words_sib)}</td><td class="n">${fmt(w.per10k, 1)}</td></tr>`).join('')}</tbody></table></div>`;
+    // шкала времени: отрезок — от начала поездки до выхода книги; книги разложены по дорожкам, чтобы отрезки не накладывались
+    const timeline = (R) => {
+      const x0 = 1795, x1 = 1935, W = 1200, L = 24, sx = (y) => L + ((y - x0) / (x1 - x0)) * (W - L - 10);
+      const lanes = [], items = R.slice().sort((a, b) => (a.j0 || a.year) - (b.j0 || b.year)).map((w) => { const a = sx(w.j0 || w.year), b = sx(w.year); let k = lanes.findIndex((e) => e < a - 4); if (k < 0) { k = lanes.length; lanes.push(0); } lanes[k] = Math.max(a, b) + 70; return {w, a, b, k}; });
+      const H = 34 + lanes.length * 15;
+      const ticks = []; for (let y = 1800; y <= 1930; y += 10) ticks.push(y);
+      return `<div class="lib-time"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${T('Книги на шкале времени: от поездки до издания', 'Books on a timeline: from journey to publication')}">
+        ${ticks.map((y) => `<line x1="${sx(y)}" x2="${sx(y)}" y1="18" y2="${H}" class="tk${y % 50 ? '' : ' big'}"/><text x="${sx(y)}" y="12" class="tl">${y}</text>`).join('')}
+        ${PERK().map((p, i) => { const [a, b] = [[1795, 1855], [1856, 1880], [1881, 1904], [1905, 1917], [1918, 1935]][i]; return `<rect x="${sx(a)}" width="${sx(b + 1) - sx(a)}" y="18" height="4" fill="var(--p${i + 1})" opacity=".55"/>`; }).join('')}
+        ${items.map(({w, a, b, k}) => { const y = 34 + k * 15; return `<a href="#book-${toH(w.id)}" class="ti"><title>${esc(w.label)} — ${esc(w.author)}; ${T('поездка', 'journey')} ${w.j0 ? yr(w.j0) : '?'}, ${T('издание', 'published')} ${w.year}</title><line x1="${a}" x2="${Math.max(b, a + 2)}" y1="${y}" y2="${y}" stroke="var(--p${perIdx(w) + 1})"/><circle cx="${b}" cy="${y}" r="3.2" fill="var(--p${perIdx(w) + 1})"/><text x="${b + 6}" y="${y + 3.5}">${esc(w.label)}</text></a>`; }).join('')}
+      </svg></div><p class="small mute">${T('Линия — от начала поездки до выхода книги; точка — год издания; цвет — период поездки. Наведите на книгу, чтобы увидеть подробности, щёлкните — чтобы открыть.', 'The line runs from the start of the journey to publication; the dot is the year of publication; colour is the period of the journey. Hover over a book for details, click to open it.')}</p>`;
+    };
+    const render = () => {
+      const R = rows(), col = COLS.find((c) => c.id === st.col);
+      document.querySelectorAll('.lib-col').forEach((b) => b.classList.toggle('on', b.dataset.col === st.col));
+      document.querySelectorAll('.lib-view button').forEach((b) => b.classList.toggle('on', b.dataset.v === st.v));
+      $('colNote').hidden = !col; if (col) $('colNote').innerHTML = `<b>${esc(T(col.ru, col.en))}.</b> ${esc(T(...col.d))} <button class="lnk" id="colX">${T('показать все книги', 'show all books')}</button>`;
+      if (col) $('colX').onclick = () => { st.col = ''; save(); render(); };
+      $('lc').textContent = T(`Показано ${R.length} из ${works.length}.`, `Showing ${R.length} of ${works.length}.`);
+      $('lv').innerHTML = !R.length ? `<p class="mute">${T('Ничего не найдено — ослабьте фильтры.', 'Nothing found — relax the filters.')}</p>` : st.v === 'table' ? table(R) : st.v === 'time' ? timeline(R) : `<div class="lib-grid">${R.map(card).join('')}</div>`;
+      save();
+    };
+    let tm; $('lq').addEventListener('input', (e) => { clearTimeout(tm); tm = setTimeout(() => { st.q = e.target.value.trim(); render(); }, 200); });
+    [['lLang', 'lang'], ['lNat', 'nat'], ['lPer', 'per'], ['lStay', 'stay'], ['lTr', 'tr'], ['lSort', 'sort']].forEach(([i, k]) => $(i).addEventListener('change', (e) => { st[k] = e.target.value; render(); }));
+    $('lF').addEventListener('change', (e) => { st.f = e.target.checked; render(); });
+    document.querySelectorAll('.lib-view button').forEach((b) => b.addEventListener('click', () => { st.v = b.dataset.v; render(); }));
+    document.querySelectorAll('.lib-col').forEach((b) => b.addEventListener('click', () => { st.col = st.col === b.dataset.col ? '' : b.dataset.col; render(); $('lc').scrollIntoView({block: 'nearest'}); }));
+    $('lv').addEventListener('click', (e) => { const tr = e.target.closest('tr[data-id]'); if (tr && e.target.tagName !== 'A') location.hash = 'book-' + toH(tr.dataset.id); });
+    render();
+  }
+
+  // ===================================================== страница книги =====================================================
+  async function bookPage(id) {
+    const [works, B, routes, SN, pubs, ill, groups] = await Promise.all([get('works.json'), get('books.json').catch(() => ({})), getRoutes(), get('source_notes.json').catch(() => ({})),
+      get('publications.json').catch(() => []), get('illustrations.json').catch(() => ({items: []})), get('groups.json')]);
+    const w = works.find((x) => x.id === id); if (!w) return library();
+    const b = B[id] || {src: []}, BK = await get('books/' + id + '.json').catch(() => ({toc: [], skip: []}));
+    const r0 = routes.find((x) => x.work === id); const r = r0 && r0.method === 'manual' ? {...r0, stops: r0.stops.filter(inBox)} : null;
+    const GID = Object.fromEntries(groups.map((g) => [g.name, g]));
+    const pos = POS()[id];
+    const ills = (ill.items || []).filter((x) => x.w === id);
+    const myPubs = (b.pubs || []).map((i) => pubs[i]).filter(Boolean);
+    const vols = b.src.filter((s) => s.ia).length;
+    const MB = (n) => (n ? (n / 1048576 >= 10 ? Math.round(n / 1048576) : (n / 1048576).toFixed(1)).toString().replace('.', EN ? '.' : ',') + T(' МБ', ' MB') : '');
+    V.innerHTML = `<section class="band bk"><div class="wrap">${crumbs([[T('Библиотека', 'Library'), '#library'], [w.label]], 'book-' + toH(id))}
+      <span class="Z3988" title="${esc('ctx_ver=Z39.88-2004&rft_val_fmt=info:ofi/fmt:kev:mtx:book&rft.genre=book&rft.btitle=' + encodeURIComponent(w.title || w.label) + '&rft.au=' + encodeURIComponent(w.author) + '&rft.date=' + w.year + '&rft.place=' + encodeURIComponent(w.place || '') + '&rft.pub=' + encodeURIComponent(w.publisher || '') + '&rft_id=' + encodeURIComponent(SITE_URL + '#book-' + toH(w.id)))}"></span>
+      <div class="bk-hero">${coverHTML(w, B, 'lg')}
+        <div class="bk-info">
+          <p class="bk-kick">${esc(w.label)}</p>
+          <h1 class="bk-title" lang="${esc(w.lang)}" data-noi18n>${esc(w.title || w.label)}</h1>
+          <p class="bk-author"><b>${esc(w.author)}</b> <span class="mute">${esc(ruOf(NAT_RU, w.nationality || ''))}${w.role ? ' · ' + esc(ruOf(ROLE_RU, w.role)) : ''}</span></p>
+          <dl class="bk-dl">
+            <dt>${T('Издание', 'Edition')}</dt><dd>${esc([w.place, (w.publisher || '').replace(/^[^:]*:\s*/, '')].filter(Boolean).join(', '))}${w.place || w.publisher ? ', ' : ''}${yr(w.year)}${vols > 1 ? T(`, ${vols} тома`, `, ${vols} vols`) : ''}</dd>
+            <dt>${T('Язык', 'Language')}</dt><dd>${esc(lang(w.lang))}${w.translation ? T(` (перевод; оригинал — ${lang(w.orig_lang)})`, ` (translation; original in ${lang(w.orig_lang)})`) : ''}</dd>
+            <dt>${T('Поездка', 'Journey')}</dt><dd>${w.j0 ? yr(w.j0) : '?'}${w.j1 && w.j1 !== w.j0 ? '–' + yr(w.j1) : ''} · ${esc(stay(w.stay))} · ${esc(PER[w.period] || '')}</dd>
+            <dt>${T('Текст', 'Text')}</dt><dd>${fmt(w.words)} ${T('слов, из них о Сибири', 'words, of which about Siberia')} ${fmt(w.words_sib)} · <span class="bk-q q-${esc(b.ocr || 'good')}" title="${esc((OCR[b.ocr] || OCR.good)[1])}">${esc((OCR[b.ocr] || OCR.good)[0])}</span></dd>
+          </dl>
+          <div class="bk-act">
+            <a class="btn primary" href="#book-${toH(id)}-read">${pos && pos.p ? T('Продолжить чтение', 'Continue reading') : T('Читать', 'Read')}</a>
+            ${pos && pos.p ? `<a class="btn" href="#book-${toH(id)}-p${esc(pos.p)}" data-start="1">${T('с начала', 'from the start')}</a>` : ''}
+            <button id="bkCite">${T('Цитировать', 'Cite')}</button>
+            <a class="btn" href="#evidence?w=${esc(id)}">${T('Свидетельства о народах', 'Evidence on peoples')}</a>
+          </div>
+          ${pos && pos.p ? `<p class="small mute">${T('Вы остановились на абзаце', 'You stopped at paragraph')} ${+pos.p} (${Math.round(pos.pct || 0)} %).</p>` : ''}
+        </div>
+      </div>
+      <div class="bk-grid">
+        <div class="bk-col">
+          <h2>${T('Издание в Internet Archive', 'The edition in the Internet Archive')}</h2>
+          <ul class="bk-files">${b.src.map((s, i) => s.ia ? `<li><span>${vols > 1 ? T('Том ', 'Vol. ') + (i + 1) : T('Издание', 'Edition')}</span>
+              <a href="https://archive.org/details/${encodeURIComponent(s.ia)}" target="_blank" rel="noopener">${T('листать скан', 'browse the scan')}</a>
+              ${s.pdf ? `<a href="https://archive.org/download/${encodeURIComponent(s.ia)}/${encodeURIComponent(s.pdf)}" target="_blank" rel="noopener">PDF${s.size ? ` · ${MB(s.size)}` : ''}</a>` : ''}</li>`
+            : `<li><span>${T('Источник', 'Source')}</span><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a></li>`).join('')}</ul>
+          <p class="small mute">${T('Сканы и PDF хранятся в Internet Archive и скачиваются оттуда; книги в нём помечены как общественное достояние или не охраняемые в США. Текст на этом сайте получен из этих сканов, очищен и разбит на абзацы с постоянными номерами.', 'Scans and PDFs are kept and downloaded from the Internet Archive, where the books are marked as public domain or not in copyright in the USA. The text on this site was produced from these scans, cleaned and divided into permanently numbered paragraphs.')}</p>
+          ${BK.toc.length ? `<h2>${T('Оглавление', 'Contents')}</h2><ol class="bk-toc">${BK.toc.map((e) => `<li><a href="#book-${toH(id)}-p${e.p}"><span>${esc(e.n)}</span>${e.t ? ` <span lang="${esc(w.lang)}" data-noi18n>${esc(e.t)}</span>` : ''}</a></li>`).join('')}</ol><p class="small mute">${T('Оглавление собрано автоматически по заголовкам глав в тексте.', 'The table of contents was compiled automatically from chapter headings in the text.')}</p>` : ''}
+        </div>
+        <div class="bk-col">
+          <h2>${T('Народы в книге', 'Peoples in the book')}</h2>
+          <p class="small mute">${fmt(w.mentions)} ${T('упоминаний', 'mentions')} · ${fmt(w.per10k, 1)} ${T('на 10 тыс. слов', 'per 10,000 words')}</p>
+          <div class="chips">${w.top_groups.map((g) => { const G = GID[g[0]]; return G ? `<a class="chip" href="#evidence?g=${esc(G.id)}&w=${esc(id)}">${esc(EN ? G.name_en : G.name)} · ${g[1]}</a>` : `<span class="chip">${esc(g[0])} · ${g[1]}</span>`; }).join('')}</div>
+          <h2>${T('Маршрут', 'Route')}</h2>
+          ${r ? `<div class="bk-map" id="bkMap"></div><p class="small">${r.stops.map((s) => esc(s[1])).join(' → ')}</p>` : ''}
+          <p class="small"><a href="#atlas?work=${esc(id)}">${r ? T('Открыть в атласе →', 'Open in the atlas →') : T('География книги в атласе →', 'Geography of the book in the atlas →')}</a></p>
+          ${myPubs.length ? `<h2>${T('Статьи проекта об этой книге', 'Project articles on this book')}</h2><ul class="bk-pubs">${myPubs.map((p) => `<li>${esc(p.authors)} ${esc(EN && p.title_en ? p.title_en : p.title)} // ${esc(p.venue)}${p.year ? '. ' + p.year : ''}${p.pages ? '. ' + esc(p.pages) : ''}. ${p.doi ? `<a href="https://doi.org/${esc(p.doi)}">DOI ${esc(p.doi)}</a>` : `<span class="mute">${p.status === 'accepted' ? T('принята к печати', 'accepted for publication') : ''}</span>`}</li>`).join('')}</ul>` : ''}
+          ${SN[id] ? `<h2>${T('Критика источника', 'Source criticism')}</h2><p class="small src-note">${esc(SN[id])}</p>` : ''}
+        </div>
+      </div>
+      ${ills.length ? `<h2>${T('Иллюстрации из книги', 'Illustrations from the book')} <span class="mute small">${ills.length}</span></h2><div class="bk-ill">${ills.slice(0, 10).map((x) => `<a href="#book-${toH(id)}-p${esc(x.p)}" title="${esc(x.c || '')}"><img loading="lazy" src="${esc(x.t)}" alt="${esc(x.c || T('Иллюстрация', 'Illustration'))}" width="${x.tw}" height="${x.th}"></a>`).join('')}</div>
+        ${ills.length > 10 ? `<p class="small"><a href="#illustrations?w=${esc(id)}">${T('Все иллюстрации книги →', 'All illustrations of the book →')}</a></p>` : ''}` : ''}
+      <p class="small bk-rep">${reportLinks(w.label, [`${T('Книга', 'Book')}: ${w.label} (${w.id})`, `${SITE_URL}#book-${toH(w.id)}`])}</p>
+    </div></section>`;
+    document.getElementById('bkCite').addEventListener('click', () => citeDialog(w, 0));
+    const startBtn = V.querySelector('[data-start]'); if (startBtn) startBtn.addEventListener('click', (e) => { e.preventDefault(); const P = POS(); delete P[id]; LS.set('is:pos', P); location.hash = 'book-' + toH(id) + '-read'; });
+    if (startBtn) startBtn.setAttribute('href', `#book-${toH(id)}-read`);
+    if (r && r.stops.length > 1) {
+      const el = document.getElementById('bkMap');
+      const xs = r.stops.map((s) => s[2]), ys = r.stops.map((s) => s[3]);
+      const pad = (a, b, k) => [Math.min(...a) - k, Math.max(...a) + k];
+      const [lx0, lx1] = pad(xs, xs, 4), [ly0, ly1] = pad(ys, ys, 3);
+      try {
+        if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=74'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+        if (!el.isConnected) return;
+        const pv = await window.Atlas2.preview(el, {routes: [r0], works, ind: [], areaGeo: null, bounds: [[lx0, ly0], [lx1, ly1]], onWork: () => { location.hash = 'atlas?work=' + id; }});
+        setDestroy(() => pv.destroy());
+      } catch (e) { el.remove(); }
+    }
+  }
+
+  // ===================================================== читалка =====================================================
+  const RDEF = {fs: 19, lh: 1.7, ff: 'serif', th: 'site', wd: 'n', g: true, pl: false, pid: false, pg: true, only: false};
+  async function reader(id, par, resume) {
+    const [works, groups, routes, B] = await Promise.all([get('works.json'), get('groups.json'), getRoutes(), get('books.json').catch(() => ({}))]);
+    const w = works.find((x) => x.id === id); if (!w) return library();
+    const b = B[id] || {}, BK = await get('books/' + id + '.json').catch(() => ({toc: [], skip: []}));
+    const SKIP = new Set(BK.skip || []);
+    const GN = Object.fromEntries(groups.map((g) => [g.id, g.name])), GE = Object.fromEntries(groups.map((g) => [g.id, EN ? g.name_en : g.name]));
+    const r0 = routes.find((x) => x.work === id);
+    const S = {...RDEF, ...LS.get('is:reader', {})};
+    const saveS = () => LS.set('is:reader', S);
+    const ico = {toc: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg>', find: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>',
+      aa: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 16 6.5 4 11 16M3.7 12h5.6M12 16l3-8 3 8M12.9 13.6h4.2"/></svg>', scan: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5zM12 2v4h4M8 10h5M8 13h5"/></svg>',
+      map: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5l5-2 6 2 5-2v12l-5 2-6-2-5 2zM7 3v12M13 5v12"/></svg>', cite: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 11c0-4 2-6 5-7M4 11h4v5H4zM11 11c0-4 2-6 5-7M11 11h4v5h-4z"/></svg>'};
+    V.innerHTML = `<section class="rdx" id="rdx">
+      <div class="rd-top"><div class="wrap rd-top-in">
+        <a class="rd-back" href="#book-${toH(id)}" title="${T('К странице книги', 'To the book page')}">← <span>${esc(w.label)}</span></a>
+        <span class="rd-ttl" lang="${esc(w.lang)}" data-noi18n>${esc(w.title_short || '')}</span>
+        <div class="rd-tools" role="toolbar" aria-label="${T('Инструменты чтения', 'Reading tools')}">
+          <button data-d="toc" title="${T('Оглавление', 'Contents')}">${ico.toc}<span>${T('Оглавление', 'Contents')}</span></button>
+          <button data-d="find" title="${T('Поиск в книге', 'Search in the book')}">${ico.find}<span>${T('Поиск', 'Search')}</span></button>
+          <button data-d="aa" title="${T('Вид текста', 'Text display')}">${ico.aa}<span>${T('Вид', 'Display')}</span></button>
+          <button id="scanBtn" hidden aria-pressed="false" title="${T('Скан страницы рядом с текстом', 'Scanned page beside the text')}">${ico.scan}<span>${T('Скан', 'Scan')}</span></button>
+          <button id="mapBtn" aria-pressed="false" title="${T('Карта маршрута рядом с текстом', 'Route map beside the text')}">${ico.map}<span>${T('Карта', 'Map')}</span></button>
+          <button id="citeBtn" title="${T('Цитировать абзац, который читается сейчас', 'Cite the paragraph being read')}">${ico.cite}<span>${T('Цитировать', 'Cite')}</span></button>
+        </div></div>
+        <div class="rd-prog" aria-hidden="true"><i id="rdBar"></i></div>
+      </div>
+      <div class="wrap"><div class="rd" id="rd">
+        <div class="rd-main">
+          <div id="rdNote"></div>
+          <div class="text rd-text" id="txt" lang="${esc(w.lang)}" data-noi18n><p class="mute">${T('Загрузка текста…', 'Loading the text…')}</p></div>
+          <div class="rd-end" id="rdEnd" hidden><p>${T('Конец книги.', 'End of the book.')}</p><p><a href="#book-${toH(id)}">${T('К странице книги', 'To the book page')}</a> · <a href="#library">${T('В библиотеку', 'To the library')}</a></p><p class="small" id="repLn"></p></div>
+        </div>
+        <figure class="scan" id="scan" hidden aria-live="polite"></figure>
+        <figure class="bookmap" id="bmap" hidden data-noi18n></figure>
+      </div></div>
+      <aside class="rd-drawer" id="drw" hidden aria-label="${T('Панель читалки', 'Reader panel')}"><div class="rd-dh"><b id="drwT"></b><button class="rd-x" id="drwX" aria-label="${T('Закрыть', 'Close')}">×</button></div><div class="rd-db" id="drwB"></div></aside>
+      <div class="rd-pop" id="ppop" hidden role="menu"></div>
+      <div class="rd-toast" id="rdToast" hidden></div>
+    </section>`;
+    const $ = (i) => document.getElementById(i);
+    const rdx = $('rdx'), txtEl = $('txt');
+    const applyS = () => {
+      rdx.style.setProperty('--rd-fs', S.fs + 'px'); rdx.style.setProperty('--rd-lh', S.lh);
+      rdx.dataset.ff = S.ff; rdx.dataset.th = S.th; rdx.dataset.wd = S.wd;
+      rdx.classList.toggle('no-g', !S.g); rdx.classList.toggle('show-pl', S.pl); rdx.classList.toggle('show-pid', S.pid); rdx.classList.toggle('no-pg', !S.pg);
+    };
+    applyS();
+    let T0;
+    try { T0 = await (C['t:' + id] ||= fetch('texts/' + id + '.json').then((x) => x.json())); } catch (e) { txtEl.innerHTML = `<p class="mute">${T('Текст не найден.', 'Text not found.')}</p>`; return; }
+    const PARA = T0.p.filter((p) => !SKIP.has(p[0]) && (p[4].match(/\p{L}/gu) || []).length >= 4);
+    const IDX = Object.fromEntries(PARA.map((p, i) => [p[0], i]));
+    const notes = [];
+    if (SKIP.size) notes.push(T(`Служебный текст оцифровщика в начале книги скрыт (${SKIP.size} абз.).`, `The digitiser’s boilerplate at the start of the book is hidden (${SKIP.size} para.).`));
+    if (b.ocr === 'fair') notes.push(T('Текст получен автоматическим распознаванием скана и местами содержит ошибки — сверяйте со сканом страницы (кнопка «Скан»).', 'The text was produced by optical character recognition and contains errors in places — check against the scanned page (the “Scan” button).'));
+    $('rdNote').innerHTML = notes.length ? `<p class="rd-note small">${notes.map(esc).join(' ')}</p>` : '';
+    // страницы сканов Internet Archive: [номер абзаца, том, страница]
+    let PG = null; try { const r = await fetch('data/pages/' + id + '.json', {cache: 'no-cache'}); if (r.ok) PG = await r.json(); } catch (e) { PG = null; }
+    const pageOf = (n) => { if (!PG) return null; const k = +n; let lo = 0, hi = PG.s.length - 1, a = null; while (lo <= hi) { const m = (lo + hi) >> 1; if (PG.s[m][0] <= k) { a = m; lo = m + 1; } else hi = m - 1; } return a == null ? PG.s[0] : PG.s[a]; };
+    const starts = new Set(PG ? PG.s.map((x) => x[0]) : []);
+    const PM = {}; try { const r = await fetch('data/geo/' + id + '.json'); if (r.ok) (await r.json()).m.forEach(([n, pl, a, z]) => (PM[n] ||= []).push([a, z, pl])); } catch (e) {}
+
+    // ---------- текст ----------
+    // титульные листы, штампы библиотек, экслибрисы: короткие абзацы до первого абзаца связного текста (от 40 слов)
+    // не скрываются, а сворачиваются в один блок, чтобы чтение начиналось с текста автора
+    const FRONT = (() => { const k = PARA.findIndex((p) => p[1] === 't' && p[4].split(/\s+/).length >= 40); return k > 3 && k < 120 ? new Set(PARA.slice(0, k).map((p) => p[0])) : new Set(); })();
+    const render = () => {
+      const html = PARA.filter((p) => !S.only || p[3] || p[1] === 'h').map((p) => {
+        const [n, type, , sib, text, ms] = p; let out = '', pos = 0;
+        ms.map(([a, z, g]) => [a, z, 0, g]).concat((PM[+n] || []).map(([a, z, pl]) => [a, z, 1, pl])).sort((x, y) => x[0] - y[0] || x[2] - y[2]).forEach(([a, z, k, g]) => { if (a < pos) return;
+          out += esc(text.slice(pos, a)) + (k ? `<span class="plm" data-pl="${esc(g)}">${esc(text.slice(a, z))}</span>` : `<mark class="${hg && GN[g] === hg ? 'sel' : ''}" title="${esc(GE[g] || GN[g] || g)}">${esc(text.slice(a, z))}</mark>`); pos = z; });
+        out += esc(text.slice(pos));
+        const pg = starts.has(+n) ? pageOf(n) : null;
+        const mk = pg ? `<a class="pgm" href="https://archive.org/details/${encodeURIComponent(PG.v[pg[1]])}/page/n${pg[2]}/mode/1up" target="_blank" rel="noopener" data-v="${pg[1]}" data-n="${pg[2]}" title="${T('Страница скана в Internet Archive', 'Scanned page in the Internet Archive')}">${PG.v.length > 1 ? T('т.', 'v.') + (pg[1] + 1) + ' ' : ''}${T('с.', 'p.')} ${pg[2] + 1}</a>` : '';
+        return `${FRONT.has(n) && n === [...FRONT][0] ? `<details class="rd-front" id="rdFront"><summary>${T('Титульные листы, штампы библиотек, посвящение', 'Title pages, library stamps, dedication')} (${FRONT.size} ${T('абз.', 'para.')})</summary>` : ''}<p id="p${n}" class="${type === 'h' ? 'h' : ''}${sib ? ' sib' : ''}"><button class="pid" data-p="${n}" aria-label="${T('Абзац', 'Paragraph')} ${+n}: ${T('ссылка, цитирование', 'link, citation')}">${+n}</button>${mk}${out}</p>${FRONT.has(n) && n === [...FRONT][FRONT.size - 1] ? '</details>' : ''}`;
+      }).join('');
+      txtEl.innerHTML = html || `<p class="mute">${T('Нет абзацев.', 'No paragraphs.')}</p>`;
+      $('rdEnd').hidden = false;
+      if (q) markQuery();
+      watch(); if (mapOn) { curP = null; watchMap(); }
+    };
+    let hg = '', q = '';
+    // подсветка запроса поиска: обходит текстовые узлы, не ломая разметку народов и мест
+    const markQuery = () => {
+      txtEl.querySelectorAll('mark.q').forEach((m) => m.replaceWith(...m.childNodes)); txtEl.normalize();
+      if (q.length < 3) return;
+      const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+      const tw = document.createTreeWalker(txtEl, NodeFilter.SHOW_TEXT, {acceptNode: (n) => (n.parentElement.closest('.pid,.pgm') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT)});
+      const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+      for (const n of nodes) { const t = n.nodeValue; re.lastIndex = 0; if (!re.test(t)) continue; re.lastIndex = 0;
+        const f = document.createDocumentFragment(); let last = 0, m;
+        while ((m = re.exec(t))) { f.append(t.slice(last, m.index)); const k = document.createElement('mark'); k.className = 'q'; k.textContent = m[0]; f.append(k); last = m.index + m[0].length; }
+        f.append(t.slice(last)); n.replaceWith(f); }
+    };
+
+    // ---------- позиция чтения ----------
+    const anchorP = () => { const ps = [...txtEl.querySelectorAll('p[id]')]; const y = innerHeight * 0.3; return ps.find((el) => el.getBoundingClientRect().bottom > y) || ps[0]; };
+    const curPara = () => { const a = curP || anchorP(); return a ? +a.id.slice(1) : 0; };
+    let posT = 0;
+    const onScroll = () => {
+      if (!txtEl.isConnected) return; const a = anchorP(); if (!a) return;
+      const i = IDX[a.id.slice(1)] ?? 0, p = (100 * i) / Math.max(1, PARA.length - 1);
+      $('rdBar').style.width = p.toFixed(1) + '%';
+      clearTimeout(posT); posT = setTimeout(() => { const P = POS(); P[id] = {p: a.id.slice(1), pct: p, t: Date.now()}; LS.set('is:pos', P); repUpd(); tocCur(); }, 500);
+    };
+    addEventListener('scroll', onScroll, {passive: true});
+    const goPara = (n, pl, smooth = true) => { const el = document.getElementById('p' + String(n).padStart(5, '0')); if (!el) return false; const fd = el.closest('details'); if (fd) fd.open = true;
+      el.scrollIntoView({block: 'center', behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto'});
+      el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 1800);
+      if (pl) el.querySelectorAll(`.plm[data-pl="${CSS.escape(pl)}"]`).forEach((m) => { m.classList.add('flash'); setTimeout(() => m.classList.remove('flash'), 1600); }); return true; };
+    const toast = (h, ms = 5000) => { const t = $('rdToast'); t.innerHTML = h; t.hidden = false; clearTimeout(t._t); t._t = setTimeout(() => (t.hidden = true), ms); };
+
+    // ---------- скан рядом с текстом ----------
+    let scanOn = false, shown = '';
+    const scanEl = $('scan'), btn = $('scanBtn');
+    const showScan = (v, n) => {
+      if (!scanOn || !PG) return; const key = v + ':' + n; if (key === shown) return; shown = key;
+      const ia = PG.v[v], url = `https://archive.org/details/${encodeURIComponent(ia)}/page/n${n}/mode/1up`;
+      scanEl.innerHTML = `<div class="scan-bar"><button type="button" data-s="-1" aria-label="${T('Предыдущая страница', 'Previous page')}">←</button><span class="small">${T('страница скана', 'scan page')} ${n + 1}${PG.v.length > 1 ? T(', том ', ', vol. ') + (v + 1) : ''}</span><button type="button" data-s="1" aria-label="${T('Следующая страница', 'Next page')}">→</button><button type="button" class="x" aria-label="${T('Закрыть скан', 'Close the scan')}">×</button></div>
+        <a href="${url}" target="_blank" rel="noopener" class="scan-img"><span class="small mute">${T('Загрузка скана…', 'Loading the scan…')}</span><img alt="${T('Скан страницы', 'Scan of page')} ${n + 1}" src="https://archive.org/download/${encodeURIComponent(ia)}/page/n${n}_w900.jpg" onload="this.previousElementSibling.remove()" onerror="this.previousElementSibling.textContent='${T('Скан не загрузился — откройте страницу в Internet Archive', 'The scan did not load — open the page in the Internet Archive')}'"></a>
+        <figcaption class="small mute"><a href="${url}" target="_blank" rel="noopener">${T('Открыть в Internet Archive', 'Open in the Internet Archive')}</a> · ${T('соответствие страницы тексту установлено автоматически', 'the page was matched to the text automatically')}</figcaption>`;
+      scanEl.querySelectorAll('[data-s]').forEach((x) => x.addEventListener('click', () => showScan(v, Math.max(0, n + +x.dataset.s))));
+      scanEl.querySelector('.x').addEventListener('click', () => toggleScan(false));
+    };
+    let io = null;
+    const watch = () => {
+      if (io) io.disconnect(); if (!scanOn) return;
+      io = new IntersectionObserver((es) => { const e = es.filter((x) => x.isIntersecting).sort((a, z) => a.boundingClientRect.top - z.boundingClientRect.top)[0]; if (e) { const pg = pageOf(e.target.id.slice(1)); if (pg) showScan(pg[1], pg[2]); } }, {rootMargin: '-20% 0px -60% 0px'});
+      txtEl.querySelectorAll('p[id]').forEach((el) => io.observe(el));
+    };
+    const toggleScan = (on) => {
+      const a = anchorP(); scanOn = on; shown = ''; btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on); scanEl.hidden = !on;
+      $('rd').classList.toggle('with-scan', on);
+      if (a) a.scrollIntoView({block: 'center'});
+      if (on) { const pg = pageOf(a ? a.id.slice(1) : (PG.s[0] || [0])[0]); if (pg) showScan(pg[1], pg[2]); setTimeout(watch, 400); } else watch();
+    };
+    if (PG) { btn.hidden = false; btn.addEventListener('click', () => { if (!scanOn && mapOn) toggleMap(false); toggleScan(!scanOn); }); }
+
+    // ---------- карта рядом с текстом ----------
+    let mapOn = false, RD = null, vis = new Set(), io2 = null, rafR = 0, curP = null;
+    const mapEl = $('bmap'), mbtn = $('mapBtn');
+    const plOf = (el) => [...new Set((PM[+el.id.slice(1)] || []).map((x) => x[2]))];
+    const track = () => { cancelAnimationFrame(rafR); rafR = requestAnimationFrame(() => {
+      if (!mapOn || !RD) return; const y = innerWidth <= 960 ? mapEl.getBoundingClientRect().bottom + 48 : innerHeight * 0.4;
+      const ps = [...vis].filter((el) => el.isConnected).sort((a, z) => a.getBoundingClientRect().top - z.getBoundingClientRect().top);
+      const cur = ps.find((el) => el.getBoundingClientRect().bottom > y) || ps[ps.length - 1]; if (!cur) return;
+      if (curP !== cur) { curP && curP.classList.remove('cur'); cur.classList.add('cur'); curP = cur; }
+      RD.setPara(+cur.id.slice(1), plOf(cur));
+    }); };
+    const watchMap = () => { if (io2) io2.disconnect(); vis = new Set(); if (!mapOn) return;
+      io2 = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? vis.add(e.target) : vis.delete(e.target))); track(); });
+      txtEl.querySelectorAll('p[id]').forEach((el) => io2.observe(el)); };
+    addEventListener('scroll', track, {passive: true});
+    const toggleMap = async (on) => {
+      const a = anchorP(); mapOn = on; mbtn.classList.toggle('on', on); mbtn.setAttribute('aria-pressed', on); mapEl.hidden = !on;
+      $('rd').classList.toggle('with-map', on); try { localStorage.setItem('bookmap', on ? '1' : '0'); } catch (e) {}
+      if (a) a.scrollIntoView({block: 'center'});
+      if (!on) { if (RD) { RD.destroy(); RD = null; } if (curP) { curP.classList.remove('cur'); curP = null; } watchMap(); return; }
+      if (scanOn) toggleScan(false);
+      if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=74'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+      if (!mapOn) return;
+      RD = await window.Atlas2.reader(mapEl, {work: id, route: r0, PL: Object.fromEntries((await get('places.json')).map((p) => [p.id, p])), bookgeo: (await get('bookgeo.json'))[id], period: w.period,
+        onClose: () => toggleMap(false),
+        onStop: (i) => { const s = r0.stops[i]; if (s && s[4]) goPara(+s[4].split('_p')[1], s[0]); },
+        onPlace: (pl) => { const ns = Object.keys(PM).map(Number).filter((k) => PM[k].some((x) => x[2] === pl)).sort((a, z) => a - z); if (!ns.length) return; const c = curP ? +curP.id.slice(1) : 0; goPara(ns.find((k) => k > c) ?? ns[0], pl); }});
+      if (!mapOn) { RD.destroy(); RD = null; return; }
+      watchMap(); track();
+    };
+    mbtn.addEventListener('click', () => toggleMap(!mapOn));
+    txtEl.addEventListener('mouseover', (e) => { if (!RD) return; const m = e.target.closest('.plm'); RD.hover(m ? m.dataset.pl : null); });
+
+    // ---------- цитирование и меню абзаца ----------
+    $('citeBtn').addEventListener('click', () => citeDialog(w, curPara()));
+    const repUpd = () => { if (!txtEl.isConnected) return; const n = curPara(); $('repLn').innerHTML = reportLinks(`${w.label}, ${T('абз.', 'para.')} ${n}`, [`${T('Книга', 'Book')}: ${w.label} (${w.id})`, `${T('Абзац', 'Paragraph')}: ${n}`, `${SITE_URL}#book-${toH(w.id)}-p${pad5(n)}`]); };
+    const pop = $('ppop');
+    const closePop = () => { pop.hidden = true; };
+    txtEl.addEventListener('click', (e) => {
+      const a = e.target.closest('a.pgm'); if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); if (!scanOn) toggleScan(true); showScan(+a.dataset.v, +a.dataset.n); return; }
+      const pb = e.target.closest('button.pid'); if (!pb) return;
+      const n = pb.dataset.p, url = `${SITE_URL}#book-${toH(id)}-p${n}`, pg = pageOf(n), r = pb.getBoundingClientRect();
+      pop.innerHTML = `<p class="small mute">${T('Абзац', 'Paragraph')} ${+n}${pg ? ` · ${T('с.', 'p.')} ${pg[2] + 1} ${T('скана', 'of the scan')}` : ''}</p>
+        <button role="menuitem" data-a="link">${T('Скопировать ссылку на абзац', 'Copy a link to the paragraph')}</button><button role="menuitem" data-a="cite">${T('Цитировать абзац', 'Cite the paragraph')}</button>
+        ${pg ? `<button role="menuitem" data-a="scan">${T('Показать скан страницы', 'Show the scanned page')}</button>` : ''}<a role="menuitem" class="btn" href="${esc(reportHref(n))}" target="_blank" rel="noopener">${T('Сообщить об ошибке в тексте', 'Report an error in the text')}</a>`;
+      pop.hidden = false; pop.style.top = (scrollY + r.bottom + 6) + 'px'; pop.style.left = Math.max(8, Math.min(innerWidth - 300, r.left)) + 'px';
+      pop.querySelector('[data-a="link"]').onclick = async (ev) => { try { await navigator.clipboard.writeText(url); ev.target.textContent = T('Ссылка скопирована', 'Link copied'); } catch (x) { ev.target.textContent = url; } setTimeout(closePop, 900); };
+      pop.querySelector('[data-a="cite"]').onclick = () => { closePop(); citeDialog(w, +n); };
+      const sb = pop.querySelector('[data-a="scan"]'); if (sb) sb.onclick = () => { closePop(); if (!scanOn) toggleScan(true); showScan(pg[1], pg[2]); };
+      pop.querySelector('button').focus();
+    });
+    const reportHref = (n) => { const d = document.createElement('div'); d.innerHTML = reportLinks(`${w.label}, ${T('абз.', 'para.')} ${+n}`, [`${T('Книга', 'Book')}: ${w.label} (${w.id})`, `${T('Абзац', 'Paragraph')}: ${+n}`, `${SITE_URL}#book-${toH(w.id)}-p${n}`]); return d.querySelector('a').href; };
+    const docClick = (e) => { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('button.pid')) closePop(); };
+    document.addEventListener('click', docClick);
+
+    // ---------- панель: оглавление, поиск, вид ----------
+    const drw = $('drw'); let drwMode = '';
+    const tocCur = () => { if (drwMode !== 'toc' || !BK.toc.length) return; const c = curPara(); let k = -1; BK.toc.forEach((e, i) => { if (+e.p <= c) k = i; }); drw.querySelectorAll('.rd-toc a').forEach((a, i) => a.classList.toggle('cur', i === k)); };
+    const openD = (m) => {
+      if (drwMode === m && !drw.hidden) return closeD();
+      drwMode = m; drw.hidden = false; rdx.classList.add('d-open');
+      document.querySelectorAll('[data-d]').forEach((x) => x.classList.toggle('on', x.dataset.d === m));
+      const tb = $('drwB');
+      if (m === 'toc') {
+        $('drwT').textContent = T('Оглавление', 'Contents');
+        tb.innerHTML = BK.toc.length ? `<ol class="rd-toc">${BK.toc.map((e) => `<li><a href="#" data-p="${e.p}"><span>${esc(e.n)}</span>${e.t ? ` <span lang="${esc(w.lang)}">${esc(e.t)}</span>` : ''}</a></li>`).join('')}</ol><p class="small mute">${T('Собрано автоматически по заголовкам глав.', 'Compiled automatically from chapter headings.')}</p>`
+          : `<p class="small">${T('В этой книге главы не размечены. Перейти к части книги:', 'Chapters are not marked in this book. Go to a part of the book:')}</p><div class="rd-jump">${[0, 10, 20, 30, 40, 50, 60, 70, 80, 90].map((x) => `<button data-pct="${x}">${x} %</button>`).join('')}</div>`;
+        tb.querySelectorAll('[data-p]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); if (S.only) { S.only = false; saveS(); render(); } goPara(a.dataset.p, null, false); if (innerWidth <= 960) closeD(); }));
+        tb.querySelectorAll('[data-pct]').forEach((a) => a.addEventListener('click', () => { const p = PARA[Math.floor((+a.dataset.pct / 100) * (PARA.length - 1))]; if (S.only) { S.only = false; saveS(); render(); } goPara(p[0], null, false); if (innerWidth <= 960) closeD(); }));
+        tocCur();
+      } else if (m === 'find') {
+        $('drwT').textContent = T('Поиск в книге', 'Search in the book');
+        tb.innerHTML = `<input type="search" id="fq" value="${esc(q)}" placeholder="${T('слово или фраза, от 3 букв', 'word or phrase, 3+ letters')}" aria-label="${T('Поиск в книге', 'Search in the book')}"><p class="small mute" id="fqn"></p><ol class="rd-hits" id="fqh"></ol>`;
+        const run = () => { q = $('fq').value.trim(); markQuery(); const hits = [];
+          if (q.length >= 3) { const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); for (const p of PARA) { const t = p[4], m = t.search(re); if (m >= 0) { hits.push([p[0], t.slice(Math.max(0, m - 60), m), t.slice(m, m + q.length), t.slice(m + q.length, m + q.length + 80)]); if (hits.length >= 300) break; } } }
+          $('fqn').textContent = q.length < 3 ? '' : hits.length ? T(`Абзацев с совпадениями: ${hits.length}${hits.length >= 300 ? '+' : ''}`, `Paragraphs with matches: ${hits.length}${hits.length >= 300 ? '+' : ''}`) : T('Ничего не найдено.', 'Nothing found.');
+          $('fqh').innerHTML = hits.map(([n, a, m, z]) => `<li><a href="#" data-p="${n}"><span class="mute small">${T('абз.', 'para.')} ${+n}</span> …${esc(a)}<mark>${esc(m)}</mark>${esc(z)}…</a></li>`).join('');
+          $('fqh').querySelectorAll('[data-p]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); if (S.only) { S.only = false; saveS(); render(); } goPara(a.dataset.p, null); if (innerWidth <= 960) closeD(); })); };
+        let tm; $('fq').addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(run, 250); }); $('fq').focus(); if (q) run();
+      } else if (m === 'aa') {
+        $('drwT').textContent = T('Вид текста', 'Text display');
+        const seg = (k, arr) => `<div class="seg rd-seg" data-k="${k}">${arr.map(([v, t]) => `<button data-v="${v}" class="${String(S[k]) === String(v) ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+        const chk = (k, t) => `<label class="chk"><input type="checkbox" data-c="${k}"${S[k] ? ' checked' : ''}> ${t}</label>`;
+        tb.innerHTML = `<p class="rd-lab">${T('Размер шрифта', 'Font size')}</p><div class="rd-fs"><button data-fs="-1" aria-label="${T('Меньше', 'Smaller')}">A−</button><b>${S.fs}</b><button data-fs="1" aria-label="${T('Больше', 'Larger')}">A+</button></div>
+          <p class="rd-lab">${T('Шрифт', 'Typeface')}</p>${seg('ff', [['serif', T('с засечками', 'serif')], ['sans', T('без засечек', 'sans-serif')]])}
+          <p class="rd-lab">${T('Межстрочный интервал', 'Line spacing')}</p>${seg('lh', [[1.5, T('плотный', 'tight')], [1.7, T('обычный', 'normal')], [1.95, T('свободный', 'loose')]])}
+          <p class="rd-lab">${T('Ширина колонки', 'Column width')}</p>${seg('wd', [['n', T('узкая', 'narrow')], ['w', T('широкая', 'wide')]])}
+          <p class="rd-lab">${T('Фон', 'Background')}</p>${seg('th', [['site', T('как на сайте', 'as the site')], ['paper', T('бумага', 'paper')]])}
+          <p class="rd-lab">${T('Показывать', 'Show')}</p>${chk('g', T('названия народов (подсветка)', 'names of peoples (highlight)'))}${chk('pl', T('названия мест (подчёркивание)', 'place names (underline)'))}${chk('pg', T('номера страниц издания', 'page numbers of the edition'))}${chk('pid', T('номера абзацев', 'paragraph numbers'))}
+          <p class="rd-lab">${T('Текст', 'Text')}</p>${chk('only', T('только абзацы о Сибири', 'only paragraphs about Siberia'))}
+          <p class="rd-lab">${T('Выделить народ', 'Emphasise a people')}</p><select id="hgSel"><option value="">—</option>${[...new Set(w.top_groups.map((g) => g[0]))].map((n) => `<option${n === hg ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
+          <p class="small mute">${T('Настройки запоминаются в этом браузере.', 'Settings are remembered in this browser.')}</p>`;
+        tb.querySelectorAll('[data-fs]').forEach((x) => x.addEventListener('click', () => { S.fs = Math.max(14, Math.min(26, S.fs + +x.dataset.fs)); tb.querySelector('.rd-fs b').textContent = S.fs; const a = anchorP(); saveS(); applyS(); if (a) a.scrollIntoView({block: 'center'}); }));
+        tb.querySelectorAll('.rd-seg').forEach((sg) => sg.querySelectorAll('button').forEach((x) => x.addEventListener('click', () => { const k = sg.dataset.k; S[k] = k === 'lh' ? +x.dataset.v : x.dataset.v; sg.querySelectorAll('button').forEach((y) => y.classList.toggle('on', y === x)); const a = anchorP(); saveS(); applyS(); if (a) a.scrollIntoView({block: 'center'}); })));
+        tb.querySelectorAll('[data-c]').forEach((x) => x.addEventListener('change', () => { const k = x.dataset.c; S[k] = x.checked; saveS(); applyS(); if (k === 'only') { const a = anchorP(); render(); if (a && document.getElementById(a.id)) document.getElementById(a.id).scrollIntoView({block: 'center'}); } }));
+        $('hgSel').addEventListener('change', (e) => { hg = e.target.value; const a = anchorP(); render(); if (a && document.getElementById(a.id)) document.getElementById(a.id).scrollIntoView({block: 'center'}); });
+      }
+    };
+    const closeD = () => { drw.hidden = true; drwMode = ''; rdx.classList.remove('d-open'); document.querySelectorAll('[data-d]').forEach((x) => x.classList.remove('on')); };
+    document.querySelectorAll('[data-d]').forEach((x) => x.addEventListener('click', () => openD(x.dataset.d)));
+    $('drwX').addEventListener('click', closeD);
+    const onKey = (e) => { if (e.key === 'Escape') { if (!pop.hidden) closePop(); else if (!drw.hidden) closeD(); } };
+    document.addEventListener('keydown', onKey);
+    setDestroy(() => { clearTimeout(posT); removeEventListener('scroll', track); removeEventListener('scroll', onScroll); document.removeEventListener('click', docClick); document.removeEventListener('keydown', onKey); if (io2) io2.disconnect(); if (io) io.disconnect(); if (RD) RD.destroy(); });
+
+    // ---------- старт ----------
+    render();
+    let target = par ? String(par).padStart(5, '0') : null;
+    if (!target && resume) { const p = POS()[id]; if (p && p.p && IDX[p.p] != null && IDX[p.p] > 0) { target = p.p; setTimeout(() => toast(`${T('Продолжаем с абзаца', 'Continuing from paragraph')} ${+p.p}. <button class="lnk" id="fromStart">${T('Читать с начала', 'Read from the start')}</button>`, 7000), 300);
+      setTimeout(() => { const f = $('fromStart'); if (f) f.onclick = () => { scrollTo(0, 0); $('rdToast').hidden = true; }; }, 350); } }
+    if (target && SKIP.has(target)) target = null;
+    if (target) { const el = document.getElementById('p' + target); if (el && el.closest('details')) el.closest('details').open = true; if (el) { el.scrollIntoView({block: 'center'}); if (par) el.classList.add('hit-on'); } else if (S.only) { S.only = false; render(); const e2 = document.getElementById('p' + target); if (e2) e2.scrollIntoView({block: 'center'}); } }
+    onScroll(); setTimeout(repUpd, 600);
+    let fromMap = null; try { fromMap = sessionStorage.getItem('from:book-' + toH(id)); } catch (e) {}
+    const wantMap = (fromMap && /^#atlas(\?|$)/.test(fromMap)) || (() => { try { return localStorage.getItem('bookmap') === '1'; } catch (e) { return false; } })();
+    if (wantMap && innerWidth > 960) toggleMap(true);
+  }
+  return {library, bookPage, reader};
+};

@@ -65,7 +65,7 @@ window.Atlas2 = (() => {
     const {get, getRoutes, toH, PER, NAT} = ctx;
     V.innerHTML = `<div class="wrap loading">${T('Загрузка карты…', 'Loading the map…')}</div>`;
     const [works, routes, places, groups, bookgeo, AREAS] = await Promise.all([get('works.json'), getRoutes(), get('places.json'), get('groups.json'), get('bookgeo.json'), get('areas1914.geojson').catch(() => null),
-      loadCSS('assets/vendor/maplibre-gl.css?v=73'), loadJS('assets/vendor/maplibre-gl.js?v=73'), loadJS('assets/vendor/pmtiles.js?v=73')]);
+      loadCSS('assets/vendor/maplibre-gl.css?v=74'), loadJS('assets/vendor/maplibre-gl.js?v=74'), loadJS('assets/vendor/pmtiles.js?v=74')]);
     if (!alive()) return () => {};
     const W = Object.fromEntries(works.map((w) => [w.id, w])), RT = Object.fromEntries(routes.map((r) => [r.work, r]));
     const PL = Object.fromEntries(places.map((p) => [p.id, p]));
@@ -659,7 +659,7 @@ window.Atlas2 = (() => {
   // ---------- карта рядом с текстом книги: путь «доезжает» до абзаца, который читается сейчас ----------
   // reader(el, {work, route, PL, bookgeo, period, onPlace(id), onStop(i)}) → {setPara(n, ids), hover(id), destroy}
   async function reader(el, o) {
-    await Promise.all([loadCSS('assets/vendor/maplibre-gl.css?v=73'), loadJS('assets/vendor/maplibre-gl.js?v=73'), loadJS('assets/vendor/pmtiles.js?v=73')]);
+    await Promise.all([loadCSS('assets/vendor/maplibre-gl.css?v=74'), loadJS('assets/vendor/maplibre-gl.js?v=74'), loadJS('assets/vendor/pmtiles.js?v=74')]);
     if (!hasGL()) { el.innerHTML = `<p class="small mute" style="padding:14px">${T('Браузер не поддерживает WebGL, карта недоступна.', 'This browser does not support WebGL; the map is unavailable.')}</p>`; return {setPara() {}, hover() {}, destroy() {}}; }
     if (!window.__a2proto) { window.__a2proto = new pmtiles.Protocol(); maplibregl.addProtocol('pmtiles', window.__a2proto.tile); }
     let C = palette(el), dead = false, raf = 0, follow = true, userAt = 0, curN = -1, curIds = [], hovId = null;
@@ -755,10 +755,10 @@ window.Atlas2 = (() => {
       destroy() { dead = true; cancelAnimationFrame(raf); ro.disconnect(); try { map.remove(); } catch (e) {} el.innerHTML = ''; },
     };
   }
-  // preview(el, {routes, works, ind, areaGeo, onWork(w)}) → {restyle, destroy}: карта на главной — глобус, все проверенные
+  // preview(el, {routes, works, ind, areaGeo, bounds?, onWork(w)}) → {restyle, destroy}: карта на главной — глобус, все проверенные
   // маршруты цветом периода и ареалы по карте 1914 г.; без панели и фильтров, наведение — подпись, щелчок — книга
   async function preview(el, o) {
-    await Promise.all([loadCSS('assets/vendor/maplibre-gl.css?v=73'), loadJS('assets/vendor/maplibre-gl.js?v=73'), loadJS('assets/vendor/pmtiles.js?v=73')]);
+    await Promise.all([loadCSS('assets/vendor/maplibre-gl.css?v=74'), loadJS('assets/vendor/maplibre-gl.js?v=74'), loadJS('assets/vendor/pmtiles.js?v=74')]);
     if (!hasGL() || !el.isConnected) return {restyle() {}, destroy() {}};
     if (!window.__a2proto) { window.__a2proto = new pmtiles.Protocol(); maplibregl.addProtocol('pmtiles', window.__a2proto.tile); }
     const W = Object.fromEntries(o.works.map((w) => [w.id, w])), per = (w) => PERK.indexOf((W[w] || {}).period);
@@ -785,7 +785,7 @@ window.Atlas2 = (() => {
     const areas = ((o.areaGeo && o.areaGeo.features) || []).filter((f) => f.properties.groups.some((g) => AG.has(g)));
     const small = () => el.clientWidth < 700;
     const map = new maplibregl.Map({container: box, attributionControl: false, dragRotate: false, pitchWithRotate: false, maxPitch: 0, cooperativeGestures: true, minZoom: .8, maxZoom: 6,
-      bounds: [[8, 34], [182, 72]], fitBoundsOptions: {padding: small() ? 6 : 24},
+      bounds: o.bounds || [[8, 34], [182, 72]], fitBoundsOptions: {padding: small() ? 6 : 24},   // o.bounds — рамка одного маршрута (страница книги)
       locale: {'CooperativeGesturesHandler.WindowsHelpText': T('Чтобы менять масштаб, прокручивайте с нажатой Ctrl', 'Use Ctrl + scroll to zoom the map'), 'CooperativeGesturesHandler.MacHelpText': T('Чтобы менять масштаб, прокручивайте с нажатой ⌘', 'Use ⌘ + scroll to zoom the map'), 'CooperativeGesturesHandler.MobileHelpText': T('Двигайте карту двумя пальцами', 'Use two fingers to move the map')},
       style: {version: 8, projection: {type: 'globe'}, sources: {}, layers: [{id: 'bg', type: 'background', paint: {'background-color': C.sea}}]}});
     map.touchZoomRotate.disableRotation(); el.__map = map;
