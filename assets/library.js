@@ -189,7 +189,7 @@ window.LibInit = (X) => {
       const pad = (a, b, k) => [Math.min(...a) - k, Math.max(...a) + k];
       const [lx0, lx1] = pad(xs, xs, 4), [ly0, ly1] = pad(ys, ys, 3);
       try {
-        if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=83'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+        if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=84'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
         if (!el.isConnected) return;
         const pv = await window.Atlas2.preview(el, {routes: [r0], works, ind: [], areaGeo: null, bounds: [[lx0, ly0], [lx1, ly1]], onWork: () => { location.hash = 'atlas?work=' + id; }});
         setDestroy(() => pv.destroy());
@@ -368,7 +368,7 @@ window.LibInit = (X) => {
       if (a) a.scrollIntoView({block: 'center'});
       if (!on) { if (RD) { RD.destroy(); RD = null; } if (curP) { curP.classList.remove('cur'); curP = null; } watchMap(); return; }
       if (scanOn) toggleScan(false);
-      if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=83'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+      if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=84'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
       if (!mapOn) return;
       RD = await window.Atlas2.reader(mapEl, {work: id, route: r0, PL: Object.fromEntries((await get('places.json')).map((p) => [p.id, p])), bookgeo: (await get('bookgeo.json'))[id], period: w.period,
         onClose: () => toggleMap(false),
@@ -389,7 +389,7 @@ window.LibInit = (X) => {
       const a = e.target.closest('a.pgm'); if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); if (!scanOn) toggleScan(true); showScan(+a.dataset.v, +a.dataset.n); return; }
       const pb = e.target.closest('button.pid'); if (!pb) return;
       const n = JOIN[pb.dataset.p] || pb.dataset.p, url = `${SITE_URL}#book-${toH(id)}-p${n}`, pg = pageOf(n), r = pb.getBoundingClientRect();
-      pop.innerHTML = `<p class="small mute">${T('Абзац', 'Paragraph')} ${+n}${pg ? ` · ${T('с.', 'p.')} ${pg[2] + 1} ${T('скана', 'of the scan')}` : ''}</p>
+      pop.innerHTML = `<p class="small mute">${T('Абзац', 'Paragraph')} ${+n}${pg ? ` · ${T('с.', 'p.')} ${pg[2] + 1}${(() => { const c = CONTS[n]; const q = c && pageOf(c[c.length - 1]); return q && q[1] === pg[1] && q[2] > pg[2] ? '–' + (q[2] + 1) : ''; })()} ${T('скана', 'of the scan')}` : ''}</p>
         <button role="menuitem" data-a="link">${T('Скопировать ссылку на абзац', 'Copy a link to the paragraph')}</button><button role="menuitem" data-a="cite">${T('Цитировать абзац', 'Cite the paragraph')}</button>${window.Excerpts ? `<button role="menuitem" data-a="xc">${Excerpts.has(id, n) ? T('★ Убрать из выписок', '★ Remove from excerpts') : T('☆ В выписки', '☆ Add to excerpts')}</button>` : ''}
         ${pg ? `<button role="menuitem" data-a="scan">${T('Показать скан страницы', 'Show the scanned page')}</button>` : ''}<a role="menuitem" class="btn" href="${esc(reportHref(n))}" target="_blank" rel="noopener">${T('Сообщить об ошибке в тексте', 'Report an error in the text')}</a>`;
       pop.hidden = false; pop.style.top = (scrollY + r.bottom + 6) + 'px'; pop.style.left = Math.max(8, Math.min(innerWidth - 300, r.left)) + 'px';

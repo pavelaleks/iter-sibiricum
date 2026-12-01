@@ -119,7 +119,7 @@ def toc(P, skip):
 # начинается со строчной буквы (иногда между ними — колонтитул или номер страницы). Номера абзацев не меняются:
 # продолжение остаётся отдельным абзацем со своим номером, но приписывается к «головному» (join: {продолжение: голова}).
 # Читалка показывает их одним абзацем, поиск и конкорданс считают одним абзацем; ссылки на номер продолжения работают.
-TERM = set('.!?:;…»"”’)]\'')
+TERM = set('.!?:;…»"”“’)]\'')
 LOWSTART = re.compile(r'^[\s"“„«\'‘(\[—–-]*([^\W\d_])', re.U)
 NUMW = re.compile(r'\b\d{1,4}\b')
 TOC_LEAD = re.compile(r'^\s*(?:\d{1,3}|[IVXLC]{1,6})[.)]\s+\S')
@@ -155,10 +155,16 @@ def footnote(p):
 
 
 def caption(p):
-    """Подпись к иллюстрации между частями абзаца: короткая строка с заглавной буквы."""
+    """Подпись к иллюстрации между частями абзаца: до 8 слов, с заглавной буквы, кончается точкой (или набрана
+    заглавными). Строки основного текста, разбитые распознаванием, кончаются запятой, словом или кавычкой — их не пропускаем:
+    иначе строка выпала бы из середины предложения."""
     t = p[4].strip()
     m = LOWSTART.match(t)
-    return p[1] in ('t', 'h') and nwords(t) <= 12 and bool(m) and m.group(1).isupper()
+    if not (p[1] in ('t', 'h') and t and nwords(t) <= 8 and m and m.group(1).isupper()):
+        return False
+    letters = [c for c in t if c.isalpha()]
+    caps = letters and sum(c.isupper() for c in letters) / len(letters) > 0.8
+    return caps or (t.endswith('.') and not t.endswith('..') and not re.search(r'[,;:]\s*\S*$', t[:-1]) and '„' not in t and '"' not in t and '«' not in t)
 
 
 def joins_aux(P, skip):
