@@ -249,7 +249,7 @@ async function home() {
   let first = !reduce;
   (async () => {
     const el = document.getElementById('homeMap'); if (!el) return;
-    if (!window.Atlas2) { try { await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/atlas2.js?v=80'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); } catch (x) { return; } }
+    if (!window.Atlas2) { try { await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/atlas2.js?v=81'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); } catch (x) { return; } }
     if (!el.isConnected) return;
     const pv = await Atlas2.preview(el, {routes, works, ind, areaGeo: AGEO, onWork: (w) => location.hash = 'book-' + toH(w)});
     if (!el.isConnected) { pv.destroy(); return; }
@@ -369,15 +369,15 @@ async function illustrations() {
 
 // ---------------- атлас ----------------
 async function research(page) {
-  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=80'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=81'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Research[page](V, {get, esc, toH, fmt, PER, NAT, EN, cites, citeDialog, reportLinks, SITE_URL, pad5, project});
 }
 async function concordance() {
-  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=80'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
-  await window.Concordance.render(V, {get, esc, toH, fmt, PER, NAT, EN, citeDialog, SITE_URL, pad5});
+  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=81'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  await window.Concordance.render(V, {get, esc, toH, fmt, PER, NAT, EN, citeDialog, pageRef, SITE_URL, pad5});
 }
 async function atlas2() {
-  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=80'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=81'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   const d = await window.Atlas2.render(V, {get, getRoutes, esc, toH, PER, NAT});
   if (/^#atlas(\?|$)/.test(location.hash)) atlasDestroy = d; else d();
 }
@@ -502,7 +502,7 @@ function seriesChart(el, s) {
 // ---------- библиотека, страница книги, читалка: assets/library.js ----------
 const libLoad = async () => {
   if (window.Lib) return;
-  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=80'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=81'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   window.Lib = window.LibInit({V, get, esc, toH, fmt, yr, PER, NAT, EN, C, getRoutes, inBox, ruOf, NAT_RU, ROLE_RU, crumbs, citeDialog, reportLinks, SITE_URL, pad5, setDestroy: (f) => { atlasDestroy = f; }});
 };
 async function library() { await libLoad(); return window.Lib.library(); }
@@ -513,22 +513,34 @@ const pad5 = (n) => String(n).padStart(5, '0');
 function nameParts(a) { const t = String(a || '').trim().split(/\s+/); const last = t.pop() || ''; const first = t.join(' '); const PART = /^(von|van|de|du|der|den|la|le|di|da|af|zu)$/i;
   const ini = t.filter((x) => !PART.test(x)).map((x) => x.split('-').map((y) => y[0] + '.').join('-')).join(' '); const parts = t.filter((x) => PART.test(x)).join(' ');
   return {last, first, ini: (ini + (parts ? ' ' + parts : '')).trim()}; }
-function cites(w, n) {
+// страница скана для абзаца (data/pages/<id>.json: s = [[абзац, том, индекс страницы], …], v = идентификаторы Internet Archive).
+// Это номер страницы в скане, а не печатная пагинация издания: так он и подписывается в ссылке.
+const PGC = {};
+async function pageRef(wid, n) {
+  if (!n) return null;
+  const P = await (PGC[wid] ||= fetch('data/pages/' + wid + '.json').then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  if (!P || !P.s || !P.s.length) return null;
+  let lo = 0, hi = P.s.length - 1, a = null; while (lo <= hi) { const m = (lo + hi) >> 1; if (P.s[m][0] <= +n) { a = m; lo = m + 1; } else hi = m - 1; }
+  const x = P.s[a == null ? 0 : a]; return {ia: P.v[x[1]], vol: P.v.length > 1 ? x[1] + 1 : 0, page: x[2] + 1, url: `https://archive.org/details/${encodeURIComponent(P.v[x[1]])}/page/n${x[2]}/mode/1up`};
+}
+function cites(w, n, pg) {
   const N = nameParts(w.author), url = SITE_URL + '#book-' + toH(w.id) + (n ? '-p' + pad5(n) : ''), t = w.title || w.label, d = new Date().toLocaleDateString('ru-RU');
   const pub = w.publisher || '', imprint = pub && w.place && pub.toLowerCase().includes(String(w.place).toLowerCase()) ? pub : [w.place, pub].filter(Boolean).join(' : ');
   const pubName = pub.replace(/^[^:,]*[:,]\s*/, '') || pub;
   const resEn = 'Iter Sibiricum: European travelogues about Siberia, 1800–1930', res = EN ? resEn : 'Iter Sibiricum: европейские травелоги о Сибири, 1800–1930';
   return {
-    'ГОСТ Р 7.0.100': `${N.last} ${N.ini} ${t} / ${w.author}. — ${imprint || '[Б. м.]'}, ${w.year}. — Текст : электронный // ${res} : [сайт]. — URL: ${url} (дата обращения: ${d})${n ? '. — Абз. ' + n : ''}.`,
-    'Chicago': `${N.last}, ${N.first}. ${t}. ${[w.place, pubName].filter(Boolean).join(': ')}, ${w.year}. ${n ? `Para. ${n}. ` : ''}Digital text in ${resEn}. ${url}.`,
+    'ГОСТ Р 7.0.100': `${N.last} ${N.ini} ${t} / ${w.author}. — ${imprint || '[Б. м.]'}, ${w.year}. — Текст : электронный // ${res} : [сайт]. — URL: ${url} (дата обращения: ${d})${n ? '. — Абз. ' + n : ''}${pg ? ` (${pg.vol ? 'т. ' + pg.vol + ', ' : ''}с. ${pg.page} скана: ${pg.url})` : ''}.`,
+    'Chicago': `${N.last}, ${N.first}. ${t}. ${[w.place, pubName].filter(Boolean).join(': ')}, ${w.year}. ${n ? `Para. ${n}${pg ? ` (${pg.vol ? 'vol. ' + pg.vol + ', ' : ''}scan p. ${pg.page}, ${pg.url})` : ''}. ` : ''}Digital text in ${resEn}. ${url}.`,
     'BibTeX': `@book{${w.id},\n  author    = {${N.last}, ${N.first}},\n  title     = {${t}},\n  address   = {${w.place || ''}},\n  publisher = {${pubName}},\n  year      = {${w.year}},\n  note      = {Digital text in ${resEn}${n ? `, para.~${n}` : ''}},\n  url       = {${url}}\n}`,
   };
 }
-function citeDialog(w, n) {
+async function citeDialog(w, n) {
   let dlg = document.getElementById('citeDlg'); if (!dlg) { dlg = document.createElement('dialog'); dlg.id = 'citeDlg'; dlg.className = 'cite-dlg'; document.body.appendChild(dlg); }
-  const C = cites(w, n);
+  const pg = n ? await pageRef(w.id, n).catch(() => null) : null;
+  const C = cites(w, n, pg);
   dlg.innerHTML = `<div class="cite-in" data-noi18n><button class="x" aria-label="${EN ? 'Close' : 'Закрыть'}">×</button><h3>${EN ? 'Cite' : 'Цитировать'}: ${esc(w.label)}${n ? (EN ? ', paragraph ' : ', абзац ') + n : ''}</h3>
     ${Object.entries(C).map(([k, v], i) => `<div class="cite-row"><div class="cite-h"><b>${k}</b><button data-i="${i}">${EN ? 'Copy' : 'Копировать'}</button></div><pre>${esc(v)}</pre></div>`).join('')}
+    ${pg ? `<p class="small mute">${EN ? 'Page numbers refer to the scan in the Internet Archive (the page as counted in the scan, not the printed pagination); check the printed page number on the scan before citing it in print.' : 'Номер страницы — страница скана в Internet Archive (по порядку в скане, а не печатная пагинация издания); перед ссылкой в печатной работе сверьте номер страницы по скану.'} <a href="${esc(pg.url)}" target="_blank" rel="noopener">${EN ? 'Open the scan' : 'Открыть скан'}</a></p>` : ''}
     <p class="small mute">${EN ? 'Annotation data: ' : 'Данные разметки: '}<a href="https://doi.org/10.5281/zenodo.24531924">doi:10.5281/zenodo.24531924</a>, <a href="https://doi.org/10.5281/zenodo.24532195">doi:10.5281/zenodo.24532195</a>. ${EN ? 'How to cite the resource itself: ' : 'Как цитировать сам ресурс — '}<a href="#data">${EN ? 'Data' : 'раздел «Данные»'}</a>.</p></div>`;
   dlg.querySelector('.x').onclick = () => dlg.close();
   dlg.querySelectorAll('[data-i]').forEach((b) => (b.onclick = async () => { try { await navigator.clipboard.writeText(Object.values(C)[+b.dataset.i]); b.textContent = EN ? 'Copied' : 'Скопировано'; } catch (e) {} }));
@@ -549,7 +561,7 @@ async function book(id, par) { await libLoad(); if (par === 'read') return windo
 
 // ---------------- связи (assets/links.js) ----------------
 async function links() {
-  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=80'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=81'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Links.render(V, {get, esc, toH, fmt, PER, NAT, EN, CATC});
 }
 function loadScript(src) { return new Promise((res, rej) => { if (window.ForceGraph3D) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
@@ -767,6 +779,6 @@ async function method() {
     <div class="cite">${esc(citation(P))}</div>
   </div></section>`;
 }
-if (window.Excerpts) Excerpts.init({get, esc, cites, EN, toH, SITE_URL, pad5});   // выписки: общий список для конкорданса и читалки (assets/excerpts.js)
+if (window.Excerpts) Excerpts.init({get, esc, cites, pageRef, EN, toH, SITE_URL, pad5});   // выписки: общий список для конкорданса и читалки (assets/excerpts.js)
 route();
 }

@@ -11,7 +11,10 @@ window.Excerpts = (() => {
   const T = (ru, en) => (X && X.EN ? en : ru);
   const key = (w, p) => `${w}:${String(p).padStart(5, '0')}`;
   const has = (w, p) => load().some((x) => x.k === key(w, p));
-  function add(it) { const L = load(); const k = key(it.w, it.p); if (L.some((x) => x.k === k)) return false; L.push({k, w: it.w, p: String(it.p).padStart(5, '0'), txt: it.txt || '', q: it.q || '', note: '', t: Date.now()}); save(L); return true; }
+  function add(it) { const L = load(); const k = key(it.w, it.p); if (L.some((x) => x.k === k)) return false; L.push({k, w: it.w, p: String(it.p).padStart(5, '0'), txt: it.txt || '', q: it.q || '', note: '', t: Date.now()}); save(L);
+    // страница скана — для ссылки (подгружается отдельно)
+    if (X && X.pageRef) X.pageRef(it.w, +it.p).then((pg) => { if (!pg) return; const M = load(), r = M.find((x) => x.k === k); if (r) { r.pg = pg; try { localStorage.setItem(KEY, JSON.stringify(M)); } catch (e) {} } }).catch(() => {});
+    return true; }
   function remove(w, p) { const k = p == null ? w : key(w, p); save(load().filter((x) => x.k !== k)); }
   function toggle(it) { if (has(it.w, it.p)) { remove(it.w, it.p); return false; } add(it); return true; }
   const works = async () => (W ||= Object.fromEntries((await X.get('works.json')).map((w) => [w.id, w])));
@@ -21,13 +24,13 @@ window.Excerpts = (() => {
   async function asText(style = 'ГОСТ Р 7.0.100') {
     const Wk = await works(), L = load();
     const head = `${T('Выписки', 'Excerpts')} — Iter Sibiricum — ${date()}\n${'='.repeat(40)}\n\n`;
-    return head + L.map((x, i) => { const w = Wk[x.w]; const c = w ? X.cites(w, +x.p)[style] : x.w;
+    return head + L.map((x, i) => { const w = Wk[x.w]; const c = w ? X.cites(w, +x.p, x.pg)[style] : x.w;
       return `${i + 1}. «${x.txt.trim()}»\n${x.note ? `   ${T('Заметка', 'Note')}: ${x.note}\n` : ''}   ${T('Источник', 'Source')}: ${c}\n${x.q ? `   ${T('Найдено по запросу', 'Found by the query')}: ${x.q}\n` : ''}`; }).join('\n');
   }
   async function asCSV() {
     const Wk = await works(), q = (v) => { const s = String(v ?? ''); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-    const H = ['work_id', 'author', 'title', 'edition_year', 'paragraph', 'url', 'text', 'note', 'query', 'added'];
-    return '﻿' + H.join(',') + '\n' + load().map((x) => { const w = Wk[x.w] || {}; return [x.w, w.author, w.title || w.label, w.year, +x.p, `${X.SITE_URL}#book-${X.toH(x.w)}-p${x.p}`, x.txt, x.note, x.q, new Date(x.t).toISOString()].map(q).join(','); }).join('\n');
+    const H = ['work_id', 'author', 'title', 'edition_year', 'paragraph', 'scan_volume', 'scan_page', 'scan_url', 'url', 'text', 'note', 'query', 'added'];
+    return '﻿' + H.join(',') + '\n' + load().map((x) => { const w = Wk[x.w] || {}; return [x.w, w.author, w.title || w.label, w.year, +x.p, x.pg ? x.pg.vol || 1 : '', x.pg ? x.pg.page : '', x.pg ? x.pg.url : '', `${X.SITE_URL}#book-${X.toH(x.w)}-p${x.p}`, x.txt, x.note, x.q, new Date(x.t).toISOString()].map(q).join(','); }).join('\n');
   }
   async function asBib() { const Wk = await works(); const seen = new Set(); return load().filter((x) => !seen.has(x.w) && seen.add(x.w)).map((x) => (Wk[x.w] ? X.cites(Wk[x.w], 0).BibTeX : '')).join('\n\n'); }
   const download = (name, text, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
