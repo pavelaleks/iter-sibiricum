@@ -28,7 +28,7 @@ code{white-space:nowrap;font-size:.92em;background:var(--bg2);padding:.1em .35em
 .lede{font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:60ch}
 
 /* шапка */
-header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 96%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:clamp(14px,3vw,40px);min-height:64px;flex-wrap:wrap}
 .brand{font-family:var(--serif);font-style:italic;font-weight:460;font-size:22px;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap;font-variation-settings:"opsz" 36}
 .brand:hover{color:var(--ink)}
@@ -770,12 +770,12 @@ html:not([lang=en]) .en-only,html[lang=en] .ru-only{display:none}
 .cc .wrap{max-width:1440px}
 .cc-grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:26px;align-items:start}
 .cc-grid.nof{grid-template-columns:minmax(0,1fr)}
-.cc-facets{position:sticky;top:80px;max-height:calc(100vh - 96px);overflow:auto;font-size:14px;padding-right:4px}
+.cc-facets{position:sticky;top:80px;max-height:calc(100vh - 96px);overflow-y:auto;overflow-x:hidden;font-size:14px;padding-right:12px;scrollbar-width:thin;scrollbar-gutter:stable}
 .cc-grid.nof>.cc-facets{display:none}
 .cc-fc{margin-bottom:16px}.cc-fc h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:0 0 6px;font-family:var(--sans)}
 .cc-fc ul{list-style:none;margin:0;padding:0}
 .cc-fc button{display:flex;justify-content:space-between;gap:8px;width:100%;min-height:30px;padding:3px 8px;border:0;border-radius:6px;background:none;text-align:left;font-size:14px}
-.cc-fc button:hover{background:var(--bg2)}.cc-fc button.on{background:var(--ink);color:var(--bg)}.cc-fc button b{font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}.cc-fc button.on b{color:inherit}
+.cc-fc button:hover{background:var(--bg2)}.cc-fc button.on{background:var(--ink);color:var(--bg)}.cc-fc button b{font-weight:500;color:var(--mute);flex:none;letter-spacing:0;font-feature-settings:normal}.cc-fc button span{min-width:0;overflow:hidden;text-overflow:ellipsis}.cc-fc button.on b{color:inherit}
 .cc-fc select{width:100%}.cc-sib{display:flex;gap:6px;align-items:center;font-size:14px;margin:4px 0 10px}
 .cc-h2{font-size:20px;margin:0 0 10px}
 .cc-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
