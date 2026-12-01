@@ -13,7 +13,7 @@ window.Excerpts = (() => {
   const has = (w, p) => load().some((x) => x.k === key(w, p));
   function add(it) { const L = load(); const k = key(it.w, it.p); if (L.some((x) => x.k === k)) return false; L.push({k, w: it.w, p: String(it.p).padStart(5, '0'), txt: it.txt || '', q: it.q || '', note: '', t: Date.now()}); save(L);
     // страница скана — для ссылки (подгружается отдельно)
-    if (X && X.pageRef) X.pageRef(it.w, +it.p).then((pg) => { if (!pg) return; const M = load(), r = M.find((x) => x.k === k); if (r) { r.pg = pg; try { localStorage.setItem(KEY, JSON.stringify(M)); } catch (e) {} } }).catch(() => {});
+    if (X && X.pageRef) X.pageRef(it.w, +it.p).then((pg) => { if (!pg || pg.none) return; const M = load(), r = M.find((x) => x.k === k); if (r) { r.pg = pg; try { localStorage.setItem(KEY, JSON.stringify(M)); } catch (e) {} } }).catch(() => {});
     return true; }
   function remove(w, p) { const k = p == null ? w : key(w, p); save(load().filter((x) => x.k !== k)); }
   function toggle(it) { if (has(it.w, it.p)) { remove(it.w, it.p); return false; } add(it); return true; }

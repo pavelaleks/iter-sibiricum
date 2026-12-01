@@ -151,7 +151,7 @@ window.Concordance = (() => {
           <li>${T('<b>Распознавание.</b> Большинство текстов получены распознаванием сканов. Искажённые написания не находятся: перечисляйте варианты через OR и сверяйте спорные места со сканом страницы в читалке.', '<b>OCR.</b> Most texts were produced by optical character recognition. Garbled spellings are not found: list variants with OR and check doubtful passages against the page scan in the reader.')}</li>
           <li>${T('<b>Единица и нормировка.</b> Считаются абзацы, а не отдельные словоупотребления. Показываются две меры: доля абзацев (абзацы с совпадением / все абзацы выбранных книг) и частота «на 10 тыс. слов» = число абзацев / объём текста выбранных книг × 10 000; при фильтре «только о Сибири» — абзацы и объём текста о Сибири. Обе меры чувствительны к числу книг: если в группе одна-две книги, сравнение отражает манеру отдельных авторов.', '<b>Unit and normalisation.</b> Paragraphs are counted, not individual tokens. Two measures are shown: the share of paragraphs (paragraphs with a match / all paragraphs of the selected books) and the frequency “per 10,000 words” = number of paragraphs / volume of text of the selected books × 10,000; with “only about Siberia”, the paragraphs and text about Siberia. Both are sensitive to the number of books: with one or two books in a group, a comparison reflects individual authors.')}</li>
           <li>${T('<b>Абзацы о Сибири.</b> Каждому абзацу приписан регион: по местам, названным в нём, а если их нет — по предыдущим абзацам той же главы. «О Сибири» — абзацы, отнесённые к Западной и Восточной Сибири, Якутии и Северо-Востоку, Дальнему Востоку, Камчатке и Чукотке, арктическому побережью и Степному краю (казахские степи). Поэтому описание казахов в Туркестане или бурят в Монголии помечено «вне Сибири».', '<b>Paragraphs about Siberia.</b> Each paragraph is assigned a region from the places it names, or, if it names none, from the preceding paragraphs of the same chapter. “About Siberia” means paragraphs assigned to Western or Eastern Siberia, Yakutia and the North-East, the Far East, Kamchatka and Chukotka, the Arctic coast or the Steppe region (Kazakh steppes). Kazakhs described in Turkestan or Buryats in Mongolia are therefore marked “outside Siberia”.')}</li>
-          <li>${T('<b>Абзацы и служебный текст.</b> В распознанном тексте около 11 тыс. абзацев были разорваны границей страницы (часть обрывается на полуслове, продолжение начинается со строчной буквы, иногда через колонтитул). Такие части считаются одним абзацем под номером первой части; номера продолжений сохранены и ведут в тот же абзац читалки. Оглавления, предметные указатели и колонтитулы (около 7 тыс. строк) из поиска и подсчётов исключены. Склейка автоматическая: единичные ошибки возможны. Однобуквенные слова (<i>a, à, e, i</i>) в указатель не входят. Номер страницы в ссылке — страница скана в Internet Archive, а не печатная пагинация.', '<b>Paragraphs and apparatus.</b> About 11,000 paragraphs of the OCR text were split by a page break (one part breaks off mid-sentence, the continuation starts in lower case, sometimes after a running head). Such parts count as one paragraph under the number of the first part; the numbers of continuations are kept and lead to the same paragraph in the reader. Tables of contents, indexes and running heads (about 7,000 lines) are excluded from search and counts. The joining is automatic, so isolated errors are possible. One-letter words (<i>a, à, e, i</i>) are not indexed. The page number in a citation is the page of the scan in the Internet Archive, not the printed pagination.')}</li>
+          <li>${T('<b>Абзацы и служебный текст.</b> В распознанном тексте около 12 тыс. абзацев были разорваны границей страницы (часть обрывается на полуслове, продолжение начинается со строчной буквы, иногда через колонтитул). Такие части считаются одним абзацем под номером первой части; номера продолжений сохранены и ведут в тот же абзац читалки. Оглавления, предметные указатели и колонтитулы (около 9 тыс. строк) из поиска и подсчётов исключены. Склейка автоматическая: единичные ошибки возможны. Однобуквенные слова (<i>a, à, e, i</i>) в указатель не входят. Номер страницы в ссылке — страница скана в Internet Archive, а не печатная пагинация.', '<b>Paragraphs and apparatus.</b> About 12,000 paragraphs of the OCR text were split by a page break (one part breaks off mid-sentence, the continuation starts in lower case, sometimes after a running head). Such parts count as one paragraph under the number of the first part; the numbers of continuations are kept and lead to the same paragraph in the reader. Tables of contents, indexes and running heads (about 9,000 lines) are excluded from search and counts. The joining is automatic, so isolated errors are possible. One-letter words (<i>a, à, e, i</i>) are not indexed. The page number in a citation is the page of the scan in the Internet Archive, not the printed pagination.')}</li>
           <li>${T('<b>Воспроизводимость.</b> Адрес страницы хранит запрос и фильтры; номера абзацев постоянны; выборку можно выгрузить в CSV, а каждую строку — процитировать.', '<b>Reproducibility.</b> The page address stores the query and filters; paragraph numbers are permanent; a selection can be exported as CSV and every line cited.')}</li>
         </ul></details></div>
       <div class="cc-modes" role="tablist"><button role="tab" data-m="e">${T('Народ или место', 'People or place')}</button><button role="tab" data-m="w">${T('Слово или фраза', 'Word or phrase')}</button></div>
@@ -245,7 +245,7 @@ window.Concordance = (() => {
         out.innerHTML = `<p class="mute">${T('Поиск по корпусу…', 'Searching the corpus…')}</p>`;
         plan = parse(st.q);
         if (plan.err) { out.innerHTML = `<p>${T('Для поиска по началу слова нужно не меньше трёх букв (<code>sha*</code>).', 'A word-beginning search needs at least three letters (<code>sha*</code>).')}</p>`; return; }
-        if (!plan.groups.length) { out.innerHTML = `<p>${T('В запросе нет слов.', 'The query contains no words.')}</p>`; return; }
+        if (!plan.groups.length) { out.innerHTML = `<p>${T('В запросе нет слов, по которым можно искать.', 'The query contains no searchable words.')}</p>${plan.warn.length ? `<p class="cc-hint cc-warn">${warnText(plan.warn)}</p>` : ''}`; return; }
         const m = await meta(); info = {forms: {}};
         let ids;
         try {
@@ -338,6 +338,7 @@ window.Concordance = (() => {
         if (sErr) hint += `<p class="cc-hint cc-warn">${sErr}</p>`;
         else if (!rows.length && inSel) hint += `<p class="cc-hint">${T(`Слово встречается в ${fmt(inSel)} ${plural(inSel, 'абзаце', 'абзацах', 'абзацах')} об этом народе или месте, но их отсекают фильтры слева.`, `The word occurs in ${fmt(inSel)} paragraphs about this people or place, but the filters on the left exclude them.`)} <button class="lnk" id="hClr">${T('сбросить фильтры', 'clear filters')}</button></p>`;
         else if (!rows.length) hint += `<p class="cc-hint">${T(`В этих абзацах нет слова «${esc(st.s)}». Тексты на языке оригинала: попробуйте английское, немецкое, французское написание и звёздочку для окончаний (<code>islam*</code>, <code>mahomet* OR muham*</code>).`, `None of these paragraphs contains “${esc(st.s)}”. Try other spellings and an asterisk for endings (<code>islam*</code>, <code>mahomet* OR muham*</code>).`)}</p>`;
+        else if (sKeys && sPlan && !sPlan.groups.length) hint += `<p class="cc-hint">${T(`Исключены абзацы, где встречается <code>${esc(st.s.replace(/(^|\s)-/g, '$1'))}</code>; осталось ${fmt(rows.length)}.`, `Paragraphs containing <code>${esc(st.s.replace(/(^|\s)-/g, '$1'))}</code> are excluded; ${fmt(rows.length)} remain.`)}`
         else if (sKeys) hint += `<p class="cc-hint">${T(`Оставлены абзацы, где встречается <code>${esc(st.s)}</code>: ${fmt(rows.length)}. Под каждой строкой — это слово в своём окружении (синим).`, `Kept the paragraphs containing <code>${esc(st.s)}</code>: ${fmt(rows.length)}. Under each line the word is shown in its own context (blue).`)}${sApprox ? ' <span class="cc-warn">' + T('Фраза проверена не во всех абзацах: выборка велика, число указано с запасом.', 'The phrase was not checked in every paragraph: the count is an upper bound.') + '</span>' : ''}</p>`;
       }
       const links = [];
@@ -358,10 +359,28 @@ window.Concordance = (() => {
       if (firstDraw) { firstDraw = false; const h = out.querySelector('.cc-head'); if (h && !restore && h.getBoundingClientRect().top > innerHeight * 0.55) window.scrollTo(0, scrollY + h.getBoundingClientRect().top - 120); }
       $('cCsv').onclick = csv;
       $('cLink').onclick = async (e) => { try { await navigator.clipboard.writeText(location.href); e.target.textContent = T('ссылка скопирована', 'link copied'); } catch (x) { prompt('', location.href); } };
-      if (!rows.length) { $('ccV').innerHTML = `<p>${T('Нет абзацев, отвечающих условиям. Ослабьте фильтры или измените запрос.', 'No paragraphs match. Relax the filters or change the query.')}</p>`; return; }
+      if (!rows.length) { $('ccV').innerHTML = `<p>${T('Нет абзацев, отвечающих условиям. Ослабьте фильтры или измените запрос.', 'No paragraphs match. Relax the filters or change the query.')}</p><div id="ccSug"></div>`;
+        const pl0 = st.m === 'w' ? plan : sPlan, q0 = st.m === 'w' ? st.q : st.s;
+        if (pl0 && (st.m === 'w' ? !ALL.length : sKeys && !sKeys.size)) suggest(pl0, q0).then((h) => { const e = $('ccSug'); if (e && h) e.innerHTML = h; });
+        return; }
       st.v === 'k' ? kwic() : st.v === 'd' ? dist() : compare();
     }
 
+    // похожие словоформы указателя для слов запроса, которых нет в корпусе (опечатка, другое написание)
+    const lev = (a, b, mx) => { if (Math.abs(a.length - b.length) > mx) return mx + 1; let p = [...Array(b.length + 1).keys()];
+      for (let i = 1; i <= a.length; i++) { const c = [i]; let lo = i; for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); lo = Math.min(lo, c[j]); } if (lo > mx) return mx + 1; p = c; } return p[b.length]; };
+    async function suggest(pl, q) {
+      const m = await meta(), out0 = [];
+      for (const it of pl.groups.flat().filter((x) => x.kind === 'term' && !x.pre && x.t.length >= 3)) {
+        if ((await postings(it.t)).length) continue;
+        const mx = it.t.length <= 5 ? 1 : 2, keys = new Set([shardKey(m, it.t), it.t.slice(0, 2)].concat(it.t.length > 2 ? [it.t[0] + it.t[2]] : []));
+        const C = []; for (const k of keys) { const n = m.shards[k]; if (!n) continue; const D = await shard(n); for (const [f, v] of Object.entries(D)) { const d = lev(it.t, f, mx); if (d <= mx) C.push([f, d, v.length]); } }
+        C.sort((a, b) => a[1] - b[1] || b[2] - a[2]);
+        const best = [...new Map(C.map((x) => [x[0], x])).values()].slice(0, 6);
+        if (best.length) out0.push(`<p class="cc-hint">${T(`Слова <code>${esc(it.t)}</code> в корпусе нет. Похожие словоформы:`, `The word <code>${esc(it.t)}</code> does not occur in the corpus. Similar word forms:`)} ${best.map(([f]) => { const nq = q.replace(new RegExp(`(^|[\\s"(-])${it.t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=$|[\\s")])`, 'i'), `$1${f}`); return `<a href="${esc(st.m === 'w' ? qs({m: 'w', q: nq}) : linkQS({s: nq}))}">${esc(f)}</a>`; }).join(', ')}</p>`);
+      }
+      return out0.join('');
+    }
     // ---------------- контексты (KWIC) ----------------
     let lim = 60, io = null;
     const hitOf = (r) => { if (st.m === 'e') { const sp = (r.sp || []).slice().sort((a, b) => a[0] - b[0]); return sp[0] || [0, 0]; } const s = spans(r.txt || '', plan); return s[0] || [0, 0]; };
@@ -395,27 +414,30 @@ window.Concordance = (() => {
       if (io) io.disconnect(); io = new IntersectionObserver(async (es) => { if (es[0].isIntersecting && !more.hidden && more.isConnected) { lim += 60; await list(); } }, {rootMargin: '700px'}); io.observe(more);
       $('kL').addEventListener('click', onListClick);
     }
-    let listing = false;
+    // показ строк. Каждый вызов привязан к своему отрисованному списку (kTok): если запрос сменился или страница
+    // перерисована, старый вызов ничего не пишет — ни строк, ни числа абзацев в шапке
+    let listing = 0;
     async function list() {
-      if (listing) return; listing = true;
-      const L = $('kL'); if (!L) { listing = false; return; }
-      let R = rows.slice(0, lim); await ensureText(R);
-      // большая выборка с фразой: абзацы без фразы отсеиваются по мере показа
-      if (st.m === 'w' && info.approx && plan) { let bad = R.filter((r) => !verify(r.txt || '', plan));
-        while (bad.length) { const B = new Set(bad); rows = rows.filter((r) => !B.has(r)); ALL = ALL.filter((r) => !B.has(r)); R = rows.slice(0, lim); await ensureText(R); bad = R.filter((r) => !verify(r.txt || '', plan)); }
-        const n = $('ccN'); if (n) n.innerHTML = nLine(); }
-      if (st.m === 'e' && sPlan) await Promise.all(R.filter((r) => r.full == null).map(async (r) => { r.full = (await paraText(r.w, r.p)) || ''; }));
-      if (!L.isConnected) { listing = false; return; }
-      let last = '', h = '';
-      R.forEach((r, i) => {
-        if (st.gb && (st.o === 'year' || st.o === 'book') && r.w !== last) { const n = rows.filter((x) => x.w === r.w).length; h += `<li class="cc-bk"><a href="#book-${toH(r.w)}">${esc(W[r.w].label)}</a> <span class="mute">${esc(W[r.w].author)} · ${n}</span></li>`; last = r.w; }
-        h += line(r, i);
-      });
-      L.innerHTML = h; $('kM').hidden = rows.length <= lim; listing = false;
+      const my = kTok, L = $('kL'); if (!L || listing === my) return; listing = my;
+      const alive = () => my === kTok && L.isConnected && out.isConnected;
+      try {
+        let R = rows.slice(0, lim); await ensureText(R); if (!alive()) return;
+        // большая выборка с фразой: абзацы без фразы отсеиваются по мере показа
+        if (st.m === 'w' && info.approx && plan) { let bad = R.filter((r) => !verify(r.txt || '', plan));
+          while (bad.length) { const B = new Set(bad); rows = rows.filter((r) => !B.has(r)); ALL = ALL.filter((r) => !B.has(r)); R = rows.slice(0, lim); await ensureText(R); if (!alive()) return; bad = R.filter((r) => !verify(r.txt || '', plan)); }
+          const n = $('ccN'); if (n && alive()) n.innerHTML = nLine(); }
+        if (st.m === 'e' && sPlan) { await Promise.all(R.filter((r) => r.full == null).map(async (r) => { r.full = (await paraText(r.w, r.p)) || ''; })); if (!alive()) return; }
+        let last = '', h = '';
+        R.forEach((r, i) => {
+          if (st.gb && (st.o === 'year' || st.o === 'book') && r.w !== last) { const n = rows.filter((x) => x.w === r.w).length; h += `<li class="cc-bk"><a href="#book-${toH(r.w)}">${esc(W[r.w].label)}</a> <span class="mute">${esc(W[r.w].author)} · ${n}</span></li>`; last = r.w; }
+          h += line(r, i);
+        });
+        L.innerHTML = h; $('kM').hidden = rows.length <= lim;
+      } finally { if (listing === my) listing = 0; }
     }
     // вторая строка: искомое слово из поля «…и в том же абзаце» в своём окружении (другим цветом)
     function kw2(r) {
-      if (st.m !== 'e' || !sPlan || !r.full) return '';
+      if (st.m !== 'e' || !sPlan || !sPlan.groups.length || !r.full) return '';
       const sp = spans(r.full, sPlan); if (!sp.length) return '';
       const t = r.full, [c, d] = sp[0];
       let L = t.slice(Math.max(0, c - 110), c), Rr = t.slice(d, d + 140);
@@ -470,8 +492,9 @@ window.Concordance = (() => {
       if (st.m === 'e') { const Cn = {}; rows.forEach((r) => (r.oth || []).forEach((x) => { if (x !== st.pl && x !== st.g && x !== st.g2) Cn[x] = (Cn[x] || 0) + 1; })); const top = Object.entries(Cn).sort((a, b) => b[1] - a[1]).slice(0, 12), mm = top.length ? top[0][1] : 1;
         const isG = (rows[0] || {}).kind === 'g';
         co = `<div class="cc-d"><h3>${isG ? T('Места в тех же абзацах', 'Places in the same paragraphs') : T('Народы в тех же абзацах', 'Peoples in the same paragraphs')}</h3><ul class="cc-bars">${top.map(([k, n]) => `<li><a href="${esc(linkQS(isG ? {pl: k} : {g: k, g2: ''}))}">${esc(isG ? pName(k) : gName(k))}</a>${bar(n, mm)}<b>${fmt(n)}</b></li>`).join('')}</ul></div>`; }
-      $('ccV').innerHTML = `<div class="cc-d cc-dec"><h3>${T('По десятилетиям начала поездки', 'By decade of the start of the journey')} <span class="mute small">${T('абзацев на 10 тыс. слов', 'paragraphs per 10,000 words')}</span></h3>
-          <div class="cc-histw">${yAxis(mx)}<div class="cc-hist">${decs.map((d) => `<div${bD[d] === 1 ? ' class="one"' : ''} title="${d}–${d + 9}: ${fmt(byD[d] || 0)} ${T('абз.', 'para.')}, ${bD[d] || 0} ${T('книг', 'books')}, ${fmt(nD[d], 2)}"><i style="height:${((100 * nD[d]) / mx).toFixed(1)}%"></i><b>${byD[d] ? fmt(nD[d], 1) : ''}</b><span>${d % 100 === 0 ? d : String(d).slice(2)}</span><em>${bD[d] || ''}</em></div>`).join('')}</div></div>
+      const apx = info.approx ? `<p class="small cc-warn">${T('Фраза в этой выборке проверена не во всех абзацах: распределение — оценка сверху (уточняется по мере просмотра контекстов).', 'The phrase has not been checked in every paragraph of this selection: the distribution is an upper estimate (it is refined as contexts are viewed).')}</p>` : '';
+      $('ccV').innerHTML = `${apx}<div class="cc-d cc-dec"><h3>${T('По десятилетиям начала поездки', 'By decade of the start of the journey')} <span class="mute small">${T('абзацев на 10 тыс. слов', 'paragraphs per 10,000 words')}</span></h3>
+          <div class="cc-histw">${yAxis(mx)}<div class="cc-hist">${decs.map((d) => `<div${bD[d] === 1 ? ' class="one"' : ''} title="${d}–${d + 9}: ${fmt(byD[d] || 0)} ${T('абз.', 'para.')}, ${bD[d] || 0} ${T('книг', 'books')}, ${fmt(nD[d], 2)}"><i style="height:${((100 * nD[d]) / mx).toFixed(1)}%">${byD[d] ? `<b>${fmt(nD[d], nD[d] < 1 ? 2 : 1)}</b>` : ''}</i><span>${d % 100 === 0 ? d : String(d).slice(2)}</span><em>${bD[d] || '&nbsp;'}</em></div>`).join('')}</div></div>
           <p class="small mute">${T('Высота столбца — абзацы с совпадением на 10 тыс. слов текста книг этого десятилетия; цифра внизу — число книг в выборке за десятилетие. Бледный столбец — за десятилетие одна книга: это манера одного автора, а не тенденция. Пустой столбец при числе книг — предмет в этих книгах не упоминается; без числа — книг нет.', 'Bar height: paragraphs with a match per 10,000 words of the books of that decade; the number below is the number of books in the selection for the decade. A pale bar means a single book in that decade: one author’s manner, not a trend. An empty bar with a book count means the subject is not mentioned in those books; no number means there are no books.')}</p></div>
         <div class="cc-dgrid"><div class="cc-d"><h3>${T('По стране автора', 'By author’s country')} <span class="mute small">${T('на 10 тыс. слов', 'per 10,000 words')}</span></h3><ul class="cc-bars"><li class="hd"><span></span><span></span><b>${T('на 10 тыс.', 'per 10k')}</b><em>${T('абз.', 'para.')}</em></li>${nat.map(([k, n, v]) => `<li><span>${esc(DIM.nat[2](k))}</span>${bar(v, nat[0][2])}<b>${fmt(v, 2)}</b><em>${fmt(n)}</em></li>`).join('')}</ul></div>
           <div class="cc-d"><h3>${T('Книги с наибольшей частотой', 'Books with the highest frequency')} <span class="mute small">${T('на 10 тыс. слов', 'per 10,000 words')}</span></h3><ul class="cc-bars"><li class="hd"><span></span><span></span><b>${T('на 10 тыс.', 'per 10k')}</b><em>${T('абз.', 'para.')}</em></li>${books.map(([w, n, v]) => `<li><a href="${esc(linkQS({w}))}">${esc(W[w].label)}</a>${bar(v, books[0][2])}<b>${fmt(v, 1)}</b><em>${fmt(n)}</em></li>`).join('')}</ul></div>${co}</div>`;
@@ -492,9 +515,12 @@ window.Concordance = (() => {
         const N = decs.map((x) => (Wd[x] ? (D[x] || 0) / Wd[x] * 1e4 : 0));
         const pick = []; const seen = new Set(); for (const r of R) { if (seen.has(r.w)) continue; seen.add(r.w); pick.push(r); if (pick.length >= 5) break; }
         await ensureText(pick);
+        if (st.m === 'e' && sPlan && sPlan.groups.length) await Promise.all(pick.filter((r) => r.full == null).map(async (r) => { r.full = (await paraText(r.w, r.p)) || ''; }));
+        const w2 = (r) => { if (!(st.m === 'e' && sPlan && sPlan.groups.length && r.full)) return ''; const sp = spans(r.full, sPlan)[0]; if (!sp) return ''; const f = r.full;
+          return `<span class="w2" lang="${esc(W[r.w].lang)}">…${esc(f.slice(Math.max(0, sp[0] - 80), sp[0]))}<mark class="cc-s">${esc(f.slice(sp[0], sp[1]))}</mark>${esc(f.slice(sp[1], sp[1] + 90))}…</span>`; };
         const few = nb > 0 && nb < 3 ? `<p class="small cc-warn">${T(`Всего ${nb} ${plural(nb, 'книга', 'книги', 'книг')}: сравнение отражает манеру ${nb === 1 ? 'одного автора' : 'отдельных авторов'}, а не группы.`, `Only ${nb} ${nb === 1 ? 'book' : 'books'}: the comparison reflects ${nb === 1 ? 'one author' : 'individual authors'} rather than the group.`)}</p>` : '';
         return {N, nb, html: `<h3>${esc(d[2](v))}</h3><p class="cc-n">${fmt(R.length)} ${T(plural(R.length, 'абзац', 'абзаца', 'абзацев'), 'paragraphs')} · ${fmt(nb)} ${T(plural(nb, 'книга', 'книги', 'книг'), 'books')} · <b>${fmt(per10k(R.length, ex), 2)}</b> ${T('на 10 тыс. слов', 'per 10,000 words')}${share(R.length, ex) ? ` · ${pct(share(R.length, ex))} ${T('абзацев', 'of paragraphs')}` : ''}</p>${few}`,
-          ex: `<h4>${T('Примеры (по одному из книги)', 'Examples (one per book)')}</h4><ol class="cc-list cc-mini">${pick.map((r) => { const [a, b] = hitOf(r), t = r.txt || ''; return `<li><a href="#book-${toH(r.w)}-p${r.p}">${esc(W[r.w].label)}</a>: <span lang="${esc(W[r.w].lang)}">…${esc(t.slice(Math.max(0, a - 90), a))}<mark>${esc(t.slice(a, b))}</mark>${esc(t.slice(b, b + 110))}…</span></li>`; }).join('')}</ol>
+          ex: `<h4>${T('Примеры (по одному из книги)', 'Examples (one per book)')}</h4><ol class="cc-list cc-mini">${pick.map((r) => { const [a, b] = hitOf(r), t = r.txt || ''; return `<li><a href="#book-${toH(r.w)}-p${r.p}">${esc(W[r.w].label)}</a>: <span lang="${esc(W[r.w].lang)}">…${esc(t.slice(Math.max(0, a - 90), a))}<mark>${esc(t.slice(a, b))}</mark>${esc(t.slice(b, b + 110))}…</span>${w2(r)}</li>`; }).join('')}</ol>
             <p class="small"><a href="${esc(linkQS({[st.cmp]: v}))}">${T('все контексты этой группы →', 'all contexts of this group →')}</a></p>`}; };
       $('ccV').innerHTML = `<div class="cc-cmpf"><label>${T('Сравнить по', 'Compare by')} <select id="cD">${opt(Object.entries(DIM).map(([k, x]) => [k, x[0]]), st.cmp)}</select></label><label>A <select id="cA">${opt(o, st.a)}</select></label><label>B <select id="cB">${opt(o, st.b)}</select></label></div><div id="cBox" class="mute">${T('Загрузка…', 'Loading…')}</div>`;
       $('cD').onchange = (e) => { st.cmp = e.target.value; st.a = st.b = ''; compare(); }; $('cA').onchange = (e) => { st.a = e.target.value; compare(); }; $('cB').onchange = (e) => { st.b = e.target.value; compare(); };
@@ -502,7 +528,8 @@ window.Concordance = (() => {
       const mx = Math.max(1e-9, ...A.N, ...B.N), decs = []; for (let x = 1800; x <= 1920; x += 10) decs.push(x);
       $('cBox').className = '';
       const nHint = st.m === 'w' && st.cmp === 'nat' ? `<p class="small cc-warn">${T('В поиске по словам страна автора смешивает языки: переводы немецких или скандинавских авторов на английский попадают в «свою» страну. Для слов честнее сравнивать по языку текста.', 'In word search the author’s country mixes languages: English translations of German or Scandinavian authors count under their country. For words, compare by language of the text.')} <button class="lnk" id="cToLang">${T('сравнить по языку', 'compare by language')}</button></p>` : '';
-      $('cBox').innerHTML = `${nHint}<div class="cc-cmp"><div class="cc-a">${A.html}</div><div class="cc-b">${B.html}</div></div>
+      const apx = info.approx ? `<p class="small cc-warn">${T('Фраза проверена не во всех абзацах: числа — оценка сверху.', 'The phrase has not been checked in every paragraph: the figures are upper estimates.')}</p>` : '';
+      $('cBox').innerHTML = `${apx}${nHint}<div class="cc-cmp"><div class="cc-a">${A.html}</div><div class="cc-b">${B.html}</div></div>
         <div class="cc-d"><h3>${T('По десятилетиям, на 10 тыс. слов', 'By decade, per 10,000 words')} <span class="cc-leg"><i class="a"></i>A · ${esc(d[2](st.a))} <i class="b"></i>B · ${esc(d[2](st.b))}</span></h3><div class="cc-histw">${yAxis(mx, 'c2')}<div class="cc-hist cc-hist2">${decs.map((x, i) => `<div title="${x}–${x + 9}: A ${fmt(A.N[i], 2)}, B ${fmt(B.N[i], 2)}"><span class="pair"><i class="a" style="height:${((100 * A.N[i]) / mx).toFixed(1)}%"></i><i class="b" style="height:${((100 * B.N[i]) / mx).toFixed(1)}%"></i></span><span>${x % 100 === 0 ? x : String(x).slice(2)}</span></div>`).join('')}</div></div>
           <p class="small mute">${T('Частота рассчитана по всему объёму текста книг каждой группы, включая книги без упоминаний; поэтому сравнение не зависит от того, сколько книг в группе.', 'Frequency is computed over the full text volume of each group’s books, including books without mentions, so the comparison does not depend on how many books each group has.')}</p></div>
         <div class="cc-cmp cc-cmp2"><div class="cc-a">${A.ex}</div><div class="cc-b">${B.ex}</div></div>`;
@@ -516,7 +543,7 @@ window.Concordance = (() => {
       await ensureText(rows);
       // в режиме «народ + слово» — ещё и контекст искомого слова (из полного абзаца); для всех строк — страница скана
       if (st.m === 'e' && sPlan) await Promise.all(rows.filter((r) => r.full == null).map(async (r) => { r.full = (await paraText(r.w, r.p)) || ''; }));
-      const pgs = C.pageRef ? await Promise.all(rows.map((r) => C.pageRef(r.w, +r.p).catch(() => null))) : [];
+      const pgs = C.pageRef ? (await Promise.all(rows.map((r) => C.pageRef(r.w, +r.p).catch(() => null)))).map((x) => (x && !x.none ? x : null)) : [];
       const H = ['work_id', 'author', 'title', 'edition_year', 'journey_start', 'author_country', 'language', 'period', 'period_label', 'journey_type', 'paragraph', 'scan_volume', 'scan_page', 'scan_url', 'about_siberia', 'url', 'left', 'match', 'right'].concat(st.m === 'e' && sPlan ? ['word_left', 'word', 'word_right'] : [], ['query']);
       const qv = (v) => { const s = String(v ?? ''); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
       const L = rows.map((r, i) => { const w = W[r.w], t = r.txt || '', [a, b] = hitOf(r), pg = pgs[i];

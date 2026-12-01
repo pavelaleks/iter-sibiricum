@@ -249,7 +249,7 @@ async function home() {
   let first = !reduce;
   (async () => {
     const el = document.getElementById('homeMap'); if (!el) return;
-    if (!window.Atlas2) { try { await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/atlas2.js?v=82'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); } catch (x) { return; } }
+    if (!window.Atlas2) { try { await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/atlas2.js?v=83'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); } catch (x) { return; } }
     if (!el.isConnected) return;
     const pv = await Atlas2.preview(el, {routes, works, ind, areaGeo: AGEO, onWork: (w) => location.hash = 'book-' + toH(w)});
     if (!el.isConnected) { pv.destroy(); return; }
@@ -369,15 +369,15 @@ async function illustrations() {
 
 // ---------------- атлас ----------------
 async function research(page) {
-  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=82'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=83'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Research[page](V, {get, esc, toH, fmt, PER, NAT, EN, cites, citeDialog, reportLinks, SITE_URL, pad5, project});
 }
 async function concordance() {
-  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=82'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=83'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Concordance.render(V, {get, esc, toH, fmt, PER, NAT, EN, citeDialog, pageRef, SITE_URL, pad5});
 }
 async function atlas2() {
-  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=82'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=83'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   const d = await window.Atlas2.render(V, {get, getRoutes, esc, toH, PER, NAT});
   if (/^#atlas(\?|$)/.test(location.hash)) atlasDestroy = d; else d();
 }
@@ -502,7 +502,7 @@ function seriesChart(el, s) {
 // ---------- библиотека, страница книги, читалка: assets/library.js ----------
 const libLoad = async () => {
   if (window.Lib) return;
-  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=82'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=83'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   window.Lib = window.LibInit({V, get, esc, toH, fmt, yr, PER, NAT, EN, C, getRoutes, inBox, ruOf, NAT_RU, ROLE_RU, crumbs, citeDialog, reportLinks, SITE_URL, pad5, setDestroy: (f) => { atlasDestroy = f; }});
 };
 async function library() { await libLoad(); return window.Lib.library(); }
@@ -515,15 +515,23 @@ function nameParts(a) { const t = String(a || '').trim().split(/\s+/); const las
   return {last, first, ini: (ini + (parts ? ' ' + parts : '')).trim()}; }
 // страница скана для абзаца (data/pages/<id>.json: s = [[абзац, том, индекс страницы], …], v = идентификаторы Internet Archive).
 // Это номер страницы в скане, а не печатная пагинация издания: так он и подписывается в ссылке.
-const PGC = {};
+// Для абзаца, склеенного после разрыва страницы (data/books/<id>.json → join), даётся диапазон страниц: «с. 114–115».
+// Если для издания страницы скана не сопоставлены (data/books.json → scan: false), возвращается {none: true}.
+const PGC = {}, BKC = {};
 async function pageRef(wid, n) {
   if (!n) return null;
+  const B = await get('books.json').catch(() => ({}));
+  if (B[wid] && B[wid].scan === false) return {none: true};
   const P = await (PGC[wid] ||= fetch('data/pages/' + wid + '.json').then((r) => (r.ok ? r.json() : null)).catch(() => null));
-  if (!P || !P.s || !P.s.length) return null;
-  let lo = 0, hi = P.s.length - 1, a = null; while (lo <= hi) { const m = (lo + hi) >> 1; if (P.s[m][0] <= +n) { a = m; lo = m + 1; } else hi = m - 1; }
-  const x = P.s[a == null ? 0 : a]; return {ia: P.v[x[1]], vol: P.v.length > 1 ? x[1] + 1 : 0, page: x[2] + 1, url: `https://archive.org/details/${encodeURIComponent(P.v[x[1]])}/page/n${x[2]}/mode/1up`};
+  if (!P || !P.s || !P.s.length) return {none: true};
+  const at = (k) => { let lo = 0, hi = P.s.length - 1, a = null; while (lo <= hi) { const m = (lo + hi) >> 1; if (P.s[m][0] <= +k) { a = m; lo = m + 1; } else hi = m - 1; } return P.s[a == null ? 0 : a]; };
+  const BK = await (BKC[wid] ||= get('books/' + wid + '.json').catch(() => ({})));
+  const last = Object.entries(BK.join || {}).filter(([, h]) => +h === +n).reduce((m, [c]) => Math.max(m, +c), +n);
+  const x = at(n), y = at(last), same = x[1] === y[1];
+  return {ia: P.v[x[1]], vol: P.v.length > 1 ? x[1] + 1 : 0, page: x[2] + 1 + (same && y[2] > x[2] ? '–' + (y[2] + 1) : ''), url: `https://archive.org/details/${encodeURIComponent(P.v[x[1]])}/page/n${x[2]}/mode/1up`};
 }
 function cites(w, n, pg) {
+  if (pg && pg.none) pg = null;
   const N = nameParts(w.author), url = SITE_URL + '#book-' + toH(w.id) + (n ? '-p' + pad5(n) : ''), t = w.title || w.label, d = new Date().toLocaleDateString('ru-RU');
   const pub = w.publisher || '', imprint = pub && w.place && pub.toLowerCase().includes(String(w.place).toLowerCase()) ? pub : [w.place, pub].filter(Boolean).join(' : ');
   const pubName = pub.replace(/^[^:,]*[:,]\s*/, '') || pub;
@@ -536,10 +544,11 @@ function cites(w, n, pg) {
 }
 async function citeDialog(w, n) {
   let dlg = document.getElementById('citeDlg'); if (!dlg) { dlg = document.createElement('dialog'); dlg.id = 'citeDlg'; dlg.className = 'cite-dlg'; document.body.appendChild(dlg); }
-  const pg = n ? await pageRef(w.id, n).catch(() => null) : null;
+  const pr = n ? await pageRef(w.id, n).catch(() => null) : null, pg = pr && !pr.none ? pr : null;
   const C = cites(w, n, pg);
   dlg.innerHTML = `<div class="cite-in" data-noi18n><button class="x" aria-label="${EN ? 'Close' : 'Закрыть'}">×</button><h3>${EN ? 'Cite' : 'Цитировать'}: ${esc(w.label)}${n ? (EN ? ', paragraph ' : ', абзац ') + n : ''}</h3>
     ${Object.entries(C).map(([k, v], i) => `<div class="cite-row"><div class="cite-h"><b>${k}</b><button data-i="${i}">${EN ? 'Copy' : 'Копировать'}</button></div><pre>${esc(v)}</pre></div>`).join('')}
+    ${pr && pr.none ? `<p class="small mute">${EN ? 'For this edition the text has not been matched to the pages of the scan, so the reference gives the paragraph number only.' : 'Для этого издания текст не сопоставлен со страницами скана, поэтому в ссылке указан только номер абзаца.'}</p>` : ''}
     ${pg ? `<p class="small mute">${EN ? 'Page numbers refer to the scan in the Internet Archive (the page as counted in the scan, not the printed pagination); check the printed page number on the scan before citing it in print.' : 'Номер страницы — страница скана в Internet Archive (по порядку в скане, а не печатная пагинация издания); перед ссылкой в печатной работе сверьте номер страницы по скану.'} <a href="${esc(pg.url)}" target="_blank" rel="noopener">${EN ? 'Open the scan' : 'Открыть скан'}</a></p>` : ''}
     <p class="small mute">${EN ? 'Annotation data: ' : 'Данные разметки: '}<a href="https://doi.org/10.5281/zenodo.24531924">doi:10.5281/zenodo.24531924</a>, <a href="https://doi.org/10.5281/zenodo.24532195">doi:10.5281/zenodo.24532195</a>. ${EN ? 'How to cite the resource itself: ' : 'Как цитировать сам ресурс — '}<a href="#data">${EN ? 'Data' : 'раздел «Данные»'}</a>.</p></div>`;
   dlg.querySelector('.x').onclick = () => dlg.close();
@@ -561,7 +570,7 @@ async function book(id, par) { await libLoad(); if (par === 'read') return windo
 
 // ---------------- связи (assets/links.js) ----------------
 async function links() {
-  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=82'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=83'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Links.render(V, {get, esc, toH, fmt, PER, NAT, EN, CATC});
 }
 function loadScript(src) { return new Promise((res, rej) => { if (window.ForceGraph3D) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
