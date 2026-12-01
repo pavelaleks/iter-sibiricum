@@ -799,10 +799,13 @@ html:not([lang=en]) .en-only,html[lang=en] .ru-only{display:none}
 .cc-left{direction:rtl;overflow:hidden;white-space:nowrap;text-align:right;-webkit-mask-image:linear-gradient(to right,transparent,#000 2.5em);mask-image:linear-gradient(to right,transparent,#000 2.5em)}.cc-left>span{direction:ltr;unicode-bidi:isolate;white-space:pre}
 .cc-key{background:color-mix(in srgb,var(--acc) 16%,transparent);color:inherit;font-weight:600;padding:0 1px;border-radius:2px}
 .cc-right{overflow:hidden;-webkit-mask-image:linear-gradient(to left,transparent,#000 2.5em);mask-image:linear-gradient(to left,transparent,#000 2.5em)}
-.cc-act{display:flex;gap:2px;align-items:center}
+.cc-act{display:flex;gap:2px;align-items:center;grid-row:1;grid-column:3}
 .cc-act button{min-height:30px;min-width:28px;padding:0 4px;border:0;background:none;font-size:15px;color:var(--mute)}.cc-act button:hover{color:var(--acc)}
 .cc-full{grid-column:1/-1;padding:6px 10px 4px 152px;font-family:var(--serif);font-size:16px;line-height:1.6}.cc-full p{margin:0 0 6px}
 .cc-full mark{background:color-mix(in srgb,var(--acc) 16%,transparent);color:inherit}
+/* слово из поля «…и в том же абзаце» — синим, народ/место — красным */
+.cc-key.cc-s,.cc-full mark.cc-s,mark.cc-s{background:color-mix(in srgb,var(--acc2) 20%,transparent);box-shadow:inset 0 -2px 0 var(--acc2);color:inherit}
+.cc-kw2{grid-column:2;font-size:14.5px;color:var(--mute)}.cc-kw2 .cc-key{color:var(--ink)}
 .cc-bk{padding:16px 4px 4px;font-size:15px;border-bottom:1px solid var(--line)}.cc-bk a{font-weight:700;color:var(--ink)}
 .cc-d{margin:10px 0 22px}.cc-d h3{font-size:16px;margin:0 0 10px}
 .cc-hist{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;height:190px;align-items:end;margin-bottom:6px}
@@ -822,12 +825,12 @@ html:not([lang=en]) .en-only,html[lang=en] .ru-only{display:none}
 .cc-mini mark{background:color-mix(in srgb,var(--acc) 16%,transparent);color:inherit}
 @media(min-width:901px) and (max-width:1199px){
   .cc-l{grid-template-columns:minmax(0,1fr) auto;gap:0 12px}.cc-src{flex-direction:row;gap:8px;align-items:baseline}.cc-act{grid-column:2;grid-row:1}
-  .cc-kw{grid-column:1/-1}.cc-full{padding-left:4px}
+  .cc-kw,.cc-kw2{grid-column:1/-1}.cc-full{padding-left:4px}
 }
 @media(max-width:900px){
   .cc-grid{grid-template-columns:minmax(0,1fr)}.cc-facets{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:6px 16px}.cc-fc{margin:0;min-width:150px;flex:1}
   .cc-l{grid-template-columns:minmax(0,1fr) auto}.cc-src{grid-column:1/2;flex-direction:row;gap:8px}.cc-act{grid-column:2;grid-row:1}
-  .cc-kw{grid-column:1/-1;display:block;white-space:normal}.cc-left{display:inline;direction:ltr;white-space:normal;-webkit-mask-image:none;mask-image:none}.cc-left>span{white-space:normal}.cc-right{display:inline;-webkit-mask-image:none;mask-image:none}
+  .cc-kw,.cc-kw2{grid-column:1/-1;display:block;white-space:normal}.cc-left{display:inline;direction:ltr;white-space:normal;-webkit-mask-image:none;mask-image:none}.cc-left>span{white-space:normal}.cc-right{display:inline;-webkit-mask-image:none;mask-image:none}
   .cc-full{padding-left:4px}.cc-cmp{grid-template-columns:minmax(0,1fr)}
 }
 

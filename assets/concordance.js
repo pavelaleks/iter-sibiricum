@@ -316,7 +316,7 @@ window.Concordance = (() => {
       const canLR = st.m === 'e' || rows.length <= 400;
       box.innerHTML = `<div class="cc-kbar"><label>${T('Порядок', 'Order')} <select id="kO">${opt([['year', T('по году поездки', 'by year of journey')], ['book', T('по книге', 'by book')], ['left', T('по слову слева', 'by word on the left')], ['right', T('по слову справа', 'by word on the right')]], st.o)}</select></label>
         <label class="chk"><input type="checkbox" id="kG"${st.gb ? ' checked' : ''}${st.o === 'left' || st.o === 'right' ? ' disabled' : ''}> ${T('группировать по книгам', 'group by book')}</label>
-        <span class="small mute">${T('☆ — в выписки; ▸ — весь абзац', '☆ — add to excerpts; ▸ — whole paragraph')}</span></div>
+        <span class="small mute">${st.m === 'e' && st.s ? `<mark class="cc-key">${T('народ / место', 'people / place')}</mark> <mark class="cc-key cc-s">${esc(st.s)}</mark> · ` : ''}${T('☆ — в выписки; ▸ — весь абзац', '☆ — add to excerpts; ▸ — whole paragraph')}</span></div>
         ${needText && !canLR ? `<p class="small cc-warn">${T('Сортировка по соседним словам доступна для выборок до 400 абзацев: сузьте запрос или фильтры.', 'Sorting by neighbouring words is available for selections of up to 400 paragraphs: narrow the query or filters.')}</p>` : ''}
         <ol class="cc-list" id="kL"></ol><p class="more"><button id="kM" hidden>${T('Показать ещё', 'Show more')}</button></p>`;
       $('kO').onchange = (e) => { st.o = e.target.value; if (st.o === 'left' || st.o === 'right') st.gb = false; url(); kwic(); };
@@ -334,6 +334,7 @@ window.Concordance = (() => {
       if (listing) return; listing = true;
       const L = $('kL'); if (!L) { listing = false; return; }
       const R = rows.slice(0, lim); await ensureText(R);
+      if (st.m === 'e' && sPlan) await Promise.all(R.filter((r) => r.full == null).map(async (r) => { r.full = (await paraText(r.w, r.p)) || ''; }));
       if (!L.isConnected) { listing = false; return; }
       let last = '', h = '';
       R.forEach((r, i) => {
@@ -341,6 +342,17 @@ window.Concordance = (() => {
         h += line(r, i);
       });
       L.innerHTML = h; $('kM').hidden = rows.length <= lim; listing = false;
+    }
+    // вторая строка: искомое слово из поля «…и в том же абзаце» в своём окружении (другим цветом)
+    function kw2(r) {
+      if (st.m !== 'e' || !sPlan || !r.full) return '';
+      const sp = spans(r.full, sPlan); if (!sp.length) return '';
+      const t = r.full, [c, d] = sp[0];
+      let L = t.slice(Math.max(0, c - 110), c), Rr = t.slice(d, d + 140);
+      if (c > 110) { const s = L.search(/\s/); L = '…' + (s >= 0 && s < 30 ? L.slice(s + 1) : L); }
+      if (t.length > d + 140) { const s = Rr.lastIndexOf(' '); Rr = (s > 100 ? Rr.slice(0, s) : Rr) + '…'; }
+      L = L.replace(/\s+$/, '\u00a0'); Rr = Rr.replace(/^\s+/, '\u00a0');
+      return `<div class="cc-kw cc-kw2" lang="${esc(W[r.w].lang)}"><span class="cc-left"><span>${esc(L)}</span></span><mark class="cc-key cc-s">${esc(t.slice(c, d))}</mark><span class="cc-right">${esc(Rr)}${sp.length > 1 ? ` <span class="mute small">+${sp.length - 1}</span>` : ''}</span></div>`;
     }
     function line(r, i) {
       const w = W[r.w], t = r.txt || '', [a, b] = hitOf(r);
@@ -352,7 +364,7 @@ window.Concordance = (() => {
       left = left.replace(/\s+$/, '\u00a0'); right = right.replace(/^\s+/, '\u00a0');
       const more = st.m === 'w' ? spans(t, plan).length - 1 : (r.sp || []).length - 1;
       return `<li class="cc-l" data-i="${i}"><div class="cc-src"><a href="#book-${toH(r.w)}-p${r.p}" title="${esc(w.author)}, ${esc(w.title_short || '')}">${esc(w.label)}</a><span>${T('абз.', 'para.')} ${+r.p}${r.sib ? '' : ` · <i title="${T('абзац не о Сибири', 'paragraph not about Siberia')}">${T('вне Сибири', 'outside Siberia')}</i>`}</span></div>
-        <div class="cc-kw" lang="${esc(w.lang)}"><span class="cc-left"><span>${esc(left)}</span></span><mark class="cc-key">${esc(key)}</mark><span class="cc-right">${esc(right)}</span></div>
+        <div class="cc-kw" lang="${esc(w.lang)}"><span class="cc-left"><span>${esc(left)}</span></span><mark class="cc-key">${esc(key)}</mark><span class="cc-right">${esc(right)}</span></div>${kw2(r)}
         <div class="cc-act">${more > 0 ? `<span class="mute small" title="${T('ещё совпадений в абзаце', 'more matches in the paragraph')}">+${more}</span>` : ''}<button class="cc-exp" aria-expanded="false" title="${T('Весь абзац', 'Whole paragraph')}">▸</button>${window.Excerpts ? Excerpts.star(r.w, r.p) : ''}<button class="cc-cite" title="${T('Цитировать', 'Cite')}">❝</button></div>
         <div class="cc-full" hidden></div></li>`;
     }
@@ -364,8 +376,8 @@ window.Concordance = (() => {
       const ex = e.target.closest('.cc-exp');
       if (ex) { const f = li.querySelector('.cc-full'); const open = f.hidden; f.hidden = !open; ex.setAttribute('aria-expanded', open); ex.textContent = open ? '▾' : '▸';
         if (open && !f.dataset.done) { f.innerHTML = `<span class="mute">${T('Загрузка…', 'Loading…')}</span>`; const t = (await paraText(r.w, r.p)) || r.txt || '';
-          const sp = st.m === 'w' ? spans(t, plan) : [...(sPlan ? spans(t, sPlan) : []), ...[st.g, st.g2].filter(Boolean).flatMap((id) => { const re = new RegExp('(?:^|[^\\p{L}])(' + formsOf(id).map((x) => x.slice(0, Math.max(4, x.length - 2)).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\p{L}*', 'giu'); const o = []; let m; while ((m = re.exec(t))) { const s = m.index + m[0].indexOf(m[1]); o.push([s, m.index + m[0].length]); } return o; })].sort((x, y) => x[0] - y[0]);
-          let h = '', pos = 0; for (const [a, b] of sp) { if (a < pos) continue; h += esc(t.slice(pos, a)) + '<mark>' + esc(t.slice(a, b)) + '</mark>'; pos = b; } h += esc(t.slice(pos));
+          const sp = st.m === 'w' ? spans(t, plan) : [...(sPlan ? spans(t, sPlan).map(([a, b]) => [a, b, 1]) : []), ...[st.g, st.g2].filter(Boolean).flatMap((id) => { const re = new RegExp('(?:^|[^\\p{L}])(' + formsOf(id).map((x) => x.slice(0, Math.max(4, x.length - 2)).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\p{L}*', 'giu'); const o = []; let m; while ((m = re.exec(t))) { const s = m.index + m[0].indexOf(m[1]); o.push([s, m.index + m[0].length]); } return o; })].sort((x, y) => x[0] - y[0]);
+          let h = '', pos = 0; for (const [a, b, x] of sp) { if (a < pos) continue; h += esc(t.slice(pos, a)) + (x ? '<mark class="cc-s">' : '<mark>') + esc(t.slice(a, b)) + '</mark>'; pos = b; } h += esc(t.slice(pos));
           f.innerHTML = `<p lang="${esc(W[r.w].lang)}">${h}</p><p class="small"><a href="#book-${toH(r.w)}-p${r.p}">${T('открыть в читалке', 'open in the reader')} →</a></p>`; f.dataset.done = 1; } }
     }
 
