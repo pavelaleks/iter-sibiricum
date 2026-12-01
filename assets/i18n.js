@@ -83,9 +83,10 @@ window.I18N = (() => {
     a.title = lang === 'en' ? 'Русская версия' : 'English version';
     a.addEventListener('click', (e) => { e.preventDefault(); try { localStorage.setItem('lang', lang === 'en' ? 'ru' : 'en'); } catch (er) { /* */ }
       const u = new URL(location.href); u.searchParams.delete('lang'); if (lang !== 'en') u.searchParams.set('lang', 'en'); location.replace(u.toString()); });
-    nav.appendChild(a);
+    // в шапке, а не внутри меню: на телефоне меню свёрнуто, а переключатель должен быть виден сразу
+    nav.after(a);
   }
   document.addEventListener('DOMContentLoaded', () => { toggle(); start(); });
   return {lang, tr, walk, miss, en: lang === 'en', locale: lang === 'en' ? 'en-GB' : 'ru-RU'};
 })();
-if (window.I18N.en) document.write('<script src="assets/i18n-en.js?v=72"><\/script>');
+if (window.I18N.en) document.write('<script src="assets/i18n-en.js?v=73"><\/script>');
