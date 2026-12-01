@@ -1,6 +1,6 @@
 /* Выписки: рабочая картотека исследователя. Хранятся в браузере (localStorage 'is:xc'), общие для всего сайта.
    Добавляются из конкорданса и из читалки; выгружаются как текст с библиографической ссылкой по ГОСТ Р 7.0.100,
-   как CSV и как BibTeX. app.js вызывает Excerpts.init({get, esc, cites, EN, toH, SITE_URL, pad5}).
+   как CSV и как BibTeX. Ссылка — на печатное издание и его копию в Internet Archive / Project Gutenberg (cites() в app.js), ниже — адрес абзаца на сайте. app.js вызывает Excerpts.init({get, esc, cites, EN, toH, SITE_URL, pad5}).
    Запись: {k: '<книга>:<абзац>', w, p, txt, q (запрос, из которого сделана выписка), note, t (время)}. */
 window.Excerpts = (() => {
   const KEY = 'is:xc';
@@ -25,7 +25,7 @@ window.Excerpts = (() => {
     const Wk = await works(), L = load();
     const head = `${T('Выписки', 'Excerpts')} — Iter Sibiricum — ${date()}\n${'='.repeat(40)}\n\n`;
     return head + L.map((x, i) => { const w = Wk[x.w]; const c = w ? X.cites(w, +x.p, x.pg)[style] : x.w;
-      return `${i + 1}. «${x.txt.trim()}»\n${x.note ? `   ${T('Заметка', 'Note')}: ${x.note}\n` : ''}   ${T('Источник', 'Source')}: ${c}\n${x.q ? `   ${T('Найдено по запросу', 'Found by the query')}: ${x.q}\n` : ''}`; }).join('\n');
+      return `${i + 1}. «${x.txt.trim()}»\n${x.note ? `   ${T('Заметка', 'Note')}: ${x.note}\n` : ''}   ${T('Источник', 'Source')}: ${c}\n   ${T('Абзац на сайте', 'Paragraph on the site')}: ${X.SITE_URL}#book-${X.toH(x.w)}-p${x.p}\n${x.q ? `   ${T('Найдено по запросу', 'Found by the query')}: ${x.q}\n` : ''}`; }).join('\n');
   }
   async function asCSV() {
     const Wk = await works(), q = (v) => { const s = String(v ?? ''); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };

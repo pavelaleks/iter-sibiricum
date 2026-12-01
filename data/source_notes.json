@@ -1,8 +1,18 @@
 {
- "kubalski1856": "Компиляция: пересказ путешествия И. Г. Гмелина и воспоминаний польского ссыльного; собственной поездки автора нет. Книга оставлена в корпусе как пример переработки сибирского материала; выводы о «личном наблюдении» к ней неприменимы.",
- "eden1879": "Популярный очерк по чужим материалам, а не отчёт о собственной поездке; ценен как свидетельство того, как сведения о Сибири распространялись в британской печати.",
- "johnson1907": "Биография капитана Дж. Уиггинса, составленная по его дневникам и письмам; сам автор не путешествовал. На карте показан маршрут самого Уиггинса.",
- "ossendowski1922": "Достоверность ряда эпизодов книги оспаривается с 1920-х годов (в том числе Свеном Гедином); порядок средней части маршрута в книге путаный. Книгу следует рассматривать как источник по истории восприятия, а не как достоверное описание событий.",
- "cipolla1919": "Год поездки в каталоге (1918) расходится с текстом: по тексту поездка совершена летом 1923 года. Расхождение передано на рассмотрение экспертов проекта.",
- "sheepshanks1903": "Годы поездки в каталоге (1856–1857) расходятся с текстом: по тексту — осень 1867 года. Расхождение передано на рассмотрение экспертов проекта."
+ "kubalski1856": {
+  "ru": "Компиляция, а не отчёт о собственной поездке: составитель пересказывает путешествие И. Г. Гмелина (1733–1737), записки М. Беньовского о Камчатке (1770–1771) и воспоминания польского генерала Ю. Копця о плене в Сибири (1795–1799). Книга показывает, как сибирский материал XVIII в. перерабатывался для широкого (в том числе юношеского) французского читателя середины XIX в.; как свидетельство очевидца её читать нельзя.",
+  "en": "A compilation, not an account of the compiler's own journey: it retells J. G. Gmelin's travels (1733–1737), M. Beniowski's notes on Kamchatka (1770–1771) and the Polish general J. Kopeć's memoirs of captivity in Siberia (1795–1799). The book shows how eighteenth-century material on Siberia was reworked for a broad (including young) French readership in the mid-nineteenth century; it cannot be read as eyewitness testimony."
+ },
+ "eden1879": {
+  "ru": "Популярный обзор Сибири, составленный по сочинениям других авторов (в предисловии автор прямо называет книгу компиляцией), а не рассказ о собственной поездке. Ценен как свидетельство того, какие сведения о Сибири и её народах доходили до британского массового читателя в 1870-е гг.",
+  "en": "A popular survey of Siberia compiled from the works of other authors (in the preface the author himself calls it a compilation), not an account of a journey of his own. Valuable as evidence of what information about Siberia and its peoples reached the mass British reader in the 1870s."
+ },
+ "johnson1907": {
+  "ru": "Биография капитана Джозефа Уиггинса, составленная Г. Джонсоном по дневникам и письмам Уиггинса. Описанные плавания Карским морем к устьям Оби и Енисея — плавания самого Уиггинса, а не автора книги; маршрут на карте для этой книги не показан.",
+  "en": "A biography of Captain Joseph Wiggins, compiled by H. Johnson from Wiggins's journals and letters. The voyages through the Kara Sea to the mouths of the Ob and the Yenisei are Wiggins's own, not the author's; no route is shown on the map for this book."
+ },
+ "ossendowski1922": {
+  "ru": "Достоверность ряда эпизодов книги оспаривается с 1920-х гг. (в том числе Свеном Гедином); последовательность средней части маршрута в тексте не всегда ясна. Книгу следует читать как источник по истории восприятия Сибири и Монголии, а не как точное описание событий.",
+  "en": "The reliability of several episodes has been disputed since the 1920s (among others by Sven Hedin); the sequence of the middle part of the route is not always clear from the text. The book should be read as a source on the history of perceptions of Siberia and Mongolia, not as an accurate account of events."
+ }
 }

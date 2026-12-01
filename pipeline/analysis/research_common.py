@@ -30,7 +30,8 @@ def works():
     W = W.drop(columns=[c for c in ('journey_start', 'journey_end') if c in W.columns]).merge(M, on='work_id', how='left')
     W['jy'] = W.journey_start.fillna(W.edition_year - 2).astype(int)
     W['period'] = W.jy.map(period_of)
-    W['label'] = W.apply(lambda r: ('de Windt' if r.work_id.startswith('dewindt') else r.author.split(' (')[0].split()[-1]) + f" {int(r.edition_year)}", axis=1)
+    LABEL_NAME = {'vaydevaya1906': 'Vay', 'perryayscough1914': 'Perry-Ayscough'}   # первое имя на титуле, а не последнее слово в поле author
+    W['label'] = W.apply(lambda r: ('de Windt' if r.work_id.startswith('dewindt') else LABEL_NAME.get(r.work_id) or r.author.split(' (')[0].split()[-1]) + f" {int(r.edition_year)}", axis=1)
     W['core'] = W.corpus_role.str.startswith('core')
     return W.set_index('work_id')
 

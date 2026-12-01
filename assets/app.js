@@ -249,7 +249,7 @@ async function home() {
   let first = !reduce;
   (async () => {
     const el = document.getElementById('homeMap'); if (!el) return;
-    if (!window.Atlas2) { try { await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/atlas2.js?v=85'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); } catch (x) { return; } }
+    if (!window.Atlas2) { try { await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/atlas2.js?v=86'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); } catch (x) { return; } }
     if (!el.isConnected) return;
     const pv = await Atlas2.preview(el, {routes, works, ind, areaGeo: AGEO, onWork: (w) => location.hash = 'book-' + toH(w)});
     if (!el.isConnected) { pv.destroy(); return; }
@@ -369,15 +369,15 @@ async function illustrations() {
 
 // ---------------- атлас ----------------
 async function research(page) {
-  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=85'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=86'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Research[page](V, {get, esc, toH, fmt, PER, NAT, EN, cites, citeDialog, reportLinks, SITE_URL, pad5, project});
 }
 async function concordance() {
-  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=85'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=86'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Concordance.render(V, {get, esc, toH, fmt, PER, NAT, EN, citeDialog, pageRef, SITE_URL, pad5});
 }
 async function atlas2() {
-  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=85'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=86'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   const d = await window.Atlas2.render(V, {get, getRoutes, esc, toH, PER, NAT});
   if (/^#atlas(\?|$)/.test(location.hash)) atlasDestroy = d; else d();
 }
@@ -502,7 +502,7 @@ function seriesChart(el, s) {
 // ---------- библиотека, страница книги, читалка: assets/library.js ----------
 const libLoad = async () => {
   if (window.Lib) return;
-  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=85'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=86'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   window.Lib = window.LibInit({V, get, esc, toH, fmt, yr, PER, NAT, EN, C, getRoutes, inBox, ruOf, NAT_RU, ROLE_RU, crumbs, citeDialog, reportLinks, SITE_URL, pad5, setDestroy: (f) => { atlasDestroy = f; }});
 };
 async function library() { await libLoad(); return window.Lib.library(); }
@@ -510,9 +510,37 @@ async function library() { await libLoad(); return window.Lib.library(); }
 const SITE_URL = 'https://iter-sibiricum.ru/';
 const REPO_ISSUES = 'https://github.com/pavelaleks/iter-sibiricum/issues/new';
 const pad5 = (n) => String(n).padStart(5, '0');
-function nameParts(a) { const t = String(a || '').trim().split(/\s+/); const last = t.pop() || ''; const first = t.join(' '); const PART = /^(von|van|de|du|der|den|la|le|di|da|af|zu)$/i;
-  const ini = t.filter((x) => !PART.test(x)).map((x) => x.split('-').map((y) => y[0] + '.').join('-')).join(' '); const parts = t.filter((x) => PART.test(x)).join(' ');
-  return {last, first, ini: (ini + (parts ? ' ' + parts : '')).trim()}; }
+// Имя для библиографического описания: w.bib.last / w.bib.first (pipeline/data/bibliography.csv), иначе — разбор w.author.
+// ini — инициалы для заголовка ГОСТ («Kotzebue, A. von»); resp — для сведений об ответственности («A. von Kotzebue»).
+const PART_RE = /^(von|van|de|du|der|den|la|le|di|da|af|zu|and|of)$/i, TITLE_RE = /^(Earl|Lord|Count|Sir|Baron)$/;
+function nameParts(w) {
+  const b = (w && w.bib) || {};
+  let last = b.last, first = b.first;
+  if (!last) { const t = String((w && w.author) || w || '').trim().split(/\s+/); last = t.pop() || ''; first = t.join(' '); }
+  const t = String(first || '').split(/\s+/).filter(Boolean);
+  if (t.length && TITLE_RE.test(t[0])) return {last, first, ini: first, resp: `${first} ${last}`};   // «Earl of» — титул, а не имя
+  const core = t.filter((x) => !PART_RE.test(x)).map((x) => (/\.$/.test(x) ? x : x.split('-').map((y) => y[0] + '.').join('-'))).join(' ');
+  const parts = t.filter((x) => PART_RE.test(x)).join(' ');
+  return {last, first: first || '', ini: [core, parts].filter(Boolean).join(' '), resp: [core, parts, last].filter(Boolean).join(' ')};
+}
+// Заглавие по Чикагскому руководству (CMOS 8.159–8.161): прописные в значимых словах и во второй части составных слов;
+// после «;» — строчная (прописная — только в начале заглавия и подзаголовка). Только для английских заглавий.
+const SMALL = /^(a|an|the|and|but|or|nor|for|so|yet|as|at|by|in|of|off|on|per|to|up|via|from|into|with|than|over|through|across|among|between|during|round|around|along|against|about|after|before|under|upon|within|without|von|van|de|der|du|la|le|di|da|zu|etc\.?)$/i;
+const dot = (s) => (/[.?!]$/.test(String(s).trim()) ? String(s).trim() : String(s).trim() + '.');
+const capW = (x) => x.replace(/^([("'“‘]?)(\p{Ll})/u, (m, q, c) => q + c.toUpperCase());
+const headline = (t, lang) => (lang !== 'en' ? t : t.split(/(\s+)/).map((x, i, A) => {
+  if (!x.trim()) return x; const prev = A.slice(0, i).join('').trim(); const start = !prev || /[:—]$/.test(prev);
+  if (!start && SMALL.test(x)) return x.toLowerCase();
+  if (!start && /;$/.test(prev)) return x;   // после «;» — как в оригинале
+  return x.split('-').map((y, j) => (j && SMALL.test(y) ? y : capW(y))).join('-');
+}).join(''));
+// Место и издательство: «London ; New York : Harper & Brothers»; при равном числе мест и издателей — попарно.
+function imprint(b, sepPlace, sepPub) {
+  const P = String(b.place || '').split(' ; ').filter(Boolean), Q = String(b.publisher || '').split(' ; ').filter(Boolean);
+  if (Q.length > 1 && Q.length === P.length) return P.map((x, i) => x + sepPub + Q[i]).join(sepPlace);
+  return [P.join(sepPlace), Q.join(sepPlace)].filter(Boolean).join(sepPub);
+}
+const iaOf = (w) => (w.sources || []).filter((u) => /archive\.org\/details\//.test(u));
 // страница скана для абзаца (data/pages/<id>.json: s = [[абзац, том, индекс страницы], …], v = идентификаторы Internet Archive).
 // Это номер страницы в скане, а не печатная пагинация издания: так он и подписывается в ссылке.
 // Для абзаца, склеенного после разрыва страницы (data/books/<id>.json → join), даётся диапазон страниц: «с. 114–115».
@@ -530,29 +558,79 @@ async function pageRef(wid, n) {
   const x = at(n), y = at(last), same = x[1] === y[1];
   return {ia: P.v[x[1]], vol: P.v.length > 1 ? x[1] + 1 : 0, page: x[2] + 1 + (same && y[2] > x[2] ? '–' + (y[2] + 1) : ''), url: `https://archive.org/details/${encodeURIComponent(P.v[x[1]])}/page/n${x[2]}/mode/1up`};
 }
+// Ссылки для книги w и абзаца n (pg — страница скана из pageRef). Ключи:
+//   'ГОСТ Р 7.0.100', 'Chicago' — первоисточник: печатное издание (тот экземпляр, с которого сделан текст сайта)
+//                                 и его электронная копия в Internet Archive или Project Gutenberg (со страницей скана);
+//   'site:ГОСТ Р 7.0.100', 'site:Chicago' — электронный текст на этом сайте (с номером абзаца);
+//   'BibTeX' — печатное издание с указанием копии и текста на сайте.
+// Особые случаи (w.bib, pipeline/data/bibliography.csv): «by a …» в contrib — аноним (имя автора в квадратных скобках);
+// «recueillis par / compiled by» — составитель (ГОСТ: описание под заглавием; Chicago: «comp.»); co — второй автор.
+const VOLW = {en: 'Vol.', de: 'Bd.', fr: 'T.', pl: 'T.', it: 'Vol.', fi: 'Osa', da: 'Bd.', no: 'Bd.', sv: 'Bd.', cs: 'Sv.'};
 function cites(w, n, pg) {
   if (pg && pg.none) pg = null;
-  const N = nameParts(w.author), url = SITE_URL + '#book-' + toH(w.id) + (n ? '-p' + pad5(n) : ''), t = w.title || w.label, d = new Date().toLocaleDateString('ru-RU');
-  const pub = w.publisher || '', imprint = pub && w.place && pub.toLowerCase().includes(String(w.place).toLowerCase()) ? pub : [w.place, pub].filter(Boolean).join(' : ');
-  const pubName = pub.replace(/^[^:,]*[:,]\s*/, '') || pub;
+  const b = w.bib || {title: w.title || w.label, place: w.place, publisher: w.publisher, ed_year: w.year};
+  const N = nameParts(w), url = SITE_URL + '#book-' + toH(w.id) + (n ? '-p' + pad5(n) : ''), d = new Date().toLocaleDateString('ru-RU');
+  const t = b.title || w.title || w.label, ia = iaOf(w), vols = ia.length;
+  const yrRaw = b.ed_year == null ? '' : String(b.ed_year), yrG = !yrRaw ? '[s. a.]' : /\?$/.test(yrRaw) ? `[${yrRaw}]` : yrRaw, yrC = !yrRaw ? 'n.d.' : /\?$/.test(yrRaw) ? `[${yrRaw}]` : yrRaw;
+  const pgUrl = (w.sources || [])[0] && /gutenberg/.test(w.sources[0]) ? w.sources[0] : null;
+  const copy = pg ? pg.url : ia[0] || pgUrl || '';
+  const copyName = ia.length || pg ? 'Internet Archive' : pgUrl ? 'Project Gutenberg' : '';
+  const contrib = b.contrib || '', anon = /^by an?\s/i.test(contrib), comp = /^(recueillis|compiled|collected|zusammengestellt)\b/i.test(contrib);
+  const co = b.co ? {last: b.co.split('|')[0], ini: b.co.split('|')[1] || ''} : null;
+  const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+  // ГОСТ: заголовок и сведения об ответственности
+  const headG = comp ? '' : anon ? `[${N.last}, ${dot(N.ini)}] ` : `${N.last}, ${dot(N.ini)} `;
+  const respG = comp || anon ? contrib : [[N.resp, co ? `${co.ini} ${co.last}` : ''].filter(Boolean).join(', '), contrib].filter(Boolean).join(' ; ');
+  const volsG = b.part ? ` — ${dot(b.part)}` : vols > 1 ? ` — ${VOLW[w.lang] || 'Vol.'} 1–${vols}.` : '';
+  const scanG = pg ? `${pg.vol ? 'т. ' + pg.vol + ', ' : ''}с. ${pg.page} по скану` : '';
+  const scanC = pg ? `${pg.vol ? 'vol. ' + pg.vol + ', ' : ''}scan ${/–/.test(pg.page) ? 'pp.' : 'p.'} ${pg.page}` : '';
+  const bodyG = `${headG}${t} / ${dot(respG)}${b.edition ? ` — ${dot(b.edition)}` : ''} — ${imprint(b, ' ; ', ' : ') || '[S. l.]'}, ${yrG}.${volsG}`;
+  const gost = `${bodyG} — Текст : непосредственный.`
+    + (copy ? ` — То же. — Текст : электронный // ${copyName} : [сайт]. — URL: ${copy} (дата обращения: ${d})${scanG ? '. — ' + cap(scanG) : ''}.` : '');
+  // Chicago
+  const authC = comp ? `${N.last}, ${N.first}, comp.` : anon ? `[${N.last}, ${N.first}].` : co ? `${N.last}, ${N.first}, and ${co.ini} ${co.last}.` : dot(N.last + (N.first ? ', ' + N.first : ''));
+  const contribC = contrib && !comp ? dot(cap(contrib.replace(/ ; /g, '; '))) + ' ' : '';
+  const volsC = b.part ? dot(b.part) + ' ' : vols > 1 ? `${vols} vols. ` : '';
+  const bodyC = `${authC} ${dot(headline(t, w.lang))} ${contribC}${b.edition ? dot(b.edition) + ' ' : ''}${volsC}${imprint(b, '; ', ': ') || '[n.p.]'}, ${dot(yrC)}`;
+  const chicago = `${bodyC}${n && scanC ? ' ' + cap(scanC) + '.' : ''}${copy ? ` ${copyName}. ${copy}.` : ''}`;
   const resEn = 'Iter Sibiricum: European travelogues about Siberia, 1800–1930', res = EN ? resEn : 'Iter Sibiricum: европейские травелоги о Сибири, 1800–1930';
-  return {
-    'ГОСТ Р 7.0.100': `${N.last} ${N.ini} ${t} / ${w.author}. — ${imprint || '[Б. м.]'}, ${w.year}. — Текст : электронный // ${res} : [сайт]. — URL: ${url} (дата обращения: ${d})${n ? '. — Абз. ' + n : ''}${pg ? ` (${pg.vol ? 'т. ' + pg.vol + ', ' : ''}с. ${pg.page} скана: ${pg.url})` : ''}.`,
-    'Chicago': `${N.last}, ${N.first}. ${t}. ${[w.place, pubName].filter(Boolean).join(': ')}, ${w.year}. ${n ? `Para. ${n}${pg ? ` (${pg.vol ? 'vol. ' + pg.vol + ', ' : ''}scan p. ${pg.page}, ${pg.url})` : ''}. ` : ''}Digital text in ${resEn}. ${url}.`,
-    'BibTeX': `@book{${w.id},\n  author    = {${N.last}, ${N.first}},\n  title     = {${t}},\n  address   = {${w.place || ''}},\n  publisher = {${pubName}},\n  year      = {${w.year}},\n  note      = {Digital text in ${resEn}${n ? `, para.~${n}` : ''}},\n  url       = {${url}}\n}`,
-  };
+  const siteG = `${bodyG} — Текст : электронный // ${res} : [сайт]. — URL: ${url} (дата обращения: ${d})${n ? '. — Абз. ' + n : ''}${scanG ? ` (${scanG})` : ''}.`;
+  const siteC = `${bodyC} ${n ? `Para. ${n}${scanC ? ` (${scanC})` : ''}. ` : ''}Digital text in ${resEn}. ${url}.`;
+  // BibTeX: частицы (von, de) — в фамилии; том — только номер; при парных местах и издателях — «Издатель (Место)»
+  const bx = (v) => String(v).replace(/([&%$#_])/g, '\\$1');
+  const parts = String(N.first).split(/\s+/).filter((x) => PART_RE.test(x) && x !== 'of').join(' ');
+  const firstB = String(N.first).split(/\s+/).filter((x) => !(PART_RE.test(x) && x !== 'of')).join(' ');
+  const authB = comp ? '' : [`${parts ? parts + ' ' : ''}${N.last}, ${firstB}`, co ? `${co.last}, ${co.ini}` : ''].filter(Boolean).join(' and ');
+  const Pl = String(b.place || '').split(' ; ').filter(Boolean), Pu = String(b.publisher || '').split(' ; ').filter(Boolean);
+  const paired = Pu.length > 1 && Pu.length === Pl.length;
+  const volNo = (String(b.part || '').match(/^(?:Vol|Bd|T|Th)\.\s*(\d+)/) || [])[1];
+  const yB = (yrRaw.match(/\d{4}/) || [])[0];
+  const f = [[comp ? 'editor' : 'author', comp ? `${N.last}, ${firstB}` : authB], ['title', t], ['edition', b.edition], ['volume', volNo],
+    ['address', paired ? '' : Pl.join(' and ')], ['publisher', paired ? Pu.map((x, i) => `${x} (${Pl[i]})`).join('; ') : Pu.join('; ')], ['year', yB],
+    ['note', [contrib && !comp ? contrib : '', b.part && !/^(Vol|Bd|T|Th)\.\s*\d+\.?$/.test(b.part) ? b.part : ''].filter(Boolean).join('. ')]]
+    .filter(([, v]) => v).map(([k, v]) => `  ${k.padEnd(9)} = {${bx(v)}},`);
+  const bib = `@book{${w.id},\n${f.join('\n')}${copy ? `\n  url       = {${copy}},` : ''}\n  addendum  = {Digital text in ${resEn}${n ? `, para.~${n}` : ''}: \\url{${url}}}\n}`;
+  return {'ГОСТ Р 7.0.100': gost, 'Chicago': chicago, 'site:ГОСТ Р 7.0.100': siteG, 'site:Chicago': siteC, 'BibTeX': bib};
 }
 async function citeDialog(w, n) {
   let dlg = document.getElementById('citeDlg'); if (!dlg) { dlg = document.createElement('dialog'); dlg.id = 'citeDlg'; dlg.className = 'cite-dlg'; document.body.appendChild(dlg); }
   const pr = n ? await pageRef(w.id, n).catch(() => null) : null, pg = pr && !pr.none ? pr : null;
-  const C = cites(w, n, pg);
+  const C = cites(w, n, pg), b = w.bib || {};
+  const row = (k, label) => `<div class="cite-row"><div class="cite-h"><b>${label}</b><button data-k="${esc(k)}">${EN ? 'Copy' : 'Копировать'}</button></div><pre>${esc(C[k])}</pre></div>`;
+  const copyName = iaOf(w).length ? 'Internet Archive' : 'Project Gutenberg';
   dlg.innerHTML = `<div class="cite-in" data-noi18n><button class="x" aria-label="${EN ? 'Close' : 'Закрыть'}">×</button><h3>${EN ? 'Cite' : 'Цитировать'}: ${esc(w.label)}${n ? (EN ? ', paragraph ' : ', абзац ') + n : ''}</h3>
-    ${Object.entries(C).map(([k, v], i) => `<div class="cite-row"><div class="cite-h"><b>${k}</b><button data-i="${i}">${EN ? 'Copy' : 'Копировать'}</button></div><pre>${esc(v)}</pre></div>`).join('')}
+    <h4 class="cite-g">${EN ? 'The original edition' : 'Первоисточник — печатное издание'}</h4>
+    <p class="small mute">${EN ? `The edition from which the text on this site was made, with a link to its digital copy (${copyName})${pg ? ' and to the scanned page' : ''}. Cite it when you quote the book itself.` : `То издание, по которому сделан текст на сайте, со ссылкой на его электронную копию (${copyName})${pg ? ' и на страницу скана' : ''}. Эту ссылку дают, когда цитируют саму книгу.`}${b.note ? ` ${EN ? 'Note' : 'Примечание'}: ${esc(dot(EN ? b.note_en || b.note : b.note))}` : ''}</p>
+    ${row('ГОСТ Р 7.0.100', 'ГОСТ Р 7.0.100')}${row('Chicago', 'Chicago')}
+    <h4 class="cite-g">${EN ? 'The digital text on Iter Sibiricum' : 'Электронный текст на сайте Iter Sibiricum'}</h4>
+    <p class="small mute">${EN ? 'Cite it when you rely on our text, paragraph numbers, annotation or search.' : 'Эту ссылку дают, когда опираются на наш текст, номера абзацев, разметку или поиск.'}</p>
+    ${row('site:ГОСТ Р 7.0.100', 'ГОСТ Р 7.0.100')}${row('site:Chicago', 'Chicago')}
+    ${row('BibTeX', 'BibTeX')}
     ${pr && pr.none ? `<p class="small mute">${EN ? 'For this edition the text has not been matched to the pages of the scan, so the reference gives the paragraph number only.' : 'Для этого издания текст не сопоставлен со страницами скана, поэтому в ссылке указан только номер абзаца.'}</p>` : ''}
     ${pg ? `<p class="small mute">${EN ? 'Page numbers refer to the scan in the Internet Archive (the page as counted in the scan, not the printed pagination); check the printed page number on the scan before citing it in print.' : 'Номер страницы — страница скана в Internet Archive (по порядку в скане, а не печатная пагинация издания); перед ссылкой в печатной работе сверьте номер страницы по скану.'} <a href="${esc(pg.url)}" target="_blank" rel="noopener">${EN ? 'Open the scan' : 'Открыть скан'}</a></p>` : ''}
     <p class="small mute">${EN ? 'Annotation data: ' : 'Данные разметки: '}<a href="https://doi.org/10.5281/zenodo.24531924">doi:10.5281/zenodo.24531924</a>, <a href="https://doi.org/10.5281/zenodo.24532195">doi:10.5281/zenodo.24532195</a>. ${EN ? 'How to cite the resource itself: ' : 'Как цитировать сам ресурс — '}<a href="#data">${EN ? 'Data' : 'раздел «Данные»'}</a>.</p></div>`;
   dlg.querySelector('.x').onclick = () => dlg.close();
-  dlg.querySelectorAll('[data-i]').forEach((b) => (b.onclick = async () => { try { await navigator.clipboard.writeText(Object.values(C)[+b.dataset.i]); b.textContent = EN ? 'Copied' : 'Скопировано'; } catch (e) {} }));
+  dlg.querySelectorAll('[data-k]').forEach((x) => (x.onclick = async () => { try { await navigator.clipboard.writeText(C[x.dataset.k]); x.textContent = EN ? 'Copied' : 'Скопировано'; } catch (e) {} }));
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   dlg.showModal();
 }
@@ -570,7 +648,7 @@ async function book(id, par) { await libLoad(); if (par === 'read') return windo
 
 // ---------------- связи (assets/links.js) ----------------
 async function links() {
-  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=85'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=86'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Links.render(V, {get, esc, toH, fmt, PER, NAT, EN, CATC});
 }
 function loadScript(src) { return new Promise((res, rej) => { if (window.ForceGraph3D) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }

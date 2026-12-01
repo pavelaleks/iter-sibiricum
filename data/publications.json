@@ -72,7 +72,10 @@
   "venue": "Интерэкспо ГЕО-Сибирь : сб. материалов XXI Междунар. науч. конгр. Т. 5. Новосибирск : СГУГиТ",
   "pages": "С. 30–41",
   "doi": "10.33764/2618-981X-2025-5-30-41",
-  "title_en": "The reception of interethnic relations in Siberia in A. Reid’s travelogue *From Peking to Petersburg*"
+  "title_en": "The reception of interethnic relations in Siberia in A. Reid’s travelogue *From Peking to Petersburg*",
+  "works": [
+   "reid1899"
+  ]
  },
  {
   "type": "article",

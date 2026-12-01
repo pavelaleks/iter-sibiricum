@@ -20,20 +20,32 @@ window.LibInit = (X) => {
     fair: [T('распознавание с ошибками', 'OCR with errors'), T('Текст получен автоматическим распознаванием скана и местами содержит ошибки; сверяйте со сканом страницы.', 'Text produced by optical character recognition; it contains errors in places — check against the scanned page.')]};
   const PERK = () => Object.keys(PER);
   const perIdx = (w) => PERK().indexOf(w.period);
-  // подборки: правило отбора + короткое пояснение, на чём оно основано
+  // подборки: правило отбора по данным каталога + пояснение, как именно отобраны книги (пояснение должно описывать правило, а не обобщать)
+  const EXG = ['ссыльные и каторжные', 'политические ссыльные'];
+  const exN = (w) => w.top_groups.filter((g) => EXG.includes(g[0])).reduce((a, g) => a + g[1], 0);
+  const SCI = /scien|schol|natural|ethnogr|anthrop|zoolog|geograph|archaeolog|botan|linguist|ornith|turkolog|orientalist/;
   const COLS = [
-    {id: 'women', ru: 'Женщины-путешественницы', en: 'Women travellers', f: (w) => w.gender === 'f',
-      d: ['Книги, написанные женщинами или в соавторстве с ними.', 'Books written by women or co-written by them.']},
-    {id: 'exile', ru: 'Ссылка и каторга', en: 'Exile and penal servitude', f: (w) => w.stay === 'exile' || w.top_groups.slice(0, 2).some((g) => g[0] === 'ссыльные и каторжные' || g[0] === 'политические ссыльные'),
-      d: ['Авторы — ссыльные, или ссыльные и каторжные среди двух групп, которые в книге упоминаются чаще всего.', 'The authors were exiles, or exiles and convicts are among the two groups the book mentions most often.']},
-    {id: 'science', ru: 'Экспедиции учёных', en: 'Scholarly expeditions', f: (w) => w.stay === 'expedition',
-      d: ['Поездки с исследовательской целью: естествоиспытатели, лингвисты, этнографы, географы.', 'Journeys with a research purpose: naturalists, linguists, ethnographers, geographers.']},
-    {id: 'sea', ru: 'К берегам Сибири морем', en: 'To Siberia by sea', f: (w) => w.stay === 'voyage',
-      d: ['Плавания к Камчатке, Охотскому побережью и Амуру.', 'Voyages to Kamchatka, the Okhotsk coast and the Amur.']},
-    {id: 'transsib', ru: 'Эпоха Транссиба', en: 'The Trans-Siberian era', f: (w) => w.j0 >= 1891 && w.j0 <= 1916,
-      d: ['Поездки 1891–1916 годов: строительство и первые годы работы Транссибирской магистрали.', 'Journeys of 1891–1916: the construction and first years of the Trans-Siberian Railway.']},
-    {id: 'war', ru: 'Война и революция', en: 'War and revolution', f: (w) => w.j0 >= 1914 && w.j0 <= 1922,
-      d: ['Поездки 1914–1922 годов: Первая мировая война, плен, революция и Гражданская война.', 'Journeys of 1914–1922: the First World War, captivity, revolution and civil war.']},
+    {id: 'women', ru: 'Написано женщинами', en: 'Written by women', f: (w) => w.gender === 'f',
+      d: ['Книги, автор которых — женщина: путешественницы (А. Микин, Х. Пил, М. Гонт), спутница мужа-художника (Л. Аткинсон), ссыльная (Э. Фелиньская), сестра милосердия (К. Марсден), орнитолог (М. Хэвиленд).',
+        'Books by women: travellers (A. Meakin, H. Peel, M. Gaunt), an artist’s wife who shared his journeys (L. Atkinson), an exile (E. Felińska), a nurse (K. Marsden), an ornithologist (M. Haviland).']},
+    {id: 'exiles', ru: 'Записки ссыльных', en: 'Exiles’ accounts', f: (w) => w.stay === 'exile',
+      d: ['Авторы сами были сосланы в Сибирь и пишут о ссылке изнутри: А. фон Коцебу (1800), Э. Фелиньская, Р. Пиотровский, А. Гиллер, Л. Немоёвский, П. Э. Свинхувуд.',
+        'The authors were themselves exiled to Siberia and write about exile from the inside: A. von Kotzebue (1800), E. Felińska, R. Piotrowski, A. Giller, L. Niemojowski, P. E. Svinhufvud.']},
+    {id: 'exile', ru: 'Ссылка и каторга глазами путешественников', en: 'Exile and penal servitude through travellers’ eyes', f: (w) => w.stay !== 'exile' && (exN(w) >= 50 || (exN(w) >= 20 && exN(w) / (w.mentions || 1) >= 0.2)),
+      d: ['Авторы не были ссыльными, но много пишут о ссыльных и каторжных: не менее 50 упоминаний в абзацах о Сибири или не менее 20 упоминаний, составляющих не меньше пятой части всех упоминаний групп в книге. Среди них — Г. Лансделл, Г. де Уиндт, Дж. Я. Симпсон, посещавшие сибирские тюрьмы, и Ч. Х. Хоуз, описавший каторжный Сахалин.',
+        'The authors were not exiles but write a great deal about exiles and convicts: at least 50 mentions in the paragraphs on Siberia, or at least 20 mentions making up at least a fifth of all mentions of groups in the book. Among them are H. Lansdell, H. de Windt and J. Y. Simpson, who visited Siberian prisons, and C. H. Hawes, who described penal Sakhalin.']},
+    {id: 'science', ru: 'Учёные в Сибири', en: 'Scholars in Siberia', f: (w) => SCI.test(w.role || '') && !['war', 'pow'].includes(w.stay),
+      d: ['Авторы — учёные: естествоиспытатели, географы, этнографы, лингвисты, востоковеды, археологи. Большинство ехали с научной целью; некоторые (Ж. Легра, Дж. Я. Симпсон, В. Йост) описывают поездку по тракту или железной дороге.',
+        'The authors were scholars and scientists: naturalists, geographers, ethnographers, linguists, orientalists, archaeologists. Most travelled for research; some (J. Legras, J. Y. Simpson, W. Joest) describe a journey along the post road or the railway.']},
+    {id: 'sea', ru: 'К берегам Сибири морем', en: 'To Siberia by sea', f: (w) => w.stay === 'voyage' || ['nansen1914', 'nansen1914_no', 'hooper1853'].includes(w.id),
+      d: ['Морские плавания: к Камчатке, Охотскому побережью и Амуру — и Карским морем к устьям Оби и Енисея (Х. Пил, Дж. М. Прайс, плавания Дж. Уиггинса). Сюда же отнесены экспедиции, в которых морской путь — главная часть поездки: Ф. Нансен (Карским морем к Енисею, 1913), У. Х. Хупер (зимовка на Чукотке, 1848–1849).',
+        'Sea voyages: to Kamchatka, the Okhotsk coast and the Amur, and through the Kara Sea to the mouths of the Ob and the Yenisei (H. Peel, J. M. Price, the voyages of J. Wiggins). Also included are expeditions in which the sea route is the main part of the journey: F. Nansen (through the Kara Sea to the Yenisei, 1913) and W. H. Hooper (wintering in Chukotka, 1848–1849).']},
+    {id: 'transsib', ru: 'Эпоха Транссиба, 1891–1916', en: 'The Trans-Siberian era, 1891–1916', f: (w) => w.j0 >= 1891 && w.j0 <= 1916,
+      d: ['Все книги о поездках и пребывании в Сибири, начавшихся в 1891–1916 гг., — от начала строительства Транссибирской магистрали до открытия моста через Амур у Хабаровска. Сюда входят и ссылка, и военный плен этих лет; не все авторы ехали по железной дороге.',
+        'All books on journeys and stays in Siberia begun in 1891–1916, from the start of construction of the Trans-Siberian Railway to the opening of the Amur bridge at Khabarovsk. Exile and wartime captivity of these years are included; not every author travelled by rail.']},
+    {id: 'war', ru: 'Война, плен, революция', en: 'War, captivity, revolution', f: (w) => ['war', 'pow'].includes(w.stay),
+      d: ['Военнопленные Первой мировой войны и участники событий Гражданской войны и интервенции в Сибири: Ф. Влад, П. Фукс, Х. Т. Прайс, Э. Э. Двингер, Л. Грондейс, Ж. Лазьес, Дж. Уорд, Ф. Оссендовский.',
+        'Prisoners of war of the First World War and participants in the Civil War and the Allied intervention in Siberia: F. Wlad, P. Fuchs, H. T. Price, E. E. Dwinger, L. Grondijs, J. Lasies, J. Ward, F. Ossendowski.']},
     {id: 'pubs', ru: 'О них написаны статьи проекта', en: 'Studied in the project’s articles', f: (w, B) => (B[w.id] || {}).pubs && B[w.id].pubs.length,
       d: ['Книги, которым посвящены статьи участников проекта.', 'Books to which articles by the project team are devoted.']},
   ];
@@ -53,10 +65,11 @@ window.LibInit = (X) => {
     const save = () => { const o = Object.entries({q: st.q, lang: st.lang, nat: st.nat, per: st.per, stay: st.stay, col: st.col, f: st.f ? '1' : '', tr: st.tr, sort: st.sort === 'year' ? '' : st.sort, v: st.v === 'cards' ? '' : st.v}).filter(([, v]) => v);
       history.replaceState(null, '', '#library' + (o.length ? '?' + new URLSearchParams(o) : '')); };
     const opts = (arr, cur) => arr.map(([v, t]) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`).join('');
+    const nIA = works.filter((w) => (w.sources || []).some((u) => /archive\.org/.test(u))).length;
     const reading = works.filter((w) => pct(w.id) > 0).sort((a, b) => (POS()[b.id].t || 0) - (POS()[a.id].t || 0)).slice(0, 4);
     V.innerHTML = `<section class="band lib"><div class="wrap">
       <h1>${T('Библиотека', 'Library')}</h1>
-      <p class="lede">${T(`${works.length} изданий европейских путешественников о Сибири, 1802–1930. Тексты можно читать с подсветкой народов и мест, рядом со сканом страницы или с картой маршрута; оригиналы изданий — в Internet Archive.`, `${works.length} editions by European travellers to Siberia, 1802–1930. Read the texts with peoples and places highlighted, beside the scanned page or with the route map; the original editions are in the Internet Archive.`)}</p>
+      <p class="lede">${T(`${works.length} изданий 1802–1930 гг.: путевые записки, воспоминания ссыльных и военнопленных, отчёты учёных о Сибири. Тексты можно читать с подсветкой народов и мест, рядом со сканом страницы или с картой маршрута. Сканы ${nIA} изданий — в Internet Archive, тексты остальных ${works.length - nIA} взяты из Project Gutenberg (сканов у них нет).`, `${works.length} editions of 1802–1930: travel accounts, memoirs of exiles and prisoners of war, scholars’ reports on Siberia. Read the texts with peoples and places highlighted, beside the scanned page or with the route map. Scans of ${nIA} editions are in the Internet Archive; the texts of the other ${works.length - nIA} come from Project Gutenberg (without scans).`)}</p>
       ${reading.length ? `<div class="lib-cont"><h2 class="lib-h">${T('Продолжить чтение', 'Continue reading')}</h2><div class="lib-cont-row">${reading.map((w) => `<a class="lib-cont-i" href="#book-${toH(w.id)}-read">${coverHTML(w, B, 'sm')}<span><b>${esc(w.label)}</b><span class="mute small">${pct(w.id)} %</span><i class="lib-pr"><i style="width:${pct(w.id)}%"></i></i></span></a>`).join('')}</div></div>` : ''}
       <h2 class="lib-h">${T('Подборки', 'Collections')}</h2>
       <div class="lib-cols" role="list">${COLS.map((c) => { const n = works.filter((w) => c.f(w, B)).length; return n ? `<button role="listitem" class="lib-col" data-col="${c.id}"><b>${esc(T(c.ru, c.en))}</b><span>${n} ${T(n % 10 === 1 && n % 100 !== 11 ? 'книга' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'книги' : 'книг', n === 1 ? 'book' : 'books')}</span></button>` : ''; }).join('')}</div>
@@ -132,16 +145,21 @@ window.LibInit = (X) => {
     const ills = (ill.items || []).filter((x) => x.w === id);
     const myPubs = (b.pubs || []).map((i) => pubs[i]).filter(Boolean);
     const vols = b.src.filter((s) => s.ia).length;
+    const bib = w.bib || {};
+    // место : издательство, как в описании (несколько мест или издателей — через «;», попарно, если их поровну)
+    const imprintTxt = (() => { const P = String(bib.place || w.place || '').split(' ; ').filter(Boolean), Q = String(bib.publisher || '').split(' ; ').filter(Boolean);
+      return Q.length > 1 && Q.length === P.length ? P.map((x, i) => x + ': ' + Q[i]).join('; ') : [P.join('; '), Q.join('; ')].filter(Boolean).join(': '); })();
     const MB = (n) => (n ? (n / 1048576 >= 10 ? Math.round(n / 1048576) : (n / 1048576).toFixed(1)).toString().replace('.', EN ? '.' : ',') + T(' МБ', ' MB') : '');
     V.innerHTML = `<section class="band bk"><div class="wrap">${crumbs([[T('Библиотека', 'Library'), '#library'], [w.label]], 'book-' + toH(id))}
-      <span class="Z3988" title="${esc('ctx_ver=Z39.88-2004&rft_val_fmt=info:ofi/fmt:kev:mtx:book&rft.genre=book&rft.btitle=' + encodeURIComponent(w.title || w.label) + '&rft.au=' + encodeURIComponent(w.author) + '&rft.date=' + w.year + '&rft.place=' + encodeURIComponent(w.place || '') + '&rft.pub=' + encodeURIComponent(w.publisher || '') + '&rft_id=' + encodeURIComponent(SITE_URL + '#book-' + toH(w.id)))}"></span>
+      <span class="Z3988" title="${esc('ctx_ver=Z39.88-2004&rft_val_fmt=info:ofi/fmt:kev:mtx:book&rft.genre=book&rft.btitle=' + encodeURIComponent(w.title || w.label) + '&rft.au=' + encodeURIComponent(w.author) + '&rft.date=' + (bib.ed_year || w.year) + '&rft.place=' + encodeURIComponent(w.place || '') + '&rft.pub=' + encodeURIComponent(w.publisher || '') + (bib.edition ? '&rft.edition=' + encodeURIComponent(bib.edition) : '') + '&rft_id=' + encodeURIComponent(SITE_URL + '#book-' + toH(w.id)))}"></span>
       <div class="bk-hero">${coverHTML(w, B, 'lg')}
         <div class="bk-info">
           <p class="bk-kick">${esc(w.label)}</p>
           <h1 class="bk-title" lang="${esc(w.lang)}" data-noi18n>${esc(w.title || w.label)}</h1>
           <p class="bk-author"><b>${esc(w.author)}</b> <span class="mute">${esc(ruOf(NAT_RU, w.nationality || ''))}${w.role ? ' · ' + esc(ruOf(ROLE_RU, w.role)) : ''}</span></p>
           <dl class="bk-dl">
-            <dt>${T('Издание', 'Edition')}</dt><dd>${esc([w.place, (w.publisher || '').replace(/^[^:]*:\s*/, '')].filter(Boolean).join(', '))}${w.place || w.publisher ? ', ' : ''}${yr(w.year)}${vols > 1 ? T(`, ${vols} тома`, `, ${vols} vols`) : ''}</dd>
+            <dt>${T('Издание', 'Edition')}</dt><dd><span data-noi18n>${esc(imprintTxt)}${bib.ed_year ? ', ' + bib.ed_year : T(', год не указан', ', undated')}${bib.edition ? ', ' + esc(bib.edition) : ''}${bib.part ? ', ' + esc(bib.part) : vols > 1 ? T(`, ${vols} тома`, `, ${vols} vols`) : ''}</span>${bib.note ? `<br><span class="small mute">${esc(T(bib.note, bib.note_en || bib.note))}</span>` : ''}</dd>
+            ${bib.contrib ? `<dt>${/^(recueillis|compiled)/i.test(bib.contrib) ? T('Составитель', 'Compiler') : /translat|traduit|übers|překlad|edited|herausg|toimittanut/i.test(bib.contrib) ? T('Перевод, редакция', 'Translation, editing') : T('На титуле также', 'Also on the title page')}</dt><dd lang="${esc(w.lang)}" data-noi18n>${esc(bib.contrib.replace(/ ; /g, '; '))}</dd>` : ''}
             <dt>${T('Язык', 'Language')}</dt><dd>${esc(lang(w.lang))}${w.translation ? T(` (перевод; оригинал — ${lang(w.orig_lang)})`, ` (translation; original in ${lang(w.orig_lang)})`) : ''}</dd>
             <dt>${T('Поездка', 'Journey')}</dt><dd>${w.j0 ? yr(w.j0) : '?'}${w.j1 && w.j1 !== w.j0 ? '–' + yr(w.j1) : ''} · ${esc(stay(w.stay))} · ${esc(PER[w.period] || '')}</dd>
             <dt>${T('Текст', 'Text')}</dt><dd>${fmt(w.words)} ${T('слов, из них о Сибири', 'words, of which about Siberia')} ${fmt(w.words_sib)} · <span class="bk-q q-${esc(b.ocr || 'good')}" title="${esc((OCR[b.ocr] || OCR.good)[1])}">${esc((OCR[b.ocr] || OCR.good)[0])}</span></dd>
@@ -157,12 +175,12 @@ window.LibInit = (X) => {
       </div>
       <div class="bk-grid">
         <div class="bk-col">
-          <h2>${T('Издание в Internet Archive', 'The edition in the Internet Archive')}</h2>
+          <h2>${vols ? T('Издание в Internet Archive', 'The edition in the Internet Archive') : T('Источник текста', 'Source of the text')}</h2>
           <ul class="bk-files">${b.src.map((s, i) => s.ia ? `<li><span>${vols > 1 ? T('Том ', 'Vol. ') + (i + 1) : T('Издание', 'Edition')}</span>
               <a href="https://archive.org/details/${encodeURIComponent(s.ia)}" target="_blank" rel="noopener">${T('листать скан', 'browse the scan')}</a>
               ${s.pdf ? `<a href="https://archive.org/download/${encodeURIComponent(s.ia)}/${encodeURIComponent(s.pdf)}" target="_blank" rel="noopener">PDF${s.size ? ` · ${MB(s.size)}` : ''}</a>` : ''}</li>`
             : `<li><span>${T('Источник', 'Source')}</span><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a></li>`).join('')}</ul>
-          <p class="small mute">${T('Сканы и PDF хранятся в Internet Archive и скачиваются оттуда; книги в нём помечены как общественное достояние или не охраняемые в США. Текст на этом сайте получен из этих сканов, очищен и разбит на абзацы с постоянными номерами.', 'Scans and PDFs are kept and downloaded from the Internet Archive, where the books are marked as public domain or not in copyright in the USA. The text on this site was produced from these scans, cleaned and divided into permanently numbered paragraphs.')}</p>
+          ${vols ? `<p class="small mute">${T('Сканы и PDF хранятся в Internet Archive и скачиваются оттуда. Текст на этом сайте получен из этих сканов, очищен и разбит на абзацы с постоянными номерами.', 'Scans and PDFs are kept in and downloaded from the Internet Archive. The text on this site was produced from these scans, cleaned and divided into permanently numbered paragraphs.')}</p>` : `<p class="small mute">${T('Текст взят из Project Gutenberg, где он выверен добровольцами по печатному изданию, и разбит на абзацы с постоянными номерами. Сканов этого издания на сайте нет.', 'The text comes from Project Gutenberg, where volunteers proofread it against the printed edition; on this site it is divided into permanently numbered paragraphs. There are no scans of this edition on the site.')}</p>`}
           ${BK.toc.length ? `<h2>${T('Оглавление', 'Contents')}</h2><ol class="bk-toc">${BK.toc.map((e) => `<li><a href="#book-${toH(id)}-p${e.p}"><span>${esc(e.n)}</span>${e.t ? ` <span lang="${esc(w.lang)}" data-noi18n>${esc(e.t)}</span>` : ''}</a></li>`).join('')}</ol><p class="small mute">${T('Оглавление собрано автоматически по заголовкам глав в тексте.', 'The table of contents was compiled automatically from chapter headings in the text.')}</p>` : ''}
         </div>
         <div class="bk-col">
@@ -173,7 +191,7 @@ window.LibInit = (X) => {
           ${r ? `<div class="bk-map" id="bkMap"></div><p class="small">${r.stops.map((s) => esc(s[1])).join(' → ')}</p>` : ''}
           <p class="small"><a href="#atlas?work=${esc(id)}">${r ? T('Открыть в атласе →', 'Open in the atlas →') : T('География книги в атласе →', 'Geography of the book in the atlas →')}</a></p>
           ${myPubs.length ? `<h2>${T('Статьи проекта об этой книге', 'Project articles on this book')}</h2><ul class="bk-pubs">${myPubs.map((p) => `<li>${esc(p.authors)} ${esc(EN && p.title_en ? p.title_en : p.title)} // ${esc(p.venue)}${p.year ? '. ' + p.year : ''}${p.pages ? '. ' + esc(p.pages) : ''}. ${p.doi ? `<a href="https://doi.org/${esc(p.doi)}">DOI ${esc(p.doi)}</a>` : `<span class="mute">${p.status === 'accepted' ? T('принята к печати', 'accepted for publication') : ''}</span>`}</li>`).join('')}</ul>` : ''}
-          ${SN[id] ? `<h2>${T('Критика источника', 'Source criticism')}</h2><p class="small src-note">${esc(SN[id])}</p>` : ''}
+          ${SN[id] ? `<h2>${T('Критика источника', 'Source criticism')}</h2><p class="small src-note" data-noi18n>${esc(typeof SN[id] === 'string' ? SN[id] : T(SN[id].ru, SN[id].en))}</p>` : ''}
         </div>
       </div>
       ${ills.length ? `<h2>${T('Иллюстрации из книги', 'Illustrations from the book')} <span class="mute small">${ills.length}</span></h2><div class="bk-ill">${ills.slice(0, 10).map((x) => `<a href="#book-${toH(id)}-p${esc(x.p)}" title="${esc(x.c || '')}"><img loading="lazy" src="${esc(x.t)}" alt="${esc(x.c || T('Иллюстрация', 'Illustration'))}" width="${x.tw}" height="${x.th}"></a>`).join('')}</div>
@@ -189,7 +207,7 @@ window.LibInit = (X) => {
       const pad = (a, b, k) => [Math.min(...a) - k, Math.max(...a) + k];
       const [lx0, lx1] = pad(xs, xs, 4), [ly0, ly1] = pad(ys, ys, 3);
       try {
-        if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=85'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+        if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=86'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
         if (!el.isConnected) return;
         const pv = await window.Atlas2.preview(el, {routes: [r0], works, ind: [], areaGeo: null, bounds: [[lx0, ly0], [lx1, ly1]], onWork: () => { location.hash = 'atlas?work=' + id; }});
         setDestroy(() => pv.destroy());
@@ -279,7 +297,7 @@ window.LibInit = (X) => {
         const pg = starts.has(+n) ? pageOf(n) : null;
         const mk = pg ? `<a class="pgm" href="https://archive.org/details/${encodeURIComponent(PG.v[pg[1]])}/page/n${pg[2]}/mode/1up" target="_blank" rel="noopener" data-v="${pg[1]}" data-n="${pg[2]}" title="${T('Страница скана в Internet Archive', 'Scanned page in the Internet Archive')}">${PG.v.length > 1 ? T('т.', 'v.') + (pg[1] + 1) + ' ' : ''}${T('с.', 'p.')} ${pg[2] + 1}</a>` : '';
         if (JOIN[n]) return `\u0001${JOIN[n]}\u0002<span id="p${n}" class="jc${sib ? ' sib' : ''}"><button class="pid" data-p="${n}" aria-label="${T('Абзац', 'Paragraph')} ${+n} (${T('продолжение после разрыва страницы', 'continued after a page break')}): ${T('ссылка, цитирование', 'link, citation')}">${+n}</button>${mk}${out}</span>`;
-        return `${FRONT.has(n) && n === [...FRONT][0] ? `<details class="rd-front" id="rdFront"><summary>${T('Титульные листы, штампы библиотек, посвящение', 'Title pages, library stamps, dedication')} (${FRONT.size} ${T('абз.', 'para.')})</summary>` : ''}<p id="p${n}" class="${type === 'h' ? 'h' : ''}${sib ? ' sib' : ''}${AUX.has(n) ? ' aux' : ''}"><button class="pid" data-p="${n}" aria-label="${T('Абзац', 'Paragraph')} ${+n}: ${T('ссылка, цитирование', 'link, citation')}">${+n}</button>${mk}${out}</p>${FRONT.has(n) && n === [...FRONT][FRONT.size - 1] ? '</details>' : ''}`;
+        return `${FRONT.has(n) && n === [...FRONT][0] ? `<details class="rd-front" id="rdFront"><summary>${(b.ocr === 'pg' ? T('Титульный лист, посвящение', 'Title page, dedication') : T('Титульные листы, штампы библиотек, посвящение', 'Title pages, library stamps, dedication'))} (${FRONT.size} ${T('абз.', 'para.')})</summary>` : ''}<p id="p${n}" class="${type === 'h' ? 'h' : ''}${sib ? ' sib' : ''}${AUX.has(n) ? ' aux' : ''}"><button class="pid" data-p="${n}" aria-label="${T('Абзац', 'Paragraph')} ${+n}: ${T('ссылка, цитирование', 'link, citation')}">${+n}</button>${mk}${out}</p>${FRONT.has(n) && n === [...FRONT][FRONT.size - 1] ? '</details>' : ''}`;
       }).reduce((acc, h) => {
         // продолжение вставляется в головной абзац (между ними могут стоять сноски и подписи к иллюстрациям — они остаются после абзаца)
         if (h[0] !== '\u0001') { const m = h.match(/<p id="p(\d+)"/); if (m) at[m[1]] = acc.length; acc.push(h); return acc; }
@@ -368,7 +386,7 @@ window.LibInit = (X) => {
       if (a) a.scrollIntoView({block: 'center'});
       if (!on) { if (RD) { RD.destroy(); RD = null; } if (curP) { curP.classList.remove('cur'); curP = null; } watchMap(); return; }
       if (scanOn) toggleScan(false);
-      if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=85'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+      if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=86'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
       if (!mapOn) return;
       RD = await window.Atlas2.reader(mapEl, {work: id, route: r0, PL: Object.fromEntries((await get('places.json')).map((p) => [p.id, p])), bookgeo: (await get('bookgeo.json'))[id], period: w.period,
         onClose: () => toggleMap(false),
@@ -437,7 +455,7 @@ window.LibInit = (X) => {
           <p class="rd-lab">${T('Межстрочный интервал', 'Line spacing')}</p>${seg('lh', [[1.5, T('плотный', 'tight')], [1.7, T('обычный', 'normal')], [1.95, T('свободный', 'loose')]])}
           <p class="rd-lab">${T('Ширина колонки', 'Column width')}</p>${seg('wd', [['n', T('узкая', 'narrow')], ['w', T('широкая', 'wide')]])}
           <p class="rd-lab">${T('Фон', 'Background')}</p>${seg('th', [['site', T('как на сайте', 'as the site')], ['paper', T('бумага', 'paper')]])}
-          <p class="rd-lab">${T('Показывать', 'Show')}</p>${chk('g', T('названия народов (подсветка)', 'names of peoples (highlight)'))}${chk('pl', T('названия мест (подчёркивание)', 'place names (underline)'))}${chk('pg', T('номера страниц издания', 'page numbers of the edition'))}${chk('pid', T('номера абзацев', 'paragraph numbers'))}
+          <p class="rd-lab">${T('Показывать', 'Show')}</p>${chk('g', T('названия народов (подсветка)', 'names of peoples (highlight)'))}${chk('pl', T('названия мест (подчёркивание)', 'place names (underline)'))}${chk('pg', T('номера страниц скана', 'page numbers of the scan'))}${chk('pid', T('номера абзацев', 'paragraph numbers'))}
           <p class="rd-lab">${T('Текст', 'Text')}</p>${chk('only', T('только абзацы о Сибири', 'only paragraphs about Siberia'))}
           <p class="rd-lab">${T('Выделить народ', 'Emphasise a people')}</p><select id="hgSel"><option value="">—</option>${[...new Set(w.top_groups.map((g) => g[0]))].map((n) => `<option${n === hg ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
           <p class="small mute">${T('Настройки запоминаются в этом браузере.', 'Settings are remembered in this browser.')}</p>`;

@@ -1,7 +1,7 @@
 work_id,gender,nationality,nat_group,role,stay_type,journey_start,journey_end,date_cert,meta_note
 kotzebue1802,m,German,german,writer/dramatist,exile,1800,1800,high,banished to Kurgan 1800
 cochrane1829,m,British,british,naval officer,transit,1820,1823,high,pedestrian journey to Kamchatka
-holman1825,m,British,british,naval officer (blind traveller),transit,1823,1824,high,arrested in Irkutsk and expelled
+holman1825,m,British,british,naval officer (blind traveller),transit,1822,1824,high,arrested in Irkutsk and expelled
 dobell1830,m,Irish,british,merchant/Russian official,residence,1812,1819,medium,resident in Kamchatka/Okhotsk; Russian service
 erman1833,m,German,german,scientist (physicist),expedition,1828,1830,high,geomagnetic expedition
 cottrell1842,m,British,british,traveller,transit,1840,1841,high,
@@ -15,7 +15,7 @@ latkinson1863,f,British,british,traveller (wife of T. W. Atkinson),expedition,18
 tronson1859,m,British,british,naval officer,voyage,1854,1856,high,Crimean War Pacific squadron
 whittingham1856,m,British,british,army officer,voyage,1854,1855,high,Crimean War Pacific operations
 maynard1859,m,French,french,ship's surgeon/whaler,voyage,1840,1850,low,whaling voyages Okhotsk
-whyte1871,m,British,british,traveller,transit,1868,1869,medium,Canton to St Petersburg
+whyte1871,m,British,british,traveller,transit,1869,1870,medium,Canton to St Petersburg
 meignan1877,m,French,french,traveller,transit,1873,1874,high,
 kittlitz1858,m,German,german,naturalist,voyage,1827,1829,high,Senyavin circumnavigation
 joest1883,m,German,german,ethnographer/traveller,transit,1881,1881,medium,
@@ -29,15 +29,15 @@ boulangier1891,m,French,french,engineer,transit,1887,1888,medium,
 dewindt1892,m,British,british,traveller/writer,transit,1890,1890,medium,prison tour
 dewindt1896,m,British,british,traveller/writer,transit,1894,1894,medium,Sakhalin
 peel1894,f,British,british,traveller,voyage,1893,1893,high,Kara Sea voyage
-jefferson1896,m,British,british,cyclist/journalist,transit,1895,1895,medium,
-jefferson1897,m,British,british,cyclist/journalist,transit,1896,1896,medium,
+jefferson1896,m,British,british,cyclist/journalist,transit,1896,1896,medium,
+jefferson1897,m,British,british,cyclist/journalist,transit,1897,1897,medium,
 finsch1879,m,German,german,naturalist (ornithologist),expedition,1876,1876,high,West Siberia expedition with Brehm
 debaye1897,m,French,french,archaeologist,expedition,1896,1896,medium,
 debaye1898,m,French,french,archaeologist,expedition,1897,1897,medium,
 wenyon1896,m,British,british,missionary (medical),transit,1893,1893,medium,
 legras1899,m,French,french,scholar (slavist),transit,1897,1897,medium,
 marsden1892,f,British,british,nurse/missionary,expedition,1891,1892,high,lepers of Yakutia
-colquhoun1900,m,British,british,colonial administrator/journalist,transit,1899,1899,medium,
+colquhoun1900,m,British,british,colonial administrator/journalist,transit,1898,1899,medium,
 simpson1898,m,British,british,scientist (zoologist),transit,1896,1896,medium,
 leroybeaulieu1900,m,French,french,economist/publicist,transit,1896,1898,high,
 meakin1901,f,British,british,writer,transit,1900,1900,high,Trans-Siberian
@@ -46,7 +46,7 @@ tytgat1901,m,Belgian,french,journalist,transit,1900,1900,low,
 stadling1901,m,Swedish,scandinavian,journalist/relief worker,expedition,1891,1898,medium,several journeys incl. Andrée search
 fraser1902,m,British,british,journalist,transit,1901,1901,high,
 norman1902,m,British,british,journalist/politician,transit,1901,1901,medium,
-sheepshanks1903,m,British,british,clergyman,transit,1856,1857,high,memoir published late
+sheepshanks1903,m,British,british,clergyman,transit,1867,1867,high,"overland journey Peking–Kiakhta–Irkutsk–Perm, home by end of November 1867 (p. 00367)"
 pistor1905,m,Austrian,german,traveller,transit,1902,1903,low,
 swayne1904,m,British,british,army officer/hunter,expedition,1903,1903,medium,Altai hunting
 mpprice1912,m,British,british,traveller/later journalist,expedition,1910,1911,high,Yenisei and Mongolia
@@ -75,13 +75,13 @@ donner1915,m,Finnish,finnish,scholar (linguist/ethnographer),expedition,1911,191
 svinhufvud1928,m,Finnish,finnish,politician (exile),exile,1915,1917,high,
 lethbridge1915,m,British,british,traveller/writer,transit,1913,1914,medium,
 turner1905,m,British,british,mountaineer/businessman,expedition,1903,1904,medium,Altai
-fell1916,m,British,british,mining engineer,residence,1900,1910,low,Kirghiz steppe copper mines
+fell1916,m,British,british,mining engineer,residence,1902,1908,low,Kirghiz steppe copper mines
 harrison1910,m,British,british,journalist,transit,1908,1909,low,
 etherton1911,m,British,british,army officer,expedition,1909,1910,high,
 ronaldshay1904,m,British,british,aristocrat/politician,transit,1903,1903,medium,
 vaydevaya1906,m,Hungarian,central_european,clergyman (Catholic prelate),transit,1902,1903,low,
 niedieck1909,m,German,german,hunter,expedition,1905,1907,low,
-gerrare1903,m,British,british,writer,transit,1902,1902,low,
+gerrare1903,m,British,british,writer,transit,1901,1901,low,
 hooper1853,m,British,british,naval officer,expedition,1848,1849,high,Franklin search; Chukotka
 gsimpson1847,m,British,british,HBC governor,transit,1842,1842,high,
 johnson1907,m,British,british,biographer (Wiggins journals),voyage,1874,1894,medium,biography
@@ -95,9 +95,9 @@ carruthers1914,m,British,british,explorer/naturalist,expedition,1910,1911,high,
 rabot1894,m,French,french,geographer,expedition,1890,1890,medium,
 lasies1920,m,French,french,deputy/officer,war,1918,1919,medium,Civil War
 sommier1885,m,Italian,italian,botanist/anthropologist,expedition,1880,1880,high,Ob
-cipolla1919,m,Italian,italian,journalist,war,1918,1918,medium,
+cipolla1919,m,Italian,italian,journalist,transit,1923,1923,high,"journey summer 1923 (text: Pan-Russian Congress of 1923); ed. Torino: Paravia, XI-1924"
 muller1882,m,German,german,scientist,expedition,1874,1875,high,Olenek expedition
-patursson1901,m,Faroese,scandinavian,farmer/politician,residence,1895,1900,low,
+patursson1901,m,Faroese,scandinavian,farmer/politician,residence,1889,1895,low,
 rosenberg1904,m,Danish,scandinavian,journalist,transit,1902,1903,low,
 nansen1914_no,m,Norwegian,scandinavian,scientist/explorer,expedition,1913,1913,high,Norwegian original
 giller1866,m,Polish,polish,exile,exile,1854,1856,high,

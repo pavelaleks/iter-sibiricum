@@ -554,6 +554,7 @@ html:not([lang=en]) .en-only,html[lang=en] .ru-only{display:none}
 .cite-in{padding:20px 22px;position:relative}.cite-in h3{margin:0 30px 12px 0}
 .cite-in .x{position:absolute;right:12px;top:8px;background:none;border:0;font-size:26px;color:var(--mute);cursor:pointer}
 .cite-row{margin:10px 0}.cite-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.cite-g{font-size:15px;margin:18px 0 2px;padding-top:12px;border-top:1px solid var(--line)}.cite-g:first-of-type{border-top:0;padding-top:0;margin-top:8px}
 .cite-row pre,.data-pg pre.code{white-space:pre-wrap;word-break:break-word;background:var(--bg2);border-radius:var(--r);padding:10px 12px;font-size:13px;line-height:1.5;margin:0}
 .data-pg h2{margin-top:30px}.data-ds{padding-left:1.2em}.data-ds li{margin:4px 0}
 .data-pg td code{font-size:12.5px;word-break:break-all}

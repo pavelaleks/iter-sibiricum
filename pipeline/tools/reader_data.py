@@ -34,15 +34,22 @@ def fix_roman(s):
     return t if ROMAN.match(t) else s
 
 
-def nice(t):
+SMALL_EN = set('a an the and but or nor for as at by in of off on per to up via from into with than over'.split())
+
+
+def nice(t, lang=''):
+    # заголовки, набранные прописными, приводятся к обычному написанию; в английских — с прописной в значимых словах
+    # (иначе теряются имена собственные: «From hong-kong to siberia»), в остальных языках — с прописной только первая буква
     t = re.sub(r'\s+', ' ', t).strip(' .,;:-—')
     if sum(c.isupper() for c in t) > 0.6 * max(1, sum(c.isalpha() for c in t)):
         t = t.lower()
+        if lang == 'en':
+            t = ' '.join(w if (i and w in SMALL_EN) else '-'.join(x[:1].upper() + x[1:] for x in w.split('-')) for i, w in enumerate(t.split(' ')))
         t = t[:1].upper() + t[1:]
     return t
 
 
-def toc(P, skip):
+def toc(P, skip, lang=''):
     P = [p for p in P if p[0] not in skip]
     out = []
     for i, p in enumerate(P):
@@ -60,11 +67,11 @@ def toc(P, skip):
                 if len(nx) < 90 and not CHAP.match(nx) and (P[i + 1][1] == 'h' or caps):
                     title = nx
             word = m.group(1).capitalize().rstrip('.')
-            out.append({'p': p[0], 'n': f'{word} {num}'.strip(), 't': nice(title)[:90] if title else ''})
+            out.append({'p': p[0], 'n': f'{word} {num}'.strip(), 't': nice(title, lang)[:90] if title else ''})
             continue
         m = NUM.match(t)
         if m and p[1] == 'h' and ROMAN.match(m.group(1)):
-            out.append({'p': p[0], 'n': m.group(1), 't': nice(m.group(2))[:90]})
+            out.append({'p': p[0], 'n': m.group(1), 't': nice(m.group(2), lang)[:90]})
     # номера глав должны идти подряд (допускается пропуск одного-двух из-за OCR и новый отсчёт с I в следующем томе);
     # всё, что выпадает из последовательности (колонтитулы, страницы «Contents», ссылки на главы в тексте), отбрасывается
     def num(e):
@@ -129,10 +136,10 @@ def main():
             skip = [p[0] for p in P if p[1] == 'b']
             jn = {p[0]: p[6] for p in P if p[1] == 'c'}
             aux = [p[0] for p in P if p[1] == 'x']
-            T = toc(P, set(skip))
+            T = toc(P, set(skip), w.get('lang', ''))
         else:
             skip = boilerplate(P)
-            T = toc(P, set(skip))
+            T = toc(P, set(skip), w.get('lang', ''))
             jn, aux = joins_aux(P, set(skip))
         JN[w['id']], AUX[w['id']] = len(jn), len(aux)
         json.dump({'toc': T, 'skip': skip, 'join': jn, 'aux': aux}, open(SITE / f'data/books/{w["id"]}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
