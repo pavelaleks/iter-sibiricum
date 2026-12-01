@@ -319,10 +319,15 @@ window.Concordance = (() => {
     }
     function line(r, i) {
       const w = W[r.w], t = r.txt || '', [a, b] = hitOf(r);
-      const left = t.slice(Math.max(0, a - 110), a), key = t.slice(a, b) || '…', right = t.slice(b, b + 140);
+      // контексты обрезаются по границе слова; на узком экране обрезка видна, поэтому ставим многоточие
+      let left = t.slice(Math.max(0, a - 110), a), right = t.slice(b, b + 140); const key = t.slice(a, b) || '…';
+      if (a > 110) { const s = left.search(/\s/); left = '…' + (s >= 0 && s < 30 ? left.slice(s + 1) : left); }
+      if (t.length > b + 140) { const s = right.lastIndexOf(' '); right = (s > 100 ? right.slice(0, s) : right) + '…'; }
+      // пробелы у границ ключевого слова — неразрывные: в ячейках сетки краевые пробелы иначе схлопываются
+      left = left.replace(/\s+$/, '\u00a0'); right = right.replace(/^\s+/, '\u00a0');
       const more = st.m === 'w' ? spans(t, plan).length - 1 : (r.sp || []).length - 1;
       return `<li class="cc-l" data-i="${i}"><div class="cc-src"><a href="#book-${toH(r.w)}-p${r.p}" title="${esc(w.author)}, ${esc(w.title_short || '')}">${esc(w.label)}</a><span>${T('абз.', 'para.')} ${+r.p}${r.sib ? '' : ` · <i title="${T('абзац не о Сибири', 'paragraph not about Siberia')}">${T('вне Сибири', 'outside Siberia')}</i>`}</span></div>
-        <div class="cc-kw" lang="${esc(w.lang)}"><span class="cc-left"><span>${esc(left)}</span></span><mark class="cc-key">${esc(key)}</mark><span class="cc-right">${esc(right)}${t.length > b + 140 ? '…' : ''}</span></div>
+        <div class="cc-kw" lang="${esc(w.lang)}"><span class="cc-left"><span>${esc(left)}</span></span><mark class="cc-key">${esc(key)}</mark><span class="cc-right">${esc(right)}</span></div>
         <div class="cc-act">${more > 0 ? `<span class="mute small" title="${T('ещё совпадений в абзаце', 'more matches in the paragraph')}">+${more}</span>` : ''}<button class="cc-exp" aria-expanded="false" title="${T('Весь абзац', 'Whole paragraph')}">▸</button>${window.Excerpts ? Excerpts.star(r.w, r.p) : ''}<button class="cc-cite" title="${T('Цитировать', 'Cite')}">❝</button></div>
         <div class="cc-full" hidden></div></li>`;
     }
@@ -356,7 +361,7 @@ window.Concordance = (() => {
         const isG = (rows[0] || {}).kind === 'g';
         co = `<div class="cc-d"><h3>${isG ? T('Места в тех же абзацах', 'Places in the same paragraphs') : T('Народы в тех же абзацах', 'Peoples in the same paragraphs')}</h3><ul class="cc-bars">${top.map(([k, n]) => `<li><a href="#concordance?${isG ? `g=${esc(st.g)}&pl=${esc(k)}` : `g=${esc(k)}&pl=${esc(st.pl)}`}">${esc(isG ? pName(k) : gName(k))}</a>${bar(n, mm)}<b>${fmt(n)}</b></li>`).join('')}</ul></div>`; }
       $('ccV').innerHTML = `<div class="cc-d cc-dec"><h3>${T('По десятилетиям начала поездки', 'By decade of the start of the journey')} <span class="mute small">${T('абзацев на 10 тыс. слов', 'paragraphs per 10,000 words')}</span></h3>
-          <div class="cc-hist">${decs.map((d) => `<div title="${d}–${d + 9}: ${fmt(byD[d] || 0)} ${T('абз.', 'para.')}, ${bD[d] || 0} ${T('книг', 'books')}, ${fmt(nD[d], 2)}"><i style="height:${((100 * nD[d]) / mx).toFixed(1)}%"></i><b>${byD[d] ? fmt(nD[d], 1) : ''}</b><span>${String(d).slice(2)}</span><em>${bD[d] || ''}</em></div>`).join('')}</div>
+          <div class="cc-hist">${decs.map((d) => `<div title="${d}–${d + 9}: ${fmt(byD[d] || 0)} ${T('абз.', 'para.')}, ${bD[d] || 0} ${T('книг', 'books')}, ${fmt(nD[d], 2)}"><i style="height:${((100 * nD[d]) / mx).toFixed(1)}%"></i><b>${byD[d] ? fmt(nD[d], 1) : ''}</b><span>${d % 100 === 0 ? d : String(d).slice(2)}</span><em>${bD[d] || ''}</em></div>`).join('')}</div>
           <p class="small mute">${T('Высота столбца — абзацы с совпадением на 10 тыс. слов текста книг этого десятилетия; цифра внизу — число книг в выборке за десятилетие. Пустой столбец при числе книг — предмет в этих книгах не упоминается; без числа — книг нет.', 'Bar height: paragraphs with a match per 10,000 words of the books of that decade; the number below is the number of books in the selection for the decade. An empty bar with a book count means the subject is not mentioned in those books; no number means there are no books.')}</p></div>
         <div class="cc-dgrid"><div class="cc-d"><h3>${T('По стране автора', 'By author’s country')} <span class="mute small">${T('на 10 тыс. слов', 'per 10,000 words')}</span></h3><ul class="cc-bars">${nat.map(([k, n, v]) => `<li><span>${esc(DIM.nat[2](k))}</span>${bar(v, nat[0][2])}<b>${fmt(v, 2)}</b><em>${fmt(n)}</em></li>`).join('')}</ul></div>
           <div class="cc-d"><h3>${T('Книги с наибольшей частотой', 'Books with the highest frequency')} <span class="mute small">${T('на 10 тыс. слов', 'per 10,000 words')}</span></h3><ul class="cc-bars">${books.map(([w, n, v]) => `<li><a href="#concordance?${new URLSearchParams(Object.entries({m: st.m === 'w' ? 'w' : '', g: st.g, g2: st.g2, pl: st.pl, q: st.m === 'w' ? st.q : '', w}).filter(([, x]) => x))}">${esc(W[w].label)}</a>${bar(v, books[0][2])}<b>${fmt(v, 1)}</b><em>${fmt(n)}</em></li>`).join('')}</ul></div>${co}</div>`;
@@ -386,7 +391,7 @@ window.Concordance = (() => {
       const mx = Math.max(1e-9, ...A.N, ...B.N), decs = []; for (let x = 1800; x <= 1920; x += 10) decs.push(x);
       $('cBox').className = '';
       $('cBox').innerHTML = `<div class="cc-cmp"><div class="cc-a">${A.html}</div><div class="cc-b">${B.html}</div></div>
-        <div class="cc-d"><h3>${T('По десятилетиям, на 10 тыс. слов', 'By decade, per 10,000 words')}</h3><div class="cc-hist cc-hist2">${decs.map((x, i) => `<div title="${x}–${x + 9}: A ${fmt(A.N[i], 2)}, B ${fmt(B.N[i], 2)}"><span class="pair"><i class="a" style="height:${((100 * A.N[i]) / mx).toFixed(1)}%"></i><i class="b" style="height:${((100 * B.N[i]) / mx).toFixed(1)}%"></i></span><span>${String(x).slice(2)}</span></div>`).join('')}</div>
+        <div class="cc-d"><h3>${T('По десятилетиям, на 10 тыс. слов', 'By decade, per 10,000 words')}</h3><div class="cc-hist cc-hist2">${decs.map((x, i) => `<div title="${x}–${x + 9}: A ${fmt(A.N[i], 2)}, B ${fmt(B.N[i], 2)}"><span class="pair"><i class="a" style="height:${((100 * A.N[i]) / mx).toFixed(1)}%"></i><i class="b" style="height:${((100 * B.N[i]) / mx).toFixed(1)}%"></i></span><span>${x % 100 === 0 ? x : String(x).slice(2)}</span></div>`).join('')}</div>
           <p class="small mute">${T('Частота рассчитана по всему объёму текста книг каждой группы, включая книги без упоминаний; поэтому сравнение не зависит от того, сколько книг в группе.', 'Frequency is computed over the full text volume of each group’s books, including books without mentions, so the comparison does not depend on how many books each group has.')}</p></div>
         <div class="cc-cmp cc-cmp2"><div class="cc-a">${A.ex}</div><div class="cc-b">${B.ex}</div></div>`;
     }
