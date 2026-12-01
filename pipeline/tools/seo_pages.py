@@ -132,7 +132,7 @@ for g in groups:
 {f'<p>{"Names in the travelogues" if en else "Названия в травелогах"}: {e(forms)}</p>' if forms else ''}
 {f'<p>{e(g["note"]) if not en else ""}</p>' if g.get('note') and not en else ''}
 {f'<h2>{"Books that mention them most" if en else "Книги, где они упоминаются чаще всего"}</h2><ul>{books}</ul>' if books else ''}
-<p><a href="{{UP}}{{Q}}#evidence?g={e(g['id'])}">{'All paragraphs about them' if en else 'Все абзацы о них'}</a></p>"""
+<p><a href="{{UP}}{{Q}}#concordance?g={e(g['id'])}">{'All contexts in the concordance' if en else 'Все контексты в конкордансе'}</a></p>"""
         ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': nm, 'description': desc, 'url': BASE + ('en/' if en else '') + f"p/{toH(g['id'])}/", 'isPartOf': ISPART,
               'about': {'@type': 'Thing', 'name': g.get('name_en') or g['name'], 'alternateName': (g.get('forms') or [])[:10]}}
         urls.append(page(f"p/{toH(g['id'])}/", en, nm if en else f'{nm} в европейских травелогах', desc, body, ld, f"p/{toH(g['id'])}/"))
@@ -148,7 +148,7 @@ for p in places:
         body = f"""<p class="crumbs"><a href="{{HOME}}">Iter Sibiricum</a> › <a href="{{UP}}{{Q}}#atlas">{'Atlas' if en else 'Атлас'}</a></p>
 <h1>{e(nm)}</h1>
 <p class="meta">{num(p['mentions'], en)} {'mentions' if en else plural(p['mentions'], 'упоминание', 'упоминания', 'упоминаний')} · {p['works']} {'books' if en else plural(p['works'], 'книга', 'книги', 'книг')}</p>
-<a class="go" href="{{UP}}{{Q}}#evidence?pl={e(p['id'])}">{'All paragraphs about this place' if en else 'Все абзацы об этом месте'}</a>
+<a class="go" href="{{UP}}{{Q}}#concordance?pl={e(p['id'])}">{'All contexts in the concordance' if en else 'Все контексты в конкордансе'}</a>
 {f'<h2>{"Books that mention it most" if en else "Книги, в которых это место упоминается чаще всего"}</h2><ul>{books}</ul>' if books else ''}"""
         ld = {'@context': 'https://schema.org', '@type': 'Place', 'name': nm, 'description': desc, 'url': BASE + ('en/' if en else '') + f"pl/{toH(p['id'])}/",
               'geo': {'@type': 'GeoCoordinates', 'latitude': p['lat'], 'longitude': p['lon']}, 'isPartOf': ISPART} if p.get('lat') is not None else \

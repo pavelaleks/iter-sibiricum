@@ -358,8 +358,8 @@ window.Links = (() => {
         <ul class="lk-list lk-bars">${P.slice(0, 14).map(([o, l]) => `<li><a href="#" data-sel="e:${esc(l.key)}">${esc(gName(o))}</a> <span class="mute">${nOf(l)}${st.ms === 's' && l.A ? ' · ' + fmt(l.A.s * 100, 1) : ''}</span>${bar(l.v, mx)}</li>`).join('')}</ul>
         ${P.length > 14 ? `<p class="small mute">${T('и ещё', 'and')} ${P.length - 14}</p>` : ''}
         <h3>${T('Кто из авторов пишет о них больше всего', 'Authors who write about them most')}</h3>
-        <ul class="lk-list">${ws.map(([w, c]) => `<li><a href="#evidence?g=${esc(id)}&w=${esc(w)}">${esc(wLab(w))}</a> <span class="mute">${fmt(c)}</span></li>`).join('')}</ul>
-        <p class="lk-go"><a href="#people-${toH(id)}">${T('Карточка народа →', 'Profile of the people →')}</a> <a href="#evidence?g=${esc(id)}">${T('Все абзацы →', 'All paragraphs →')}</a></p>`;
+        <ul class="lk-list">${ws.map(([w, c]) => `<li><a href="#concordance?g=${esc(id)}&w=${esc(w)}">${esc(wLab(w))}</a> <span class="mute">${fmt(c)}</span></li>`).join('')}</ul>
+        <p class="lk-go"><a href="#people-${toH(id)}">${T('Карточка народа →', 'Profile of the people →')}</a> <a href="#concordance?g=${esc(id)}">${T('Контексты в конкордансе →', 'Contexts in the concordance →')}</a></p>`;
       wire();
     }
     async function panelPair(l) {
@@ -372,7 +372,7 @@ window.Links = (() => {
         <h3>${T('По периодам (все книги)', 'By period (all books)')}</h3>
         <div class="lk-per">${PERK.map((p, i) => `<div title="${esc(PER[p])}: ${perCount[i]}"><i style="height:${Math.round((100 * perCount[i]) / mx)}%;background:${PC[i]}"></i><span>${esc(PER[p].replace('до ', '<').replace('–', '–​'))}</span><b>${perCount[i]}</b></div>`).join('')}</div>
         <h3>${T('Предложения', 'Sentences')}</h3><div id="lkEv" class="lk-ev">${T('Загрузка…', 'Loading…')}</div>
-        <p class="lk-go"><a href="#" data-sel="n:${esc(a)}">${esc(gName(a))}</a> <a href="#" data-sel="n:${esc(b)}">${esc(gName(b))}</a></p>`;
+        <p class="lk-go"><a href="#" data-sel="n:${esc(a)}">${esc(gName(a))}</a> <a href="#" data-sel="n:${esc(b)}">${esc(gName(b))}</a> <a href="#concordance?g=${esc(a)}&g2=${esc(b)}">${T('Все абзацы с обоими народами в конкордансе →', 'All paragraphs with both peoples in the concordance →')}</a></p>`;
       wire();
       const EV = await get('net/groups_ev.json');
       if (st.sel !== 'e:' + l.key) return;

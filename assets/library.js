@@ -150,7 +150,7 @@ window.LibInit = (X) => {
             <a class="btn primary" href="#book-${toH(id)}-read">${pos && pos.p ? T('Продолжить чтение', 'Continue reading') : T('Читать', 'Read')}</a>
             ${pos && pos.p ? `<a class="btn" href="#book-${toH(id)}-p${esc(pos.p)}" data-start="1">${T('с начала', 'from the start')}</a>` : ''}
             <button id="bkCite">${T('Цитировать', 'Cite')}</button>
-            <a class="btn" href="#evidence?w=${esc(id)}">${T('Свидетельства о народах', 'Evidence on peoples')}</a>
+            <a class="btn" href="#concordance?w=${esc(id)}">${T('Конкорданс книги', 'Concordance of the book')}</a>
           </div>
           ${pos && pos.p ? `<p class="small mute">${T('Вы остановились на абзаце', 'You stopped at paragraph')} ${+pos.p} (${Math.round(pos.pct || 0)} %).</p>` : ''}
         </div>
@@ -168,7 +168,7 @@ window.LibInit = (X) => {
         <div class="bk-col">
           <h2>${T('Народы в книге', 'Peoples in the book')}</h2>
           <p class="small mute">${fmt(w.mentions)} ${T('упоминаний', 'mentions')} · ${fmt(w.per10k, 1)} ${T('на 10 тыс. слов', 'per 10,000 words')}</p>
-          <div class="chips">${w.top_groups.map((g) => { const G = GID[g[0]]; return G ? `<a class="chip" href="#evidence?g=${esc(G.id)}&w=${esc(id)}">${esc(EN ? G.name_en : G.name)} · ${g[1]}</a>` : `<span class="chip">${esc(g[0])} · ${g[1]}</span>`; }).join('')}</div>
+          <div class="chips">${w.top_groups.map((g) => { const G = GID[g[0]]; return G ? `<a class="chip" href="#concordance?g=${esc(G.id)}&w=${esc(id)}">${esc(EN ? G.name_en : G.name)} · ${g[1]}</a>` : `<span class="chip">${esc(g[0])} · ${g[1]}</span>`; }).join('')}</div>
           <h2>${T('Маршрут', 'Route')}</h2>
           ${r ? `<div class="bk-map" id="bkMap"></div><p class="small">${r.stops.map((s) => esc(s[1])).join(' → ')}</p>` : ''}
           <p class="small"><a href="#atlas?work=${esc(id)}">${r ? T('Открыть в атласе →', 'Open in the atlas →') : T('География книги в атласе →', 'Geography of the book in the atlas →')}</a></p>
@@ -189,7 +189,7 @@ window.LibInit = (X) => {
       const pad = (a, b, k) => [Math.min(...a) - k, Math.max(...a) + k];
       const [lx0, lx1] = pad(xs, xs, 4), [ly0, ly1] = pad(ys, ys, 3);
       try {
-        if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=74'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+        if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=75'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
         if (!el.isConnected) return;
         const pv = await window.Atlas2.preview(el, {routes: [r0], works, ind: [], areaGeo: null, bounds: [[lx0, ly0], [lx1, ly1]], onWork: () => { location.hash = 'atlas?work=' + id; }});
         setDestroy(() => pv.destroy());
@@ -357,7 +357,7 @@ window.LibInit = (X) => {
       if (a) a.scrollIntoView({block: 'center'});
       if (!on) { if (RD) { RD.destroy(); RD = null; } if (curP) { curP.classList.remove('cur'); curP = null; } watchMap(); return; }
       if (scanOn) toggleScan(false);
-      if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=74'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+      if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=75'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
       if (!mapOn) return;
       RD = await window.Atlas2.reader(mapEl, {work: id, route: r0, PL: Object.fromEntries((await get('places.json')).map((p) => [p.id, p])), bookgeo: (await get('bookgeo.json'))[id], period: w.period,
         onClose: () => toggleMap(false),
@@ -379,11 +379,12 @@ window.LibInit = (X) => {
       const pb = e.target.closest('button.pid'); if (!pb) return;
       const n = pb.dataset.p, url = `${SITE_URL}#book-${toH(id)}-p${n}`, pg = pageOf(n), r = pb.getBoundingClientRect();
       pop.innerHTML = `<p class="small mute">${T('Абзац', 'Paragraph')} ${+n}${pg ? ` · ${T('с.', 'p.')} ${pg[2] + 1} ${T('скана', 'of the scan')}` : ''}</p>
-        <button role="menuitem" data-a="link">${T('Скопировать ссылку на абзац', 'Copy a link to the paragraph')}</button><button role="menuitem" data-a="cite">${T('Цитировать абзац', 'Cite the paragraph')}</button>
+        <button role="menuitem" data-a="link">${T('Скопировать ссылку на абзац', 'Copy a link to the paragraph')}</button><button role="menuitem" data-a="cite">${T('Цитировать абзац', 'Cite the paragraph')}</button>${window.Excerpts ? `<button role="menuitem" data-a="xc">${Excerpts.has(id, n) ? T('★ Убрать из выписок', '★ Remove from excerpts') : T('☆ В выписки', '☆ Add to excerpts')}</button>` : ''}
         ${pg ? `<button role="menuitem" data-a="scan">${T('Показать скан страницы', 'Show the scanned page')}</button>` : ''}<a role="menuitem" class="btn" href="${esc(reportHref(n))}" target="_blank" rel="noopener">${T('Сообщить об ошибке в тексте', 'Report an error in the text')}</a>`;
       pop.hidden = false; pop.style.top = (scrollY + r.bottom + 6) + 'px'; pop.style.left = Math.max(8, Math.min(innerWidth - 300, r.left)) + 'px';
       pop.querySelector('[data-a="link"]').onclick = async (ev) => { try { await navigator.clipboard.writeText(url); ev.target.textContent = T('Ссылка скопирована', 'Link copied'); } catch (x) { ev.target.textContent = url; } setTimeout(closePop, 900); };
       pop.querySelector('[data-a="cite"]').onclick = () => { closePop(); citeDialog(w, +n); };
+      const xb = pop.querySelector('[data-a="xc"]'); if (xb) xb.onclick = () => { const p = PARA[IDX[n]]; const on = Excerpts.toggle({w: id, p: n, txt: p ? p[4] : '', q: T('читалка', 'reader')}); xb.textContent = on ? T('★ Добавлено в выписки', '★ Added to excerpts') : T('☆ Убрано из выписок', '☆ Removed from excerpts'); setTimeout(closePop, 700); };
       const sb = pop.querySelector('[data-a="scan"]'); if (sb) sb.onclick = () => { closePop(); if (!scanOn) toggleScan(true); showScan(pg[1], pg[2]); };
       pop.querySelector('button').focus();
     });
@@ -408,9 +409,10 @@ window.LibInit = (X) => {
         tocCur();
       } else if (m === 'find') {
         $('drwT').textContent = T('Поиск в книге', 'Search in the book');
-        tb.innerHTML = `<input type="search" id="fq" value="${esc(q)}" placeholder="${T('слово или фраза, от 3 букв', 'word or phrase, 3+ letters')}" aria-label="${T('Поиск в книге', 'Search in the book')}"><p class="small mute" id="fqn"></p><ol class="rd-hits" id="fqh"></ol>`;
+        tb.innerHTML = `<input type="search" id="fq" value="${esc(q)}" placeholder="${T('слово или фраза, от 3 букв', 'word or phrase, 3+ letters')}" aria-label="${T('Поиск в книге', 'Search in the book')}"><p class="small mute" id="fqn"></p><p class="small" id="fqAll"></p><ol class="rd-hits" id="fqh"></ol>`;
         const run = () => { q = $('fq').value.trim(); markQuery(); const hits = [];
           if (q.length >= 3) { const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); for (const p of PARA) { const t = p[4], m = t.search(re); if (m >= 0) { hits.push([p[0], t.slice(Math.max(0, m - 60), m), t.slice(m, m + q.length), t.slice(m + q.length, m + q.length + 80)]); if (hits.length >= 300) break; } } }
+          $('fqAll').innerHTML = q.length >= 3 ? `<a href="#concordance?m=w&q=${encodeURIComponent(q.includes(' ') ? '"' + q + '"' : q)}">${T('Искать во всём корпусе (конкорданс) →', 'Search the whole corpus (concordance) →')}</a>` : '';
           $('fqn').textContent = q.length < 3 ? '' : hits.length ? T(`Абзацев с совпадениями: ${hits.length}${hits.length >= 300 ? '+' : ''}`, `Paragraphs with matches: ${hits.length}${hits.length >= 300 ? '+' : ''}`) : T('Ничего не найдено.', 'Nothing found.');
           $('fqh').innerHTML = hits.map(([n, a, m, z]) => `<li><a href="#" data-p="${n}"><span class="mute small">${T('абз.', 'para.')} ${+n}</span> …${esc(a)}<mark>${esc(m)}</mark>${esc(z)}…</a></li>`).join('');
           $('fqh').querySelectorAll('[data-p]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); if (S.only) { S.only = false; saveS(); render(); } goPara(a.dataset.p, null); if (innerWidth <= 960) closeD(); })); };

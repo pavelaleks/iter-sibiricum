@@ -65,7 +65,7 @@ window.Atlas2 = (() => {
     const {get, getRoutes, toH, PER, NAT} = ctx;
     V.innerHTML = `<div class="wrap loading">${T('Загрузка карты…', 'Loading the map…')}</div>`;
     const [works, routes, places, groups, bookgeo, AREAS] = await Promise.all([get('works.json'), getRoutes(), get('places.json'), get('groups.json'), get('bookgeo.json'), get('areas1914.geojson').catch(() => null),
-      loadCSS('assets/vendor/maplibre-gl.css?v=74'), loadJS('assets/vendor/maplibre-gl.js?v=74'), loadJS('assets/vendor/pmtiles.js?v=74')]);
+      loadCSS('assets/vendor/maplibre-gl.css?v=75'), loadJS('assets/vendor/maplibre-gl.js?v=75'), loadJS('assets/vendor/pmtiles.js?v=75')]);
     if (!alive()) return () => {};
     const W = Object.fromEntries(works.map((w) => [w.id, w])), RT = Object.fromEntries(routes.map((r) => [r.work, r]));
     const PL = Object.fromEntries(places.map((p) => [p.id, p]));
@@ -396,7 +396,7 @@ window.Atlas2 = (() => {
       if (st.group) {
         const g = GR[st.group], GW = gWorks(), rows = Object.entries(GW).filter(([w]) => W[w] && filt(W[w])).sort((a, b) => b[1] - a[1]);
         h += `<h3><a href="#people-${toH(g.id)}">${esc(EN ? g.name_en : g.name)}</a></h3><p class="small mute">${T(`Народ описан в ${rows.length} ${plural(rows.length, 'книге', 'книгах', 'книгах')} выборки; число справа — количество абзацев с упоминанием. Маршруты этих книг выделены цветом. Кругами отмечены места, названные в одних абзацах с этим народом (по всему корпусу). ${AG[st.group] ? `Штриховкой показан ареал по «Этнографической карте Азиатской России» (1914), где народ назван «${AG[st.group][0].properties.term}».` : 'На «Этнографической карте Азиатской России» (1914) ареал этого народа не обозначен.'}`, `This people is described in ${rows.length} book${rows.length === 1 ? '' : 's'} in the selection; the figure on the right gives the number of paragraphs that mention them. Routes of these books are shown in colour. Circles mark places named in the same paragraphs as this people (whole corpus). ${AG[st.group] ? `Hatching shows the area on the Ethnographic Map of Asiatic Russia (1914), where this people is named “${AG[st.group][0].properties.term}”.` : 'The Ethnographic Map of Asiatic Russia (1914) does not show an area for this people.'}`)}</p>
-          <p class="small"><a href="#evidence?g=${esc(g.id)}">${T('Все абзацы о народе →', 'All paragraphs about this people →')}</a></p><ul class="a2-list">${rows.slice(0, 50).map(([w, n]) => `<li><button data-work="${esc(w)}">${RT[w] ? `<i style="background:var(${PERV[per(w)]})"></i>` : '<i class="none"></i>'}<span>${esc(W[w].label)}</span><span class="mute">${n}</span></button></li>`).join('')}</ul>
+          <p class="small"><a href="#concordance?g=${esc(g.id)}">${T('Контексты в конкордансе →', 'Contexts in the concordance →')}</a></p><ul class="a2-list">${rows.slice(0, 50).map(([w, n]) => `<li><button data-work="${esc(w)}">${RT[w] ? `<i style="background:var(${PERV[per(w)]})"></i>` : '<i class="none"></i>'}<span>${esc(W[w].label)}</span><span class="mute">${n}</span></button></li>`).join('')}</ul>
           <p class="small"><a href="#" data-clear="group">${T('← без народа', '← no people selected')}</a></p>`;
         body.innerHTML = h; return;
       }
@@ -424,7 +424,7 @@ window.Atlas2 = (() => {
       body.innerHTML = `<h3 tabindex="-1">${esc(nm(p.name))}</h3><p class="small mute">${ment(p.mentions)} ${T('в', 'in')} ${books(p.works)} ${T('по всему корпусу', 'across the corpus')}${!defaultF() && !st.work && !st.group ? `; ${T('в выборке', 'in the selection')}: ${PV[id] || 0}` : ''} · ${qTxt(coordQ(p.coord))}</p>
         <h4>${T('Чаще всего упоминают', 'Mentioned most often in')}</h4>${bar(tw.slice(0, 8).map(([w, n]) => [W[w].label, n, '#book-' + toH(w)]))}
         ${p.groups.length ? `<h4>${T('Народы в тех же абзацах', 'Peoples in the same paragraphs')}</h4>${bar(p.groups.slice(0, 8).map(([g, n]) => [nm(g), n]))}` : ''}
-        <p class="small"><a href="#evidence?pl=${esc(p.id)}">${T('Все абзацы об этом месте →', 'All paragraphs about this place →')}</a></p>
+        <p class="small"><a href="#concordance?pl=${esc(p.id)}">${T('Контексты в конкордансе →', 'Contexts in the concordance →')}</a></p>
         <p class="small"><a href="#" data-back="1">${T('← назад', '← back')}</a></p>`;
       openPanel(); body.querySelector('h3').focus({preventScroll: true});
     }
@@ -659,7 +659,7 @@ window.Atlas2 = (() => {
   // ---------- карта рядом с текстом книги: путь «доезжает» до абзаца, который читается сейчас ----------
   // reader(el, {work, route, PL, bookgeo, period, onPlace(id), onStop(i)}) → {setPara(n, ids), hover(id), destroy}
   async function reader(el, o) {
-    await Promise.all([loadCSS('assets/vendor/maplibre-gl.css?v=74'), loadJS('assets/vendor/maplibre-gl.js?v=74'), loadJS('assets/vendor/pmtiles.js?v=74')]);
+    await Promise.all([loadCSS('assets/vendor/maplibre-gl.css?v=75'), loadJS('assets/vendor/maplibre-gl.js?v=75'), loadJS('assets/vendor/pmtiles.js?v=75')]);
     if (!hasGL()) { el.innerHTML = `<p class="small mute" style="padding:14px">${T('Браузер не поддерживает WebGL, карта недоступна.', 'This browser does not support WebGL; the map is unavailable.')}</p>`; return {setPara() {}, hover() {}, destroy() {}}; }
     if (!window.__a2proto) { window.__a2proto = new pmtiles.Protocol(); maplibregl.addProtocol('pmtiles', window.__a2proto.tile); }
     let C = palette(el), dead = false, raf = 0, follow = true, userAt = 0, curN = -1, curIds = [], hovId = null;
@@ -758,7 +758,7 @@ window.Atlas2 = (() => {
   // preview(el, {routes, works, ind, areaGeo, bounds?, onWork(w)}) → {restyle, destroy}: карта на главной — глобус, все проверенные
   // маршруты цветом периода и ареалы по карте 1914 г.; без панели и фильтров, наведение — подпись, щелчок — книга
   async function preview(el, o) {
-    await Promise.all([loadCSS('assets/vendor/maplibre-gl.css?v=74'), loadJS('assets/vendor/maplibre-gl.js?v=74'), loadJS('assets/vendor/pmtiles.js?v=74')]);
+    await Promise.all([loadCSS('assets/vendor/maplibre-gl.css?v=75'), loadJS('assets/vendor/maplibre-gl.js?v=75'), loadJS('assets/vendor/pmtiles.js?v=75')]);
     if (!hasGL() || !el.isConnected) return {restyle() {}, destroy() {}};
     if (!window.__a2proto) { window.__a2proto = new pmtiles.Protocol(); maplibregl.addProtocol('pmtiles', window.__a2proto.tile); }
     const W = Object.fromEntries(o.works.map((w) => [w.id, w])), per = (w) => PERK.indexOf((W[w] || {}).period);
