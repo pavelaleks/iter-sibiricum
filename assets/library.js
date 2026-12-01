@@ -189,7 +189,7 @@ window.LibInit = (X) => {
       const pad = (a, b, k) => [Math.min(...a) - k, Math.max(...a) + k];
       const [lx0, lx1] = pad(xs, xs, 4), [ly0, ly1] = pad(ys, ys, 3);
       try {
-        if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=78'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+        if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=79'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
         if (!el.isConnected) return;
         const pv = await window.Atlas2.preview(el, {routes: [r0], works, ind: [], areaGeo: null, bounds: [[lx0, ly0], [lx1, ly1]], onWork: () => { location.hash = 'atlas?work=' + id; }});
         setDestroy(() => pv.destroy());
@@ -357,7 +357,7 @@ window.LibInit = (X) => {
       if (a) a.scrollIntoView({block: 'center'});
       if (!on) { if (RD) { RD.destroy(); RD = null; } if (curP) { curP.classList.remove('cur'); curP = null; } watchMap(); return; }
       if (scanOn) toggleScan(false);
-      if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=78'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+      if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=79'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
       if (!mapOn) return;
       RD = await window.Atlas2.reader(mapEl, {work: id, route: r0, PL: Object.fromEntries((await get('places.json')).map((p) => [p.id, p])), bookgeo: (await get('bookgeo.json'))[id], period: w.period,
         onClose: () => toggleMap(false),

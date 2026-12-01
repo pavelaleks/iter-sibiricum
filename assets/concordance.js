@@ -114,7 +114,8 @@ window.Concordance = (() => {
       [T('Якуты и русские в одном абзаце', 'Yakuts and Russians in one paragraph'), 'g=sakha&g2=russian'],
       [T('Ханты у итальянских и немецких авторов', 'Khanty in Italian and German authors'), 'g=khanty&v=c&cmp=nat&a=italian&b=german'],
       [T('Ссыльные: до и после 1880 года', 'Exiles before and after 1880'), 'g=exiles&v=c&cmp=per&a=P2%201856%E2%80%931880&b=P3%201881%E2%80%931904'],
-      [T('Казахи («киргизы»): распределение по времени', 'Kazakhs (“Kirghiz”): distribution in time'), 'g=kazakh_kirghiz&v=d']];
+      [T('Казахи («киргизы»): распределение по времени', 'Kazakhs (“Kirghiz”): distribution in time'), 'g=kazakh_kirghiz&v=d'],
+      [T('Казахи и ислам', 'Kazakhs and Islam'), 'g=kazakh_kirghiz&s=' + encodeURIComponent('islam* OR mahomet* OR mohammedan* OR mussulman* OR muselm* OR mullah*')]];
     const EXW = [
       [T('Шаманы на всех языках корпуса', 'Shamans in all languages of the corpus'), 'shaman* OR chaman* OR schaman*'],
       [T('Ясак', 'Yasak (fur tribute)'), 'yasak OR iasak OR jassak OR yassak OR iassak OR jasak'],
@@ -149,7 +150,8 @@ window.Concordance = (() => {
           <label>${T('Народ, группа', 'People, group')}<select id="qG"><option value="">—</option>${gOpts(st.g)}</select></label>
           <label>${T('и ещё народ', 'and another people')}<select id="qG2"${st.g ? '' : ' disabled'}><option value="">—</option>${gOpts(st.g2)}</select></label>
           <label>${T('Место', 'Place')}<select id="qP"><option value="">—</option>${pOpts}</select></label>
-          <label>${T('Слово в контексте', 'Word in the context')}<input type="search" id="qS" value="${esc(st.s)}" placeholder="${T('уточнить выборку', 'narrow the selection')}"></label></div>
+          <label class="grow" title="${T('Оставляет только те абзацы о выбранном народе или месте, где встречается это слово. Ищется по полному тексту на языке оригинала: islam* найдёт Islam, islamisch, Islamism; русское «ислам» не найдёт ничего. Синтаксис — как в режиме «Слово или фраза».', 'Keeps only the paragraphs about the selected people or place that contain this word. Searches the full text in the original language: islam* finds Islam, islamisch, Islamism. Syntax as in “Word or phrase” mode.')}">${T('…и в том же абзаце слово', '…and in the same paragraph the word')}<input type="search" id="qS" value="${esc(st.s)}" placeholder="islam*  ·  mahomet* OR mullah*" autocomplete="off" spellcheck="false"></label></div>
+          <p class="cc-syn small mute">${T('Слово ищется по полному тексту на языке оригинала (<code>islam*</code>, <code>"brick tea"</code>, <code>yasak OR iasak</code>); оставляются только абзацы о выбранном народе или месте, где оно встречается.', 'The word is searched in the full text in the original language (<code>islam*</code>, <code>"brick tea"</code>, <code>yasak OR iasak</code>); only paragraphs about the selected people or place that contain it are kept.')}</p>
           <p class="cc-ex"><span class="mute">${T('Например:', 'For example:')}</span> ${EXE.map(([t, h]) => `<a href="#concordance?${h}">${esc(t)}</a>`).join(' · ')}</p>`
         : `<form class="cc-row cc-wq" id="qF"><label class="grow">${T('Слово, фраза или выражение', 'Word, phrase or expression')}<input type="search" id="qW" value="${esc(st.q)}" placeholder='shaman*  ·  "brick tea"  ·  yasak OR iasak  ·  -Irkutsk' autocomplete="off" spellcheck="false"></label><button class="primary">${T('Найти', 'Search')}</button></form>
           <p class="cc-syn small mute">${T('Пробел — «и»; <code>OR</code> — «или»; <code>"…"</code> — фраза; <code>слово*</code> — начало слова (от 3 букв); <code>-слово</code> — исключить. Регистр и диакритика не важны.', 'Space means “and”; <code>OR</code> — “or”; <code>"…"</code> — phrase; <code>word*</code> — word beginning (3+ letters); <code>-word</code> — exclude. Case and diacritics do not matter.')}</p>
@@ -158,7 +160,7 @@ window.Concordance = (() => {
       on('qG', 'change', (e) => { st.g = e.target.value; if (!st.g) st.g2 = ''; reset(); });
       on('qG2', 'change', (e) => { st.g2 = e.target.value; reset(); });
       on('qP', 'change', (e) => { st.pl = e.target.value; reset(); });
-      let tm; on('qS', 'input', (e) => { clearTimeout(tm); tm = setTimeout(() => { st.s = e.target.value.trim(); draw(); }, 250); });
+      let tm; on('qS', 'input', (e) => { clearTimeout(tm); tm = setTimeout(async () => { st.s = e.target.value.trim(); await sFilter(); draw(); }, 400); });
       on('qF', 'submit', (e) => { e.preventDefault(); st.q = $('qW').value.trim(); reset(); });
     }
     const reset = () => { st.a = st.b = ''; qbar(); run(); };
@@ -166,6 +168,23 @@ window.Concordance = (() => {
 
     // ---------------- выборка ----------------
     let ALL = [], plan = null, info = {}, rows = [];
+    // «Слово в абзаце» в режиме народов: тот же полнотекстовый индекс, что и в режиме слов
+    let sKeys = null, sPlan = null, sErr = '';
+    async function sFilter() {
+      sKeys = null; sPlan = null; sErr = '';
+      if (st.m !== 'e' || !st.s) return;
+      const pl = parse(st.s);
+      if (pl.err) { sErr = T('Для поиска по началу слова нужно не меньше трёх букв.', 'A word-beginning search needs at least three letters.'); return; }
+      if (!pl.groups.length) return;
+      const m = await meta(), inf = {forms: {}};
+      try {
+        const gsets = await Promise.all(pl.groups.map((g) => Promise.all(g.map((it) => itemSet(it, inf))).then(union)));
+        let ids = gsets.sort((a, b) => a.length - b.length).reduce((a, b) => inter(a, b));
+        for (const it of pl.not) ids = minus(ids, it.kind === 'term' ? await itemSet(it, inf) : []);
+        sKeys = new Set(ids.map((gi) => { const {b, k} = locate(m, gi); return b.id + ':' + pad5(pidOf(b, k)); }));
+        sPlan = pl;
+      } catch (e) { sErr = T('Слишком общее начало слова: добавьте букв.', 'The word beginning is too general: add more letters.'); }
+    }
     async function evRows(kind, id) { const d = await J(`data/evidence/${kind}/${id}.json`).catch(() => ({r: []})); return d.r; }
     async function run() {
       url(); ALL = []; plan = null; info = {};
@@ -178,6 +197,7 @@ window.Concordance = (() => {
         if (g && g2) { const s = new Set(g2.map(key)); R = R.filter((r) => s.has(key(r))); }
         if (g && p) { const s = new Set(p.map(key)); R = R.filter((r) => r[5].includes(st.pl) || s.has(key(r))); }
         ALL = R.filter((r) => W[r[0]]).map((r) => ({w: r[0], p: pad5(r[1]), sib: !!r[2], txt: r[3], sp: r[4], oth: r[5], kind: g ? 'g' : 'p'}));
+        await sFilter();
       } else {
         if (!st.q) return landing();
         out.innerHTML = `<p class="mute">${T('Поиск по корпусу…', 'Searching the corpus…')}</p>`;
@@ -204,13 +224,13 @@ window.Concordance = (() => {
       draw();
     }
     const pass = (w, ex = {}) => !!w && (!st.w || w.id === st.w) && FACETS.every((f) => (ex[f] !== undefined ? DIM[f][3](w) === ex[f] : !st[f] || DIM[f][3](w) === st[f]));
-    const select = (ex) => { const s = st.m === 'e' ? st.s.toLowerCase() : ''; return ALL.filter((r) => pass(W[r.w], ex) && (!st.sib || r.sib) && (!s || (r.txt || '').toLowerCase().includes(s))); };
+    const select = (ex) => { const sk = st.m === 'e' && st.s ? (sKeys || new Set()) : null; return ALL.filter((r) => pass(W[r.w], ex) && (!st.sib || r.sib) && (!sk || sk.has(r.w + ':' + r.p))); };
     const words = (ex) => works.filter((w) => pass(w, ex)).reduce((a, w) => a + ((st.sib ? w.words_sib : w.words) || 0), 0);
     const per10k = (n, ex) => { const x = words(ex); return x ? (n / x) * 1e4 : 0; };
 
     // ---------------- фасеты ----------------
     function facets() {
-      const cnt = (f) => { const C = {}; const ex = {}; ALL.forEach((r) => { const w = W[r.w]; if (!w || (st.w && w.id !== st.w) || (st.sib && !r.sib)) return; if (!FACETS.every((g) => g === f || !st[g] || DIM[g][3](w) === st[g])) return; const k = DIM[f][3](w); C[k] = (C[k] || 0) + 1; }); return C; };
+      const cnt = (f) => { const C = {}; const ex = {}; ALL.forEach((r) => { const w = W[r.w]; if (!w || (st.w && w.id !== st.w) || (st.sib && !r.sib)) return; if (st.m === 'e' && st.s && !(sKeys && sKeys.has(r.w + ':' + r.p))) return; if (!FACETS.every((g) => g === f || !st[g] || DIM[g][3](w) === st[g])) return; const k = DIM[f][3](w); C[k] = (C[k] || 0) + 1; }); return C; };
       const bookC = {}; select({}).forEach((r) => (bookC[r.w] = (bookC[r.w] || 0) + 1));
       $('ccG').classList.remove('nof'); $('ccF').innerHTML = FACETS.map((f) => { const C = cnt(f); const vals = DIM[f][1].filter((k) => C[k] || st[f] === k); if (f !== 'per') vals.sort((a, b) => (C[b] || 0) - (C[a] || 0));   // периоды — по хронологии
           return vals.length ? `<div class="cc-fc"><h3>${esc(DIM[f][0])}</h3><ul>${vals.map((k) => `<li><button data-f="${f}" data-v="${esc(k)}" class="${st[f] === k ? 'on' : ''}"><span>${esc(DIM[f][2](k))}</span><b>${fmt(C[k] || 0)}</b></button></li>`).join('')}</ul></div>` : ''; }).join('')
@@ -257,6 +277,11 @@ window.Concordance = (() => {
       let hint = '';
       if (st.m === 'w' && plan && plan.groups.length === 1 && plan.groups[0].length === 1 && plan.groups[0][0].kind === 'term') { const it0 = plan.groups[0][0], fk = FORM2G[it0.t] ? it0.t : it0.pre ? Object.keys(FORM2G).find((k) => k.startsWith(it0.t)) : null, gid = fk ? FORM2G[fk] : null;
         if (gid) hint = `<p class="cc-hint">${T(`Это написание этнонима «${esc(gName(gid))}». В режиме «народ или место» учитываются все его формы (${formsOf(gid).length}) сразу:`, `This is a spelling of the ethnonym “${esc(gName(gid))}”. The “people or place” mode covers all its forms (${formsOf(gid).length}) at once:`)} <a href="#concordance?g=${esc(gid)}">${T('открыть', 'open')} →</a></p>`; }
+      if (st.m === 'e' && st.s) {
+        if (sErr) hint += `<p class="cc-hint cc-warn">${esc(sErr)}</p>`;
+        else if (!rows.length) hint += `<p class="cc-hint">${T(`В этих абзацах нет слова «${esc(st.s)}». Тексты на языке оригинала: попробуйте английское, немецкое, французское написание и звёздочку для окончаний (<code>islam*</code>, <code>mahomet* OR muham*</code>).`, `None of these paragraphs contains “${esc(st.s)}”. Try other spellings and an asterisk for endings (<code>islam*</code>, <code>mahomet* OR muham*</code>).`)}</p>`;
+        else if (sKeys) hint += `<p class="cc-hint">${T(`Оставлены абзацы, где встречается <code>${esc(st.s)}</code>: ${fmt(rows.length)}. Слово подсвечено в раскрытом абзаце (▸).`, `Kept the paragraphs containing <code>${esc(st.s)}</code>: ${fmt(rows.length)}. The word is highlighted in the expanded paragraph (▸).`)}</p>`;
+      }
       const links = [];
       if (st.m === 'e' && st.g) { links.push(`<a href="#people-${toH(st.g)}">${T('карточка народа', 'profile of the people')}</a>`); links.push(`<a href="#atlas?g=${esc(st.g)}">${T('на карте', 'on the map')}</a>`); }
       if (st.m === 'e' && st.g && st.g2) { const [a, b] = [st.g, st.g2].sort(); links.push(`<a href="#links?sel=${encodeURIComponent('e:' + a + '|' + b)}">${T('эта связь в сети «Связи»', 'this link in the Networks')}</a>`); }
@@ -339,7 +364,7 @@ window.Concordance = (() => {
       const ex = e.target.closest('.cc-exp');
       if (ex) { const f = li.querySelector('.cc-full'); const open = f.hidden; f.hidden = !open; ex.setAttribute('aria-expanded', open); ex.textContent = open ? '▾' : '▸';
         if (open && !f.dataset.done) { f.innerHTML = `<span class="mute">${T('Загрузка…', 'Loading…')}</span>`; const t = (await paraText(r.w, r.p)) || r.txt || '';
-          const sp = st.m === 'w' ? spans(t, plan) : [st.g, st.g2].filter(Boolean).flatMap((id) => { const re = new RegExp('(?:^|[^\\p{L}])(' + formsOf(id).map((x) => x.slice(0, Math.max(4, x.length - 2)).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\p{L}*', 'giu'); const o = []; let m; while ((m = re.exec(t))) { const s = m.index + m[0].indexOf(m[1]); o.push([s, m.index + m[0].length]); } return o; }).sort((x, y) => x[0] - y[0]);
+          const sp = st.m === 'w' ? spans(t, plan) : [...(sPlan ? spans(t, sPlan) : []), ...[st.g, st.g2].filter(Boolean).flatMap((id) => { const re = new RegExp('(?:^|[^\\p{L}])(' + formsOf(id).map((x) => x.slice(0, Math.max(4, x.length - 2)).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\p{L}*', 'giu'); const o = []; let m; while ((m = re.exec(t))) { const s = m.index + m[0].indexOf(m[1]); o.push([s, m.index + m[0].length]); } return o; })].sort((x, y) => x[0] - y[0]);
           let h = '', pos = 0; for (const [a, b] of sp) { if (a < pos) continue; h += esc(t.slice(pos, a)) + '<mark>' + esc(t.slice(a, b)) + '</mark>'; pos = b; } h += esc(t.slice(pos));
           f.innerHTML = `<p lang="${esc(W[r.w].lang)}">${h}</p><p class="small"><a href="#book-${toH(r.w)}-p${r.p}">${T('открыть в читалке', 'open in the reader')} →</a></p>`; f.dataset.done = 1; } }
     }
