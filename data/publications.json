@@ -106,10 +106,13 @@
  {
   "type": "article",
   "status": "accepted",
+  "year": 2027,
   "authors": "Алексеев П. В., Дюсекенев Д. Н.",
   "title": "Сибирские этносы и межнациональные отношения в травелоге Й. Стадлинга «Through Siberia» (1901)",
   "title_en": "Siberian ethnic groups and interethnic relations in J. Stadling’s travelogue *Through Siberia* (1901)",
   "venue": "Вестник Томского государственного университета. Филология",
+  "issue": "№ 105, 2027",
+  "accepted": "2026-11-30",
   "works": [
    "stadling1901"
   ]
@@ -132,7 +135,7 @@
   "type": "article",
   "status": "published",
   "year": 2026,
-  "authors": "Алексеева С. П., Дюсекенев Д. Н.",
+  "authors": "Дюсекенев Д. Н., Алексеева С. П.",
   "title": "Коренные этносы Зауральской и степной периферии в травелоге С. Соммье «Un’estate in Siberia» (1885)",
   "venue": "Шәкәрім университетінің хабаршысы. Филология сериясы = Bulletin of Shakarim University. Philology series",
   "pages": "№ 3 (7). С. 108–119",
