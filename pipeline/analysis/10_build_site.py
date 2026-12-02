@@ -122,7 +122,8 @@ for g, r in G.iterrows():
     authors = sorted(([w, int(n), round(n / max(1, Wsib.get(w, 1)) * 1e4, 1)] for w, n in byw.items() if Wsib.get(w, 0) > 5000), key=lambda x: -x[2])[:12]
     col = {lg: [[c.collocate, int(c.f_xy), float(c.logdice), c.example_pid] for c in COL[(COL.slice == lg) & (COL.group_id == g)].head(15).itertuples()] for lg in ('en', 'fr', 'de')}
     disc = [[x.discourse_ru, round(100 * x.share, 1), round(100 * x.lo, 1), round(100 * x.hi, 1)] for x in DG[DG.group_id == g].itertuples()]
-    quotes = [dict(work=q.work, pol=POL.get(q.pol, q.pol), frame=q.frame, stereotype=q.stereotype if isinstance(q.stereotype, str) else '', pid=q.pid, text=str(q.context)[:420])
+    # оценки (pol, frame, stereotype) — предварительная разметка языковой моделью: в публичные данные не выгружаются до экспертной проверки (решение 02.12.2026)
+    quotes = [dict(work=q.work, pid=q.pid, text=str(q.context)[:420])
               for q in EA[EA.group_id == g].sort_values('pol').itertuples()][:8]
     places = sorted(((p['name'], dict(p['groups']).get(r.name_ru, 0)) for p in prows if dict(p['groups']).get(r.name_ru)), key=lambda x: -x[1])[:8]
     grows.append(dict(id=g, name=r.name_ru, name_en=r.name_en, category=r.category, family=num(r.language_family), sub=num(r.subcategory), note=num(r.note),

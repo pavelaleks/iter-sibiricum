@@ -12,36 +12,71 @@
     {
       "name": "Алексеев П. В.",
       "role": "руководитель проекта",
-      "degree": "доктор филологических наук, профессор",
+      "degree": "доктор филологических наук, доцент",
       "org": "Горно-Алтайский государственный университет",
       "orcid": "0000-0003-3680-1785",
       "scholar": "aV0CPWAAAAAJ",
       "academia": "https://gasu.academia.edu/PavelAlekseev",
       "scopus": "58102647800",
-      "wos": "K-5045-2017"
+      "wos": "K-5045-2017",
+      "position": "профессор кафедры русского языка и литературы",
+      "bio": "Исследует русский и европейский ориентализм, имагологию, литературу путешествий, образы Алтая и Сибири в травелогах и сибирской периодике, национальную идентичность в литературе.",
+      "bio_en": "Works on Russian and European Orientalism, imagology, travel writing, images of the Altai and Siberia in travelogues and the Siberian press, and national identity in literature.",
+      "works": [
+        "Сибирь как поле межкультурных взаимодействий: литература, антропология, историография, этнология / под ред. Е. Дмитриевой, П. Алексеева, М. Эспаня. М.: ИМЛИ РАН; Азбуковник, 2021.",
+        "La Sibérie comme champ de transferts culturels: de l’Altaï à la Iakoutie / éd. M. Espagne, P. Alexeiev, E. Dmitrieva. Paris: Demopolis, 2018."
+      ],
+      "activity": "Председатель оргкомитета международной конференции «Диалог культур: поэтика локального текста» (Горно-Алтайск, 2014–2018); заместитель главного редактора журнала «Филология и человек».",
+      "activity_en": "Chair of the organising committee of the international conference “Dialogue of Cultures: The Poetics of the Local Text” (Gorno-Altaisk, 2014–2018); deputy editor-in-chief of the journal “Philology and Man”.",
+      "org_en": "Gorno-Altaisk State University",
+      "degree_en": "Doctor of Philology (Habil.), Associate Professor (docent)",
+      "name_short_en": "P. V. Alekseev",
+      "full": "Павел Викторович Алексеев",
+      "full_en": "Pavel Alekseev",
+      "position_en": "Professor, Department of Russian Language and Literature"
     },
     {
       "name": "Жданов С. С.",
       "role": "исполнитель",
-      "degree": "доктор филологических наук, профессор",
+      "degree": "доктор филологических наук, доцент",
       "org": "Сибирский государственный университет геосистем и технологий",
       "orcid": "0000-0002-8898-6497",
       "scopus": "57205061972",
-      "wos": "Q-2212-2018"
+      "wos": "Q-2212-2018",
+      "position": "профессор",
+      "bio": "Имагология, русский травелог, образы пространства в литературе путешествий.",
+      "bio_en": "Imagology, Russian travel writing, spatial imagery in travel literature.",
+      "org_en": "Siberian State University of Geosystems and Technologies",
+      "name_en": "S. S. Zhdanov",
+      "degree_en": "Doctor of Philology (Habil.), Associate Professor (docent)",
+      "name_short_en": "S. S. Zhdanov",
+      "position_en": "Professor"
     },
     {
       "name": "Шарыпова В. С.",
       "role": "исполнитель",
       "degree": "аспирантка",
       "org": "Национальный исследовательский Томский государственный университет",
-      "orcid": "0000-0001-8743-6584"
+      "orcid": "0000-0001-8743-6584",
+      "bio": "Сибирское областничество, текстология; соавтор статей руководителя проекта.",
+      "bio_en": "Siberian regionalism (oblastnichestvo), textual criticism; co-author of articles with the project leader.",
+      "org_en": "National Research Tomsk State University",
+      "name_en": "V. S. Sharypova",
+      "degree_en": "PhD student",
+      "name_short_en": "V. S. Sharypova"
     },
     {
       "name": "Алексеева С. П.",
       "role": "исполнитель",
       "degree": "младший научный сотрудник",
       "org": "Горно-Алтайский государственный университет",
-      "orcid": "0009-0006-6296-8895"
+      "orcid": "0009-0006-6296-8895",
+      "name_en": "Sarbinaz Alekseeva",
+      "bio": "Соавтор исследований проекта (травелоги М. Уйфальви-Бурдон, С. Соммье); графический дизайн и визуализация данных ресурса.",
+      "bio_en": "Co-author of project studies (travelogues by M. Ujfalvy-Bourdon and S. Sommier); graphic design and data visualisation for the resource.",
+      "org_en": "Gorno-Altaisk State University",
+      "degree_en": "Junior Researcher",
+      "name_short_en": "S. P. Alekseeva"
     },
     {
       "name": "Дюсекенев Д. Н.",
@@ -49,7 +84,14 @@
       "degree": "PhD",
       "org": "Alikhan Bokeikhan University (Семей, Казахстан)",
       "orcid": "0009-0000-4821-3636",
-      "scopus": "60124851800"
+      "scopus": "60124851800",
+      "name_en": "Damir Dyussekenev",
+      "bio": "Образ казахов и Степного края в европейских травелогах.",
+      "bio_en": "Images of the Kazakhs and the Steppe region in European travelogues.",
+      "org_en": "Alikhan Bokeikhan University (Semey, Kazakhstan)",
+      "degree_en": "PhD",
+      "name_short_en": "D. N. Dyussekenev",
+      "role_en": "invited international researcher"
     }
   ],
   "datasets": [

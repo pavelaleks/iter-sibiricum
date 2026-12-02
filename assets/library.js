@@ -233,7 +233,7 @@ window.LibInit = (X) => {
     const GID = Object.fromEntries(groups.map((g) => [g.name, g]));
     const pos = POS()[id];
     const ills = (ill.items || []).filter((x) => x.w === id);
-    const myPubs = (b.pubs || []).map((i) => pubs[i]).filter(Boolean);
+    const myPubs = (Array.isArray(pubs) ? pubs : []).filter((p) => (p.works || []).includes(id));   // по полю works, а не по номеру в списке
     const vols = b.src.filter((s) => s.ia).length;
     const bib = w.bib || {};
     // место : издательство, как в описании (несколько мест или издателей — через «;», попарно, если их поровну)
@@ -281,7 +281,7 @@ window.LibInit = (X) => {
           <h2>${T('Маршрут', 'Route')}</h2>
           ${r ? `<div class="bk-map" id="bkMap"></div><p class="small">${r.stops.map((s) => esc(s[1])).join(' → ')}</p>` : ''}
           <p class="small"><a href="#atlas?work=${esc(id)}">${r ? T('Открыть в атласе →', 'Open in the atlas →') : T('География книги в атласе →', 'Geography of the book in the atlas →')}</a></p>
-          ${myPubs.length ? `<h2>${T('Статьи проекта об этой книге', 'Project articles on this book')}</h2><ul class="bk-pubs">${myPubs.map((p) => `<li>${esc(p.authors)} ${esc(EN && p.title_en ? p.title_en : p.title)} // ${esc(p.venue)}${p.year ? '. ' + p.year : ''}${p.pages ? '. ' + esc(p.pages) : ''}. ${p.doi ? `<a href="https://doi.org/${esc(p.doi)}">DOI ${esc(p.doi)}</a>` : `<span class="mute">${p.status === 'accepted' ? T('принята к печати', 'accepted for publication') : ''}</span>`}</li>`).join('')}</ul>` : ''}
+          ${myPubs.length ? `<h2>${T('Статьи проекта об этой книге', 'Project articles on this book')}</h2><ul class="bk-pubs">${myPubs.map((p) => `<li>${esc(p.authors)} ${EN && p.title_en ? esc(p.title_en).replace(/\*([^*]+)\*/g, '<i>$1</i>') : esc(p.title)} // ${esc(p.venue)}${p.year ? '. ' + p.year : ''}${p.pages ? '. ' + (EN ? esc(p.pages).replace(/Т\./g, 'Vol.').replace(/№\s*/g, 'no. ').replace(/С\./g, 'pp.') : esc(p.pages)) : ''}. ${p.doi ? `<a href="https://doi.org/${esc(p.doi)}">DOI ${esc(p.doi)}</a>` : `<span class="mute">${p.status === 'accepted' ? T('принята к печати', 'accepted for publication') : ''}</span>`}</li>`).join('')}</ul>` : ''}
           ${SN[id] ? `<h2>${T('Критика источника', 'Source criticism')}</h2><p class="small src-note" data-noi18n>${esc(typeof SN[id] === 'string' ? SN[id] : T(SN[id].ru, SN[id].en))}</p>` : ''}
         </div>
       </div>
@@ -298,7 +298,7 @@ window.LibInit = (X) => {
       const pad = (a, b, k) => [Math.min(...a) - k, Math.max(...a) + k];
       const [lx0, lx1] = pad(xs, xs, 4), [ly0, ly1] = pad(ys, ys, 3);
       try {
-        if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=88'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+        if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=89'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
         if (!el.isConnected) return;
         const pv = await window.Atlas2.preview(el, {routes: [r0], works, ind: [], areaGeo: null, bounds: [[lx0, ly0], [lx1, ly1]], onWork: () => { location.hash = 'atlas?work=' + id; }});
         setDestroy(() => pv.destroy());
@@ -477,7 +477,7 @@ window.LibInit = (X) => {
       if (a) a.scrollIntoView({block: 'center'});
       if (!on) { if (RD) { RD.destroy(); RD = null; } if (curP) { curP.classList.remove('cur'); curP = null; } watchMap(); return; }
       if (scanOn) toggleScan(false);
-      if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=88'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+      if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=89'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
       if (!mapOn) return;
       RD = await window.Atlas2.reader(mapEl, {work: id, route: r0, PL: Object.fromEntries((await get('places.json')).map((p) => [p.id, p])), bookgeo: (await get('bookgeo.json'))[id], period: w.period,
         onClose: () => toggleMap(false),

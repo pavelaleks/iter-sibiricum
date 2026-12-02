@@ -119,13 +119,14 @@ async function route(e) {
     else if (h === 'data') await research('data');
     else if (h === 'method') await method();
     else if (h === 'scope') await scope();
+    else if (h === 'about' || h.startsWith('about?')) await about();
     else await home();
     const hb = h.split('?')[0], tk = Object.keys(TITLES).find((k) => hb === k || hb.startsWith(k + '-')); document.title = tk ? TITLES[tk] + ' — Iter Sibiricum' : 'Iter Sibiricum — европейские травелоги о Сибири, 1800–1930';
     if (!/^book-.*-(p\d+|read)$/.test(h) && !h.startsWith('analytics-')) window.scrollTo(0, 0);
   } catch (e) { V.innerHTML = `<div class="wrap band"><h2>Не удалось загрузить данные</h2><p class="mute">${esc(e.message)}. Сайт читает файлы из папки data/; откройте его через веб-сервер (GitHub Pages или python -m http.server).</p></div>`; }
 }
 window.addEventListener('hashchange', route);
-const TITLES = {concordance: 'Конкорданс', evidence: 'Конкорданс', data: 'Данные', atlas: 'Атлас', peoples: 'Народы', people: 'Народы', library: 'Библиотека', book: 'Библиотека', illustrations: 'Иллюстрации', links: 'Связи', analytics: 'Аналитика', publications: 'Публикации', scope: 'Границы и категории', method: 'Метод и данные'};
+const TITLES = {about: EN ? 'About the project' : 'О проекте', concordance: 'Конкорданс', evidence: 'Конкорданс', data: 'Данные', atlas: 'Атлас', peoples: 'Народы', people: 'Народы', library: 'Библиотека', book: 'Библиотека', illustrations: 'Иллюстрации', links: 'Связи', analytics: 'Аналитика', publications: 'Публикации', scope: 'Границы и категории', method: 'Метод и данные'};
 
 function mapIn(el, opts) {
   const draw = () => SibMap.draw(el, opts());
@@ -151,111 +152,23 @@ function citation(P, extra = '') {
   const team = (P.team || []).length ? ' / ' + P.team.map((t) => typeof t === 'string' ? t : t.name.replace(/^(\S+) (.+)$/, '$2 $1')).join(', ') : '';
   const grant = P.grant ? `. Грант РНФ № ${P.grant}` : '';
   const url = P.url || location.href.split('#')[0];
+  if (EN) {   // Chicago-подобная ссылка для английской версии
+    const names = (P.team || []).map((t) => typeof t === 'string' ? t : t.name_short_en || t.name_en || t.name);
+    const by = names.length ? ` By ${names.slice(0, -1).join(', ')}${names.length > 1 ? ', and ' : ''}${names[names.length - 1]}.` : '';
+    return `Iter Sibiricum: European Travelogues of Siberia and Its Peoples, 1800–1930. Digital resource.${by}${P.grant ? ` Russian Science Foundation grant no. ${P.grant}.` : ''} Version ${P.version || '1.0'}, ${P.year || d.getFullYear()}. ${url}${extra} (accessed ${d.toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'})}).`;
+  }
   return `Iter Sibiricum: европейские травелоги о Сибири и её народах, 1800–1930 : цифровой ресурс${team}${grant}. Версия ${P.version || '1.0'}. ${P.year || d.getFullYear()}. URL: ${url}${extra} (дата обращения: ${dd}).`;
 }
 // У участников коллектива на сайте показывается только ORCID (решение руководителя, 29.11.2026).
 const profiles = () => '';
-async function home() {
-  const [A, works, routes, places, geo, groups, reuse, P, VF] = await Promise.all([get('analytics.json'), get('works.json'), getRoutes(), get('places.json'), get('geo.json'), get('groups.json'), get('reuse.json'), project(), getV()]);
-  const SA = !!(VF.sample_annotation && VF.sample_annotation.verified);  // результаты разметки выборки — только после проверки
-  const S = A.summary;
-  const mod = A.models.find((m) => m.term === 'personal' && m.model.startsWith('pos'));
-  const ext = A.discourse.filter((r) => r.discourse === 'extinction' && r.dimension === 'period'), e0 = ext[0], e1 = ext.find((r) => r.key.startsWith('1905'));
-  const langs = new Set(works.map((w) => w.lang)).size;
-  const manual = routes.filter((r) => r.method === 'manual').length;
-  const ind = groups.filter((g) => g.category === 'indigenous');
-  const top = ['khanty', 'sakha', 'buryat', 'evenki_even', 'chukchi', 'kazakh_kirghiz'].map((id) => groups.find((g) => g.id === id)).filter(Boolean);
-  V.innerHTML = `
-  <section class="wrap intro">
-    <div class="intro-grid"><div class="intro-text">
-    ${P.grant ? `${EN ? `<p class="ack" data-noi18n>Prepared with the support of the Russian Science Foundation, grant <span class="nw">No. ${esc(P.grant)}</span>, <a href="${esc(P.grant_url)}">${esc(P.grant_url)}</a>, and the Government of the Altai Republic.</p>` : `<p class="ack">Ресурс подготовлен при поддержке гранта Российского научного фонда <span style="white-space:nowrap">${EN ? 'No.' : '№'} ${esc(P.grant)}</span>, <a href="${esc(P.grant_url)}">${esc(P.grant_url)}</a>, и Правительства Республики Алтай.</p>`}` : ''}
-    <h1 class="name">Iter Sibiricum<span class="ast" aria-hidden="true">*</span></h1>
-    <p class="purpose">Цифровой ресурс посвящён тому, как европейские путешественники 1800–1930 годов описывали народы Сибири и отношения между ними. В нём собраны полные тексты ${pl(works.length, ['книги', 'книг', 'книг'])} на ${langs} языках, карты маршрутов, карточки народов и открытые данные со ссылками на абзацы источников.</p>
-    ${EN ? `<p class="name-note" data-noi18n><span class="ast" aria-hidden="true">*</span> <i>Iter Sibiricum</i> means “Siberian journey”: eighteenth-century scholars used the Latin word <i>iter</i> both for a journey and for its written account (cf. Linnaeus’s <i>Iter Lapponicum</i>, 1732).</p>` : `<p class="name-note"><span class="ast" aria-hidden="true">*</span> <i>Iter Sibiricum</i> — «сибирское путешествие»: латинским словом <i>iter</i> учёные XVIII века называли и путешествие, и его описание (ср. «Лапландское путешествие» — <i>Iter Lapponicum</i> К. Линнея, 1732).</p>`}
-    <div class="finder">
-      <label for="q" class="sr">Поиск по ресурсу</label>
-      <input id="q" type="search" placeholder="Автор, книга, народ или место — например, Lansdell, буряты, Иркутск" autocomplete="off">
-      <ul id="qres" class="qres" hidden></ul>
-    </div>
-    <dl class="facts">
-      <div><dt>книг</dt><dd>${fmt(S.works)}</dd></div>
-      <div><dt>языков</dt><dd>${langs}</dd></div>
-      <div><dt>слов о Сибири</dt><dd>${fmt(S.words_siberia / 1e6, 1)} млн</dd></div>
-      <div><dt>упоминаний народов</dt><dd>${fmt(S.mentions_siberia)}</dd></div>
-      <div><dt>групп и народов</dt><dd>${groups.length}</dd></div>
-    </dl>
-    </div>
-    <figure class="plates" id="plates" hidden></figure></div>
-  </section>
-  <section class="wrap">
-    <div class="doors">
-      <div class="door"><a class="dt" href="#library">Библиотека источников</a><span class="dd">Полные тексты ${pl(works.length, ['книги', 'книг', 'книг'])} с подсветкой названий народов, поиском и постоянной ссылкой на каждый абзац.</span><span class="dn">Библиотека</span></div>
-      <div class="door"><a class="dt" href="#atlas">Маршруты путешествий</a><span class="dd">Маршруты путешественников по периодам, упомянутые в книгах места и ареалы народов по этнографической карте 1914 года.</span><span class="dn">Атлас</span></div>
-      <div class="door"><a class="dt" href="#peoples">Как описывали народы</a><span class="dd">Кто и когда писал о каждом народе, в каких выражениях и в связи с какими сюжетами; цитаты из источников.</span><span class="chips">${top.map((g) => `<a class="chip" href="#people-${toH(g.id)}">${esc(g.name.split(' (')[0].split(' /')[0])}</a>`).join('')}</span><span class="dn">Народы</span></div>
-      <div class="door"><a class="dt" href="#analytics">Закономерности в корпусе</a><span class="dd">Частоты по десятилетиям, дискурсы, сети совместных упоминаний, ссылки на предшественников и общие отрывки текста.</span><span class="dn">Аналитика и связи</span></div>
-    </div>
-  </section>
-  <section class="band"><div class="wrap">
-    <div class="sechead"><h2>Маршруты путешественников</h2><a href="#atlas">Открыть атлас</a></div>
-    <div class="mapbox heromap" id="homeMap"></div>
-    <div class="mapnote" data-noi18n><span class="pv-per">${['--p1', '--p2', '--p3', '--p4', '--p5'].map((v, k) => `<span><i style="background:var(${v})"></i>${esc(EN ? ['before 1855', '1856–1880', '1881–1904', '1905–1917', '1918–1930'][k] : ['до 1855', '1856–1880', '1881–1904', '1905–1917', '1918–1930'][k])}</span>`).join('')}</span><span>${EN ? `${manual} routes reconstructed from the texts; each stop is supported by a paragraph of the source. Line colour indicates the period of the journey. Hover over a route to see the book; click to open it.` : `${pl(manual, ['маршрут восстановлен', 'маршрута восстановлены', 'маршрутов восстановлено'])} по тексту книг; каждая остановка подтверждена абзацем источника. Цвет линии обозначает период поездки. При наведении на маршрут появляется название книги, щелчок открывает её текст.`}</span><span><i class="g"></i>${EN ? 'dashed: a stretch of more than 800 km where the author names no places' : 'пунктир — перегон длиннее 800 км, на котором автор не называет мест'}</span><span><i class="a"></i>${EN ? 'areas of indigenous peoples after the Ethnographic Map of Asiatic Russia (1914)' : 'ареалы коренных народов по «Этнографической карте Азиатской России» (1914)'}</span></div>
-  </div></section>
-  <section class="band alt"><div class="wrap">
-    <h2>Что показывает корпус</h2>
-    <div class="findings">
-      ${SA ? `<div><div class="k">24 и 6%</div><h3>Оценка связана с личным наблюдением</h3><p>Положительные оценки встречаются в 24% описаний, сделанных по личному наблюдению, и в 6% — по пересказу, книгам или обобщениям (230 описаний из 61 книги; с поправкой на период, страну и тип поездки отношение шансов ${fmt(mod.OR, 1)}, 95% ДИ ${fmt(mod.lo, 1)}–${fmt(mod.hi, 1)}). Речь идёт о статистической связи, а не о причинной зависимости; разметка выборки предварительная.</p><a href="#analytics">Модели и рамки описания</a></div>` : ''}
-      <div><div class="k">${fmt(100 * e0.share, 1)} → ${fmt(100 * e1.share, 1)}%</div><h3>Мотив вымирания становится частотнее</h3><p>Доля абзацев о коренных народах со словами-маркерами этого мотива в книгах о поездках до 1855 года и 1905–1917 годов (у второй цифры широкий интервал: ${fmt(100 * e1.lo, 1)}–${fmt(100 * e1.hi, 1)}%, ${e1.works} книг). В англоязычных абзацах о Сибири из книг 1881–1904 годов слово <i>settlers</i> встречается втрое реже, чем <i>convicts</i>, а в книгах, изданных после 1905 года, — почти так же часто.</p><a href="#analytics-ngram">Ngram и дискурсы</a></div>
-      <div><div class="k">${fmt(reuse.length)}</div><h3>Общие отрывки в разных книгах</h3><p>Число пар абзацев из разных книг с общими фрагментами текста: цитаты с указанием автора, цитаты в кавычках, самоповторы и совпадения без указания источника.</p><a href="#links?m=i">Сеть ссылок и общих отрывков</a></div>
-    </div>
-  </div></section>
-  <section class="band"><div class="wrap about">
-    <div>
-      <h2>О проекте</h2>
-      <p>Ресурс создан по итогам исследования восприятия межнациональных отношений в Сибири в европейских травелогах XIX — начала XX века. Корпус сформирован по библиографическим справочникам и фондам электронных библиотек и обработан методами корпусной лингвистики. Подробнее — в разделе <a href="#method">«Метод и данные»</a>.</p>
-    </div>
-  </div>
-  <div class="wrap">${(P.team || []).length ? `<div class="crew"><h3>Коллектив</h3><ul>${P.team.map((t) => `<li><span class="nm">${esc(t.name)}</span>${t.role && t.role !== 'исполнитель' ? `<span class="rl">${esc(t.role)}</span>` : ''}<span class="af">${esc(t.degree)}<br>${esc(t.org)}</span>${t.orcid ? `<a class="oid" href="https://orcid.org/${esc(t.orcid)}" aria-label="ORCID ${esc(t.name)}"><span class="orcid">iD</span>${esc(t.orcid)}</a>` : ''}${profiles(t)}</li>`).join('')}</ul></div>` : ''}
-  </div></section>
-  <section class="band"><div class="wrap research">
-    <div>
-      <h2>Как цитировать</h2>
-      <div class="cite" id="citeBox">${esc(citation(P))}</div>
-      <p class="small mute">У каждого абзаца в библиотеке постоянный номер: ссылка вида <code>#book-lansdell1883-p00502</code> откроет именно его.</p>
-      <button id="copyCite">Скопировать ссылку</button>
-    </div>
-    <div>
-      <h2>Данные и код</h2>
-      <dl>
-        ${(P.datasets || []).map((d, i) => `<dt>${i ? '' : 'Zenodo'}</dt><dd><a href="https://doi.org/${esc(d.doi)}">${esc(d.title)}</a><br><span class="small mute">DOI ${esc(d.doi)}, ${esc(d.license)}</span></dd>`).join('')}
-        <dt>Тексты</dt><dd><a href="${REPO}/tree/main/texts">${fmt(works.length)} файлов JSON</a> с абзацами и разметкой</dd>
-        <dt>Таблицы</dt><dd><a href="${REPO}/tree/main/pipeline/data">упоминания, места, маршруты, разметка выборки</a> в CSV</dd>
-        <dt>Код</dt><dd><a href="${REPO}/tree/main/pipeline/analysis">скрипты на Python</a>: от очистки распознанного текста до сборки сайта</dd>
-        <dt>Проверки</dt><dd><a href="${REPO}/tree/main/pipeline/validation">скрипты</a> сверки данных с текстами книг</dd>
-        <dt>Лицензии</dt><dd>каталог и разметка CC BY 4.0, атлас CC BY-NC 4.0, код MIT</dd>
-      </dl>
-    </div>
-  </div></section>`;
-  const IDX = [...works.map((w) => ({t: w.author + ' — ' + w.label, k: (w.author + ' ' + w.label + ' ' + (w.nat_ru || '')).toLowerCase(), h: '#book-' + toH(w.id), c: 'книга'})),
-    ...groups.map((g) => ({t: g.name, k: (g.name + ' ' + g.name_en + ' ' + (g.forms || []).map((f) => f[0] || f).join(' ')).toLowerCase(), h: '#people-' + toH(g.id), c: 'народ'})),
-    ...places.map((p) => ({t: p.name, k: p.name.toLowerCase(), h: '#atlas', c: 'место'}))];
-  const qi = document.getElementById('q'), qr = document.getElementById('qres');
-  qi.addEventListener('input', () => { const v = qi.value.trim().toLowerCase(); if (v.length < 2) { qr.hidden = true; return; }
-    const R = IDX.filter((x) => x.k.includes(v)).slice(0, 8);
-    qr.innerHTML = R.length ? R.map((x) => `<li><a href="${x.h}"><span>${esc(x.t)}</span><span class="mute small">${x.c}</span></a></li>`).join('') : '<li class="mute small" style="padding:10px 14px">Ничего не найдено. Поиск по тексту отдельной книги доступен в режиме чтения.</li>'; qr.hidden = false; });
-  qi.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const a = qr.querySelector('a'); if (a) location.hash = a.getAttribute('href'); } });
-  document.getElementById('copyCite').addEventListener('click', async (e) => { try { await navigator.clipboard.writeText(document.getElementById('citeBox').textContent); e.target.textContent = 'Ссылка скопирована'; } catch (err) { e.target.textContent = 'Выделите текст и скопируйте вручную'; } });
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  heroPlates(works, reduce);
-  let first = !reduce;
-  (async () => {
-    const el = document.getElementById('homeMap'); if (!el) return;
-    if (!window.Atlas2) { try { await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/atlas2.js?v=88'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); } catch (x) { return; } }
-    if (!el.isConnected) return;
-    const pv = await Atlas2.preview(el, {routes, works, ind, areaGeo: AGEO, onWork: (w) => location.hash = 'book-' + toH(w)});
-    if (!el.isConnected) { pv.destroy(); return; }
-    atlasDestroy = pv.destroy;
-  })();
+// Главная и «О проекте»: assets/home.js
+async function homeLoad() {
+  if (!window.HomeInit) await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/home.js?v=89'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+  window.Home ||= window.HomeInit({V, get, esc, toH, fmt, pl, EN, getRoutes, getV, project, citation, REPO, pad5, PER});
+  return window.Home;
 }
+async function home() { return (await homeLoad()).home(); }
+async function about() { return (await homeLoad()).about(); }
 
 // ---------------- иллюстрации ----------------
 const KIND = {people: 'Люди', portrait: 'Портреты', view: 'Виды', map: 'Карты', nature: 'Природа', object: 'Предметы', other: 'Прочее'};
@@ -369,15 +282,15 @@ async function illustrations() {
 
 // ---------------- атлас ----------------
 async function research(page) {
-  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=88'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=89'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Research[page](V, {get, esc, toH, fmt, PER, NAT, EN, cites, citeDialog, reportLinks, SITE_URL, pad5, project});
 }
 async function concordance() {
-  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=88'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=89'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Concordance.render(V, {get, esc, toH, fmt, PER, NAT, EN, citeDialog, pageRef, SITE_URL, pad5});
 }
 async function atlas2() {
-  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=88'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=89'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   const d = await window.Atlas2.render(V, {get, getRoutes, esc, toH, PER, NAT});
   if (/^#atlas(\?|$)/.test(location.hash)) atlasDestroy = d; else d();
 }
@@ -502,7 +415,7 @@ function seriesChart(el, s) {
 // ---------- библиотека, страница книги, читалка: assets/library.js ----------
 const libLoad = async () => {
   if (window.Lib) return;
-  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=88'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=89'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   window.Lib = window.LibInit({V, get, esc, toH, fmt, yr, PER, NAT, EN, C, getRoutes, inBox, ruOf, NAT_RU, ROLE_RU, crumbs, citeDialog, reportLinks, SITE_URL, pad5, setDestroy: (f) => { atlasDestroy = f; }});
 };
 async function library() { await libLoad(); return window.Lib.library(); }
@@ -655,7 +568,7 @@ async function book(id, par) { await libLoad(); if (par === 'read') return windo
 
 // ---------------- связи (assets/links.js) ----------------
 async function links() {
-  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=88'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=89'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Links.render(V, {get, esc, toH, fmt, PER, NAT, EN, CATC});
 }
 function loadScript(src) { return new Promise((res, rej) => { if (window.ForceGraph3D) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
@@ -781,7 +694,7 @@ async function publications() {
   const dmy = (d) => { const m = String(d || '').match(/^(\d{4})-(\d\d)-(\d\d)$/); return m ? (EN ? new Date(d + 'T12:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'}) : `${m[3]}.${m[2]}.${m[1]}`) : esc(d || ''); };
   const note = (p) => { if (ST(p) !== 'accepted' || !(p.accepted || p.issue)) return ''; const a = [p.accepted && (EN ? 'acceptance letter dated ' + dmy(p.accepted) : 'справка о принятии от ' + dmy(p.accepted)), p.issue && (EN ? 'to appear in ' + esc(p.issue).replace(/№\s*/g, 'no. ') : 'выйдет в ' + esc(p.issue))].filter(Boolean); return ` <span class="pst">${a.join('; ')}</span>`; };
   const link = (t) => esc(t).replace(/(https?:\/\/[^\s<]+[^\s<.,;)])/g, '<a href="$1">$1</a>');
-  const item = (p) => `<li>${p.cite ? `<span class="ref">${link(p.cite)}</span>` : `<span class="ref"><b>${esc(p.authors)}</b> ${esc(p.title)}${EN && p.title_en ? ` <span lang="en">[${esc(p.title_en).replace(/\*([^*]+)\*/g, '<i>$1</i>')}]</span>` : ''} // ${esc(p.venue)}. ${esc(p.year || '')}${p.pages ? '. ' + esc(p.pages) : ''}${p.doi ? `. <a href="https://doi.org/${esc(p.doi)}">https://doi.org/${esc(p.doi)}</a>` : ''}${EN && p.title_en ? ' <span lang="en">(In Russian)</span>' : ''}</span>`}${p.url ? ` <a href="${esc(p.url)}">${EN ? 'full text' : 'текст'}</a>` : ''}${p.pdf ? ` <a href="${esc(p.pdf)}">PDF</a>` : ''}${p.abstract ? `<p class="small">${esc(p.abstract)}</p>` : ''}${(p.groups || []).length || (p.works || []).length ? `<p class="small">${(p.groups || []).map((g) => `<a href="#people-${toH(g)}">${esc(g)}</a>`).concat((p.works || []).map((w) => `<a href="#book-${toH(w)}">${esc(w)}</a>`)).join(', ')}</p>` : ''}${p.note ? `<p class="small mute">${esc(p.note)}</p>` : ''}${note(p)}</li>`;
+  const item = (p) => `<li>${p.cite ? `<span class="ref">${link(p.cite)}</span>` : `<span class="ref"><b>${esc(p.authors)}</b> ${esc(p.title)}${EN && p.title_en ? ` <span lang="en">[${esc(p.title_en).replace(/\*([^*]+)\*/g, '<i>$1</i>')}]</span>` : ''} // ${esc(p.venue)}. ${esc(p.year || '')}${p.pages ? '. ' + (EN ? esc(p.pages).replace(/Т\./g, 'Vol.').replace(/№\s*/g, 'no. ').replace(/С\./g, 'pp.') : esc(p.pages)) : ''}${p.doi ? `. <a href="https://doi.org/${esc(p.doi)}">https://doi.org/${esc(p.doi)}</a>` : ''}${EN && p.title_en ? ' <span lang="en">(In Russian)</span>' : ''}</span>`}${p.url ? ` <a href="${esc(p.url)}">${EN ? 'full text' : 'текст'}</a>` : ''}${p.pdf ? ` <a href="${esc(p.pdf)}">PDF</a>` : ''}${p.abstract ? `<p class="small">${esc(p.abstract)}</p>` : ''}${(p.groups || []).length || (p.works || []).length ? `<p class="small">${(p.groups || []).map((g) => `<a href="#people-${toH(g)}">${esc(g)}</a>`).concat((p.works || []).map((w) => `<a href="#book-${toH(w)}">${esc(w)}</a>`)).join(', ')}</p>` : ''}${p.note ? `<p class="small mute">${esc(p.note)}</p>` : ''}${note(p)}</li>`;
   const sec = (h, L) => L.length ? `<h2>${h}</h2><ol class="refs" data-noi18n lang="ru">${L.map(item).join('')}</ol>` : '';
   V.innerHTML = `<section class="band"><div class="wrap"><h1>Публикации проекта</h1>
     ${P.length ? sec('Опубликовано', pub) + sec('Принято к печати', acc) + sec('На рецензировании', rev) + sec('Наборы данных', ds) :

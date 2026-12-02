@@ -127,5 +127,19 @@
   "year": 2026,
   "doi": "10.5281/zenodo.24532195",
   "cite": "Alekseev, P. V. (2026). Iter Sibiricum: Atlas of Peoples and Places in European Travel Accounts of Siberia [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24532195"
+ },
+ {
+  "type": "article",
+  "status": "published",
+  "year": 2026,
+  "authors": "Алексеева С. П., Дюсекенев Д. Н.",
+  "title": "Коренные этносы Зауральской и степной периферии в травелоге С. Соммье «Un’estate in Siberia» (1885)",
+  "venue": "Шәкәрім университетінің хабаршысы. Филология сериясы = Bulletin of Shakarim University. Philology series",
+  "pages": "№ 3 (7). С. 108–119",
+  "doi": "10.53360/3080-3861-2026-3(7)-11",
+  "title_en": "Indigenous ethnic peoples of the Trans-Ural and steppe periphery in the travelogue of S. Sommier “Un’estate in Siberia” (1885)",
+  "works": [
+   "sommier1885"
+  ]
  }
 ]
