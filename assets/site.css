@@ -860,3 +860,40 @@ body:has(.rdx) .xc-fab{bottom:calc(76px + env(safe-area-inset-bottom))}
 .xc-src{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;font-size:14px}.xc-src a{font-weight:600}.xc-rm{margin-left:auto;font-size:13px}
 .xc-list blockquote{margin:6px 0;padding-left:12px;border-left:3px solid var(--line);font-family:var(--serif);font-size:15px;line-height:1.5}
 .xc-note{width:100%;font:inherit;font-size:14px;min-height:34px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);resize:vertical}
+/* каталог библиотеки: поиск, подборки-чипы, фасеты слева, компактный список, страницы (02.12.2026) */
+.lib-search{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:22px 0 12px}.lib-search input{flex:1 1 320px;font-size:16px;min-height:46px}
+.lib-cols{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.lib-cols-h{font-size:13px;color:var(--mute);margin-right:4px}
+.lib-cols .lib-col{flex-direction:row;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:13.5px;font-weight:500;min-height:34px}
+.lib-cols .lib-col span{font-size:12px;color:var(--mute)}.lib-cols .lib-col.on span{color:inherit}
+.lib-main{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}
+.lib-fac{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;padding-right:6px}
+.lib-f{border:0;margin:0 0 16px;padding:0}.lib-f legend{font-size:13px;font-weight:600;color:var(--ink);padding:0;margin-bottom:6px;display:flex;gap:8px;align-items:baseline;width:100%}
+.lib-f legend .lnk{font-size:12px;font-weight:400}
+.lib-f label{display:flex;align-items:center;gap:7px;font-size:13.5px;line-height:1.25;padding:3px 0;cursor:pointer}
+.lib-f label span{flex:1;min-width:0}.lib-f label i{font-style:normal;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.lib-f label.z{opacity:.45}.lib-f input{margin:0;flex:none}.lib-f p{margin:4px 0 0}.lib-more{font-size:12.5px;margin-top:2px}
+.lib-tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.lib-count{font-size:14px;color:var(--mute);margin-right:auto}.lib-sel{font-size:13px;color:var(--mute);display:inline-flex;gap:6px;align-items:center}.lib-sel select{min-height:34px;font-size:13.5px}
+.lib-tools .lib-view{margin-left:0}.lib-fbtn{display:none}
+.lib-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0}.lib-chips:empty{display:none}
+.lib-chip{font-size:12.5px;padding:3px 10px;border-radius:999px;min-height:28px;background:var(--bg2);border:1px solid var(--line)}
+.lib-list{list-style:none;margin:6px 0 0;padding:0}.lib-list li{border-bottom:1px solid var(--line)}
+.lib-row{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;padding:10px 6px 10px 10px;color:var(--ink);text-decoration:none;border-left:3px solid var(--pc)}
+.lib-row:hover{background:var(--paper)}.lib-row:hover .lib-l{color:var(--acc)}
+.lib-ry{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}.lib-rb{min-width:0}.lib-rb .lib-l{font-size:16px}
+.lib-rb .lib-t{display:inline;-webkit-line-clamp:unset;font-size:14.5px}.lib-rb .lib-m{display:block;margin-top:2px}
+.lib-row .lib-tags{margin:0;justify-content:flex-end}.lib-tags span.rd{color:var(--acc2)}
+.lib-grp h3{font-size:15px;margin:22px 0 2px;padding-bottom:4px;border-bottom:2px solid var(--ink);display:flex;gap:8px;align-items:baseline}.lib-grp h3 span{font-size:12.5px;color:var(--mute);font-weight:400}
+.lib-pager{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:22px 0 6px}.lib-pager button{min-width:38px;min-height:36px;padding:4px 10px}
+.lib-pager button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.lib-pager span{align-self:center;color:var(--mute);padding:0 4px}
+.lib-hist{display:flex;gap:4px;align-items:flex-end;height:170px;margin:10px 0 6px;padding:0 2px;border-bottom:1px solid var(--line)}
+.lib-hb{flex:1;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;height:100%;min-width:0;padding:0;border:0;background:none;border-radius:0;gap:2px;min-height:0}
+.lib-hc{flex:1;display:flex;flex-direction:column-reverse;justify-content:flex-start}.lib-hc i{display:block;width:100%;opacity:.85}
+.lib-hb b{font-size:11.5px;font-weight:600;text-align:center}.lib-hb small{font-size:10.5px;color:var(--mute);text-align:center;transform:translateY(16px);height:0}
+.lib-hb:hover .lib-hc i,.lib-hb.on .lib-hc i{opacity:1}.lib-hb.on{outline:2px solid var(--acc);outline-offset:2px}.lib-hb:disabled{cursor:default}
+.lib-hist+p{margin-top:22px}
+@media(max-width:900px){.lib-main{grid-template-columns:minmax(0,1fr)}.lib-fac{display:none;position:static;max-height:none;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--paper)}
+  .lib-fac.open{display:block;columns:2;column-gap:20px}.lib-fac.open .lib-f{break-inside:avoid}.lib-fbtn{display:inline-flex}.lib-res{order:2}}
+@media(max-width:560px){.lib-fac.open{columns:1}.lib-row{grid-template-columns:40px minmax(0,1fr)}.lib-row .lib-tags{grid-column:2;justify-content:flex-start}}
+.lib-chips .lnk{font-size:13px}.lib-hist+p{margin-top:30px}
+@media(max-width:760px){.lib-cols{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.lib-cols .lib-col{white-space:nowrap;flex:none}.lib-cols-h{flex:none}}

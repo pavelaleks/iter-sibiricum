@@ -57,51 +57,74 @@ window.LibInit = (X) => {
   const pct = (id) => { const p = POS()[id]; return p && p.pct ? Math.round(p.pct) : 0; };
 
   // ===================================================== каталог =====================================================
+  // Рассчитан на сотни публикаций (книги, журнальные статьи, главы): поиск, фасеты с числами (выбор внутри фасета — «или»,
+  // между фасетами — «и»; число у значения — сколько публикаций останется, если его выбрать), подборки, компактный список
+  // с группировкой и постраничным выводом; обложки, таблица и шкала времени — другие виды того же результата.
+  const KIND = {book: ['книга', 'book'], article: ['статья в журнале', 'journal article'], chapter: ['глава в сборнике', 'chapter in a volume']};
+  const kindOf = (w) => (w.bib && w.bib.type) || 'book';
+  const plural = (n, f) => f[n % 10 === 1 && n % 100 !== 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2];
+  const nPub = (n) => `${fmt(n)} ${T(plural(n, ['публикация', 'публикации', 'публикаций']), n === 1 ? 'publication' : 'publications')}`;
+  const PAGE = {list: 30, cards: 24, table: 50};
   async function library() {
-    const [works, B] = await Promise.all([get('works.json'), get('books.json').catch(() => ({}))]);
+    const [works, B, G] = await Promise.all([get('works.json'), get('books.json').catch(() => ({})), get('groups.json').catch(() => [])]);
+    // народы: публикация попадает в значение фасета, если народ назван в ней не менее 3 раз (data/groups.json → by_work)
+    const GW = {}, GN = {};
+    G.forEach((g) => { GN[g.id] = EN ? g.name_en || g.name : g.name; (g.by_work || []).forEach(([id, n]) => { if (n >= 3) (GW[id] = GW[id] || []).push(g.id); }); });
+    const natL = (n) => { const w = works.find((x) => x.nat === n); const r = (w && w.nat_ru) || NAT[n] || n; return EN && window.I18N ? I18N.tr(r) || r : r; };
+    const FAC = [
+      {k: 'kind', ru: 'Вид публикации', en: 'Type of publication', val: (w) => [kindOf(w)], lab: (v) => (KIND[v] ? T(...KIND[v]) : v)},
+      {k: 'per', ru: 'Период поездки', en: 'Period of journey', val: (w) => [w.period], lab: (v) => PER[v] || v, order: PERK()},
+      {k: 'lang', ru: 'Язык текста', en: 'Language of the text', val: (w) => [w.lang], lab: lang},
+      {k: 'tr', ru: 'Оригинал или перевод', en: 'Original or translation', val: (w) => [w.translation ? 't' : 'o'], lab: (v) => (v === 't' ? T('перевод', 'translation') : T('оригинал', 'original')), order: ['o', 't']},
+      {k: 'nat', ru: 'Страна автора', en: 'Author’s country', val: (w) => [w.nat], lab: natL},
+      {k: 'stay', ru: 'Тип поездки', en: 'Type of journey', val: (w) => [w.stay], lab: stay},
+      {k: 'g', ru: 'О ком пишут', en: 'Peoples described', val: (w) => GW[w.id] || [], lab: (v) => GN[v] || v,
+        note: T('Народ назван в публикации не менее 3 раз.', 'The people is named at least 3 times in the publication.')},
+      {k: 'f', ru: 'Автор', en: 'Author', val: (w) => [w.gender === 'f' ? 'f' : 'm'], lab: (v) => (v === 'f' ? T('женщина', 'woman') : T('мужчина', 'man')), order: ['f', 'm']},
+    ];
     const q0 = new URLSearchParams(location.hash.split('?')[1] || '');
-    const st = {q: q0.get('q') || '', lang: q0.get('lang') || '', nat: q0.get('nat') || '', per: q0.get('per') || '', stay: q0.get('stay') || '', col: q0.get('col') || '',
-      f: q0.get('f') === '1', tr: q0.get('tr') || '', sort: q0.get('sort') || 'year', v: ['cards', 'table', 'time'].includes(q0.get('v')) ? q0.get('v') : 'cards'};
-    const save = () => { const o = Object.entries({q: st.q, lang: st.lang, nat: st.nat, per: st.per, stay: st.stay, col: st.col, f: st.f ? '1' : '', tr: st.tr, sort: st.sort === 'year' ? '' : st.sort, v: st.v === 'cards' ? '' : st.v}).filter(([, v]) => v);
+    const st = {q: q0.get('q') || '', col: q0.get('col') || '', sort: q0.get('sort') || 'year', grp: q0.get('grp') || '', p: Math.max(1, +q0.get('p') || 1), dec: q0.get('dec') || '',
+      v: ['list', 'cards', 'table', 'time'].includes(q0.get('v')) ? q0.get('v') : 'list', sel: {}, open: {}};
+    FAC.forEach((f) => { const v = q0.get(f.k); st.sel[f.k] = new Set(v ? v.split(',') : []); });
+    if (q0.get('f') === '1') st.sel.f = new Set(['f']);   // старые ссылки «автор — женщина»
+    const save = () => { const o = [['q', st.q], ...FAC.map((f) => [f.k, [...st.sel[f.k]].join(',')]), ['dec', st.dec], ['col', st.col], ['sort', st.sort === 'year' ? '' : st.sort],
+      ['grp', st.grp], ['v', st.v === 'list' ? '' : st.v], ['p', st.p > 1 ? st.p : '']].filter(([, v]) => v);
       history.replaceState(null, '', '#library' + (o.length ? '?' + new URLSearchParams(o) : '')); };
-    const opts = (arr, cur) => arr.map(([v, t]) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`).join('');
-    const nIA = works.filter((w) => (w.sources || []).some((u) => /archive\.org/.test(u))).length;
     const reading = works.filter((w) => pct(w.id) > 0).sort((a, b) => (POS()[b.id].t || 0) - (POS()[a.id].t || 0)).slice(0, 4);
+    const nIA = works.filter((w) => (w.sources || []).some((u) => /archive\.org/.test(u))).length;
+    const y0 = Math.min(...works.map((w) => w.year)), y1 = Math.max(...works.map((w) => w.year));
     V.innerHTML = `<section class="band lib"><div class="wrap">
       <h1>${T('Библиотека', 'Library')}</h1>
-      <p class="lede">${T(`${works.length} изданий 1802–1930 гг.: путевые записки, воспоминания ссыльных и военнопленных, отчёты учёных о Сибири. Тексты можно читать с подсветкой народов и мест, рядом со сканом страницы или с картой маршрута. Сканы ${nIA} изданий — в Internet Archive, тексты остальных ${works.length - nIA} взяты из Project Gutenberg (сканов у них нет).`, `${works.length} editions of 1802–1930: travel accounts, memoirs of exiles and prisoners of war, scholars’ reports on Siberia. Read the texts with peoples and places highlighted, beside the scanned page or with the route map. Scans of ${nIA} editions are in the Internet Archive; the texts of the other ${works.length - nIA} come from Project Gutenberg (without scans).`)}</p>
+      <p class="lede">${T(`${nPub(works.length)} ${y0}–${y1} гг.: путевые записки, воспоминания ссыльных и военнопленных, отчёты учёных о Сибири. Тексты можно читать с подсветкой народов и мест, рядом со сканом страницы или с картой маршрута. Сканы ${nIA} изданий — в Internet Archive, тексты остальных ${works.length - nIA} взяты из Project Gutenberg (сканов у них нет).`, `${nPub(works.length)} of ${y0}–${y1}: travel accounts, memoirs of exiles and prisoners of war, scholars’ reports on Siberia. Read the texts with peoples and places highlighted, beside the scanned page or with the route map. Scans of ${nIA} editions are in the Internet Archive; the texts of the other ${works.length - nIA} come from Project Gutenberg (without scans).`)}</p>
       ${reading.length ? `<div class="lib-cont"><h2 class="lib-h">${T('Продолжить чтение', 'Continue reading')}</h2><div class="lib-cont-row">${reading.map((w) => `<a class="lib-cont-i" href="#book-${toH(w.id)}-read">${coverHTML(w, B, 'sm')}<span><b>${esc(w.label)}</b><span class="mute small">${pct(w.id)} %</span><i class="lib-pr"><i style="width:${pct(w.id)}%"></i></i></span></a>`).join('')}</div></div>` : ''}
-      <h2 class="lib-h">${T('Подборки', 'Collections')}</h2>
-      <div class="lib-cols" role="list">${COLS.map((c) => { const n = works.filter((w) => c.f(w, B)).length; return n ? `<button role="listitem" class="lib-col" data-col="${c.id}"><b>${esc(T(c.ru, c.en))}</b><span>${n} ${T(n % 10 === 1 && n % 100 !== 11 ? 'книга' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'книги' : 'книг', n === 1 ? 'book' : 'books')}</span></button>` : ''; }).join('')}</div>
+      <div class="lib-search"><input type="search" id="lq" value="${esc(st.q)}" placeholder="${T('Автор, название, журнал, место издания…', 'Author, title, journal, place of publication…')}" aria-label="${T('Поиск по каталогу', 'Search the catalogue')}">
+        <a class="small" href="#concordance">${T('Искать в текстах книг →', 'Search inside the texts →')}</a></div>
+      <div class="lib-cols" role="list" aria-label="${T('Подборки', 'Collections')}"><span class="lib-cols-h">${T('Подборки', 'Collections')}</span>${COLS.map((c) => { const n = works.filter((w) => c.f(w, B)).length; return n ? `<button role="listitem" class="lib-col" data-col="${c.id}" aria-pressed="false">${esc(T(c.ru, c.en))} <span>${n}</span></button>` : ''; }).join('')}</div>
       <div class="lib-colnote" id="colNote" hidden></div>
-      <div class="lib-bar">
-        <input type="search" id="lq" value="${esc(st.q)}" placeholder="${T('Автор, название, роль…', 'Author, title, role…')}" aria-label="${T('Поиск по каталогу', 'Search the catalogue')}">
-        <select id="lLang" aria-label="${T('Язык', 'Language')}">${opts([['', T('все языки', 'all languages')], ...[...new Set(works.map((w) => w.lang))].sort().map((l) => [l, lang(l)])], st.lang)}</select>
-        <select id="lNat" aria-label="${T('Страна', 'Country')}">${opts([['', T('все страны', 'all countries')], ...[...new Set(works.map((w) => w.nat))].map((n) => [n, EN && window.I18N ? I18N.tr(NAT[n] || n) || n : NAT[n] || n])], st.nat)}</select>
-        <select id="lPer" aria-label="${T('Период поездки', 'Period of journey')}">${opts([['', T('все периоды', 'all periods')], ...Object.entries(PER)], st.per)}</select>
-        <select id="lStay" aria-label="${T('Тип поездки', 'Type of journey')}">${opts([['', T('все типы поездок', 'all types of journey')], ...Object.keys(STAY).filter((k) => works.some((w) => w.stay === k)).map((k) => [k, stay(k)])], st.stay)}</select>
-        <select id="lTr" aria-label="${T('Оригинал или перевод', 'Original or translation')}">${opts([['', T('оригиналы и переводы', 'originals and translations')], ['o', T('только оригиналы', 'originals only')], ['t', T('только переводы', 'translations only')]], st.tr)}</select>
-        <label class="chk"><input type="checkbox" id="lF"${st.f ? ' checked' : ''}> ${T('автор — женщина', 'woman author')}</label>
-        <select id="lSort" aria-label="${T('Порядок', 'Order')}">${opts([['year', T('по году издания', 'by year of publication')], ['j0', T('по году поездки', 'by year of journey')], ['author', T('по автору', 'by author')], ['words_sib', T('по объёму текста о Сибири', 'by length of text on Siberia')], ['per10k', T('по частоте названий народов', 'by frequency of ethnonyms')]], st.sort)}</select>
-        <div class="seg lib-view" role="group" aria-label="${T('Вид', 'View')}"><button data-v="cards">${T('карточки', 'cards')}</button><button data-v="table">${T('таблица', 'table')}</button><button data-v="time">${T('на шкале времени', 'timeline')}</button></div>
+      <div class="lib-main">
+        <aside class="lib-fac" id="lFac" aria-label="${T('Фильтры', 'Filters')}"></aside>
+        <div class="lib-res">
+          <div class="lib-tools">
+            <button class="lib-fbtn" id="lFbtn" aria-controls="lFac" aria-expanded="false">${T('Фильтры', 'Filters')}<span id="lFn"></span></button>
+            <span id="lc" class="lib-count" aria-live="polite"></span>
+            <label class="lib-sel">${T('Порядок', 'Order')} <select id="lSort">${[['year', T('год издания', 'year of publication')], ['j0', T('год поездки', 'year of journey')], ['author', T('автор', 'author')], ['words_sib', T('объём текста о Сибири', 'length of text on Siberia')], ['per10k', T('частота названий народов', 'frequency of ethnonyms')]].map(([v, t]) => `<option value="${v}"${v === st.sort ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+            <label class="lib-sel">${T('Группы', 'Group')} <select id="lGrp">${[['', T('без групп', 'none')], ['per', T('по периодам', 'by period')], ['dec', T('по десятилетиям', 'by decade')], ['author', T('по авторам', 'by author')], ['lang', T('по языкам', 'by language')]].map(([v, t]) => `<option value="${v}"${v === st.grp ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+            <div class="seg lib-view" role="group" aria-label="${T('Вид', 'View')}"><button data-v="list">${T('список', 'list')}</button><button data-v="cards">${T('обложки', 'covers')}</button><button data-v="table">${T('таблица', 'table')}</button><button data-v="time">${T('шкала времени', 'timeline')}</button></div>
+          </div>
+          <div class="lib-chips" id="lChips"></div>
+          <div id="lv"></div>
+          <nav class="lib-pager" id="lPg" aria-label="${T('Страницы', 'Pages')}"></nav>
+        </div>
       </div>
-      <p class="small mute" id="lc" aria-live="polite"></p>
-      <div id="lv"></div>
     </div></section>`;
     const $ = (i) => document.getElementById(i);
-    const rows = () => {
-      const q = st.q.toLowerCase(), col = COLS.find((c) => c.id === st.col);
-      return works.filter((w) => (!q || [w.label, w.author, w.role, w.nationality, w.title || '', w.place || ''].join(' ').toLowerCase().includes(q)) && (!st.lang || w.lang === st.lang) && (!st.nat || w.nat === st.nat)
-        && (!st.per || w.period === st.per) && (!st.stay || w.stay === st.stay) && (!st.f || w.gender === 'f') && (!st.tr || (st.tr === 't') === !!w.translation) && (!col || col.f(w, B)))
-        .sort((a, b) => st.sort === 'author' ? a.author.localeCompare(b.author) : st.sort === 'year' ? a.year - b.year : st.sort === 'j0' ? (a.j0 || a.year) - (b.j0 || b.year) : (b[st.sort] || 0) - (a[st.sort] || 0));
-    };
     const card = (w) => { const b = B[w.id] || {}, p = pct(w.id);
       return `<a class="lib-card" href="#book-${toH(w.id)}">${coverHTML(w, B)}<div class="lib-ci"><b class="lib-l">${esc(w.label)}</b><span class="lib-t" lang="${esc(w.lang)}" data-noi18n>${esc(w.title_short || '')}</span>
-        <span class="lib-m">${esc(w.author)} · ${esc(EN && window.I18N ? I18N.tr(w.nat_ru) || w.nat_ru : w.nat_ru)}</span><span class="lib-m">${T('поездка', 'journey')} ${w.j0 ? yr(w.j0) + (w.j1 && w.j1 !== w.j0 ? '–' + yr(w.j1) : '') : '—'} · ${esc(stay(w.stay))}</span>
+        <span class="lib-m">${esc(w.author)} · ${esc(natL(w.nat))}</span><span class="lib-m">${T('поездка', 'journey')} ${w.j0 ? yr(w.j0) + (w.j1 && w.j1 !== w.j0 ? '–' + yr(w.j1) : '') : '—'} · ${esc(stay(w.stay))}</span>
         <span class="lib-tags"><span>${esc(lang(w.lang))}${w.translation ? T(', перевод', ', transl.') : ''}</span>${b.ocr === 'pg' ? `<span>${T('выверенный текст', 'proofread')}</span>` : ''}${(b.pubs || []).length ? `<span class="acc">${T('статья проекта', 'project article')}</span>` : ''}</span>
         ${p ? `<i class="lib-pr" title="${T('прочитано', 'read')} ${p} %"><i style="width:${p}%"></i></i>` : ''}</div></a>`; };
     const table = (R) => `<div class="scroll"><table class="stack lib-table"><thead><tr><th>${T('Книга', 'Book')}</th><th>${T('Автор', 'Author')}</th><th>${T('Страна', 'Country')}</th><th>${T('Поездка', 'Journey')}</th><th>${T('Тип', 'Type')}</th><th>${T('Язык', 'Language')}</th><th class="n">${T('Слов о Сибири', 'Words on Siberia')}</th><th class="n">${T('Названий народов на 10 тыс. слов', 'Ethnonyms per 10,000 words')}</th></tr></thead><tbody>
-      ${R.map((w) => `<tr class="click" data-id="${esc(w.id)}"><td><a href="#book-${toH(w.id)}">${esc(w.label)}</a>${w.title_short ? `<br><span class="small mute lib-t" lang="${esc(w.lang)}" data-noi18n>${esc(w.title_short)}</span>` : ''}</td><td>${esc(w.author)}</td><td>${esc(EN && window.I18N ? I18N.tr(w.nat_ru) || w.nat_ru : w.nat_ru)}</td><td>${w.j0 ? yr(w.j0) : '—'}</td><td>${esc(stay(w.stay))}</td><td>${esc(w.lang)}${w.translation ? T(' (пер.)', ' (tr.)') : ''}</td><td class="n">${fmt(w.words_sib)}</td><td class="n">${fmt(w.per10k, 1)}</td></tr>`).join('')}</tbody></table></div>`;
+      ${R.map((w) => `<tr class="click" data-id="${esc(w.id)}"><td><a href="#book-${toH(w.id)}">${esc(w.label)}</a>${w.title_short ? `<br><span class="small mute lib-t" lang="${esc(w.lang)}" data-noi18n>${esc(w.title_short)}</span>` : ''}</td><td>${esc(w.author)}</td><td>${esc(natL(w.nat))}</td><td>${w.j0 ? yr(w.j0) : '—'}</td><td>${esc(stay(w.stay))}</td><td>${esc(w.lang)}${w.translation ? T(' (пер.)', ' (tr.)') : ''}</td><td class="n">${fmt(w.words_sib)}</td><td class="n">${fmt(w.per10k, 1)}</td></tr>`).join('')}</tbody></table></div>`;
     // шкала времени: отрезок — от начала поездки до выхода книги; книги разложены по дорожкам, чтобы отрезки не накладывались
     const timeline = (R) => {
       const x0 = 1795, x1 = 1935, W = 1200, L = 24, sx = (y) => L + ((y - x0) / (x1 - x0)) * (W - L - 10);
@@ -114,23 +137,90 @@ window.LibInit = (X) => {
         ${items.map(({w, a, b, k}) => { const y = 34 + k * 15; return `<a href="#book-${toH(w.id)}" class="ti"><title>${esc(w.label)} — ${esc(w.author)}; ${T('поездка', 'journey')} ${w.j0 ? yr(w.j0) : '?'}, ${T('издание', 'published')} ${w.year}</title><line x1="${a}" x2="${Math.max(b, a + 2)}" y1="${y}" y2="${y}" stroke="var(--p${perIdx(w) + 1})"/><circle cx="${b}" cy="${y}" r="3.2" fill="var(--p${perIdx(w) + 1})"/><text x="${b + 6}" y="${y + 3.5}">${esc(w.label)}</text></a>`; }).join('')}
       </svg></div><p class="small mute">${T('Линия — от начала поездки до выхода книги; точка — год издания; цвет — период поездки. Наведите на книгу, чтобы увидеть подробности, щёлкните — чтобы открыть.', 'The line runs from the start of the journey to publication; the dot is the year of publication; colour is the period of the journey. Hover over a book for details, click to open it.')}</p>`;
     };
-    const render = () => {
-      const R = rows(), col = COLS.find((c) => c.id === st.col);
-      document.querySelectorAll('.lib-col').forEach((b) => b.classList.toggle('on', b.dataset.col === st.col));
+    const qOK = (w) => { const q = st.q.toLowerCase(); if (!q) return true; const b = w.bib || {};
+      const s = [w.label, w.author, w.role, w.nationality, w.title, w.place, w.publisher, b.journal, b.contrib, b.series].filter(Boolean).join(' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+      return q.normalize('NFD').replace(/[̀-ͯ]/g, '').split(/\s+/).every((t) => s.includes(t)); };
+    const decOf = (w) => String(Math.floor((w.j0 || w.year) / 10) * 10);
+    // базовый отбор (поиск, подборка, десятилетие) и фасеты; skip — фасет, который не учитывается (для его собственных чисел)
+    const pass = (w, skip) => FAC.every((f) => f.k === skip || !st.sel[f.k].size || f.val(w).some((v) => st.sel[f.k].has(v)));
+    const base = () => { const col = COLS.find((c) => c.id === st.col); return works.filter((w) => qOK(w) && (!col || col.f(w, B)) && (!st.dec || decOf(w) === st.dec)); };
+    const sorter = (a, b) => st.sort === 'author' ? a.author.localeCompare(b.author) || a.year - b.year : st.sort === 'year' ? a.year - b.year || a.label.localeCompare(b.label)
+      : st.sort === 'j0' ? (a.j0 || a.year) - (b.j0 || b.year) : (b[st.sort] || 0) - (a[st.sort] || 0);
+    const facHTML = (W0) => FAC.map((f) => {
+      const cnt = {}; W0.filter((w) => pass(w, f.k)).forEach((w) => f.val(w).forEach((v) => (cnt[v] = (cnt[v] || 0) + 1)));
+      let keys = Object.keys(cnt); st.sel[f.k].forEach((v) => { if (!keys.includes(v)) keys.push(v); });
+      const all = new Set(works.flatMap(f.val));
+      if (all.size < 2) return '';   // фасет с одним значением (напр., пока в каталоге только книги) не показывается
+      keys.sort((a, b) => (f.order ? f.order.indexOf(a) - f.order.indexOf(b) : (cnt[b] || 0) - (cnt[a] || 0) || String(f.lab(a)).localeCompare(String(f.lab(b)))));
+      const lim = 6, more = keys.length > lim + 2 && !st.open[f.k], shown = more ? keys.slice(0, lim).concat(keys.slice(lim).filter((v) => st.sel[f.k].has(v))) : keys;
+      return `<fieldset class="lib-f"><legend>${esc(T(f.ru, f.en))}${st.sel[f.k].size ? ` <button class="lnk" data-clr="${f.k}">${T('сбросить', 'clear')}</button>` : ''}</legend>
+        ${shown.map((v) => `<label class="${cnt[v] ? '' : 'z'}"><input type="checkbox" data-f="${f.k}" value="${esc(v)}"${st.sel[f.k].has(v) ? ' checked' : ''}><span>${esc(f.lab(v))}</span><i>${fmt(cnt[v] || 0)}</i></label>`).join('')}
+        ${keys.length > lim + 2 ? `<button class="lnk lib-more" data-more="${f.k}">${st.open[f.k] ? T('свернуть', 'show fewer') : T(`ещё ${keys.length - lim}`, `${keys.length - lim} more`)}</button>` : ''}
+        ${f.note ? `<p class="small mute">${esc(f.note)}</p>` : ''}</fieldset>`;
+    }).join('');
+    const row = (w) => { const b = B[w.id] || {}, p = pct(w.id), i = perIdx(w) + 1, k = kindOf(w), bb = w.bib || {};
+      return `<li><a class="lib-row" href="#book-${toH(w.id)}" style="--pc:var(--p${i || 1})"><span class="lib-ry">${yr(w.year)}</span>
+        <span class="lib-rb"><b class="lib-l">${esc(w.label)}</b> <span class="lib-t" lang="${esc(w.lang)}" data-noi18n>${esc(w.title_short || w.title || '')}</span>${k === 'article' && bb.journal ? ` <span class="lib-m" data-noi18n>// ${esc(bb.journal)}</span>` : ''}
+        <span class="lib-m">${esc(w.author)} · ${esc(natL(w.nat))} · ${T('поездка', 'journey')} ${w.j0 ? yr(w.j0) + (w.j1 && w.j1 !== w.j0 ? '–' + yr(w.j1) : '') : '—'} · ${esc(stay(w.stay))} · ${esc(lang(w.lang))}${w.translation ? T(', перевод', ', transl.') : ''}</span></span>
+        <span class="lib-tags">${k !== 'book' ? `<span>${esc(T(...KIND[k]))}</span>` : ''}${b.ocr === 'pg' ? `<span>${T('выверенный текст', 'proofread')}</span>` : ''}${(b.pubs || []).length ? `<span class="acc">${T('статья проекта', 'project article')}</span>` : ''}${p ? `<span class="rd">${T('прочитано', 'read')} ${p} %</span>` : ''}</span></a></li>`; };
+    const grpKey = (w) => st.grp === 'per' ? w.period : st.grp === 'dec' ? decOf(w) : st.grp === 'author' ? (w.bib && w.bib.last ? w.bib.last : w.author) : st.grp === 'lang' ? w.lang : '';
+    const grpLab = (k) => st.grp === 'per' ? PER[k] || k : st.grp === 'dec' ? T(`поездки ${k}-х`, `journeys of the ${k}s`) : st.grp === 'lang' ? lang(k) : k;
+    const grouped = (R, wrap) => {
+      if (!st.grp) return wrap(R);
+      const M = new Map(); R.forEach((w) => { const k = grpKey(w); if (!M.has(k)) M.set(k, []); M.get(k).push(w); });
+      const keys = [...M.keys()].sort((a, b) => st.grp === 'per' ? PERK().indexOf(a) - PERK().indexOf(b) : String(a).localeCompare(String(b)));
+      return keys.map((k) => `<section class="lib-grp"><h3>${esc(grpLab(k))} <span>${M.get(k).length}</span></h3>${wrap(M.get(k))}</section>`).join('');
+    };
+    // шкала: при большой выборке — гистограмма по десятилетиям (щелчок отбирает десятилетие), отдельные отрезки — при ≤ 150
+    const hist = (R) => {
+      const D = {}; R.forEach((w) => { const d = decOf(w); D[d] = D[d] || PERK().map(() => 0); D[d][Math.max(0, perIdx(w))]++; });
+      const decs = []; for (let d = 1790; d <= 1930; d += 10) decs.push(String(d));
+      const mx = Math.max(1, ...Object.values(D).map((a) => a.reduce((x, y) => x + y, 0)));
+      return `<div class="lib-hist" role="list">${decs.map((d) => { const a = D[d] || [], n = a.reduce((x, y) => x + y, 0); let acc = 0;
+        return `<button role="listitem" class="lib-hb${st.dec === d ? ' on' : ''}" data-dec="${d}" ${n ? '' : 'disabled'} title="${T(`поездки ${d}-х: ${n}`, `journeys of the ${d}s: ${n}`)}"><span class="lib-hc">${a.map((x, i) => { const h = (x / mx) * 100; acc += h; return x ? `<i style="height:${h}%;background:var(--p${i + 1})"></i>` : ''; }).join('')}</span><b>${n || ''}</b><small>${d}</small></button>`; }).join('')}</div>
+        <p class="small mute">${T('Число публикаций по десятилетию начала поездки; цвет — период. Щёлкните по столбцу, чтобы отобрать десятилетие.', 'Publications by the decade in which the journey began; colour is the period. Click a bar to select that decade.')}</p>`;
+    };
+    const render = (keepPage) => {
+      if (!keepPage) st.p = 1;
+      const W0 = base(), R = W0.filter((w) => pass(w)).sort(sorter), col = COLS.find((c) => c.id === st.col);
+      document.querySelectorAll('.lib-col').forEach((b) => { b.classList.toggle('on', b.dataset.col === st.col); b.setAttribute('aria-pressed', b.dataset.col === st.col); });
       document.querySelectorAll('.lib-view button').forEach((b) => b.classList.toggle('on', b.dataset.v === st.v));
-      $('colNote').hidden = !col; if (col) $('colNote').innerHTML = `<b>${esc(T(col.ru, col.en))}.</b> ${esc(T(...col.d))} <button class="lnk" id="colX">${T('показать все книги', 'show all books')}</button>`;
-      if (col) $('colX').onclick = () => { st.col = ''; save(); render(); };
-      $('lc').textContent = T(`Показано ${R.length} из ${works.length}.`, `Showing ${R.length} of ${works.length}.`);
-      $('lv').innerHTML = !R.length ? `<p class="mute">${T('Ничего не найдено — ослабьте фильтры.', 'Nothing found — relax the filters.')}</p>` : st.v === 'table' ? table(R) : st.v === 'time' ? timeline(R) : `<div class="lib-grid">${R.map(card).join('')}</div>`;
+      $('colNote').hidden = !col; if (col) $('colNote').innerHTML = `<b>${esc(T(col.ru, col.en))}.</b> ${esc(T(...col.d))} <button class="lnk" id="colX">${T('показать все', 'show all')}</button>`;
+      if (col) $('colX').onclick = () => { st.col = ''; render(); };
+      $('lFac').innerHTML = facHTML(W0);
+      const nSel = FAC.reduce((a, f) => a + st.sel[f.k].size, 0);
+      $('lFn').textContent = nSel ? ` · ${nSel}` : '';
+      const chips = [...FAC.flatMap((f) => [...st.sel[f.k]].map((v) => [f.k, v, f.lab(v)])), ...(st.dec ? [['dec', st.dec, T(`поездки ${st.dec}-х`, `journeys of the ${st.dec}s`)]] : []), ...(st.q ? [['q', st.q, `«${st.q}»`]] : [])];
+      $('lChips').innerHTML = chips.length ? chips.map(([k, v, l]) => `<button class="lib-chip" data-ck="${k}" data-cv="${esc(v)}" aria-label="${T('убрать', 'remove')} ${esc(l)}">${esc(l)} ×</button>`).join('') + `<button class="lnk" id="lAll">${T('сбросить всё', 'clear all')}</button>` : '';
+      const per = PAGE[st.v] || 1e9, pages = Math.max(1, Math.ceil(R.length / per)); st.p = Math.min(st.p, pages);
+      const S = st.v === 'time' ? R : R.slice((st.p - 1) * per, st.p * per);
+      $('lc').textContent = !R.length ? '' : pages > 1 ? T(`${fmt((st.p - 1) * per + 1)}–${fmt((st.p - 1) * per + S.length)} из ${nPub(R.length)}`, `${fmt((st.p - 1) * per + 1)}–${fmt((st.p - 1) * per + S.length)} of ${nPub(R.length)}`) : nPub(R.length);
+      $('lv').innerHTML = !R.length ? `<p class="mute">${T('Ничего не найдено — ослабьте фильтры.', 'Nothing found — relax the filters.')}</p>`
+        : st.v === 'table' ? grouped(S, table)
+        : st.v === 'time' ? hist(R) + (R.length <= 150 ? timeline(R) : `<p class="small mute">${T(`Чтобы увидеть каждую публикацию на шкале, сузьте выборку до 150 (сейчас ${R.length}): выберите десятилетие, период или другие фильтры.`, `To see each publication on the timeline, narrow the selection to 150 (now ${R.length}): pick a decade, a period or other filters.`)}</p>`)
+        : st.v === 'cards' ? grouped(S, (ws) => `<div class="lib-grid">${ws.map(card).join('')}</div>`) : grouped(S, (ws) => `<ul class="lib-list">${ws.map(row).join('')}</ul>`);
+      const pg = (n, l = n, on = false) => `<button data-p="${n}"${on ? ' aria-current="page" class="on"' : ''}${n < 1 || n > pages ? ' disabled' : ''}>${l}</button>`;
+      const near = [...new Set([1, st.p - 2, st.p - 1, st.p, st.p + 1, st.p + 2, pages])].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b);
+      $('lPg').innerHTML = st.v === 'time' || pages < 2 ? '' : pg(st.p - 1, '‹') + near.map((n, i) => (i && n - near[i - 1] > 1 ? '<span>…</span>' : '') + pg(n, n, n === st.p)).join('') + pg(st.p + 1, '›');
       save();
     };
     let tm; $('lq').addEventListener('input', (e) => { clearTimeout(tm); tm = setTimeout(() => { st.q = e.target.value.trim(); render(); }, 200); });
-    [['lLang', 'lang'], ['lNat', 'nat'], ['lPer', 'per'], ['lStay', 'stay'], ['lTr', 'tr'], ['lSort', 'sort']].forEach(([i, k]) => $(i).addEventListener('change', (e) => { st[k] = e.target.value; render(); }));
-    $('lF').addEventListener('change', (e) => { st.f = e.target.checked; render(); });
+    $('lSort').addEventListener('change', (e) => { st.sort = e.target.value; render(); });
+    $('lGrp').addEventListener('change', (e) => { st.grp = e.target.value; render(); });
     document.querySelectorAll('.lib-view button').forEach((b) => b.addEventListener('click', () => { st.v = b.dataset.v; render(); }));
-    document.querySelectorAll('.lib-col').forEach((b) => b.addEventListener('click', () => { st.col = st.col === b.dataset.col ? '' : b.dataset.col; render(); $('lc').scrollIntoView({block: 'nearest'}); }));
-    $('lv').addEventListener('click', (e) => { const tr = e.target.closest('tr[data-id]'); if (tr && e.target.tagName !== 'A') location.hash = 'book-' + toH(tr.dataset.id); });
-    render();
+    document.querySelectorAll('.lib-col').forEach((b) => b.addEventListener('click', () => { st.col = st.col === b.dataset.col ? '' : b.dataset.col; render(); }));
+    $('lFbtn').addEventListener('click', () => { const o = !$('lFac').classList.contains('open'); $('lFac').classList.toggle('open', o); $('lFbtn').setAttribute('aria-expanded', o); });
+    $('lFac').addEventListener('change', (e) => { const x = e.target; if (!x.dataset.f) return; st.sel[x.dataset.f][x.checked ? 'add' : 'delete'](x.value); render(); });
+    $('lFac').addEventListener('click', (e) => { const m = e.target.dataset.more, c = e.target.dataset.clr;
+      if (m) { st.open[m] = !st.open[m]; render(true); } if (c) { st.sel[c].clear(); render(); } });
+    $('lChips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+      if (b.id === 'lAll') { FAC.forEach((f) => st.sel[f.k].clear()); st.dec = ''; st.q = ''; $('lq').value = ''; }
+      else if (b.dataset.ck === 'dec') st.dec = ''; else if (b.dataset.ck === 'q') { st.q = ''; $('lq').value = ''; } else st.sel[b.dataset.ck].delete(b.dataset.cv);
+      render(); });
+    $('lPg').addEventListener('click', (e) => { const b = e.target.closest('button[data-p]'); if (!b || b.disabled) return; st.p = +b.dataset.p; render(true); $('lc').scrollIntoView({block: 'start', behavior: 'smooth'}); });
+    $('lv').addEventListener('click', (e) => { const h = e.target.closest('[data-dec]'); if (h) { st.dec = st.dec === h.dataset.dec ? '' : h.dataset.dec; render(); return; }
+      const tr = e.target.closest('tr[data-id]'); if (tr && e.target.tagName !== 'A') location.hash = 'book-' + toH(tr.dataset.id); });
+    render(true);
   }
 
   // ===================================================== страница книги =====================================================
@@ -208,7 +298,7 @@ window.LibInit = (X) => {
       const pad = (a, b, k) => [Math.min(...a) - k, Math.max(...a) + k];
       const [lx0, lx1] = pad(xs, xs, 4), [ly0, ly1] = pad(ys, ys, 3);
       try {
-        if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=87'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+        if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=88'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
         if (!el.isConnected) return;
         const pv = await window.Atlas2.preview(el, {routes: [r0], works, ind: [], areaGeo: null, bounds: [[lx0, ly0], [lx1, ly1]], onWork: () => { location.hash = 'atlas?work=' + id; }});
         setDestroy(() => pv.destroy());
@@ -387,7 +477,7 @@ window.LibInit = (X) => {
       if (a) a.scrollIntoView({block: 'center'});
       if (!on) { if (RD) { RD.destroy(); RD = null; } if (curP) { curP.classList.remove('cur'); curP = null; } watchMap(); return; }
       if (scanOn) toggleScan(false);
-      if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=87'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+      if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=88'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
       if (!mapOn) return;
       RD = await window.Atlas2.reader(mapEl, {work: id, route: r0, PL: Object.fromEntries((await get('places.json')).map((p) => [p.id, p])), bookgeo: (await get('bookgeo.json'))[id], period: w.period,
         onClose: () => toggleMap(false),
