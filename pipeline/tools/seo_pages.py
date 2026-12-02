@@ -143,7 +143,7 @@ for g in groups:
 <p><a href="{{UP}}{{Q}}#concordance?g={e(g['id'])}">{'All contexts in the concordance' if en else 'Все контексты в конкордансе'}</a></p>"""
         ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': nm, 'description': desc, 'url': BASE + ('en/' if en else '') + f"p/{toH(g['id'])}/", 'isPartOf': ISPART,
               'about': {'@type': 'Thing', 'name': g.get('name_en') or g['name'], 'alternateName': (g.get('forms') or [])[:10]}}
-        urls.append(page(f"p/{toH(g['id'])}/", en, nm if en else f'{nm} в европейских травелогах', desc, body, ld, f"p/{toH(g['id'])}/"))
+        urls.append(page(f"p/{toH(g['id'])}/", en, (nm[:1].upper() + nm[1:]) if en else f'{nm[:1].upper() + nm[1:]} в европейских травелогах', desc, body, ld, f"p/{toH(g['id'])}/"))
 
 # ---------- места ----------
 for p in places:
