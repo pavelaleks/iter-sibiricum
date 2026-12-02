@@ -1166,3 +1166,4 @@ h1[tabindex="-1"]:focus,h1[tabindex="-1"]:focus-visible{outline:none;box-shadow:
 .an-dp.on{background:var(--paper);color:var(--ink)}
 .an-hm tbody th{position:sticky;left:0;z-index:1;background:var(--bg)}
 @media (max-width:600px){.an-hm tbody th{max-width:150px;white-space:normal;line-height:1.2}.an-tp tbody th{min-width:180px}}
+.site-foot .fsz{font-size:12px;opacity:.65;white-space:nowrap}

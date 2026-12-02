@@ -130,6 +130,8 @@ async function route(e) {
   } catch (e) { V.innerHTML = `<div class="wrap band" data-noi18n><h2>${EN ? 'The page could not be loaded' : 'Не удалось загрузить страницу'}</h2><p class="mute">${EN ? 'Please check your connection and try again.' : 'Проверьте подключение к интернету и попробуйте ещё раз.'}</p><p><button type="button" onclick="location.reload()">${EN ? 'Reload' : 'Обновить страницу'}</button></p><p class="small mute">${esc(e.message)}</p></div>`; }
 }
 window.addEventListener('hashchange', route);
+// ссылка на раздел, который уже открыт (например, в подвале): hashchange не срабатывает — возвращаемся к началу страницы
+document.addEventListener('click', (e) => { const l = e.target.closest('a[href^="#"]'); if (!l || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; if (l.getAttribute('href') === location.hash || (l.getAttribute('href') === '#home' && !location.hash)) { e.preventDefault(); window.scrollTo({top: 0, behavior: 'smooth'}); } });
 const TITLES = {about: EN ? 'About the project' : 'О проекте', concordance: 'Конкорданс', evidence: 'Конкорданс', data: 'Данные', atlas: 'Атлас', peoples: 'Народы', people: 'Народы', library: 'Библиотека', book: 'Библиотека', illustrations: 'Иллюстрации', links: 'Связи', analytics: 'Аналитика', publications: 'Публикации', scope: 'Границы и категории', method: 'Метод и данные'};
 
 function mapIn(el, opts) {
@@ -190,7 +192,7 @@ function citation(P, extra = '') {
 const profiles = () => '';
 // Главная и «О проекте»: assets/home.js
 async function homeLoad() {
-  if (!window.HomeInit) await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/home.js?v=97'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+  if (!window.HomeInit) await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/home.js?v=98'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
   window.Home ||= window.HomeInit({V, get, esc, toH, fmt, pl, EN, getRoutes, getV, project, citation, REPO, pad5, PER, getIll, illBy});
   return window.Home;
 }
@@ -310,15 +312,15 @@ async function illustrations() {
 
 // ---------------- атлас ----------------
 async function research(page) {
-  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=97'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=98'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Research[page](V, {get, esc, toH, fmt, PER, NAT, EN, cites, citeDialog, reportLinks, SITE_URL, pad5, project});
 }
 async function concordance() {
-  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=97'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=98'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Concordance.render(V, {get, esc, toH, fmt, PER, NAT, EN, citeDialog, pageRef, SITE_URL, pad5});
 }
 async function atlas2() {
-  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=97'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=98'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   const d = await window.Atlas2.render(V, {get, getRoutes, esc, toH, PER, NAT});
   if (/^#atlas(\?|$)/.test(location.hash)) atlasDestroy = d; else d();
 }
@@ -444,7 +446,7 @@ function seriesChart(el, s) {
 // ---------- библиотека, страница книги, читалка: assets/library.js ----------
 const libLoad = async () => {
   if (window.Lib) return;
-  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=97'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=98'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   window.Lib = window.LibInit({V, get, esc, toH, fmt, yr, PER, NAT, EN, C, getRoutes, inBox, ruOf, NAT_RU, ROLE_RU, crumbs, citeDialog, reportLinks, SITE_URL, pad5, setDestroy: (f) => { atlasDestroy = f; }});
 };
 async function library() { await libLoad(); return window.Lib.library(); }
@@ -598,14 +600,14 @@ async function book(id, par) { await libLoad(); if (par === 'read') return windo
 
 // ---------------- связи (assets/links.js) ----------------
 async function links() {
-  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=97'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=98'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Links.render(V, {get, esc, toH, fmt, PER, NAT, EN, CATC});
 }
 function loadScript(src) { return new Promise((res, rej) => { if (window.ForceGraph3D) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
 
 // ---------------- аналитика (assets/analytics.js) ----------------
 async function analytics() {
-  if (!window.Analytics) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/analytics.js?v=97'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Analytics) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/analytics.js?v=98'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   const [A, VF] = await Promise.all([get('analytics.json'), getV()]);
   const SA = !!(VF.sample_annotation && VF.sample_annotation.verified);  // оценки и отношения — только после проверки разметки
   const ex = (dim) => A.expert.filter((r) => r.dimension === dim);
