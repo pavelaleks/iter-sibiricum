@@ -5,7 +5,7 @@ exiles,2126,91,ссыльные и каторжные,social
 khanty,2015,49,ханты,indigenous
 natives_generic,1764,79,"«туземцы», «инородцы» (обобщённо)",generic
 samoyedic,1709,45,самодийские народы (без уточнения),indigenous
-kazakh_kirghiz,1561,67,казахи ('киргизы' XIX в.),indigenous
+kazakh_kirghiz,1561,67,казахи («киргизы» XIX в.),indigenous
 siberian_tatar,1361,85,татары (в т.ч. сибирские),indigenous
 evenki_even,1046,59,эвенки / эвены,indigenous
 sakha,1012,45,якуты (саха),indigenous
@@ -17,7 +17,7 @@ nivkh,399,17,нивхи,indigenous
 political_exiles,387,49,политические ссыльные,social
 finn_estonian,361,22,финны и эстонцы,settler
 sibiriak,352,62,сибиряки / старожилы,settler
-altai_kalmyk,334,36,алтайцы / ойраты ('калмыки'),indigenous
+altai_kalmyk,334,36,алтайцы / ойраты («калмыки»),indigenous
 chukchi,281,31,чукчи,indigenous
 tuvan,267,6,тувинцы,indigenous
 jew,246,61,евреи,settler
@@ -40,5 +40,5 @@ old_believer,42,12,старообрядцы,settler
 yukaghir,35,12,юкагиры,indigenous
 selkup,25,3,селькупы,indigenous
 mansi,20,4,манси,indigenous
-ukrainian,17,10,украинцы ('малороссы'),settler
+ukrainian,17,10,украинцы («малороссы»),settler
 kyrgyz,15,5,киргизы (тянь-шаньские и памирские),neighbour

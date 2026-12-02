@@ -397,8 +397,8 @@ async function peoples() {
 async function people(id) {
   const [groups, works, places, geo, VF] = await Promise.all([get('groups.json'), get('works.json'), get('places.json'), get('geo.json'), getV()]);
   const g = groups.find((x) => x.id === id); if (!g) return peoples();
-  const SA = !!(VF.sample_annotation && VF.sample_annotation.verified), okQ = new Set(VF.group_quotes || []);
-  const quotes = (g.quotes || []).filter((q) => okQ.has(q.pid));  // только цитаты, найденные в тексте книги
+  const SA = !!(VF.sample_annotation && VF.sample_annotation.verified), okQ = new Set(VF.group_quotes_by_group || VF.group_quotes || []), byG = !!VF.group_quotes_by_group;
+  const quotes = (g.quotes || []).filter((q) => okQ.has(byG ? g.id + '|' + q.pid : q.pid));  // только цитаты, найденные в тексте книги, где народ назван в показанном фрагменте  // только цитаты, найденные в тексте книги
   const W = Object.fromEntries(works.map((w) => [w.id, w]));
   const langs = ['en', 'fr', 'de'].filter((l) => (g.collocations[l] || []).length);
   V.innerHTML = `<section class="band"><div class="wrap">

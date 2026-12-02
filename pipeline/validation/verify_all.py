@@ -182,14 +182,37 @@ REP.append(('Краткие описания поездок', f'подтверж
             'Не прошли (первые 15): ' + '; '.join(f"{w}: {', '.join(u) or ''}{' годы ' + str(b) if b else ''}" for w, u, b in summ_bad[:15])))
 
 # ---------- 4. цитаты на карточках народов ----------
-G = J('data/groups.json'); q_ok, q_bad = [], []
+# цитата дословно есть в абзаце; народ назван одной из своих форм в том фрагменте, который видит читатель;
+# пары «народ — абзац», исключённые при ручной проверке, — в quote_exclusions.csv (с причиной)
+G = J('data/groups.json'); q_ok, q_bad, q_unnamed = [], [], []
+_QR = list(csv.DictReader(open(ROOT / 'pipeline/validation/quote_exclusions.csv', encoding='utf-8')))
+QX = {(r['group'], r['pid']) for r in _QR if r.get('decision', 'exclude') == 'exclude'}
+QK = {(r['group'], r['pid']) for r in _QR if r.get('decision') == 'keep'}   # написание, которого нет в словаре, — народ назван (проверено вручную)
+ETHRX = collections.defaultdict(list)   # словарь этнонимов (pipeline/data/ethnonyms.csv) — те же правила, что при подсчёте упоминаний
+for r in csv.DictReader(open(ROOT / 'pipeline/data/ethnonyms.csv', encoding='utf-8')):
+    try:
+        ETHRX[r['group_id']].append(re.compile(r['pattern'], re.I if r.get('ci') == 'True' else 0))
+    except re.error:
+        pass
 for g in G:
+    forms = [fold(f) for f in (g.get('forms') or []) if len(f) >= 3]
+    rxs = ETHRX.get(g['id'], [])
     for qx in g.get('quotes') or []:
         pid = qx.get('pid', ''); w, _, n = pid.rpartition('_p')
         t = para(w, n) if w else None
-        (q_ok if t and fold(qx.get('text', ''))[:80] in fold(t) else q_bad).append(pid)
-OUT['group_quotes'] = sorted(set(q_ok))
-REP.append(('Цитаты на карточках народов', f'подтверждено {len(q_ok)} из {len(q_ok) + len(q_bad)}', ''))
+        shown = fold(qx.get('text', ''))
+        if not (t and shown[:80] in fold(t)) or (g['id'], pid) in QX:
+            q_bad.append(pid)
+        elif (forms or rxs) and not any(f in shown for f in forms) and not any(r.search(qx.get('text', '')) for r in rxs) \
+                and (g['id'], pid) not in QK:
+            q_unnamed.append((g['id'], pid))
+        else:
+            q_ok.append(f"{g['id']}|{pid}")
+# в белом списке — пара «народ|абзац»: один абзац может подходить одному народу и не подходить другому
+OUT['group_quotes'] = sorted({x.split('|')[1] for x in q_ok})   # прежний формат (только абзацы) — для совместимости
+OUT['group_quotes_by_group'] = sorted(set(q_ok))
+REP.append(('Цитаты на карточках народов', f'подтверждено {len(q_ok)} из {len(q_ok) + len(q_bad) + len(q_unnamed)}',
+            f'Исключены вручную: {len(QX)}; народ не назван в показанном фрагменте: ' + '; '.join(f'{a} {b}' for a, b in q_unnamed)))
 
 # ---------- 5. народы и места на иллюстрациях ----------
 ETH = collections.defaultdict(list)

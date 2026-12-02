@@ -1172,3 +1172,10 @@ h1[tabindex="-1"]:focus,h1[tabindex="-1"]:focus-visible{outline:none;box-shadow:
 @media (max-width:600px){.an-hm tbody th{max-width:150px;white-space:normal;line-height:1.2}.an-tp tbody th{min-width:180px}}
 .site-foot .fsz{font-size:12px;opacity:.65;white-space:nowrap}
 .name-note .nm{color:var(--acc);font-weight:600}
+
+/* главная: строка о гранте над заголовком (02.12.2026) */
+.hm-kick{margin:0 0 .5em;font-size:13px;letter-spacing:.02em;color:var(--mute)}
+.hm-kick a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+/* длинные адреса и код не растягивают страницу на телефоне (02.12.2026) */
+@media (max-width:600px){code{white-space:normal;overflow-wrap:anywhere}}
+.seo a,.seo li{overflow-wrap:anywhere}

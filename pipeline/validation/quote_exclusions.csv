@@ -1,0 +1,5 @@
+group,pid,reason,decision
+ainu,lansdell1883_p02022,"Абзац о гиляках (гипотеза Howorth'а о «sophisticated Ainos»), а не об айнах — проверка 02.12.2026",exclude
+kazakh_kirghiz,scarfoglio1909_p00984,"Абзац о бурятах и «сибиряках»; о казахах (киргизах) в нём ничего нет — проверка 02.12.2026",exclude
+itelmen_kamchadal,kittlitz1858_p01176,"Показанный фрагмент обрывается до упоминания камчадалов — проверка 02.12.2026",exclude
+tuvan,ossendowski1922_p00225,"Написание Urianhai (без k) нет в словаре; абзац о населении Урянхая — оставлено, проверка 02.12.2026",keep

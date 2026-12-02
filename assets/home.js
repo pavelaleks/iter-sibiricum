@@ -149,7 +149,7 @@ window.HomeInit = (X) => {
       T(`Число книг, где пара народов названа в одном предложении. Чаще всего с русскими упоминаются китайцы (${F.pairs[0].books} книга) и татары (${F.pairs[1].books}). Контексты этих упоминаний собраны в конкордансе.`.replace(/\((\d+) книга\)/, (m, n) => `(${pl(+n, ['книга', 'книги', 'книг'])})`),
         `Number of books in which the pair of peoples is named in one sentence. The Russians are most often mentioned together with the Chinese (${F.pairs[0].books} books) and the Tatars (${F.pairs[1].books}). The contexts of these mentions are collected in the concordance.`),
       `<a href="#links">${T('Сеть совместных упоминаний', 'Co-mention network')}</a>`));
-    out.push(`<a class="hm-fc hm-mapcard" href="#atlas"><h3>${T('Маршруты путешествий', 'Travel routes')}</h3>${mapSVG(D, {aria: T('Схема проверенных маршрутов корпуса', 'Sketch of the verified routes of the corpus')})}<span class="hm-per">${PERK.map((k, i) => `<span><i style="background:var(${PERV[i]})"></i>${esc(PSHORT[i])}</span>`).join('')}</span><span class="hm-mapc-d">${T(`${pl(routesN, ['маршрут', 'маршрута', 'маршрутов'])}; каждая остановка подтверждена абзацем источника. Открыть атлас`, `${fmt(routesN)} routes; every stop is confirmed by a paragraph of the source. Open the atlas`)}</span></a>`);
+    out.push(`<a class="hm-fc hm-mapcard" href="#atlas"><h3>${T('Маршруты путешествий', 'Travel routes')}</h3>${mapSVG(D, {aria: T('Схема маршрутов корпуса', 'Sketch of the routes of the corpus')})}<span class="hm-per">${PERK.map((k, i) => `<span><i style="background:var(${PERV[i]})"></i>${esc(PSHORT[i])}</span>`).join('')}</span><span class="hm-mapc-d">${T(`Маршруты ${fmt(routesN)} книг; остановки автоматически сверены с абзацами источника. Открыть атлас`, `Routes from ${fmt(routesN)} books; stops automatically checked against paragraphs of the source. Open the atlas`)}</span></a>`);
     return out.join('');
   }
 
@@ -174,7 +174,7 @@ window.HomeInit = (X) => {
       [T('Поиск и сравнение', 'Search and comparison'), [
         [T('Поиск слова, имени или названия по всем текстам', 'Search for a word, name or place in all texts'), '#concordance?m=w', T('Конкорданс', 'Concordance')],
         [T('Якуты и русские в одном абзаце', 'The Sakha and the Russians in the same paragraph'), '#concordance?g=sakha&g2=russian', T('Пример сравнения в конкордансе', 'An example comparison in the concordance')],
-        [T('Маршруты путешествий', 'Travel routes'), '#atlas', T(`${pl(routes.length, ['маршрут', 'маршрута', 'маршрутов'])}, проверенных по тексту`, `${fmt(routes.length)} routes checked against the text`)],
+        [T('Маршруты путешествий', 'Travel routes'), '#atlas', T(`Маршруты ${fmt(routes.length)} книг; каждая остановка автоматически сверена с абзацем источника`, `Routes from ${fmt(routes.length)} books; every stop automatically checked against a paragraph of the source`)],
         [T('Буряты и соседние народы: совместные упоминания', 'The Buryats and neighbouring peoples: co-mentions'), '#links?sel=n:buryat', T('Сеть совместных упоминаний', 'Co-mention network')],
         [T('Заимствования и общие отрывки', 'Borrowings and shared passages'), '#links?m=i', T('Ссылки на предшественников', 'References to predecessors')]]],
       [T('Данные и метод', 'Data and method'), [
@@ -185,6 +185,7 @@ window.HomeInit = (X) => {
     V.innerHTML = `<div data-noi18n>
     <section class="wrap hm-hero">
       <div class="hm-lead">
+        <p class="hm-kick">${T('Проект Российского научного фонда <a href="https://rscf.ru/project/25-28-20397/">№ 25-28-20397</a> · Горно-Алтайский государственный университет', 'Russian Science Foundation <a href="https://rscf.ru/project/25-28-20397/">project No. 25-28-20397</a> · Gorno-Altaisk State University')}</p>
         <h1>${T('Народы Сибири и межнациональные отношения в описаниях европейских путешественников, 1800–1930', 'The peoples of Siberia and interethnic relations in the accounts of European travellers, 1800–1930')}</h1>
         <p class="purpose">${T(`Полные тексты ${pl(works.length, ['книги', 'книг', 'книг'])} на ${langs} языках (${fmt(S.words_siberia / 1e6, 1)} млн слов в абзацах о Сибири), маршруты путешествий, сведения о народах и социальных группах, открытые наборы данных. Каждая цитата, место и остановка маршрута снабжены ссылкой на абзац источника.`, `Full texts of ${fmt(works.length)} books in ${langs} languages (${fmt(S.words_siberia / 1e6, 1)} million words in paragraphs on Siberia), travel routes, information on peoples and social groups, and open datasets. Every quotation, place and route stop carries a link to a paragraph of the source.`)}</p>
         <div class="finder">

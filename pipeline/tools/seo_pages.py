@@ -39,7 +39,7 @@ gname = lambda g, en: (g.get('name_en') or g['name']) if en else g['name']
 STYLE = """<style>.seo{max-width:760px}.seo h1{font-size:clamp(28px,4.4vw,44px);line-height:1.12;margin:.2em 0 .35em}.seo .meta{color:var(--mute);margin:0 0 1.2em}
 .seo dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:1.2em 0}.seo dt{color:var(--mute)}.seo dd{margin:0}.seo ul{padding-left:1.1em}
 .seo .go{display:inline-block;margin:1em 0 1.6em;padding:11px 18px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600}
-.seo .crumbs{font-size:14px;color:var(--mute);margin:1.4em 0 .4em}.seo .crumbs a{color:inherit}.seo footer{margin:3em 0 2em;font-size:13.5px;color:var(--mute)}</style>"""
+.seo .crumbs{font-size:14px;color:var(--mute);margin:1.4em 0 .4em}.seo .crumbs a{color:inherit}.seo footer{margin:3em 0 2em;font-size:13.5px;color:var(--mute)}.seo a,.seo dd{overflow-wrap:anywhere}</style>"""
 
 def page(path, en, title, desc, body, ld, alt_path):
     """path — относительный путь без языка ('b/x/'); en — английская версия."""
@@ -128,13 +128,14 @@ for w in works:
 for g in groups:
     for en in (False, True):
         nm = gname(g, en)
+        cap = nm[:1].upper() + nm[1:]   # «буряты» → «Буряты» (заголовок и описание начинаются с заглавной)
         bw = (g.get('by_work') or [])[:12]
         forms = ', '.join((g.get('forms') or [])[:10])
         desc = (f"How European travellers of 1800–1930 described the {nm}: {num(g['mentions'], en)} mentions in {g['works']} books and the names used in the sources ({forms[:80]})."
-                if en else f"«{nm}» в описаниях европейских путешественников 1800–1930 годов: {num(g['mentions'], en)} {plural(g['mentions'], 'упоминание', 'упоминания', 'упоминаний')} в {g['works']} {plural(g['works'], 'книге', 'книгах', 'книгах')}, формы названий в источниках ({forms[:80]}).")
+                if en else f"{cap} в описаниях европейских путешественников 1800–1930 годов: {num(g['mentions'], en)} {plural(g['mentions'], 'упоминание', 'упоминания', 'упоминаний')} в {g['works']} {plural(g['works'], 'книге', 'книгах', 'книгах')}, формы названий в источниках ({forms[:80]}).")
         books = ''.join(f'<li><a href="{{UP}}{"en/" if en else ""}b/{toH(wid)}/">{e(W[wid]["author"])}, {W[wid]["year"]}</a> — {n}</li>' for wid, n in bw if wid in W)
         body = f"""<p class="crumbs"><a href="{{HOME}}">Iter Sibiricum</a> › <a href="{{UP}}{{Q}}#peoples">{'Peoples' if en else 'Народы'}</a></p>
-<h1>{e(nm)}</h1>
+<h1>{e(cap)}</h1>
 <p class="meta">{num(g['mentions'], en)} {'mentions' if en else plural(g['mentions'], 'упоминание', 'упоминания', 'упоминаний')} · {g['works']} {'books' if en else plural(g['works'], 'книга', 'книги', 'книг')}</p>
 <a class="go" href="{{UP}}{{Q}}#people-{toH(g['id'])}">{'Open the profile' if en else 'Открыть карточку'}</a>
 {f'<p>{"Names in the travelogues" if en else "Названия в травелогах"}: {e(forms)}</p>' if forms else ''}
@@ -143,7 +144,7 @@ for g in groups:
 <p><a href="{{UP}}{{Q}}#concordance?g={e(g['id'])}">{'All contexts in the concordance' if en else 'Все контексты в конкордансе'}</a></p>"""
         ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': nm, 'description': desc, 'url': BASE + ('en/' if en else '') + f"p/{toH(g['id'])}/", 'isPartOf': ISPART,
               'about': {'@type': 'Thing', 'name': g.get('name_en') or g['name'], 'alternateName': (g.get('forms') or [])[:10]}}
-        urls.append(page(f"p/{toH(g['id'])}/", en, (nm[:1].upper() + nm[1:]) if en else f'{nm[:1].upper() + nm[1:]} в европейских травелогах', desc, body, ld, f"p/{toH(g['id'])}/"))
+        urls.append(page(f"p/{toH(g['id'])}/", en, cap if en else f'{cap} в европейских травелогах', desc, body, ld, f"p/{toH(g['id'])}/"))
 
 # ---------- места ----------
 for p in places:
