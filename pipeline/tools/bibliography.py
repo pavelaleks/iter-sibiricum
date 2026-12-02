@@ -9,7 +9,7 @@
 edition — сведения об издании (2nd ed.); contrib — переводчик, редактор, соавторы (как на титуле);
 place, publisher — несколько мест или издателей разделяются « ; » (при равном числе — попарно);
 ed_year — год выхода оцифрованного экземпляра (пусто — год не указан); part — том или часть, если в корпусе не всё издание;
-note, note_en — примечание (первое издание, перепечатка); co — второй автор «Фамилия|Инициалы».
+note, note_en — примечание (первое издание, перепечатка); co — второй автор «Фамилия|Инициалы»; series — серия «Название ; номер».
 Сведения об ответственности, начинающиеся с «by a…» (аноним) или «recueillis par / compiled by» (составитель), меняют заголовок описания (app.js → cites).
 
 Повторный запуск ничего не меняет. Запуск: python3 pipeline/tools/bibliography.py (в run_all — сразу после 10_build_site)."""
@@ -28,7 +28,7 @@ SHORT = {'leroybeaulieu1900': "La rénovation de l'Asie", 'cotteau1885': 'De Par
          'gerrare1903': 'Greater Russia', 'tilley1861': 'Japan, the Amoor, and the Pacific', 'barzini1908': 'Peking–Paris im Automobil'}
 # подписи книг, в которых правило «фамилия + год» (research_common.works) брало не ту фамилию
 LABEL = {'vaydevaya1906': 'Vay 1906', 'perryayscough1914': 'Perry-Ayscough 1914'}
-FIELDS = ['last', 'first', 'title', 'edition', 'contrib', 'place', 'publisher', 'ed_year', 'note', 'note_en', 'part', 'co']
+FIELDS = ['last', 'first', 'title', 'edition', 'contrib', 'place', 'publisher', 'ed_year', 'note', 'note_en', 'part', 'co', 'series']
 
 
 def main():

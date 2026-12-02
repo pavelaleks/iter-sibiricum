@@ -21,7 +21,7 @@ CACHE = SITE / 'pipeline/data/ia_files.json'
 # ---------- служебные абзацы ----------
 # ---------- оглавление ----------
 ROMAN = re.compile(r'^(?=[MDCLXVI])M*(C[MD]|D?C{0,3})(X[CL]|L?X{0,3})(I[XV]|V?I{0,3})$')
-CHAP = re.compile(r'^\s*(CHAPTER|CHAP\.?|KAPITEL|CHAPITRE|CAPITOLO|LUKU|KAPITTEL|KAPITEL|ROZDZIA[ŁL]|KAPITOLA|BOOK|PART|BUCH|LIVRE|PARTIE|TEIL|ABSCHNITT)\s+([IVXLC1lI0-9 ]{1,8}|[A-Z]+)[.,:]?\s*(.*)$', re.I)
+CHAP = re.compile(r'^\s*(CHAPTER|CHAP\.?|KAPITEL|CHAPITRE|CAPITOLO|LUKU|KAPITTEL|KAPITEL|ROZDZIA[ŁL]|KAPITOLA|BOOK|PART|BUCH|LIVRE|PARTIE|TEIL|ABSCHNITT)\s+([IVXLCH1lI0-9]{1,6}(?:\s[IVXLC]{1,3})?(?=[\s.,:]|$)|[A-Z]+)[.,:]?\s*(.*)$', re.I)
 NUM = re.compile(r'^\s*([IVXLC]{1,7})[.,]\s+(.{3,90})$')
 
 
@@ -29,9 +29,12 @@ def fix_roman(s):
     s = s.replace(' ', '').upper()
     if ROMAN.match(s) or s.isdigit():
         return s
-    t = s.replace('L', 'I') if s.endswith('L') or 'VL' in s else s
-    t = t.replace('1', 'I').replace('0', 'O')
-    return t if ROMAN.match(t) else s
+    # ошибки распознавания: L и строчная l вместо I («IL», «Vili»), H вместо II («HI» = III), 1 вместо I
+    s = s.replace('1', 'I')
+    for t in (s, s.replace('L', 'I'), s.replace('H', 'II'), s.replace('H', 'II').replace('L', 'I')):
+        if ROMAN.match(t):
+            return t
+    return s
 
 
 SMALL_EN = set('a an the and but or nor for as at by in of off on per to up via from into with than over'.split())
@@ -64,7 +67,8 @@ def toc(P, skip, lang=''):
             if not title and i + 1 < len(P):
                 nx = P[i + 1][4].strip()
                 caps = sum(c.isupper() for c in nx) > 0.6 * max(1, sum(c.isalpha() for c in nx))
-                if len(nx) < 90 and not CHAP.match(nx) and (P[i + 1][1] == 'h' or caps):
+                short = len(nx) < 60 and len(nx.split()) <= 8 and ' : ' not in nx and not re.search(r'\d{3,}', nx) and nx[:1].isupper()
+                if len(nx) < 90 and not CHAP.match(nx) and (P[i + 1][1] == 'h' or caps or short):
                     title = nx
             word = m.group(1).capitalize().rstrip('.')
             out.append({'p': p[0], 'n': f'{word} {num}'.strip(), 't': nice(title, lang)[:90] if title else ''})
@@ -85,6 +89,16 @@ def toc(P, skip, lang=''):
             d = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}[ch]
             v, prev = (v - d, prev) if d < prev else (v + d, d)
         return v
+    # страница «Contents» в начале книги: ≥ 3 заголовков глав подряд с промежутком ≤ 6 абзацев в первых 15 % текста.
+    # Если те же главы встречаются дальше в тексте, её строки исключаются (иначе ссылки оглавления вели бы на неё, а не на главы)
+    lim, n0 = max(60, len(P) * 15 // 100), int(P[0][0]) if P else 0
+    early = [j for j, e in enumerate(out) if int(e['p']) - n0 < lim]
+    cl = [j for j in early if any(abs(int(out[j]['p']) - int(out[q]['p'])) <= 6 for q in early if q != j)]
+    if cl:
+        later = {out[q]['n'] for q in range(max(cl) + 1, len(out))}
+        dup = [j for j in cl if out[j]['n'] in later]   # те же главы встречаются дальше в тексте — значит, это оглавление
+        if len(dup) >= 2:
+            out = [e for j, e in enumerate(out) if j not in set(cl)]   # вся страница оглавления, а не только повторы
     res, last = [], 0
     for e in out:
         k = num(e)
@@ -92,7 +106,19 @@ def toc(P, skip, lang=''):
             continue
         if (k == 1 and last != 1) or 0 < k - last <= 3:
             res.append(e); last = k
-    return res if len(res) >= 4 else []
+    # оглавление книги («XLIX. The Prophecy …  313») — заглавия для глав без названия и с потерянной буквицей («Nto the Forests»)
+    cont = {}
+    for p in P[: max(60, len(P) * 15 // 100)]:
+        m = re.match(r'^\s*(?:CHAPTER\s+)?([IVXLC]{1,7})\.\s+(.{3,90}?)[\s.]*\d*\s*$', p[4])
+        if m and ROMAN.match(m.group(1)):
+            cont[m.group(1)] = nice(m.group(2), lang)
+    if len(cont) >= 5:
+        norm = lambda x: re.sub(r'[^a-z]', '', x.lower())
+        for e in res:
+            c = cont.get(e['n'].split()[-1])
+            if c and (not e['t'] or (norm(c)[1:].startswith(norm(e['t'])[:12]) and len(norm(c)) > len(norm(e['t'])))):
+                e['t'] = c[:90]
+    return res if len(res) >= 3 else []
 
 
 def ia_files(ids, fetch):

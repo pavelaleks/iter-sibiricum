@@ -249,7 +249,7 @@ async function home() {
   let first = !reduce;
   (async () => {
     const el = document.getElementById('homeMap'); if (!el) return;
-    if (!window.Atlas2) { try { await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/atlas2.js?v=86'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); } catch (x) { return; } }
+    if (!window.Atlas2) { try { await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/atlas2.js?v=87'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); } catch (x) { return; } }
     if (!el.isConnected) return;
     const pv = await Atlas2.preview(el, {routes, works, ind, areaGeo: AGEO, onWork: (w) => location.hash = 'book-' + toH(w)});
     if (!el.isConnected) { pv.destroy(); return; }
@@ -369,15 +369,15 @@ async function illustrations() {
 
 // ---------------- атлас ----------------
 async function research(page) {
-  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=86'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=87'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Research[page](V, {get, esc, toH, fmt, PER, NAT, EN, cites, citeDialog, reportLinks, SITE_URL, pad5, project});
 }
 async function concordance() {
-  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=86'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=87'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Concordance.render(V, {get, esc, toH, fmt, PER, NAT, EN, citeDialog, pageRef, SITE_URL, pad5});
 }
 async function atlas2() {
-  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=86'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=87'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   const d = await window.Atlas2.render(V, {get, getRoutes, esc, toH, PER, NAT});
   if (/^#atlas(\?|$)/.test(location.hash)) atlasDestroy = d; else d();
 }
@@ -502,7 +502,7 @@ function seriesChart(el, s) {
 // ---------- библиотека, страница книги, читалка: assets/library.js ----------
 const libLoad = async () => {
   if (window.Lib) return;
-  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=86'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=87'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   window.Lib = window.LibInit({V, get, esc, toH, fmt, yr, PER, NAT, EN, C, getRoutes, inBox, ruOf, NAT_RU, ROLE_RU, crumbs, citeDialog, reportLinks, SITE_URL, pad5, setDestroy: (f) => { atlasDestroy = f; }});
 };
 async function library() { await libLoad(); return window.Lib.library(); }
@@ -584,14 +584,15 @@ function cites(w, n, pg) {
   const volsG = b.part ? ` — ${dot(b.part)}` : vols > 1 ? ` — ${VOLW[w.lang] || 'Vol.'} 1–${vols}.` : '';
   const scanG = pg ? `${pg.vol ? 'т. ' + pg.vol + ', ' : ''}с. ${pg.page} по скану` : '';
   const scanC = pg ? `${pg.vol ? 'vol. ' + pg.vol + ', ' : ''}scan ${/–/.test(pg.page) ? 'pp.' : 'p.'} ${pg.page}` : '';
-  const bodyG = `${headG}${t} / ${dot(respG)}${b.edition ? ` — ${dot(b.edition)}` : ''} — ${imprint(b, ' ; ', ' : ') || '[S. l.]'}, ${yrG}.${volsG}`;
+  const bodyG = `${headG}${t} / ${dot(respG)}${b.edition ? ` — ${dot(b.edition)}` : ''} — ${imprint(b, ' ; ', ' : ') || '[S. l.]'}, ${yrG}.${volsG}${b.series ? ` — (${b.series}).` : ''}`;
   const gost = `${bodyG} — Текст : непосредственный.`
     + (copy ? ` — То же. — Текст : электронный // ${copyName} : [сайт]. — URL: ${copy} (дата обращения: ${d})${scanG ? '. — ' + cap(scanG) : ''}.` : '');
   // Chicago
   const authC = comp ? `${N.last}, ${N.first}, comp.` : anon ? `[${N.last}, ${N.first}].` : co ? `${N.last}, ${N.first}, and ${co.ini} ${co.last}.` : dot(N.last + (N.first ? ', ' + N.first : ''));
   const contribC = contrib && !comp ? dot(cap(contrib.replace(/ ; /g, '; '))) + ' ' : '';
   const volsC = b.part ? dot(b.part) + ' ' : vols > 1 ? `${vols} vols. ` : '';
-  const bodyC = `${authC} ${dot(headline(t, w.lang))} ${contribC}${b.edition ? dot(b.edition) + ' ' : ''}${volsC}${imprint(b, '; ', ': ') || '[n.p.]'}, ${dot(yrC)}`;
+  const seriesC = b.series ? dot(b.series.replace(/ ; (vol|Bd|t)\. /, (m, v) => ', ' + (v === 'vol' ? 'vols.' : v + '.') + ' ').replace(/vols\. (\d+)$/, 'vol. $1')) + ' ' : '';
+  const bodyC = `${authC} ${dot(headline(t, w.lang))} ${contribC}${b.edition ? dot(b.edition) + ' ' : ''}${volsC}${seriesC}${imprint(b, '; ', ': ') || '[n.p.]'}, ${dot(yrC)}`;
   const chicago = `${bodyC}${n && scanC ? ' ' + cap(scanC) + '.' : ''}${copy ? ` ${copyName}. ${copy}.` : ''}`;
   const resEn = 'Iter Sibiricum: European travelogues about Siberia, 1800–1930', res = EN ? resEn : 'Iter Sibiricum: европейские травелоги о Сибири, 1800–1930';
   const siteG = `${bodyG} — Текст : электронный // ${res} : [сайт]. — URL: ${url} (дата обращения: ${d})${n ? '. — Абз. ' + n : ''}${scanG ? ` (${scanG})` : ''}.`;
@@ -605,7 +606,7 @@ function cites(w, n, pg) {
   const paired = Pu.length > 1 && Pu.length === Pl.length;
   const volNo = (String(b.part || '').match(/^(?:Vol|Bd|T|Th)\.\s*(\d+)/) || [])[1];
   const yB = (yrRaw.match(/\d{4}/) || [])[0];
-  const f = [[comp ? 'editor' : 'author', comp ? `${N.last}, ${firstB}` : authB], ['title', t], ['edition', b.edition], ['volume', volNo],
+  const f = [[comp ? 'editor' : 'author', comp ? `${N.last}, ${firstB}` : authB], ['title', t], ['edition', b.edition], ['volume', volNo], ['series', b.series ? b.series.split(' ; ')[0] : ''], ['number', b.series ? (b.series.split(' ; ')[1] || '').replace(/^\S+\.\s*/, '') : ''],
     ['address', paired ? '' : Pl.join(' and ')], ['publisher', paired ? Pu.map((x, i) => `${x} (${Pl[i]})`).join('; ') : Pu.join('; ')], ['year', yB],
     ['note', [contrib && !comp ? contrib : '', b.part && !/^(Vol|Bd|T|Th)\.\s*\d+\.?$/.test(b.part) ? b.part : ''].filter(Boolean).join('. ')]]
     .filter(([, v]) => v).map(([k, v]) => `  ${k.padEnd(9)} = {${bx(v)}},`);
@@ -648,7 +649,7 @@ async function book(id, par) { await libLoad(); if (par === 'read') return windo
 
 // ---------------- связи (assets/links.js) ----------------
 async function links() {
-  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=86'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=87'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Links.render(V, {get, esc, toH, fmt, PER, NAT, EN, CATC});
 }
 function loadScript(src) { return new Promise((res, rej) => { if (window.ForceGraph3D) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }

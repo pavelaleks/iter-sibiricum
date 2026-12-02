@@ -160,6 +160,7 @@ window.LibInit = (X) => {
           <dl class="bk-dl">
             <dt>${T('Издание', 'Edition')}</dt><dd><span data-noi18n>${esc(imprintTxt)}${bib.ed_year ? ', ' + bib.ed_year : T(', год не указан', ', undated')}${bib.edition ? ', ' + esc(bib.edition) : ''}${bib.part ? ', ' + esc(bib.part) : vols > 1 ? T(`, ${vols} тома`, `, ${vols} vols`) : ''}</span>${bib.note ? `<br><span class="small mute">${esc(T(bib.note, bib.note_en || bib.note))}</span>` : ''}</dd>
             ${bib.contrib ? `<dt>${/^(recueillis|compiled)/i.test(bib.contrib) ? T('Составитель', 'Compiler') : /translat|traduit|übers|překlad|edited|herausg|toimittanut/i.test(bib.contrib) ? T('Перевод, редакция', 'Translation, editing') : T('На титуле также', 'Also on the title page')}</dt><dd lang="${esc(w.lang)}" data-noi18n>${esc(bib.contrib.replace(/ ; /g, '; '))}</dd>` : ''}
+            ${bib.series ? `<dt>${T('Серия', 'Series')}</dt><dd lang="${esc(w.lang)}" data-noi18n>${esc(bib.series.replace(/ ; /g, ', '))}</dd>` : ''}
             <dt>${T('Язык', 'Language')}</dt><dd>${esc(lang(w.lang))}${w.translation ? T(` (перевод; оригинал — ${lang(w.orig_lang)})`, ` (translation; original in ${lang(w.orig_lang)})`) : ''}</dd>
             <dt>${T('Поездка', 'Journey')}</dt><dd>${w.j0 ? yr(w.j0) : '?'}${w.j1 && w.j1 !== w.j0 ? '–' + yr(w.j1) : ''} · ${esc(stay(w.stay))} · ${esc(PER[w.period] || '')}</dd>
             <dt>${T('Текст', 'Text')}</dt><dd>${fmt(w.words)} ${T('слов, из них о Сибири', 'words, of which about Siberia')} ${fmt(w.words_sib)} · <span class="bk-q q-${esc(b.ocr || 'good')}" title="${esc((OCR[b.ocr] || OCR.good)[1])}">${esc((OCR[b.ocr] || OCR.good)[0])}</span></dd>
@@ -207,7 +208,7 @@ window.LibInit = (X) => {
       const pad = (a, b, k) => [Math.min(...a) - k, Math.max(...a) + k];
       const [lx0, lx1] = pad(xs, xs, 4), [ly0, ly1] = pad(ys, ys, 3);
       try {
-        if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=86'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+        if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=87'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
         if (!el.isConnected) return;
         const pv = await window.Atlas2.preview(el, {routes: [r0], works, ind: [], areaGeo: null, bounds: [[lx0, ly0], [lx1, ly1]], onWork: () => { location.hash = 'atlas?work=' + id; }});
         setDestroy(() => pv.destroy());
@@ -386,7 +387,7 @@ window.LibInit = (X) => {
       if (a) a.scrollIntoView({block: 'center'});
       if (!on) { if (RD) { RD.destroy(); RD = null; } if (curP) { curP.classList.remove('cur'); curP = null; } watchMap(); return; }
       if (scanOn) toggleScan(false);
-      if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=86'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+      if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=87'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
       if (!mapOn) return;
       RD = await window.Atlas2.reader(mapEl, {work: id, route: r0, PL: Object.fromEntries((await get('places.json')).map((p) => [p.id, p])), bookgeo: (await get('bookgeo.json'))[id], period: w.period,
         onClose: () => toggleMap(false),
