@@ -5,7 +5,7 @@
   "title": "Iter Sibiricum: места европейских травелогов о Сибири, 1800–1930",
   "creator": "Коллектив проекта РНФ № 25-28-20397",
   "license": "CC BY-NC 4.0",
-  "created": "2026-12-01",
+  "created": "2026-12-02",
   "homepage": "https://iter-sibiricum.ru/",
   "description": "Места, упомянутые в корпусе травелогов (газеттир) и остановки маршрутов, восстановленных по тексту. Формы названий даны так, как они встречаются в книгах, со ссылкой на абзац. certainty=less-certain — координаты приблизительные (≈ на сайте)."
  },
@@ -1108,7 +1108,7 @@
        "@id": "https://iter-sibiricum.ru/#book-asselin1911-p00038"
       },
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00052"
       },
       {
@@ -1293,7 +1293,7 @@
      "toponym": "Nishni Novgorod",
      "citations": [
       {
-       "label": "Henry Johnson (Joseph Wiggins), 1907",
+       "label": "Henry Johnson, 1907",
        "@id": "https://iter-sibiricum.ru/#book-johnson1907-p00658"
       },
       {
@@ -1333,7 +1333,7 @@
      "toponym": "Nishni-Novgorod",
      "citations": [
       {
-       "label": "Henry Johnson (Joseph Wiggins), 1907",
+       "label": "Henry Johnson, 1907",
        "@id": "https://iter-sibiricum.ru/#book-johnson1907-p01733"
       }
      ]
@@ -2467,7 +2467,7 @@
        "@id": "https://iter-sibiricum.ru/#book-boulangier1891-p00166"
       },
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00146"
       },
       {
@@ -3945,7 +3945,7 @@
        "@id": "https://iter-sibiricum.ru/#book-castren1856-p01696"
       },
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00176"
       },
       {
@@ -4151,7 +4151,7 @@
        "@id": "https://iter-sibiricum.ru/#book-carruthers1914-p00723"
       },
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00176"
       }
      ]
@@ -5521,7 +5521,7 @@
        "@id": "https://iter-sibiricum.ru/#book-bordeaux1904-p00089"
       },
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00119"
       },
       {
@@ -6114,7 +6114,7 @@
        "@id": "https://iter-sibiricum.ru/#book-bordeaux1904-p00898"
       },
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00176"
       }
      ]
@@ -6524,7 +6524,7 @@
      "toponym": "Krasnojarska",
      "citations": [
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00156"
       }
      ]
@@ -6690,7 +6690,7 @@
        "@id": "https://iter-sibiricum.ru/#book-hill1854-p01600"
       },
       {
-       "label": "Henry Johnson (Joseph Wiggins), 1907",
+       "label": "Henry Johnson, 1907",
        "@id": "https://iter-sibiricum.ru/#book-johnson1907-p00352"
       }
      ]
@@ -6961,7 +6961,7 @@
        "@id": "https://iter-sibiricum.ru/#book-castren1856-p00248"
       },
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00156"
       },
       {
@@ -7275,7 +7275,7 @@
      "toponym": "Atchinsky",
      "citations": [
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00178"
       }
      ]
@@ -10931,7 +10931,7 @@
      "toponym": "Khabarova",
      "citations": [
       {
-       "label": "Henry Johnson (Joseph Wiggins), 1907",
+       "label": "Henry Johnson, 1907",
        "@id": "https://iter-sibiricum.ru/#book-johnson1907-p00992"
       },
       {
@@ -11103,7 +11103,7 @@
        "@id": "https://iter-sibiricum.ru/#book-boulangier1891-p00813"
       },
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00119"
       },
       {
@@ -11528,7 +11528,7 @@
        "@id": "https://iter-sibiricum.ru/#book-holman1825-p00851"
       },
       {
-       "label": "Henry Johnson (Joseph Wiggins), 1907",
+       "label": "Henry Johnson, 1907",
        "@id": "https://iter-sibiricum.ru/#book-johnson1907-p00744"
       },
       {
@@ -11746,7 +11746,7 @@
      "toponym": "Sakalin",
      "citations": [
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00220"
       },
       {
@@ -11932,7 +11932,7 @@
        "@id": "https://iter-sibiricum.ru/#book-castren1856-p01861"
       },
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00156"
       }
      ]
@@ -13237,7 +13237,7 @@
        "@id": "https://iter-sibiricum.ru/#book-eden1879-p00048"
       },
       {
-       "label": "Henry Johnson (Joseph Wiggins), 1907",
+       "label": "Henry Johnson, 1907",
        "@id": "https://iter-sibiricum.ru/#book-johnson1907-p00437"
       },
       {
@@ -13304,7 +13304,7 @@
      "toponym": "Behring's Strait",
      "citations": [
       {
-       "label": "Henry Johnson (Joseph Wiggins), 1907",
+       "label": "Henry Johnson, 1907",
        "@id": "https://iter-sibiricum.ru/#book-johnson1907-p00219"
       },
       {
@@ -13392,7 +13392,7 @@
        "@id": "https://iter-sibiricum.ru/#book-carruthers1914-p00274"
       },
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00176"
       },
       {
@@ -13808,7 +13808,7 @@
        "earliest": "1847"
       },
       "end": {
-       "latest": "1922"
+       "latest": "1924"
       }
      }
     ]
@@ -13836,7 +13836,7 @@
        "@id": "https://iter-sibiricum.ru/#book-carruthers1914-p01299"
       },
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00262"
       },
       {
@@ -13955,7 +13955,7 @@
        "@id": "https://iter-sibiricum.ru/#book-castren1856-p01543"
       },
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00789"
       },
       {
@@ -14085,7 +14085,7 @@
      "toponym": "Pekino",
      "citations": [
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00051"
       },
       {
@@ -14313,7 +14313,7 @@
        "@id": "https://iter-sibiricum.ru/#book-bergman1927-p00457"
       },
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00370"
       },
       {
@@ -14468,7 +14468,7 @@
      "toponym": "Harbin",
      "citations": [
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00384"
       },
       {
@@ -14684,7 +14684,7 @@
        "earliest": "1891"
       },
       "end": {
-       "latest": "1922"
+       "latest": "1924"
       }
      }
     ]
@@ -14708,7 +14708,7 @@
        "@id": "https://iter-sibiricum.ru/#book-barzini1908-p00709"
       },
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00215"
       },
       {
@@ -14971,7 +14971,7 @@
        "@id": "https://iter-sibiricum.ru/#book-boulangier1891-p00841"
       },
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00610"
       },
       {
@@ -14988,7 +14988,7 @@
        "@id": "https://iter-sibiricum.ru/#book-barzini1908-p00763"
       },
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00192"
       },
       {
@@ -15017,7 +15017,7 @@
        "@id": "https://iter-sibiricum.ru/#book-bordeaux1904-p00706"
       },
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00624"
       },
       {
@@ -15038,7 +15038,7 @@
        "@id": "https://iter-sibiricum.ru/#book-bordeaux1904-p00707"
       },
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00374"
       },
       {
@@ -15163,7 +15163,7 @@
      "toponym": "Corea",
      "citations": [
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00215"
       },
       {
@@ -15213,7 +15213,7 @@
      "toponym": "Fusan",
      "citations": [
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00461"
       },
       {
@@ -15326,7 +15326,7 @@
      "toponym": "Nome",
      "citations": [
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00087"
       },
       {
@@ -15486,7 +15486,7 @@
        "earliest": "1837"
       },
       "end": {
-       "latest": "1919"
+       "latest": "1924"
       }
      }
     ]
@@ -15518,7 +15518,7 @@
        "@id": "https://iter-sibiricum.ru/#book-carruthers1914-p01548"
       },
       {
-       "label": "Arnaldo Cipolla, 1919",
+       "label": "Arnaldo Cipolla, 1924",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00582"
       },
       {
@@ -16085,7 +16085,7 @@
        "earliest": "1897"
       },
       "end": {
-       "latest": "1899"
+       "latest": "1898"
       }
      }
     ]
@@ -16106,10 +16106,6 @@
       {
        "label": "James Young Simpson, 1898: «In time we come to Krivoschekovo, having just crossed the Barabinsky steppe.»",
        "@id": "https://iter-sibiricum.ru/#book-simpson1898-p00241"
-      },
-      {
-       "label": "Jules Legras, 1899: «me voici, au lever du soleil, pî venu à la rive gauche de l'Obi»",
-       "@id": "https://iter-sibiricum.ru/#book-legras1899-p00163"
       }
      ]
     }
@@ -17017,7 +17013,7 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1879"
+       "earliest": "1893"
       },
       "end": {
        "latest": "1914"
@@ -17030,10 +17026,6 @@
      "toponym": "Кульджа",
      "lang": "ru",
      "citations": [
-      {
-       "label": "Charles-Eugène de Ujfalvy, 1879: «et puis à Kouldja, en Dzoungarie.»",
-       "@id": "https://iter-sibiricum.ru/#book-ujfalvy1879-p01310"
-      },
       {
        "label": "Earl of Ronaldshay, 1904: «while I was at Kulja.»",
        "@id": "https://iter-sibiricum.ru/#book-ronaldshay1904-p00868"
@@ -17821,7 +17813,7 @@
        "earliest": "1858"
       },
       "end": {
-       "latest": "1889"
+       "latest": "1858"
       }
      }
     ]
@@ -17834,10 +17826,6 @@
       {
        "label": "F. H. von Kittlitz, 1858: «Das Fahrzeug, das wir zur Reise nach Milkowa bestiegen,»",
        "@id": "https://iter-sibiricum.ru/#book-kittlitz1858-p01014"
-      },
-      {
-       "label": "F. H. H. Guillemard, 1889: «we left Melcova and resumed our journey down the river.»",
-       "@id": "https://iter-sibiricum.ru/#book-guillemard1889-p00731"
       }
      ]
     }
@@ -17935,7 +17923,7 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1829"
+       "earliest": "1830"
       },
       "end": {
        "latest": "1927"
@@ -18030,10 +18018,6 @@
       {
        "label": "Sten Bergman, 1927: «In the village of Uschki, which we reached some days later,»",
        "@id": "https://iter-sibiricum.ru/#book-bergman1927-p00450"
-      },
-      {
-       "label": "F. H. H. Guillemard, 1889: «we reached Uskovska, a hamlet containing thirty souls only.»",
-       "@id": "https://iter-sibiricum.ru/#book-guillemard1889-p00797"
       }
      ]
     }
@@ -18077,7 +18061,7 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1858"
+       "earliest": "1889"
       },
       "end": {
        "latest": "1927"
@@ -18090,10 +18074,6 @@
      "toponym": "Козыревск",
      "lang": "ru",
      "citations": [
-      {
-       "label": "F. H. von Kittlitz, 1858: «Bald nach Tagesanbruch erreichten wir (am 1. August) Ka— sirefskasa,»",
-       "@id": "https://iter-sibiricum.ru/#book-kittlitz1858-p01161"
-      },
       {
        "label": "Sten Bergman, 1927: «It was quite an international company which fared out that January morning from Kosyrevsk towards the mountains in the w»",
        "@id": "https://iter-sibiricum.ru/#book-bergman1927-p00600"
@@ -18144,7 +18124,7 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1858"
+       "earliest": "1927"
       },
       "end": {
        "latest": "1927"
@@ -18157,10 +18137,6 @@
      "toponym": "Апача",
      "lang": "ru",
      "citations": [
-      {
-       "label": "F. H. von Kittlitz, 1858: «das Ende derselben bezeichnete für uns die Lage von Opatscha.»",
-       "@id": "https://iter-sibiricum.ru/#book-kittlitz1858-p01340"
-      },
       {
        "label": "Sten Bergman, 1927: «Between the villages of Apatcha and Natchika we were less lucky.»",
        "@id": "https://iter-sibiricum.ru/#book-bergman1927-p00950"
@@ -18641,10 +18617,6 @@
       {
        "label": "Egon von Kapherr, 1925: «Endlich kamen wir in Kaschino an»",
        "@id": "https://iter-sibiricum.ru/#book-drei1925-p00820"
-      },
-      {
-       "label": "Egon von Kapherr, 1925: «Aber — zu früh sei ich gekom⸗ men, meinte der Alte, viel zu früh.»",
-       "@id": "https://iter-sibiricum.ru/#book-drei1925-p00909"
       }
      ]
     }
@@ -18891,7 +18863,7 @@
        "earliest": "1883"
       },
       "end": {
-       "latest": "1901"
+       "latest": "1883"
       }
      }
     ]
@@ -18901,10 +18873,6 @@
      "toponym": "Айгунь",
      "lang": "ru",
      "citations": [
-      {
-       "label": "Charles Tytgat, 1901: «Notre navire voguait tout près de la rive où était construit Aïyoun,»",
-       "@id": "https://iter-sibiricum.ru/#book-tytgat1901-p00538"
-      },
       {
        "label": "Henry Lansdell, 1883: «our steamer arrived at Aigun,»",
        "@id": "https://iter-sibiricum.ru/#book-lansdell1883-p01884"
@@ -19264,7 +19232,7 @@
        "earliest": "1830"
       },
       "end": {
-       "latest": "1927"
+       "latest": "1830"
       }
      }
     ]
@@ -19274,10 +19242,6 @@
      "toponym": "Нижнекамчатск",
      "lang": "ru",
      "citations": [
-      {
-       "label": "Sten Bergman, 1927: «It was not until the snowstorm had been raging for a couple of days that we were able to see what the village looked lik»",
-       "@id": "https://iter-sibiricum.ru/#book-bergman1927-p00310"
-      },
       {
        "label": "Peter Dobell, 1830: «We arrived at Nijna Kamtchatsk early in the forenoon.»",
        "@id": "https://iter-sibiricum.ru/#book-dobell1830-p00206"
@@ -20311,7 +20275,7 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1829"
+       "earliest": "1893"
       },
       "end": {
        "latest": "1893"
@@ -20324,10 +20288,6 @@
      "toponym": "Усть-Каменогорск",
      "lang": "ru",
      "citations": [
-      {
-       "label": "Carl Friedrich von Ledebour, 1829: «Der Polizeimeifter, welcher mich bald nach meiner An; funft befuchte,»",
-       "@id": "https://iter-sibiricum.ru/#book-ledebour1829-p00269"
-      },
       {
        "label": "Wilhelm Radloff, 1893: «auf einer Barke fahrend, bis nach Ust-Kamenogorsk folgte,»",
        "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00063"
@@ -20489,7 +20449,7 @@
        "earliest": "1829"
       },
       "end": {
-       "latest": "1893"
+       "latest": "1829"
       }
      }
     ]
@@ -20502,10 +20462,6 @@
       {
        "label": "Carl Friedrich von Ledebour, 1829: «daß die Leute in Uimon nicht mit allem befannt zu feyn vorgaben,»",
        "@id": "https://iter-sibiricum.ru/#book-ledebour1829-p00426"
-      },
-      {
-       "label": "Wilhelm Radloff, 1893: «und von dort in die TJimonsteppe.»",
-       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00063"
       }
      ]
     }
@@ -20552,7 +20508,7 @@
        "earliest": "1829"
       },
       "end": {
-       "latest": "1893"
+       "latest": "1879"
       }
      }
     ]
@@ -20565,10 +20521,6 @@
       {
        "label": "Carl Friedrich von Ledebour, 1829: «Auf der ganzen Reife von Fykalka nah Syränomsf mar die Witterung angenehm und warm.»",
        "@id": "https://iter-sibiricum.ru/#book-ledebour1829-p00633"
-      },
-      {
-       "label": "Wilhelm Radloff, 1893: «begab mich über die Syrjanow'schen Silbergruben zum Irtisch,»",
-       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00063"
       },
       {
        "label": "Otto Finsch, 1879: «erreichten wir Syrjanowsk»",
@@ -20840,7 +20792,7 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1863"
+       "earliest": "1894"
       },
       "end": {
        "latest": "1915"
@@ -20856,10 +20808,6 @@
       {
        "label": "Alan Bourchier Lethbridge, 1915: «Then, of a sudden. Archangel hove into sight»",
        "@id": "https://iter-sibiricum.ru/#book-lethbridge1915-p00233"
-      },
-      {
-       "label": "Rufin Piotrowski, 1863: «when, at last, we reached the landing-place»",
-       "@id": "https://iter-sibiricum.ru/#book-piotrowski1863-p00544"
       },
       {
        "label": "Helen Peel, 1894: «we resolved to drive over to Archangel»",
@@ -21442,7 +21390,7 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1857"
+       "earliest": "1863"
       },
       "end": {
        "latest": "1915"
@@ -21458,10 +21406,6 @@
       {
        "label": "Alan Bourchier Lethbridge, 1915: «By the time that we had to leave Verchoturie we felt quite at home in the monastery.»",
        "@id": "https://iter-sibiricum.ru/#book-lethbridge1915-p00699"
-      },
-      {
-       "label": "Christopher Hansteen, 1857: «et nous étions le soir à Yerchoturië.»",
-       "@id": "https://iter-sibiricum.ru/#book-hansteen1857-p00281"
       },
       {
        "label": "Rufin Piotrowski, 1863: «After leaving behind me Verkhouterie»",
@@ -21512,7 +21456,7 @@
        "earliest": "1893"
       },
       "end": {
-       "latest": "1916"
+       "latest": "1915"
       }
      }
     ]
@@ -21529,10 +21473,6 @@
       {
        "label": "Wilhelm Radloff, 1893: «Von dort reiste ich über Pawlodar mit dem Postwege bis Semipalatinsk»",
        "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00064"
-      },
-      {
-       "label": "Edward Nelson Fell, 1916: «we have come from Omsk in an open sleigh»",
-       "@id": "https://iter-sibiricum.ru/#book-fell1916-p00763"
       }
      ]
     }
@@ -22364,7 +22304,7 @@
        "earliest": "1857"
       },
       "end": {
-       "latest": "1922"
+       "latest": "1902"
       }
      }
     ]
@@ -22381,14 +22321,6 @@
       {
        "label": "Christopher Hansteen, 1857: «Cette bonne nouvelle ayant été confirmée à Ufa,»",
        "@id": "https://iter-sibiricum.ru/#book-hansteen1857-p00673"
-      },
-      {
-       "label": "Lodewijk H. Grondijs, 1922: «Oufa, le 28 mars 1919.»",
-       "@id": "https://iter-sibiricum.ru/#book-grondijs1922-p01928"
-      },
-      {
-       "label": "Lodewijk H. Grondijs, 1922: «Oufa, le 29 mai 1919.»",
-       "@id": "https://iter-sibiricum.ru/#book-grondijs1922-p02106"
       },
       {
        "label": "Kate Marsden, 1892: «At Ufa we saw Bishop Dionysius again»",
@@ -22436,7 +22368,7 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1902"
+       "earliest": "1903"
       },
       "end": {
        "latest": "1903"
@@ -22449,10 +22381,6 @@
      "toponym": "Гродеково",
      "lang": "ru",
      "citations": [
-      {
-       "label": "John Foster Fraser, 1902: «Kain was falling pitifully through pitch darkness when we reached Grodikoff.»",
-       "@id": "https://iter-sibiricum.ru/#book-fraser1902-p01492"
-      },
       {
        "label": "Wirt Gerrare (W. O. Greener), 1903: «it became dusk before we reached the station of Grodekov»",
        "@id": "https://iter-sibiricum.ru/#book-gerrare1903-p01120"
@@ -22562,7 +22490,7 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1902"
+       "earliest": "1904"
       },
       "end": {
        "latest": "1914"
@@ -22575,10 +22503,6 @@
      "toponym": "ст. Маньчжурия (граница)",
      "lang": "ru",
      "citations": [
-      {
-       "label": "John Foster Fraser, 1902: «Then late on the Wednesday night we reached the frontier.»",
-       "@id": "https://iter-sibiricum.ru/#book-fraser1902-p01799"
-      },
       {
        "label": "H. G. C. Perry-Ayscough & R. B. Otter-Barry, 1914: «From Harbin I travelled by the Chinese Eastern Railway to Manchuria—the frontier’ station»",
        "@id": "https://iter-sibiricum.ru/#book-perryayscough1914-p00771"
@@ -24411,10 +24335,6 @@
       {
        "label": "Otto Heller, 1930: «Po dvou dnech jízdy jsme se konečně dostali do Turuchansku.»",
        "@id": "https://iter-sibiricum.ru/#book-heller1930-p00410"
-      },
-      {
-       "label": "Henry Seebohm, 1882: «We left Toor-o-kansk' at five o'clock on the afternoon of Sunday the 22 ud of April.»",
-       "@id": "https://iter-sibiricum.ru/#book-seebohm1882-p00332"
       }
      ]
     }
@@ -25490,10 +25410,6 @@
       {
        "label": "Thomas Witlam Atkinson, 1858: «Leaving Iloutrovsky about twenty versts to the nortli»",
        "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p00823"
-      },
-      {
-       "label": "Lucy Atkinson, 1863: «At Jaloutroffsky they had not received the news of the revolution in France»",
-       "@id": "https://iter-sibiricum.ru/#book-latkinson1863-p00357"
       }
      ]
     }
@@ -27480,7 +27396,7 @@
        "earliest": "1885"
       },
       "end": {
-       "latest": "1894"
+       "latest": "1885"
       }
      }
     ]
@@ -27493,10 +27409,6 @@
       {
        "label": "Edmond Cotteau, 1885: «Dans ma course rapide à travers la ville»",
        "@id": "https://iter-sibiricum.ru/#book-cotteau1885-p00110"
-      },
-      {
-       "label": "Charles Rabot, 1894: «Après vingt-trois heures de route, nous arrivons à destination.»",
-       "@id": "https://iter-sibiricum.ru/#book-rabot1894-p00035"
       }
      ]
     }
@@ -28448,10 +28360,10 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1829"
+       "earliest": "1858"
       },
       "end": {
-       "latest": "1911"
+       "latest": "1879"
       }
      }
     ]
@@ -28468,18 +28380,6 @@
       {
        "label": "Thomas Witlam Atkinson, 1858: «we landed at Oust- Kamenogorsk»",
        "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p01120"
-      },
-      {
-       "label": "Thomas Witlam Atkinson, 1860: «left Oustkamenogersk»",
-       "@id": "https://iter-sibiricum.ru/#book-atkinson1860-p00225"
-      },
-      {
-       "label": "John Dundas Cochrane, 1829: «I reached Ustkamenogorsk in the early part of the second evening»",
-       "@id": "https://iter-sibiricum.ru/#book-cochrane1829-p00580"
-      },
-      {
-       "label": "Gustav Rose, 1837: «erreichten ‚aber doch erst in der Nacht um 4 Uhr Ustkamenogorsk»",
-       "@id": "https://iter-sibiricum.ru/#book-rose1837-p02318"
       }
      ]
     }
@@ -29295,7 +29195,7 @@
        "earliest": "1858"
       },
       "end": {
-       "latest": "1911"
+       "latest": "1858"
       }
      }
     ]
@@ -29305,10 +29205,6 @@
      "toponym": "Уймон",
      "lang": "ru",
      "citations": [
-      {
-       "label": "Samuel Turner, 1911: «reached that village in the evening»",
-       "@id": "https://iter-sibiricum.ru/#book-turner1905-p00429"
-      },
       {
        "label": "Thomas Witlam Atkinson, 1858: «we reached Ouemonia Lake»",
        "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p01673"
@@ -35120,7 +35016,7 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1892"
+       "earliest": "1899"
       },
       "end": {
        "latest": "1899"
@@ -35133,10 +35029,6 @@
      "toponym": "Колпашево",
      "lang": "ru",
      "citations": [
-      {
-       "label": "Harry de Windt, 1892: «Two days more and we have passed Kolpatchef»",
-       "@id": "https://iter-sibiricum.ru/#book-dewindt1892-p00756"
-      },
       {
        "label": "Jules Legras, 1899: «Nous atteignîmes en quelques heures le grand bourg de Kolpachévo»",
        "@id": "https://iter-sibiricum.ru/#book-legras1899-p00392"
@@ -35603,7 +35495,7 @@
        "earliest": "1894"
       },
       "end": {
-       "latest": "1914"
+       "latest": "1894"
       }
      }
     ]
@@ -35613,10 +35505,6 @@
      "toponym": "устье Енисея (стоянка у острова)",
      "lang": "ru",
      "citations": [
-      {
-       "label": "Fridtjof Nansen, 1914: «og vi var altså kommet om eftermiddagen;»",
-       "@id": "https://iter-sibiricum.ru/#book-nansen1914-no-p00665"
-      },
       {
        "label": "Helen Peel, 1894: «On the 2nd of September we sighted Port Dickson and entered the mouth of the mighty Yenesei River»",
        "@id": "https://iter-sibiricum.ru/#book-peel1894-p00283"
@@ -35712,7 +35600,7 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1882"
+       "earliest": "1914"
       },
       "end": {
        "latest": "1914"
@@ -35728,10 +35616,6 @@
       {
        "label": "Fridtjof Nansen, 1914: «ankret vi i munningen av elven Kureika»",
        "@id": "https://iter-sibiricum.ru/#book-nansen1914-no-p01061"
-      },
-      {
-       "label": "Henry Seebohm, 1882: «We reached the winter quarters of the Thames on Monday the 23rd of April»",
-       "@id": "https://iter-sibiricum.ru/#book-seebohm1882-p00352"
       }
      ]
     }
@@ -38066,10 +37950,6 @@
       {
        "label": "J. M. Tronson, 1859: «The ships had been at anchor for some time previous off Woosung»",
        "@id": "https://iter-sibiricum.ru/#book-tronson1859-p00131"
-      },
-      {
-       "label": "J. M. Tronson, 1859: «We reached Woosung on the 19th»",
-       "@id": "https://iter-sibiricum.ru/#book-tronson1859-p00433"
       }
      ]
     }
@@ -38237,10 +38117,6 @@
       {
        "label": "J. M. Tronson, 1859: «entered a deeply indented and sheltered bay, and anchored in nine fathoms»",
        "@id": "https://iter-sibiricum.ru/#book-tronson1859-p00977"
-      },
-      {
-       "label": "J. M. Tronson, 1859: «On the 28th of May we arrived at Barracouta Bay, and anchored in Pallas Harbour»",
-       "@id": "https://iter-sibiricum.ru/#book-tronson1859-p01057"
       },
       {
        "label": "J. M. Tronson, 1859: «We arrived at 4 o'clock p.m., and anchored in Pallas Harbour.»",
@@ -41681,7 +41557,7 @@
        "earliest": "1903"
       },
       "end": {
-       "latest": "1919"
+       "latest": "1924"
       }
      }
     ]
@@ -41696,7 +41572,7 @@
        "@id": "https://iter-sibiricum.ru/#book-hawes1903-p02236"
       },
       {
-       "label": "Arnaldo Cipolla, 1919: «si arriva dopo 24 ore di viaggio da Manciuria a Karbin.»",
+       "label": "Arnaldo Cipolla, 1924: «si arriva dopo 24 ore di viaggio da Manciuria a Karbin.»",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00224"
       }
      ]
@@ -41744,7 +41620,7 @@
        "earliest": "1903"
       },
       "end": {
-       "latest": "1919"
+       "latest": "1924"
       }
      }
     ]
@@ -41763,7 +41639,7 @@
        "@id": "https://iter-sibiricum.ru/#book-nansen1914-p01837"
       },
       {
-       "label": "Arnaldo Cipolla, 1919: «A sei ore da Cita, a Karimskaja, la «Transiberiana» si biforca.»",
+       "label": "Arnaldo Cipolla, 1924: «A sei ore da Cita, a Karimskaja, la «Transiberiana» si biforca.»",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00201"
       }
      ]
@@ -41870,7 +41746,7 @@
        "earliest": "1833"
       },
       "end": {
-       "latest": "1919"
+       "latest": "1924"
       }
      }
     ]
@@ -41885,7 +41761,7 @@
        "@id": "https://iter-sibiricum.ru/#book-erman1833-p00296"
       },
       {
-       "label": "Arnaldo Cipolla, 1919: «Sono partito da Riga a notte fonda.»",
+       "label": "Arnaldo Cipolla, 1924: «Sono partito da Riga a notte fonda.»",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00040"
       },
       {
@@ -43018,7 +42894,7 @@
        "earliest": "1914"
       },
       "end": {
-       "latest": "1915"
+       "latest": "1914"
       }
      }
     ]
@@ -43031,10 +42907,6 @@
       {
        "label": "Fridtjof Nansen, 1914: «But next morning, about half- past nine, we arrived.»",
        "@id": "https://iter-sibiricum.ru/#book-nansen1914-p01101"
-      },
-      {
-       "label": "Maud D. Haviland, 1915: «Altogether we did not arrive at Monastir until after seven o'clock.»",
-       "@id": "https://iter-sibiricum.ru/#book-haviland1915-p00173"
       }
      ]
     }
@@ -43137,7 +43009,7 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1914"
+       "earliest": "1915"
       },
       "end": {
        "latest": "1915"
@@ -43150,10 +43022,6 @@
      "toponym": "Ворогово",
      "lang": "ru",
      "citations": [
-      {
-       "label": "Fridtjof Nansen, 1914: «we arrived at the little telegraph station»",
-       "@id": "https://iter-sibiricum.ru/#book-nansen1914-p01287"
-      },
       {
        "label": "Maud D. Haviland, 1915: «In the course of the day we went ashore at Vorogovo»",
        "@id": "https://iter-sibiricum.ru/#book-haviland1915-p00154"
@@ -43203,7 +43071,7 @@
        "earliest": "1914"
       },
       "end": {
-       "latest": "1915"
+       "latest": "1914"
       }
      }
     ]
@@ -43216,10 +43084,6 @@
       {
        "label": "Fridtjof Nansen, 1914: «At half-past nine in the evening we anchored at Nasimovo»",
        "@id": "https://iter-sibiricum.ru/#book-nansen1914-p01317"
-      },
-      {
-       "label": "Maud D. Haviland, 1915: «About midday we stopped for an hour at Nasimorokoya»",
-       "@id": "https://iter-sibiricum.ru/#book-haviland1915-p00151"
       }
      ]
     }
@@ -43384,7 +43248,7 @@
        "earliest": "1914"
       },
       "end": {
-       "latest": "1919"
+       "latest": "1914"
       }
      }
     ]
@@ -43397,10 +43261,6 @@
       {
        "label": "Fridtjof Nansen, 1914: «Towards midnight we came to Viatka»",
        "@id": "https://iter-sibiricum.ru/#book-nansen1914-p01871"
-      },
-      {
-       "label": "Arnaldo Cipolla, 1919: «per passare invece da Viatea, Perm ed Ekaterimburg»",
-       "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00121"
       }
      ]
     }
@@ -44854,10 +44714,6 @@
       {
        "label": "Sigurd Patursson, 1901: «jeg for nogen Tid tog Ophold paa den af de i Tjumen boende Englændere oprettede Station, Nejvesolej»",
        "@id": "https://iter-sibiricum.ru/#book-patursson1901-p00193"
-      },
-      {
-       "label": "Sigurd Patursson, 1901: «Den 27. November forlod jeg Vinterstationen Xejvesolej»",
-       "@id": "https://iter-sibiricum.ru/#book-patursson1901-p00376"
       }
      ]
     }
@@ -46044,10 +45900,10 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1898"
+       "earliest": "1924"
       },
       "end": {
-       "latest": "1919"
+       "latest": "1924"
       }
      }
     ]
@@ -46058,12 +45914,8 @@
      "lang": "ru",
      "citations": [
       {
-       "label": "Arnaldo Cipolla, 1919: «a cinque ore di distanza da Taiga»",
+       "label": "Arnaldo Cipolla, 1924: «a cinque ore di distanza da Taiga»",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00178"
-      },
-      {
-       "label": "Joseph de Baye, 1898: «Je me suis arrangé (au grand étonnement de tous) pour y passer une nuit dans un wagon»",
-       "@id": "https://iter-sibiricum.ru/#book-debaye1898-p00144"
       }
      ]
     }
@@ -46107,10 +45959,10 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1919"
+       "earliest": "1924"
       },
       "end": {
-       "latest": "1919"
+       "latest": "1924"
       }
      }
     ]
@@ -46121,7 +45973,7 @@
      "lang": "ru",
      "citations": [
       {
-       "label": "Arnaldo Cipolla, 1919: «Arrivato a Ciang-Ciung, a dodici ore da Karbin»",
+       "label": "Arnaldo Cipolla, 1924: «Arrivato a Ciang-Ciung, a dodici ore da Karbin»",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00237"
       }
      ]
@@ -46387,7 +46239,7 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1856"
+       "earliest": "1861"
       },
       "end": {
        "latest": "1861"
@@ -46407,10 +46259,6 @@
       {
        "label": "Henry Arthur Tilley, 1861: «The evening of the 11th we again anchored in De Castries Bay.»",
        "@id": "https://iter-sibiricum.ru/#book-tilley1861-p00822"
-      },
-      {
-       "label": "Bernard Whittingham, 1856: «The following day the three vessels \" stood on and off\" the entrance to the harbour»",
-       "@id": "https://iter-sibiricum.ru/#book-whittingham1856-p00411"
       }
      ]
     }

@@ -29,7 +29,7 @@
    "affiliation": "Alikhan Bokeikhan University"
   }
  ],
- "license": "cc-by-4.0",
+ "license": "cc-by-nc-4.0",
  "version": "1.0",
  "language": "rus",
  "keywords": [
@@ -65,5 +65,5 @@
   }
  ],
  "grants": [],
- "notes": "Source texts are in the public domain. Catalogue and annotation: CC BY 4.0; atlas: CC BY-NC 4.0; code: MIT."
+ "notes": "Licences by component: catalogue, texts annotation, people data, networks and analytics — CC BY 4.0; atlas (gazetteer of places, routes, areas after the 1914 map, georeferencing of old maps) — CC BY-NC 4.0; code — MIT; source texts were published before 1931 (digital copies from the Internet Archive and Project Gutenberg). The two Zenodo datasets (catalogue, atlas) carry their own licences. See LICENSE-DATA.md."
 }

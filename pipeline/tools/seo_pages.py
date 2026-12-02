@@ -64,6 +64,14 @@ def page(path, en, title, desc, body, ld, alt_path):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
+<meta property="og:locale" content="{'en_GB' if en else 'ru_RU'}">
+<meta property="og:image" content="{BASE}img/og-{'en' if en else 'ru'}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{'Iter Sibiricum: routes of European travellers across Siberia, 1800–1930' if en else 'Iter Sibiricum: маршруты европейских путешественников по Сибири, 1800–1930'}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
 <link rel="stylesheet" href="{up}assets/site.css?v={VER}">
 {STYLE}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>

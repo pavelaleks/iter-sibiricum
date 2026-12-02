@@ -752,7 +752,7 @@ html:not([lang=en]) .en-only,html[lang=en] .ru-only{display:none}
   .rd .bookmap{position:sticky;top:120px;z-index:5;height:38vh;min-height:240px;order:-1}
   .rdx{padding-bottom:90px}
 }
-@media print{.rd-top,.rd-drawer,.rd-pop,.rd-toast,.rd-end,.site-foot,header.top{display:none!important}.rd-text .pid,.rd-text .pgm{display:none}}
+@media print{.rd-top,.rd-drawer,.rd-pop,.rd-toast,.rd-end,.site-foot,header.top,.skip,.share{display:none!important}.rd-text .pgm{display:none}.rd-text .pid{opacity:1!important;position:static;display:inline;width:auto;margin-right:6px;color:#555}body{background:#fff;color:#000}}
 
 .rd-front{margin:0 0 28px;border:1px dashed var(--line);border-radius:var(--r);padding:8px 14px}.rd-front summary{cursor:pointer;color:var(--mute);font-size:14px;padding:4px 0}.rd-front[open]{padding-bottom:4px}.rd-front p{font-size:calc(var(--rd-fs) * .85)!important;color:var(--mute)}
 
@@ -1031,3 +1031,15 @@ body:has(.rdx) .xc-fab{bottom:calc(76px + env(safe-area-inset-bottom))}
 .hm-fc.hm-mapcard .hm-mapc-d{display:block;margin-top:6px;color:var(--acc2);text-decoration:underline;text-underline-offset:3px;font-size:14px}
 @media(max-width:820px){.hm-fc.wide{grid-template-columns:minmax(0,1fr)}}
 .ab-road .st{background:none;padding:0;border:0}
+.caution{border-left:3px solid var(--p1);padding:6px 12px;background:var(--paper);font-size:15px;max-width:75ch}
+.share{min-height:34px;padding:4px 14px;font-size:13.5px;margin:0 0 14px}
+@media (pointer:coarse){input,select,textarea{font-size:16px!important}}
+#txt [id^="p"]{scroll-margin-top:150px}
+.hm-qex{display:block;margin:6px 0 0 18px}
+
+.skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:6px;text-decoration:none}.skip:focus{top:8px}
+.chip{color:light-dark(#2f5e80,#9cc2de)}
+#view code{overflow-wrap:anywhere}
+#view table{max-width:100%}
+@media(max-width:400px){#view select{max-width:100%}}
+h1:focus{outline:none}h1:focus-visible{outline:2px solid var(--acc2);outline-offset:4px}

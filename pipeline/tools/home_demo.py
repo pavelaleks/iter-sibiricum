@@ -24,6 +24,10 @@ PICK = [('stadling1901', 226, 'buryat', 'irkutsk'), ('lansdell1883', 985, 'sakha
 # Отбор (02.12.2026, по рецензиям): только книги, свободные от охраны и по праву РФ (автор умер до 1955 г.); есть скан;
 # отрывок начинается на предыдущей странице: показывается разворот (картинка data/home/<книга>-<абзац>.webp — две страницы)
 SPREAD = {'cotteau1885'}
+# параллельные издания одной книги (считаются один раз)
+PARALLEL = {'nansen1914_no'}
+# фамилии, совпадающие с однофамильцами (генерал П. Н. Врангель, о. Врангеля, Ф. Нокс и А. Нокс): без ручной проверки не показываются
+AMBIG_AUTH = {'auth:Wrangell', 'auth:Knox'}
 # строки конкорданса — из книг до 1909 г. (заведомо свободных), без сбоев распознавания вокруг слова;
 # без групп со спорным отождествлением (Tartar, Kalmyk, Kirghiz, Ostiak, Samoyed) и без рассуждений о «расе».
 OK_OCR = ('good', 'pg')
@@ -34,6 +38,10 @@ UNPAGE = {'nansen1914'}
 GCASE = {'buryat': ('бурят', 'бурятами'), 'sakha': ('якутов (саха)', 'якутами (саха)'), 'ket': ('кетов', 'кетами'), 'evenki_even': ('эвенков и эвенов', 'эвенками и эвенами'),
          'chukchi': ('чукчей', 'чукчами'), 'chinese': ('китайцев', 'китайцами'), 'korean': ('корейцев', 'корейцами')}
 PNAME = {'stadling1901': ('Иркутская губерния', 'Irkutsk Governorate')}
+# параллельные издания одной книги (считаются один раз)
+PARALLEL = {'nansen1914_no'}
+# фамилии, совпадающие с однофамильцами (генерал П. Н. Врангель, о. Врангеля, Ф. Нокс и А. Нокс): без ручной проверки не показываются
+AMBIG_AUTH = {'auth:Wrangell', 'auth:Knox'}
 # строки конкорданса с ошибками распознавания, которые не ловит фильтр
 KWIC_SKIP = {('meakin1901', None), ('dobell1830', None)}
 # перевод одной фразы (редакция ресурса); src — фраза оригинала, которая выделяется в отрывке
@@ -54,7 +62,11 @@ TR = {
  'cotteau1885': ('on évalue à 5000 au moins le nombre des Chinois et des Coréens qui sont venus s’y fixer',
    'Число китайцев и корейцев, осевших здесь, оценивают по меньшей мере в 5000 человек.',
    'The Chinese and Koreans who have settled here are estimated at no fewer than 5,000.'),
-}   # строки конкорданса — только из книг с хорошим или выверенным текстом
+}   # параллельные издания одной книги (считаются один раз)
+PARALLEL = {'nansen1914_no'}
+# фамилии, совпадающие с однофамильцами (генерал П. Н. Врангель, о. Врангеля, Ф. Нокс и А. Нокс): без ручной проверки не показываются
+AMBIG_AUTH = {'auth:Wrangell', 'auth:Knox'}
+# строки конкорданса — только из книг с хорошим или выверенным текстом
 
 
 def main():
@@ -209,9 +221,11 @@ def main():
     base = {'land': ''.join(land), 'rivers': ''.join(r for r in rivers if r)}
     # ---- наблюдения корпуса для главной: только по проверенным данным (evidence, сеть, ссылки, ngram) ----
     PK = sorted({ww['period'] for ww in W.values()})
-    NPER = collections.Counter(ww['period'] for ww in W.values())
+    # книги о поездках: без компиляций (нет года поездки) и без параллельного издания той же книги
+    TRIP = {k for k, ww in W.items() if ww.get('j0') is not None and k not in PARALLEL}
+    NPER = collections.Counter(W[k]['period'] for k in TRIP)
     def books_by_period(counter, th=2):   # доля книг периода, где название встречается не реже th раз
-        c = collections.Counter(W[w_]['period'] for w_, n_ in counter.items() if w_ in W and n_ >= th)
+        c = collections.Counter(W[w_]['period'] for w_, n_ in counter.items() if w_ in TRIP and n_ >= th)
         return [[c[k], NPER[k]] for k in PK]
     def place_counter(pl_):
         return collections.Counter(r[0] for r in json.load(open(SITE / f'data/evidence/p/{pl_}.json', encoding='utf-8'))['r'])
@@ -227,11 +241,11 @@ def main():
     lab = {n_['id']: n_['label'] for n_ in IT['nodes']}
     cited = collections.defaultdict(set)
     for l_ in IT['links']:
-        if l_['type'] == 'cites':
+        if l_['type'] == 'cites' and l_['t'] not in AMBIG_AUTH and l_['s'] not in PARALLEL:
             cited[l_['t']].add(l_['s'])
-    AUTH_RU = {'Pallas': 'П. С. Паллас', 'Humboldt': 'А. фон Гумбольдт', 'Wrangell': 'Ф. П. Врангель', 'Gmelin': 'И. Г. Гмелин', 'Middendorff': 'А. Ф. Миддендорф',
+    AUTH_RU = {'Pallas': 'П. С. Паллас', 'Humboldt': 'А. фон Гумбольдт', 'Wrangell': 'Ф. П. Врангель', 'Gmelin': 'Гмелин', 'Middendorff': 'А. Ф. Миддендорф',
                'Erman 1833': 'А. Эрман', 'Kennan': 'Дж. Кеннан', 'Lansdell 1883': 'Г. Лансделл', 'Atkinson 1858': 'Т. Аткинсон', 'Cochrane 1829': 'Дж. Кокрейн', 'Castrén 1856': 'М. А. Кастрен', 'Krapotkin': 'П. А. Кропоткин'}
-    AUTH_EN = {'Pallas': 'P. S. Pallas', 'Humboldt': 'A. von Humboldt', 'Wrangell': 'F. von Wrangel', 'Gmelin': 'J. G. Gmelin', 'Middendorff': 'A. von Middendorff', 'Erman 1833': 'A. Erman', 'Kennan': 'G. Kennan',
+    AUTH_EN = {'Pallas': 'P. S. Pallas', 'Humboldt': 'A. von Humboldt', 'Wrangell': 'F. von Wrangel', 'Gmelin': 'Gmelin', 'Middendorff': 'A. von Middendorff', 'Erman 1833': 'A. Erman', 'Kennan': 'G. Kennan',
                'Lansdell 1883': 'H. Lansdell', 'Atkinson 1858': 'T. W. Atkinson', 'Cochrane 1829': 'J. D. Cochrane', 'Castrén 1856': 'M. A. Castrén', 'Krapotkin': 'P. Kropotkin'}
     auth = [{'id': t_, 'ru': AUTH_RU.get(lab.get(t_, t_.split(':', 1)[-1]), lab.get(t_, t_)), 'en': AUTH_EN.get(lab.get(t_, t_.split(':', 1)[-1]), lab.get(t_, t_)), 'books': len(s_)} for t_, s_ in sorted(cited.items(), key=lambda kv: -len(kv[1]))[:6]]
     pairs = [{'a': e['a'], 'b': e['b'], 'books': len(e['w'])} for e in sorted(NET['edges'], key=lambda e: -len(e['w']))

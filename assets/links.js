@@ -459,20 +459,23 @@ window.Links = (() => {
       }
     }
     function csv() {
-      const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      // формат Gephi: Id/Label для узлов, Source/Target/Weight/Type для рёбер; текст в кавычках, числа — без; без строки-комментария
+      const q = (v) => (typeof v === 'number' ? String(v) : `"${String(v ?? '').replace(/"/g, '""')}"`);
+      const num = (v) => (v === '' || v == null ? '' : +v);
       let nodes, edges;
       if (NET.kind === 'g') {
-        nodes = [['id', 'label', 'category', 'mentions', 'books', 'degree', 'betweenness'], ...NET.nodes.map((n) => [n.id, n.label, n.cat, n.m, n.books, n.deg, n.bt.toFixed(4)])];
-        edges = [['source', 'target', 'sentences', 'books', 'strength', 'status'], ...NET.links.map((l) => [l.source.id || l.source, l.target.id || l.target, (l.A ? l.A.n : 0) + (l.B ? l.B.n : 0), (l.A || l.B).books.length, l.A ? l.A.s.toFixed(4) : '', l.st])];
+        nodes = [['Id', 'Label', 'category', 'mentions', 'books', 'degree', 'betweenness'], ...NET.nodes.map((n) => [n.id, n.label, n.cat, num(n.m), num(n.books), num(n.deg), +n.bt.toFixed(4)])];
+        edges = [['Source', 'Target', 'Weight', 'Type', 'books', 'strength', 'status'], ...NET.links.map((l) => [l.source.id || l.source, l.target.id || l.target, (l.A ? l.A.n : 0) + (l.B ? l.B.n : 0), 'Undirected', (l.A || l.B).books.length, l.A ? +l.A.s.toFixed(4) : '', l.st || ''])];
       } else {
-        nodes = [['id', 'label', 'kind', 'year', 'in_degree', 'out_degree'], ...NET.nodes.map((n) => [n.id, n.label, n.kind, n.year, n.in, n.out])];
-        edges = [['source', 'target', 'type', 'weight'], ...NET.links.map((l) => [l.s, l.t, l.type, l.n])];
+        nodes = [['Id', 'Label', 'kind', 'year', 'in_degree', 'out_degree'], ...NET.nodes.map((n) => [n.id, n.label, n.kind, num(n.year), num(n.in), num(n.out)])];
+        edges = [['Source', 'Target', 'Weight', 'Type', 'relation'], ...NET.links.map((l) => [l.s, l.t, num(l.n), 'Directed', l.type])];
       }
-      const meta = `# Iter Sibiricum — ${st.m === 'g' ? 'co-mention network' : 'intertextual network'}; ${location.href}; CC BY-NC 4.0\n`;
-      for (const [name, rows] of [['nodes', nodes], ['edges', edges]]) {
-        const blob = new Blob(['﻿' + meta + rows.map((r) => r.map(q).join(',')).join('\n')], {type: 'text/csv'});
+      const files = [['nodes', nodes], ['edges', edges]];
+      files.forEach(([name, rows], i) => setTimeout(() => {
+        const head = rows[0].map((h) => h).join(',');   // заголовки без кавычек
+        const blob = new Blob(['\ufeff' + head + '\n' + rows.slice(1).map((r) => r.map(q).join(',')).join('\n') + '\n'], {type: 'text/csv'});
         const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `iter-sibiricum-${st.m === 'g' ? 'groups' : 'intertext'}-${name}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-      }
+      }, i * 700));
     }
 
     // ================= сборка =================

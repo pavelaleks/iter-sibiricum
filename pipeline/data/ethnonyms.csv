@@ -15,7 +15,7 @@ ostyak,Ostyak / Ostiak,khanty,medium,en,\bOst[iy]a(?:c?k)s?\b|\bOstjaks?\b,False
 ostyak,Ostiak / Ostiaque,khanty,medium,fr,\bOstia(?:k|que)s?\b,False,
 ostyak,Ostjake,khanty,medium,de,\bOstjak(?:en|e)\b,False,
 ostyak,ostjakki,khanty,medium,fi,\bostjak\w*,True,"in Narym/Tym region (Donner, Svinhufvud) likely Selkups"
-vogul,Vogul,mansi,high,en/fr/de,\b[VW]ogou?l(?:s|es|en)?\b,False,
+vogul,Vogul,mansi,high,en/fr/de,\b[VW]og(?:ou|u|o)l(?:s|es|en)?\b,False,
 vogul,voguli,mansi,high,fi,\bvogul\w*,True,
 yurak,Yurak,nenets,high,en/de/fi,\bYuraks?\b|\bJuraken\b|\bjurakk\w*,False,
 samoyed,Samoyed,samoyedic,high,en/fr,\bSamo[iy][eè]d(?:e|es|s)?\b,False,
@@ -205,4 +205,4 @@ mongol,"Mongol (все формы, без прилагательного)",mongo
 tartar,Tatar/Tartar (все формы),siberian_tatar,low,all,\bTatar(?:es|e|s|en|i|o|a|y|zy|ów|er|ere|erne|ové)?\b|(?<!cream of )(?<!crème de )\bTartar(?:es|e|s|i|en|o)?\b(?! emetic),True,
 yukaghir,Yukaghir (все формы),yukaghir,high,all,\b[YJI][ou]u?k[ae]gh?ir(?:es|e|s|en|i)?\b,True,
 yurak,Yurak (все формы),nenets,high,all,\b[YJ]urak(?:s|en|ene|ens|er|erne|i|it)?\b,True,
-vogul,Vogul (все формы),mansi,high,all,\b[VW]ogou?l(?:es|e|s|en|i|ka|ky|it)?\b,True,
+vogul,Vogul (все формы),mansi,high,all,\b[VW]og(?:ou|u|o)l(?:es|e|s|en|i|ka|ky|it|ische\w*)?\b,True,

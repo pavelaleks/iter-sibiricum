@@ -122,8 +122,12 @@ async function route(e) {
     else if (h === 'about' || h.startsWith('about?')) await about();
     else await home();
     const hb = h.split('?')[0], tk = Object.keys(TITLES).find((k) => hb === k || hb.startsWith(k + '-')); document.title = tk ? TITLES[tk] + ' — Iter Sibiricum' : 'Iter Sibiricum — европейские травелоги о Сибири, 1800–1930';
+    const h1 = V.querySelector('h1');
+    if (h1 && /^(people|book)-/.test(h)) { document.title = h1.textContent.trim().slice(0, 90) + ' — Iter Sibiricum'; shareBtn(h1, h.startsWith('people-') ? 'p/' + h.slice(7) + '/' : 'b/' + h.slice(5).replace(/-(p\d+|read)$/, '') + '/'); }
     if (!/^book-.*-(p\d+|read)$/.test(h) && !h.startsWith('analytics-')) window.scrollTo(0, 0);
-  } catch (e) { V.innerHTML = `<div class="wrap band"><h2>Не удалось загрузить данные</h2><p class="mute">${esc(e.message)}. Сайт читает файлы из папки data/; откройте его через веб-сервер (GitHub Pages или python -m http.server).</p></div>`; }
+    // при переходе между разделами фокус — на заголовке новой страницы (для клавиатуры и экранного диктора)
+    if (e && h1 && !/^book-.*-(p\d+|read)$/.test(h)) { h1.setAttribute('tabindex', '-1'); h1.focus({preventScroll: true}); }
+  } catch (e) { V.innerHTML = `<div class="wrap band" data-noi18n><h2>${EN ? 'The page could not be loaded' : 'Не удалось загрузить страницу'}</h2><p class="mute">${EN ? 'Please check your connection and try again.' : 'Проверьте подключение к интернету и попробуйте ещё раз.'}</p><p><button type="button" onclick="location.reload()">${EN ? 'Reload' : 'Обновить страницу'}</button></p><p class="small mute">${esc(e.message)}</p></div>`; }
 }
 window.addEventListener('hashchange', route);
 const TITLES = {about: EN ? 'About the project' : 'О проекте', concordance: 'Конкорданс', evidence: 'Конкорданс', data: 'Данные', atlas: 'Атлас', peoples: 'Народы', people: 'Народы', library: 'Библиотека', book: 'Библиотека', illustrations: 'Иллюстрации', links: 'Связи', analytics: 'Аналитика', publications: 'Публикации', scope: 'Границы и категории', method: 'Метод и данные'};
@@ -144,6 +148,26 @@ function bars(rows, opt = {}) {
   return `<div class="bars">${rows.map((r) => `<div class="bar"><div>${r[2] ? `<a href="${r[2]}">${esc(r[0])}</a>` : esc(r[0])}</div><div class="tr"><div class="fl" style="width:${(100 * r[1] / mx).toFixed(1)}%;${opt.color ? 'background:' + opt.color : ''}"></div></div><div class="v">${fmt(r[1], opt.d ?? 0)}${opt.unit || ''}</div></div>`).join('')}</div>`;
 }
 
+// Оговорки об отождествлении на карточках народов (известные ограничения словаря; будут сняты после пересчёта)
+const GCAUT = {
+  khanty: ['«Остяки» отнесены к ханты по умолчанию. В главах о Енисее и Нарымском крае этим словом называли также кетов и селькупов, поэтому число упоминаний ханты завышено, а кетов и селькупов — занижено.', '“Ostyaks” are assigned to the Khanty by default. In chapters on the Yenisei and the Narym region the word also denoted the Kets and the Selkups, so the count for the Khanty is too high and those for the Kets and Selkups too low.'],
+  ket: ['Часть упоминаний кетов («енисейских остяков», «остяков» на Енисее) учтена в группе «ханты».', 'Some mentions of the Kets (“Yenisei Ostyaks”, “Ostyaks” on the Yenisei) are counted under the Khanty.'],
+  selkup: ['Часть упоминаний селькупов («остяков» Нарымского края) учтена в группе «ханты».', 'Some mentions of the Selkups (“Ostyaks” of the Narym region) are counted under the Khanty.'],
+  mansi: ['Число упоминаний занижено: в текущей версии словаря не распознаются некоторые формы (Vogul, Wogulen, Voguls). Исправление войдёт в следующий пересчёт.', 'The count is too low: the current version of the dictionary misses some forms (Vogul, Wogulen, Voguls). The fix will be included in the next recount.'],
+  kazakh_kirghiz: ['В группу пока входят и кара-киргизы Тянь-Шаня, и «енисейские киргизы» (предки хакасов): в источниках все они названы Kirghiz. Эти упоминания будут выделены отдельно.', 'For now the group also includes the Kara-Kirghiz of the Tian Shan and the “Yenisei Kirghiz” (ancestors of the Khakas): the sources call them all Kirghiz. These mentions will be separated.'],
+  siberian_tatar: ['«Татарами» европейские авторы называли многие тюркские народы. В группу входят, в частности, кача и абаканские «татары» (ныне хакасы), а также часть теленгитов и телеутов.', 'European authors called many Turkic peoples “Tatars”. The group includes, among others, the Kacha and Abakan “Tatars” (today’s Khakas) and some Teleuts and Telengits.'],
+};
+// «Поделиться»: статическая страница /p/<id>/ или /b/<id>/ даёт в соцсетях превью с названием и описанием
+function shareBtn(h1, path) {
+  if (!h1 || (h1.nextElementSibling && h1.nextElementSibling.classList.contains('share'))) return;
+  const url = SITE_URL + (EN ? 'en/' : '') + path, b = document.createElement('button');
+  b.type = 'button'; b.className = 'share'; b.setAttribute('data-noi18n', ''); b.textContent = EN ? 'Share' : 'Поделиться';
+  b.addEventListener('click', async () => {
+    try { if (navigator.share) { await navigator.share({title: document.title, url}); return; } } catch (e) { return; }
+    try { await navigator.clipboard.writeText(url); b.textContent = EN ? 'Link copied' : 'Ссылка скопирована'; } catch (e) { prompt(EN ? 'Link' : 'Ссылка', url); }
+  });
+  h1.insertAdjacentElement('afterend', b);
+}
 // ---------------- главная ----------------
 const REPO = 'https://github.com/pavelaleks/iter-sibiricum';
 async function project() { try { return await get('project.json'); } catch (e) { return {}; } }
@@ -166,7 +190,7 @@ function citation(P, extra = '') {
 const profiles = () => '';
 // Главная и «О проекте»: assets/home.js
 async function homeLoad() {
-  if (!window.HomeInit) await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/home.js?v=90'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+  if (!window.HomeInit) await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/home.js?v=92'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
   window.Home ||= window.HomeInit({V, get, esc, toH, fmt, pl, EN, getRoutes, getV, project, citation, REPO, pad5, PER});
   return window.Home;
 }
@@ -213,6 +237,7 @@ async function illustrations() {
   const I = [...D.items].sort((a, b) => (!a.c) - (!b.c)), nb = new Set(I.map((x) => x.w)).size;
   const st = {k: '', w: '', g: '', per: '', rg: '', q: ''}; let lim = 96, cur = [];
   { const q0 = new URLSearchParams(location.hash.split('?')[1] || ''); for (const k of Object.keys(st)) if (q0.get(k)) st[k] = q0.get(k); }   // #illustrations?w=<книга> — со страницы книги
+  const RG_EN = {sib: 'Siberia and the Far East', eur: 'Urals and European Russia', casia: 'Central Asia and Turkestan', china: 'Mongolia, Manchuria, China', other: 'Other countries', '?': 'undetermined'};
   const RG = {sib: 'Сибирь и Дальний Восток', eur: 'Урал и Европейская Россия', casia: 'Средняя Азия и Туркестан', china: 'Монголия, Маньчжурия, Китай', other: 'Другие страны', '?': 'не определён'};
   const rgOf = (x) => x.rg || '?';
   const cnt = (f) => I.filter(f).length;
@@ -262,7 +287,7 @@ async function illustrations() {
           <dt>Книга</dt><dd><a href="#book-${toH(x.w)}">${esc(w ? w.author : x.w)}</a>${w ? `, ${w.year}` : ''}</dd>
           <dt>Тип</dt><dd>${KIND[x.k] || x.k}${x.r || x.rx ? ', альбомная вклейка (повёрнута)' : ''}</dd>
           ${x.g.length ? `<dt>Народы</dt><dd>${x.g.filter((g) => G[g]).map((g) => `<a href="#people-${toH(g)}">${esc(G[g].name)}</a>`).join(', ')}</dd>` : ''}
-          <dt>Регион</dt><dd>${RG[rgOf(x)]}${x.rb === 'cap' ? ` — по подписи${x.pl.length ? ': ' + esc(x.pl.join(', ')) : ''}` : x.rb === 'par' ? ' — по соседнему абзацу' : ''}</dd>
+          <dt>Регион</dt><dd data-noi18n>${EN ? RG_EN[rgOf(x)] || RG[rgOf(x)] : RG[rgOf(x)]}${x.rb === 'cap' ? `${EN ? ' (from the caption' : ' — по подписи'}${x.pl.length ? ': ' + esc(x.pl.map((n) => EN ? (window.I18N_EN || {})[n] || n : n).join(', ')) : ''}${EN ? ')' : ''}` : x.rb === 'par' ? (EN ? ' (from the adjacent paragraph)' : ' — по соседнему абзацу') : ''}</dd>
           ${x.f ? `<dt>В книге</dt><dd>к странице ${esc(x.f)}</dd>` : ''}
         </dl>
         <p class="dlg-links">${x.p ? `<a href="#book-${toH(x.w)}-p${esc(x.p)}">Текст рядом с иллюстрацией</a>` : ''}<a href="${iaPage(x)}" target="_blank" rel="noopener">${x.src === 'pg' ? 'Издание в Project Gutenberg' : 'Страница скана в Internet Archive'}</a></p>
@@ -285,15 +310,15 @@ async function illustrations() {
 
 // ---------------- атлас ----------------
 async function research(page) {
-  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=90'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=92'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Research[page](V, {get, esc, toH, fmt, PER, NAT, EN, cites, citeDialog, reportLinks, SITE_URL, pad5, project});
 }
 async function concordance() {
-  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=90'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=92'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Concordance.render(V, {get, esc, toH, fmt, PER, NAT, EN, citeDialog, pageRef, SITE_URL, pad5});
 }
 async function atlas2() {
-  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=90'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=92'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   const d = await window.Atlas2.render(V, {get, getRoutes, esc, toH, PER, NAT});
   if (/^#atlas(\?|$)/.test(location.hash)) atlasDestroy = d; else d();
 }
@@ -307,7 +332,7 @@ async function atlas() {
   const P = window.SibMap.PERC;
   V.innerHTML = `<section class="band"><div class="wrap">
     <h1>Атлас путешествий</h1>
-    <p class="lede">Линиями показаны маршруты, каждая остановка которых подтверждена абзацем, где автор сообщает о своём пребывании в этом месте. Сейчас их ${nMan}. Цвет линии обозначает период поездки. Если выбрать книгу, на карте появятся её маршрут, остановки со ссылками на абзацы и все упомянутые в ней места.</p>
+    <p class="lede">Линиями показаны маршруты, восстановленные по текстам автоматически; для каждой остановки указан абзац, где автор сообщает о пребывании в этом месте. Соответствие остановок абзацам проверено автоматически, экспертная проверка маршрутов продолжается. Сейчас их ${nMan}. Цвет линии обозначает период поездки. Если выбрать книгу, на карте появятся её маршрут, остановки со ссылками на абзацы и все упомянутые в ней места.</p>
     <div class="ctl">
       <label>Книга <select id="fWork"><option value="">все</option>${opt(works.slice().sort((a, b) => a.year - b.year).map((w) => [w.id, w.label + (RT[w.id] ? (RT[w.id].method === 'manual' ? ' (маршрут)' : ' (черновик маршрута)') : '')]))}</select></label>
       <label>Период <select id="fPer"><option value="">все</option>${opt(Object.entries(PER))}</select></label>
@@ -376,12 +401,13 @@ async function people(id) {
   const langs = ['en', 'fr', 'de'].filter((l) => (g.collocations[l] || []).length);
   V.innerHTML = `<section class="band"><div class="wrap">
     ${crumbs([['Народы и группы', '#peoples'], [EN ? g.name_en : g.name]], 'people-' + toH(id))}
-    <h1>${esc(g.name)}</h1>
-    <p class="mute">${EN ? '' : esc(g.name_en) + ' · '}${g.family ? esc(g.family) + ' · ' : ''}${CAT[g.category] || ''} · ${fmt(g.mentions)} упоминаний в Сибири, ${g.works} книг</p>
+    <h1${EN ? ' data-noi18n' : ''}>${esc(EN ? (g.name_en || g.name).replace(/^./, (c) => c.toUpperCase()) : g.name)}</h1>
+    <p class="mute">${EN ? '' : esc(g.name_en) + ' · '}${g.family ? esc(g.family) + ' · ' : ''}${CAT[g.category] || ''} · ${EN ? `${fmt(g.mentions)} mention${g.mentions === 1 ? '' : 's'} in Siberia, ${fmt(g.works)} book${g.works === 1 ? '' : 's'}` : `${pl(g.mentions, ['упоминание', 'упоминания', 'упоминаний'])} в Сибири, ${pl(g.works, ['книга', 'книги', 'книг'])}`}</p>
     ${g.note && EN ? `<p class="small">${esc(g.note)}</p>` : ''}
+    ${GCAUT[id] ? `<p class="caution" data-noi18n>${esc(EN ? GCAUT[id][1] : GCAUT[id][0])}</p>` : ''}
     <div class="chips">${g.forms.map((f) => `<span class="chip">${esc(f)}</span>`).join('')}</div>
     <div class="side" style="margin-top:20px">
-      <div><p><a class="btnlike" href="#concordance?g=${esc(g.id)}">${EN ? 'All contexts in the concordance' : 'Все контексты в конкордансе'} (${fmt(g.mentions)}) →</a></p><div class="mapbox" id="pMap"></div><p class="small mute" data-noi18n>${(() => { const f = ((AGEO && AGEO.features) || []).find((x) => x.properties.groups.includes(g.id)); return EN ? (f ? `Hatching shows the area as drawn on the Ethnographic Map of Asiatic Russia (1914), where this people is named “${esc(f.properties.term)}”` : 'The Ethnographic Map of Asiatic Russia (1914) does not show an area for this people') + '; circles mark places named in the same paragraphs as this people.' : (f ? `Штриховкой показан ареал по «Этнографической карте Азиатской России» (1914), где народ назван «${esc(f.properties.term)}»` : 'На «Этнографической карте Азиатской России» (1914) ареал этого народа не обозначен') + '; кругами отмечены места, упомянутые в одних абзацах с этим народом.'; })()}</p></div>
+      <div><p><a class="btnlike" href="#concordance?g=${esc(g.id)}">${EN ? 'All contexts in the concordance' : 'Все контексты в конкордансе'} (${fmt(g.mentions)}) →</a></p><div class="mapbox" id="pMap"></div><p class="small mute" data-noi18n>${(() => { const f = ((AGEO && AGEO.features) || []).find((x) => x.properties.groups.includes(g.id)); return EN ? (f ? `Hatching shows the area as drawn on the Ethnographic Map of Asiatic Russia (1914), where this people is named “${esc(f.properties.term)}”` : 'The area of this people on the Ethnographic Map of Asiatic Russia (1914) has not yet been digitised') + '; circles mark places named in the same paragraphs as this people.' : (f ? `Штриховкой показан ареал по «Этнографической карте Азиатской России» (1914), где народ назван «${esc(f.properties.term)}»` : 'Ареал этого народа с «Этнографической карты Азиатской России» (1914) пока не оцифрован') + '; кругами отмечены места, упомянутые в одних абзацах с этим народом.'; })()}</p></div>
       <div><h3>Упоминания во времени</h3><div class="chart" id="pSeries"></div><p class="small mute">Частота на миллион слов о Сибири по десятилетиям поездок; над столбцами указано число упоминаний.</p></div>
     </div>
     <div class="cols" style="margin-top:20px">
@@ -389,7 +415,7 @@ async function people(id) {
       <div><h3>Коллокации</h3>${langs.length ? `<div class="ctl">${langs.map((l, i) => `<button data-l="${l}" class="${i ? '' : 'on'}">${l}</button>`).join('')}</div><div id="pCol"></div><p class="small mute">Окно ±5 слов, мера logDice; показаны только значимые сочетания (p &lt; 0,001). По ссылке — пример употребления в тексте.</p>` : '<p class="mute">Упоминаний недостаточно для выявления значимых коллокаций.</p>'}</div>
       <div><h3>Дискурсы в абзацах о народе</h3>${g.discourses.length ? bars(g.discourses.filter((d) => d[1] > 0).map((d) => [d[0], d[1]]), {d: 1, unit: '%'}) + '<p class="small mute">Доля абзацев о народе, в которых встречаются слова-маркеры дискурса (поиск по правилам).</p>' : '<p class="mute">Данных недостаточно.</p>'}</div>
     </div>
-    ${quotes.length ? `<h2 style="margin-top:28px">${SA ? 'Оценки в источниках: примеры из размеченной выборки' : 'Фрагменты из источников'}</h2>${quotes.map((q) => `<div class="quote">${esc(q.text)}<div class="m">${esc(q.work)}${SA ? ` · оценка: <span class="${q.pol === 'отрицательная' ? 'neg' : q.pol === 'положительная' ? 'pos' : ''}">${esc(q.pol)}</span>${q.stereotype ? ' · ' + esc(q.stereotype) : ''}` : ''} · <a href="#book-${toH(q.pid.split('_p')[0])}-p${esc(q.pid.split('_p')[1])}">абзац</a></div></div>`).join('')}` : ''}
+    ${quotes.length ? `<h2 style="margin-top:28px">${SA ? 'Оценки в источниках: примеры из размеченной выборки' : 'Фрагменты из источников'}</h2><p class="small mute" data-noi18n>${EN ? 'Quotations reflect the views of their time; names are spelled as in the source. Text produced by OCR may contain errors.' : 'Цитаты отражают представления своего времени; названия даны в написании источника. В распознанном тексте возможны ошибки.'}</p>${quotes.map((q) => `<div class="quote" lang="${esc((W[q.pid.split('_p')[0]] || {}).lang || 'en')}">${esc(q.text)}<div class="m">${esc(q.work)}${SA ? ` · оценка: <span class="${q.pol === 'отрицательная' ? 'neg' : q.pol === 'положительная' ? 'pos' : ''}">${esc(q.pol)}</span>${q.stereotype ? ' · ' + esc(q.stereotype) : ''}` : ''} · <a href="#book-${toH(q.pid.split('_p')[0])}-p${esc(q.pid.split('_p')[1])}">абзац</a></div></div>`).join('')}` : ''}
   </div></section>`;
   const val = (p) => (p.groups.find((x) => x[0] === g.name) || [0, 0])[1];
   const gf = ((AGEO && AGEO.features) || []).filter((f) => f.properties.groups.includes(g.id));
@@ -418,7 +444,7 @@ function seriesChart(el, s) {
 // ---------- библиотека, страница книги, читалка: assets/library.js ----------
 const libLoad = async () => {
   if (window.Lib) return;
-  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=90'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=92'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   window.Lib = window.LibInit({V, get, esc, toH, fmt, yr, PER, NAT, EN, C, getRoutes, inBox, ruOf, NAT_RU, ROLE_RU, crumbs, citeDialog, reportLinks, SITE_URL, pad5, setDestroy: (f) => { atlasDestroy = f; }});
 };
 async function library() { await libLoad(); return window.Lib.library(); }
@@ -515,14 +541,15 @@ function cites(w, n, pg) {
   const bodyC = `${authC} ${dot(headline(t, w.lang))} ${contribC}${b.edition ? dot(b.edition) + ' ' : ''}${volsC}${seriesC}${imprint(b, '; ', ': ') || '[n.p.]'}, ${dot(yrC)}`;
   const bodyCA = art ? `${authC} “${dot(headline(t, w.lang)).replace(/\.$/, '')}.” ${b.type === 'chapter' ? 'In ' : ''}${b.journal}${b.volume ? ' ' + b.volume : ''}${b.issue ? ', no. ' + b.issue : ''}${b.type === 'chapter' ? `, ${b.pages ? b.pages + '. ' : ''}${imprint(b, '; ', ': ') || '[n.p.]'}, ${dot(yrC)}` : ` (${yrC})${b.pages ? ': ' + b.pages : ''}.`}` : '';
   const chicago = `${art ? bodyCA : bodyC}${n && scanC ? ' ' + cap(scanC) + '.' : ''}${copy ? ` ${copyName}. ${copy}.` : ''}`;
-  const resEn = 'Iter Sibiricum: European travelogues about Siberia, 1800–1930', res = EN ? resEn : 'Iter Sibiricum: европейские травелоги о Сибири, 1800–1930';
+  const resEn = 'Iter Sibiricum: European Travelogues of Siberia and Its Peoples, 1800–1930', res = EN ? resEn : 'Iter Sibiricum: европейские травелоги о Сибири и её народах, 1800–1930';
   const siteG = `${art ? bodyA : bodyG} — Текст : электронный // ${res} : [сайт]. — URL: ${url} (дата обращения: ${d})${n ? '. — Абз. ' + n : ''}${scanG ? ` (${scanG})` : ''}.`;
   const siteC = `${art ? bodyCA : bodyC} ${n ? `Para. ${n}${scanC ? ` (${scanC})` : ''}. ` : ''}Digital text in ${resEn}. ${url}.`;
   // BibTeX: частицы (von, de) — в фамилии; том — только номер; при парных местах и издателях — «Издатель (Место)»
   const bx = (v) => String(v).replace(/([&%$#_])/g, '\\$1');
   const parts = String(N.first).split(/\s+/).filter((x) => PART_RE.test(x) && x !== 'of').join(' ');
   const firstB = String(N.first).split(/\s+/).filter((x) => !(PART_RE.test(x) && x !== 'of')).join(' ');
-  const authB = comp ? '' : [`${parts ? parts + ' ' : ''}${N.last}, ${firstB}`, co ? `${co.last}, ${co.ini}` : ''].filter(Boolean).join(' and ');
+  const lastB = /\s(and|of)\s/i.test(N.last) ? `{${N.last}}` : N.last;   // «Vay de Vaya and Luskod» — одна фамилия, иначе BibTeX увидит двух авторов
+  const authB = comp ? '' : [`${parts ? parts + ' ' : ''}${lastB}, ${firstB}`, co ? `${co.last}, ${co.ini}` : ''].filter(Boolean).join(' and ');
   const Pl = String(b.place || '').split(' ; ').filter(Boolean), Pu = String(b.publisher || '').split(' ; ').filter(Boolean);
   const paired = Pu.length > 1 && Pu.length === Pl.length;
   const volNo = (String(b.part || '').match(/^(?:Vol|Bd|T|Th)\.\s*(\d+)/) || [])[1];
@@ -571,7 +598,7 @@ async function book(id, par) { await libLoad(); if (par === 'read') return windo
 
 // ---------------- связи (assets/links.js) ----------------
 async function links() {
-  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=90'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=92'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Links.render(V, {get, esc, toH, fmt, PER, NAT, EN, CATC});
 }
 function loadScript(src) { return new Promise((res, rej) => { if (window.ForceGraph3D) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
@@ -600,7 +627,7 @@ async function analytics() {
 
     <h2 id="analytics-ngram" style="margin-top:36px">Ngram: частоты слов по годам</h2>
     <p>Частота на миллион слов в англоязычных абзацах о Сибири по году издания; кривые сглажены скользящим окном. Можно ввести слово или сочетание длиной до трёх слов: этнонимы, слова-маркеры или сочетания с этнонимами.</p>
-    <div class="ctl"><input type="text" id="ngq" list="ngl" value="convicts, settlers, savages" aria-label="Слова через запятую" style="min-width:min(100%,420px)"><datalist id="ngl"></datalist><label>сглаживание <select id="ngs"><option value="0">нет</option><option value="5" selected>±5 лет</option><option value="10">±10 лет</option></select></label></div>
+    <div class="ctl"><input type="text" id="ngq" list="ngl" value="convicts, settlers, exiles" aria-label="Слова через запятую" style="min-width:min(100%,420px)"><datalist id="ngl"></datalist><label>сглаживание <select id="ngs"><option value="0">нет</option><option value="5" selected>±5 лет</option><option value="10">±10 лет</option></select></label></div>
     <div class="chart" id="ngc"></div>
 
     <h2 id="analytics-disc" style="margin-top:36px">Дискурсы по периодам</h2>
@@ -690,18 +717,19 @@ function discChart(el, rows) {
 
 // ---------------- публикации ----------------
 async function publications() {
-  let P = []; try { P = await get('publications.json'); } catch (e) { P = []; }
+  let P = [], fail = false; try { P = await get('publications.json'); } catch (e) { P = []; fail = true; }
+  let WL = {}; try { WL = Object.fromEntries((await get('works.json')).map((w) => [w.id, w.label])); } catch (e) { /* без подписей книг */ }
   const ds = P.filter((p) => p.type === 'dataset'), rest = P.filter((p) => p.type !== 'dataset');
   const ST = (p) => p.status === 'in_press' ? 'accepted' : p.status || 'published';
   const pub = rest.filter((p) => ST(p) === 'published'), acc = rest.filter((p) => ST(p) === 'accepted'), rev = rest.filter((p) => ST(p) === 'submitted');
   const dmy = (d) => { const m = String(d || '').match(/^(\d{4})-(\d\d)-(\d\d)$/); return m ? (EN ? new Date(d + 'T12:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'}) : `${m[3]}.${m[2]}.${m[1]}`) : esc(d || ''); };
   const note = (p) => { if (ST(p) !== 'accepted' || !(p.accepted || p.issue)) return ''; const a = [p.accepted && (EN ? 'acceptance letter dated ' + dmy(p.accepted) : 'справка о принятии от ' + dmy(p.accepted)), p.issue && (EN ? 'to appear in ' + esc(p.issue).replace(/№\s*/g, 'no. ') : 'выйдет в ' + esc(p.issue))].filter(Boolean); return ` <span class="pst">${a.join('; ')}</span>`; };
   const link = (t) => esc(t).replace(/(https?:\/\/[^\s<]+[^\s<.,;)])/g, '<a href="$1">$1</a>');
-  const item = (p) => `<li>${p.cite ? `<span class="ref">${link(p.cite)}</span>` : `<span class="ref"><b>${esc(p.authors)}</b> ${esc(p.title)}${EN && p.title_en ? ` <span lang="en">[${esc(p.title_en).replace(/\*([^*]+)\*/g, '<i>$1</i>')}]</span>` : ''} // ${esc(p.venue)}. ${esc(p.year || '')}${p.pages ? '. ' + (EN ? esc(p.pages).replace(/Т\./g, 'Vol.').replace(/№\s*/g, 'no. ').replace(/С\./g, 'pp.') : esc(p.pages)) : ''}${p.doi ? `. <a href="https://doi.org/${esc(p.doi)}">https://doi.org/${esc(p.doi)}</a>` : ''}${EN && p.title_en ? ' <span lang="en">(In Russian)</span>' : ''}</span>`}${p.url ? ` <a href="${esc(p.url)}">${EN ? 'full text' : 'текст'}</a>` : ''}${p.pdf ? ` <a href="${esc(p.pdf)}">PDF</a>` : ''}${p.abstract ? `<p class="small">${esc(p.abstract)}</p>` : ''}${(p.groups || []).length || (p.works || []).length ? `<p class="small">${(p.groups || []).map((g) => `<a href="#people-${toH(g)}">${esc(g)}</a>`).concat((p.works || []).map((w) => `<a href="#book-${toH(w)}">${esc(w)}</a>`)).join(', ')}</p>` : ''}${p.note ? `<p class="small mute">${esc(p.note)}</p>` : ''}${note(p)}</li>`;
+  const item = (p) => `<li>${p.cite ? `<span class="ref">${link(p.cite)}</span>` : `<span class="ref"><b>${esc(p.authors)}</b> ${esc(p.title)}${EN && p.title_en ? ` <span lang="en">[${esc(p.title_en).replace(/\*([^*]+)\*/g, '<i>$1</i>')}]</span>` : ''} // ${esc(p.venue)}${/ : [^:]+$/.test(p.venue || '') ? ',' : '.'} ${esc(p.year || '')}${p.pages ? '. ' + (EN ? esc(p.pages).replace(/Т\./g, 'Vol.').replace(/№\s*/g, 'no. ').replace(/С\./g, 'pp.') : esc(p.pages)) : ''}${p.doi ? `. <a href="https://doi.org/${esc(p.doi)}">https://doi.org/${esc(p.doi)}</a>` : ''}${EN && p.title_en ? ' <span lang="en">(In Russian)</span>' : ''}</span>`}${p.url ? ` <a href="${esc(p.url)}">${EN ? 'full text' : 'текст'}</a>` : ''}${p.pdf ? ` <a href="${esc(p.pdf)}">PDF</a>` : ''}${p.abstract ? `<p class="small">${esc(p.abstract)}</p>` : ''}${(p.groups || []).length || (p.works || []).length ? `<p class="small">${(p.groups || []).map((g) => `<a href="#people-${toH(g)}">${esc(g)}</a>`).concat((p.works || []).map((w) => `<a href="#book-${toH(w)}">${esc((WL || {})[w] || w)}</a>`)).join(', ')}</p>` : ''}${p.note ? `<p class="small mute">${esc(p.note)}</p>` : ''}${note(p)}</li>`;
   const sec = (h, L) => L.length ? `<h2>${h}</h2><ol class="refs" data-noi18n lang="ru">${L.map(item).join('')}</ol>` : '';
   V.innerHTML = `<section class="band"><div class="wrap"><h1>Публикации проекта</h1>
     ${P.length ? sec('Опубликовано', pub) + sec('Принято к печати', acc) + sec('На рецензировании', rev) + sec('Наборы данных', ds) :
-    `<div class="empty"><p>Список публикаций готовится.</p></div>`}
+    `<div class="empty"><p>${fail ? (EN ? 'The list could not be loaded. Please reload the page.' : 'Не удалось загрузить список. Обновите страницу.') : 'Список публикаций готовится.'}</p></div>`}
   </div></section>`;
 }
 
@@ -718,10 +746,10 @@ async function scope() {
     <h2>Что считается Сибирью</h2>
     <p>Абзац относится к Сибири, если в нём названо место из справочника проекта, расположенное в одном из следующих регионов: Западная и Восточная Сибирь, арктическое побережье, Якутия и Северо-Восток, Приамурье, Приморье и Сахалин, Камчатка и Чукотка, а также Степной край (Акмолинская и Семипалатинская области). Абзац без названий мест относится к тому же региону, что и предыдущий абзац той же главы.</p>
     <p>Степной край включён в соответствии с административным делением XIX века: до 1882 года эти области входили в Западно-Сибирское генерал-губернаторство, затем — в Степное, с центром в Омске. Это граница имперской администрации, а не этнографическая или природная. На абзацы о Степном крае приходится около 2% всех «сибирских» упоминаний народов, но 14% упоминаний казахов; поэтому от этой границы существенно зависят данные о казахах и почти не зависят данные о других народах.</p>
-    <p>К Сибири не отнесены Урал и Европейская Россия, Туркестан и Семиречье, Монголия, Маньчжурия и остальной Китай. Урянхайский край (Тува) до 1914 года был владением Цинской империи, и в справочнике проекта его пункты отсутствуют. Поэтому упоминания тувинцев учитываются как «сибирские», когда описание Урянхая входит в главу о Минусинске или Саянах (${fmt(g('tuvan')?.mentions || 0)} упоминаний); эти цифры следует читать как приблизительные.</p>
+    <p>К Сибири не отнесены Урал и Европейская Россия, Туркестан и Семиречье, Монголия, Маньчжурия и остальной Китай. Урянхайский край (Тува) до 1912 г. был владением Цинской империи, в 1912–1914 гг. — спорной территорией, с 1914 г. — протекторатом России; и в справочнике проекта его пункты отсутствуют. Поэтому упоминания тувинцев учитываются как «сибирские», когда описание Урянхая входит в главу о Минусинске или Саянах (${fmt(g('tuvan')?.mentions || 0)} упоминаний); эти цифры следует читать как приблизительные.</p>
 
     <h2>Кто считается европейским автором</h2>
-    <p>В корпус вошли книги европейских авторов, не принадлежавших к русской культуре, основанные на собственной поездке автора или его жизни в Сибири. Сюда отнесены и подданные империи с нерусской идентичностью: польские ссыльные (${nat('Польша')} книг) и финские учёные из Великого княжества Финляндского (${nat('Финляндия')}). В фильтре «Страна автора» учитывается культурная и языковая принадлежность автора, а не подданство: в 1800–1918 годах они могли не совпадать. Русские травелоги — предмет отдельного корпуса; голосов самих сибирских народов в корпусе нет, и это главное ограничение любых выводов о «восприятии».</p>
+    <p>В корпус вошли книги европейских авторов, не принадлежавших к русской культуре, основанные на собственной поездке автора или его жизни в Сибири. Сюда отнесены и подданные империи с нерусской идентичностью: авторы-поляки (${nat('Польша')} книг, в основном записки ссыльных) и авторы из Великого княжества Финляндского (${nat('Финляндия')}). В фильтре «Страна автора» учитывается культурная и языковая принадлежность автора, а не подданство: в 1800–1918 годах они могли не совпадать. Русские травелоги — предмет отдельного корпуса; голосов самих сибирских народов в корпусе нет, и это главное ограничение любых выводов о «восприятии».</p>
     <p>Корпус неоднороден: ${nat('Великобритания')} книг из ${W.length} — британские. Поэтому Ngram, темы и поиск заимствований, которые рассчитаны только по англоязычным текстам, отражают прежде всего британскую точку зрения. Две книги требуют осторожности: «Сибирь» Кубальского (1856) — компиляция без собственной поездки автора, а достоверность ряда эпизодов книги Оссендовского «Звери, люди и боги» (1922) давно оспаривается.</p>
 
     <h2>Названия народов</h2>
@@ -732,12 +760,12 @@ async function scope() {
       ${T('Инородцы', 'Правовой статус, а не этническое понятие: введён «Уставом об управлении инородцев» 1822 года (реформа М. М. Сперанского). Устав делил коренное население Сибири на оседлых, кочевых и бродячих, с разными податями и самоуправлением. В английской версии ресурса термин передаётся транслитерацией inorodtsy, а не словом aliens.')}
       ${T('Туземцы, natives, indigènes', 'Обобщающее название коренного населения у путешественников. Подразумевает «нецивилизованность» обозначаемых и в источниках часто противопоставляется «русским» и «европейцам».')}
       ${T('Ясак', 'Натуральная подать пушниной, которую платили коренные народы Сибири; основа отношений «ясачных» людей с государством.')}
-      ${T('Киргизы, киргиз-кайсаки, Kirghiz', 'В русском и европейском употреблении XIX века — казахи. Киргизов Тянь-Шаня и Памира называли «кара-киргизами» или «дикокаменными киргизами»; в ресурсе они выделены в отдельную группу (' + fmt(135) + ' упоминаний, почти все вне Сибири).')}
+      ${T('Киргизы, киргиз-кайсаки, Kirghiz', 'В русском и европейском употреблении XIX века — казахи. Киргизов Тянь-Шаня и Памира называли «кара-киргизами» или «дикокаменными киргизами», а предков хакасов на Енисее — «енисейскими киргизами». В ресурсе все эти упоминания пока входят в группу «казахи»; кара-киргизы и енисейские кыргызы будут выделены отдельно.')}
       ${T('Остяки', 'Общее имя для ханты, а также селькупов («остяко-самоеды») и кетов («енисейские остяки»). Конкретный народ определяется по контексту и месту действия.')}
       ${T('Самоеды', 'Ненцы, энцы, нганасаны и селькупы вместе; если по тексту народ определить нельзя, упоминание отнесено к самодийским народам в целом.')}
       ${T('Тунгусы, ламуты', 'Эвенки и эвены. «Ламутами» обычно называли эвенов Охотского побережья и Камчатки.')}
       ${T('Калмыки (алтайские), «белые калмыки»', 'Алтайцы и телеуты; не путать с калмыками Поволжья.')}
-      ${T('Сойоты, урянхайцы', 'Тувинцы (на Саянах так называли и тофаларов).')}
+      ${T('Сойоты, урянхайцы', 'В европейских текстах обычно тувинцы. Окинские сойоты Бурятии сегодня — отдельный народ; тофаларов чаще называли «карагасами».')}
       ${T('Гиляки, гольды', 'Нивхи и нанайцы Амура и Сахалина.')}
       ${T('Камчадалы', 'Ительмены и смешанное с ними русское население Камчатки.')}
       ${T('Старожилы, переселенцы', 'Русское крестьянство Сибири, осевшее до XIX века, и крестьяне-переселенцы пореформенной эпохи, особенно после 1905 года.')}
@@ -757,10 +785,10 @@ async function method() {
   const [A, P, works, PC, VF, CL] = await Promise.all([get('analytics.json'), project(), get('works.json'), get('places_count.json').catch(() => ({attested: 0})), getV(), get('changelog.json').catch(() => [])]);
   const SA = !!(VF.sample_annotation && VF.sample_annotation.verified);
   const steps = [
-    ['Формирование корпуса', 'экспертная работа и цифровой поиск', `Корпус формировался с опорой на библиографические справочники (прежде всего A. G. Cross, «In the Lands of the Romanovs»), национальные библиографии и каталоги, фонды электронных библиотек и репозиториев (Internet Archive, Project Gutenberg и др.) и исследовательскую литературу о травелогах. Каждое издание проверялось на соответствие критериям отбора: европейский автор, собственная поездка или пребывание в Сибири, 1800–1930 годы. Из 168 рассмотренных изданий отобрано ${works.length}; сверка с библиографией Cross показывает охват 76% её европейских позиций.`],
+    ['Формирование корпуса', 'экспертная работа и цифровой поиск', `Корпус формировался с опорой на библиографические справочники (прежде всего A. G. Cross, «In the Lands of the Romanovs»), национальные библиографии и каталоги, фонды электронных библиотек и репозиториев (Internet Archive, Project Gutenberg и др.) и исследовательскую литературу о травелогах. Каждое издание проверялось на соответствие критериям отбора: европейский автор, собственная поездка или пребывание в Сибири, 1800–1930 годы. Из 168 рассмотренных изданий отобрано ${works.length}; корпус включает 76% относящихся к Сибири позиций библиографии Cross (англоязычные описания до 1917 г.).`],
     ['Паспорт издания', 'экспертная работа', 'Для каждой книги установлены автор, его страна и род занятий, тип пребывания в Сибири, годы поездки (отдельно от года издания) и надёжность датировки. На этих сведениях основаны все сравнения по периодам и странам.'],
     ['Подготовка текстов', 'цифровая обработка с выборочным контролем', 'Распознанный текст очищен от колонтитулов, номеров страниц, переносов, подписей к иллюстрациям и служебных страниц и разделён на главы и абзацы. Абзацы, разорванные границей страницы (около 11,7 тыс.), соединены: продолжение, отделённое колонтитулом, сноской или подписью к иллюстрации, присоединено к началу абзаца. Оставшиеся в тексте колонтитулы, оглавления и предметные указатели (около 8,9 тыс. строк) исключены из подсчётов. Каждый абзац получил постоянный номер, по которому на него можно сослаться.'],
-    ['Названия народов и мест', 'экспертная работа и цифровая обработка', `Словарь этнонимов на 10 языках составлен и выверен по текстам: исторические и иноязычные формы (Ostiaken, Tongouses, Bratski) сведены к современным названиям народов, неоднозначные случаи разобраны по контексту. Для автоматического поиска упоминаний составлен справочник из 101 места с координатами; по нему и по словарю этнонимов упоминания выявлены во всех текстах. Вместе с остановками маршрутов газеттир проекта включает ${fmt(PC.attested)} мест: в него входят только места, названные хотя бы в одном абзаце корпуса (проверка повторяется автоматически при каждом обновлении данных).`],
+    ['Названия народов и мест', 'экспертная работа и цифровая обработка', `Словарь этнонимов на 10 языках составлен и выверен по текстам: исторические и иноязычные формы (Ostiaken, Tongouses, Bratski) сведены к современным названиям народов. Неоднозначные названия (Ostiak, Tartar, Kirghiz) по умолчанию отнесены к наиболее вероятному народу; разбор по контексту продолжается, оговорки приведены на карточках народов. Для автоматического поиска упоминаний составлен справочник из 101 места с координатами; по нему и по словарю этнонимов упоминания выявлены во всех текстах. Вместе с остановками маршрутов газеттир проекта включает ${fmt(PC.attested)} мест: в него входят только места, названные хотя бы в одном абзаце корпуса (проверка повторяется автоматически при каждом обновлении данных).`],
     ['Маршруты', 'цифровая обработка с автоматической проверкой', 'Маршрут восстанавливается по тексту книги. Сначала автоматически отбираются места, о посещении которых пишет автор; затем языковая модель прочитывает книгу целиком и оставляет в маршруте лишь места, где автор действительно побывал, в порядке следования и с дословной цитатой. На карте показываются только остановки, для которых проверка нашла эту цитату в указанном абзаце и название места в ней.'],
     ['Иллюстрации', 'цифровая обработка с проверкой', 'Страницы с графикой отбираются в сканах Internet Archive автоматически: вклейки и пробелы в наборе определяются по разметке распознанного текста, графическая область — по изображению страницы. Альбомные вклейки поворачиваются так, чтобы подпись распознавалась наиболее надёжно. Подписью считаются строки под изображением; иллюстрация привязывается к абзацу библиотеки по совпадению текста соседних страниц. Для книг из Project Gutenberg изображения и набранные подписи берутся прямо из HTML-издания, а сканы целых вклеек делятся на отдельные снимки. Подписи переведены на русский язык. Народы и места указываются, только если они названы в подписи источника; регион определяется по местам из подписи, а если их нет — по соседнему абзацу.'],
     ...(SA ? [['Разметка выборки', 'экспертная разметка', 'Выборка стратифицирована по стране автора и периоду: 250 описаний коренных народов и 100 фрагментов об отношениях между группами. При разметке 20 описаний признаны не относящимися к народам Сибири (топоним, другой регион или ошибочно опознанная группа) и исключены из расчётов, поэтому оценки строятся по 230 описаниям из 61 книги; в 16 фрагментах отношения между группами не выражены, и анализ отношений опирается на остальные 84. Для каждого фрагмента определены оценка, рамка описания (иерархия «цивилизованности», хозяйство, контакт и т. д.), источник знания (личное наблюдение или пересказ) и тип отношения. Разметка выполнена по протоколу проекта и проверена экспертами; на ней построены все выводы об оценках и отношениях.']] : []),
@@ -790,5 +818,6 @@ async function method() {
   </div></section>`;
 }
 if (window.Excerpts) Excerpts.init({get, esc, cites, pageRef, EN, toH, SITE_URL, pad5});   // выписки: общий список для конкорданса и читалки (assets/excerpts.js)
+{ const sk = document.querySelector('.skip'); if (sk && EN) sk.textContent = 'Skip to content'; }
 route();
 }

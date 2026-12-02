@@ -40,7 +40,8 @@ window.I18N = (() => {
     const parts = k.split(SPLIT); let ok = true;
     const core = (x) => { let t = one(x); if (t !== null) return t; const m = x.match(EDGE); if (m && m[2] !== x) { t = one(m[2]); if (t !== null) return m[1] + t + m[3]; } return null; };
     const out = parts.map((p) => { if (!p || !CYR.test(p)) return p; const t = core(p.trim()); if (t === null) { ok = false; miss.add(p.trim()); return p; } return p.replace(p.trim(), t); });
-    if (ok && parts.length > 1) return (e && k !== k0 ? e[1] : '') + out.join('') + (e && k !== k0 ? e[3] : '');
+    // частичный перевод лучше, чем никакого: непереведённые части (например, новые топонимы) остаются как есть
+    if (parts.length > 1 && out.some((x, i) => x !== parts[i])) return (e && k !== k0 ? e[1] : '') + out.join('') + (e && k !== k0 ? e[3] : '');
     miss.add(k); return null;
   }
   const ATTR = ['title', 'placeholder', 'aria-label', 'alt'];
@@ -89,4 +90,4 @@ window.I18N = (() => {
   document.addEventListener('DOMContentLoaded', () => { toggle(); start(); });
   return {lang, tr, walk, miss, en: lang === 'en', locale: lang === 'en' ? 'en-GB' : 'ru-RU'};
 })();
-if (window.I18N.en) document.write('<script src="assets/i18n-en.js?v=90"><\/script>');
+if (window.I18N.en) document.write('<script src="assets/i18n-en.js?v=92"><\/script>');

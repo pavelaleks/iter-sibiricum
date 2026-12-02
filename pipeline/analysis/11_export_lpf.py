@@ -71,13 +71,16 @@ for r in PL.itertuples():
 # --- новые места маршрутов (только те, что встречаются в маршрутах) ---
 NEW = pd.read_csv(ROOT / 'data/places_new.csv')
 cit = collections.defaultdict(list)
+VOK0 = set(json.load(open(SITE / 'data/verification.json', encoding='utf-8')).get('route_stops', []))   # только проверенные остановки
 for w, v in REV.items():
+    if v.get('status') == 'no_journey': continue
     for s in v['stops']:
-        if str(s['place']).startswith('new:') and s.get('pid'): cit[s['place']].append((w, s['pid'], s.get('quote', '')))
+        if str(s['place']).startswith('new:') and s.get('pid') and f"{w}:{s['pid']}:{s['place']}" in VOK0: cit[s['place']].append((w, s['pid'], s.get('quote', '')))
 CERT = {'geonames': 'certain', 'wikidata': 'certain', 'geonames_ctx': 'less-certain', 'wikidata_ctx': 'less-certain', 'estimate': 'less-certain', 'estimate_manual': 'less-certain'}
 for r in NEW.itertuples():
     if r.coord_source == 'none' or pd.isna(r.lat): continue
     c = cit.get(r.place_id, [])
+    if not c: continue   # место только из непроверенных остановок — не выгружается
     ws = [w for w in re.split(r'[;,|\s]+', str(r.works)) if w in W] if isinstance(r.works, str) else []
     yrs = sorted({y for w in ([w for w, _, _ in c] or ws) for y in [wyear(w)] if y})
     names = [dict(toponym=r.name, lang='ru', citations=[dict(label=f'{wlabel(w)}: «{q[:120]}»', **{'@id': f'{BASE}#book-{w.replace("_", "-")}-p{p}'}) for w, p, q in c[:5]] or [dict(label=wlabel(w), **{'@id': f'{BASE}#book-{w.replace("_", "-")}'}) for w in ws[:5]] or [dict(label='Iter Sibiricum', **{'@id': BASE})])]
@@ -107,16 +110,33 @@ lpf = {'type': 'FeatureCollection', '@context': 'https://raw.githubusercontent.c
 json.dump(lpf, open(OUT / 'iter-sibiricum-places.lpf.jsonld', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 # --- маршруты ---
 rf = []
+# в выгрузку — только остановки из белого списка проверки (как на сайте); линия рвётся на антимеридиане
+VOK = set(json.load(open(SITE / 'data/verification.json', encoding='utf-8')).get('route_stops', []))
+def am_split(C):
+    out, cur = [], [C[0]]
+    for a_, b_ in zip(C, C[1:]):
+        if abs(b_[0] - a_[0]) > 180:   # переход через 180°: точка на линии разрыва с обеих сторон
+            b0 = b_[0] + 360 if b_[0] < a_[0] else b_[0] - 360
+            e = 180 if a_[0] > 0 else -180
+            lat = round(a_[1] + (b_[1] - a_[1]) * (e - a_[0]) / (b0 - a_[0]), 4)
+            cur.append([e, lat]); out.append(cur); cur = [[-e, lat]]
+        cur.append(b_)
+    out.append(cur)
+    return [x for x in out if len(x) > 1]
 for w, v in REV.items():
     if v.get('status') not in ('checked', 'verified') or not v['stops']: continue
     by = collections.defaultdict(list)
     for s in v['stops']:
-        if s.get('lat') is not None: by[s.get('journey', 1)].append(s)
+        if s.get('lat') is not None and f"{w}:{s.get('pid')}:{s.get('place')}" in VOK: by[s.get('journey', 1)].append(s)
     for j, S in by.items():
         if len(S) < 2: continue
-        rf.append(dict(type='Feature', geometry=dict(type='LineString', coordinates=[[round(s['lon'], 4), round(s['lat'], 4)] for s in S]),
+        parts = am_split([[round(s['lon'], 4), round(s['lat'], 4)] for s in S])
+        geom = dict(type='LineString', coordinates=parts[0]) if len(parts) == 1 else dict(type='MultiLineString', coordinates=parts)
+        rf.append(dict(type='Feature', geometry=geom,
                        properties=dict(work=w, author=W.get(w, {}).get('author', ''), edition_year=W.get(w, {}).get('edition_year', ''), journey=j,
-                                       years=v.get('years', ''), status=v['status'], status_ru='подтверждён экспертом' if v['status'] == 'verified' else 'предварительный (языковая модель)',
+                                       years=v.get('years', ''), status=v['status'], verified_by_expert=v['status'] == 'verified',
+                                       status_ru='подтверждён экспертом' if v['status'] == 'verified' else 'восстановлен автоматически, остановки сверены с текстом автоматически',
+                                       status_en='verified by an expert' if v['status'] == 'verified' else 'reconstructed automatically; stops checked against the text automatically',
                                        stops=[dict(name=s['name'], place=s['place'], paragraph=f"{BASE}#book-{w.replace('_', '-')}-p{s['pid']}" if s.get('pid') else None,
                                                    approx=str(s.get('coord_source', '')).startswith('estimate')) for s in S])))
 json.dump(dict(type='FeatureCollection', name='Iter Sibiricum: маршруты травелогов', license='CC BY-NC 4.0', features=rf),
