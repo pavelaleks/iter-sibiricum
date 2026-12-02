@@ -65,7 +65,7 @@ window.Atlas2 = (() => {
     const {get, getRoutes, toH, PER, NAT} = ctx;
     V.innerHTML = `<div class="wrap loading">${T('Загрузка карты…', 'Loading the map…')}</div>`;
     const [works, routes, places, groups, bookgeo, AREAS] = await Promise.all([get('works.json'), getRoutes(), get('places.json'), get('groups.json'), get('bookgeo.json'), get('areas1914.geojson').catch(() => null),
-      loadCSS('assets/vendor/maplibre-gl.css?v=99'), loadJS('assets/vendor/maplibre-gl.js?v=99'), loadJS('assets/vendor/pmtiles.js?v=99')]);
+      loadCSS('assets/vendor/maplibre-gl.css?v=100'), loadJS('assets/vendor/maplibre-gl.js?v=100'), loadJS('assets/vendor/pmtiles.js?v=100')]);
     if (!alive()) return () => {};
     const W = Object.fromEntries(works.map((w) => [w.id, w])), RT = Object.fromEntries(routes.map((r) => [r.work, r]));
     const PL = Object.fromEntries(places.map((p) => [p.id, p]));
@@ -92,6 +92,8 @@ window.Atlas2 = (() => {
     const on = (k) => st.lay.includes(k);
     const opt = (arr, cur) => arr.map(([v, t]) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`).join('');
     const mobQ = matchMedia('(max-width: 860px)').matches;
+    // легенда: на телефоне свёрнута; на компьютере — как оставил читатель (по умолчанию открыта)
+    const legShut = mobQ || (() => { try { return localStorage.getItem('is:leg') === '0'; } catch (e) { return false; } })();
 
     V.innerHTML = `<section class="band a2"><div class="wrap">
       <h1>Атлас путешествий</h1>
@@ -132,8 +134,8 @@ window.Atlas2 = (() => {
         <button id="bGeo" class="x" title="${T('Скачать показанные данные', 'Download the data shown')}">GeoJSON</button>
       </div>
       <aside class="a2-panel${mobQ ? ' shut' : ''}" id="a2panel"><button class="a2-grip" aria-expanded="${!mobQ}" aria-controls="a2body">${T('Маршруты и места', 'Routes and places')}</button><div id="a2body"></div></aside>
-      <div class="a2-legend${mobQ ? ' shut' : ''}">
-        <button class="a2-lgbtn" aria-expanded="${!mobQ}">${T('Легенда', 'Legend')}</button>
+      <div class="a2-legend${legShut ? ' shut' : ''}">
+        <button class="a2-lgbtn" aria-expanded="${!legShut}" title="${T('Показать или скрыть легенду', 'Show or hide the legend')}">${T('Легенда', 'Legend')}</button>
         <div class="a2-lg">
           <div class="a2-per"><b>${T('Цвет линии — период поездки', 'Line colour: period of the journey')}</b>${PERK.map((k, i) => `<span><i style="background:var(${PERV[i]})"></i>${esc(EN && I18N.tr ? I18N.tr(PER[k]) || PER[k] : PER[k])}</span>`).join('')}</div>
           <div class="a2-unc"><b>${T('Круг — место; чем больше, тем чаще упоминается', 'Circle: a place; the larger, the more often mentioned')}</b><span><i class="u0"></i>${T('координаты точные', 'exact coordinates')}</span><span><i class="u1"></i>${T('приблизительные', 'approximate')}</span><span><i class="u2"></i>${T('центр реки, озера, области', 'centre of a river, lake or region')}</span></div>
@@ -437,7 +439,7 @@ window.Atlas2 = (() => {
     }
     const openPanel = () => { if (panelEl.classList.contains('shut')) { panelEl.classList.remove('shut'); grip.setAttribute('aria-expanded', 'true'); map.setPadding(pad()); } };
     grip.addEventListener('click', () => { const o = panelEl.classList.toggle('shut'); grip.setAttribute('aria-expanded', String(!o)); map.setPadding(pad()); place(); });
-    V.querySelector('.a2-lgbtn').addEventListener('click', (e) => { const o = legEl.classList.toggle('shut'); e.currentTarget.setAttribute('aria-expanded', String(!o)); map.setPadding(pad()); place(); });
+    V.querySelector('.a2-lgbtn').addEventListener('click', (e) => { const o = legEl.classList.toggle('shut'); if (!mob()) { try { localStorage.setItem('is:leg', o ? '0' : '1'); } catch (er) { /* хранилище недоступно */ } } e.currentTarget.setAttribute('aria-expanded', String(!o)); map.setPadding(pad()); place(); });
     body.addEventListener('click', (e) => {
       const b = e.target.closest('[data-work]'); if (b) { st.group = ''; V.querySelector('#fGr').value = ''; setWork(b.dataset.work); return; }
       const sp = e.target.closest('[data-stop]'); if (sp) { const r = RT[st.work], i = +sp.dataset.stop, N = normStops(r); if (N[i]) { map.easeTo({center: N[i], zoom: Math.max(map.getZoom(), 5), duration: reduce() ? 0 : 600}); hl('stops', i); setTimeout(() => !dead && show(map.project(N[i]), stopTip(r.stops[i], stopQ(r.stops[i]))), reduce() ? 30 : 650); } return; }
@@ -659,7 +661,7 @@ window.Atlas2 = (() => {
   // ---------- карта рядом с текстом книги: путь «доезжает» до абзаца, который читается сейчас ----------
   // reader(el, {work, route, PL, bookgeo, period, onPlace(id), onStop(i)}) → {setPara(n, ids), hover(id), destroy}
   async function reader(el, o) {
-    await Promise.all([loadCSS('assets/vendor/maplibre-gl.css?v=99'), loadJS('assets/vendor/maplibre-gl.js?v=99'), loadJS('assets/vendor/pmtiles.js?v=99')]);
+    await Promise.all([loadCSS('assets/vendor/maplibre-gl.css?v=100'), loadJS('assets/vendor/maplibre-gl.js?v=100'), loadJS('assets/vendor/pmtiles.js?v=100')]);
     if (!hasGL()) { el.innerHTML = `<p class="small mute" style="padding:14px">${T('Браузер не поддерживает WebGL, карта недоступна.', 'This browser does not support WebGL; the map is unavailable.')}</p>`; return {setPara() {}, hover() {}, destroy() {}}; }
     if (!window.__a2proto) { window.__a2proto = new pmtiles.Protocol(); maplibregl.addProtocol('pmtiles', window.__a2proto.tile); }
     let C = palette(el), dead = false, raf = 0, follow = true, userAt = 0, curN = -1, curIds = [], hovId = null;
@@ -758,7 +760,7 @@ window.Atlas2 = (() => {
   // preview(el, {routes, works, ind, areaGeo, bounds?, onWork(w)}) → {restyle, destroy}: карта на главной — глобус, все проверенные
   // маршруты цветом периода и ареалы по карте 1914 г.; без панели и фильтров, наведение — подпись, щелчок — книга
   async function preview(el, o) {
-    await Promise.all([loadCSS('assets/vendor/maplibre-gl.css?v=99'), loadJS('assets/vendor/maplibre-gl.js?v=99'), loadJS('assets/vendor/pmtiles.js?v=99')]);
+    await Promise.all([loadCSS('assets/vendor/maplibre-gl.css?v=100'), loadJS('assets/vendor/maplibre-gl.js?v=100'), loadJS('assets/vendor/pmtiles.js?v=100')]);
     if (!hasGL() || !el.isConnected) return {restyle() {}, destroy() {}};
     if (!window.__a2proto) { window.__a2proto = new pmtiles.Protocol(); maplibregl.addProtocol('pmtiles', window.__a2proto.tile); }
     const W = Object.fromEntries(o.works.map((w) => [w.id, w])), per = (w) => PERK.indexOf((W[w] || {}).period);
