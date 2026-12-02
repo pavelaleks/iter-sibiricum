@@ -190,7 +190,7 @@ function citation(P, extra = '') {
 const profiles = () => '';
 // Главная и «О проекте»: assets/home.js
 async function homeLoad() {
-  if (!window.HomeInit) await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/home.js?v=96'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+  if (!window.HomeInit) await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/home.js?v=97'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
   window.Home ||= window.HomeInit({V, get, esc, toH, fmt, pl, EN, getRoutes, getV, project, citation, REPO, pad5, PER, getIll, illBy});
   return window.Home;
 }
@@ -310,15 +310,15 @@ async function illustrations() {
 
 // ---------------- атлас ----------------
 async function research(page) {
-  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=96'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=97'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Research[page](V, {get, esc, toH, fmt, PER, NAT, EN, cites, citeDialog, reportLinks, SITE_URL, pad5, project});
 }
 async function concordance() {
-  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=96'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=97'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Concordance.render(V, {get, esc, toH, fmt, PER, NAT, EN, citeDialog, pageRef, SITE_URL, pad5});
 }
 async function atlas2() {
-  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=96'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=97'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   const d = await window.Atlas2.render(V, {get, getRoutes, esc, toH, PER, NAT});
   if (/^#atlas(\?|$)/.test(location.hash)) atlasDestroy = d; else d();
 }
@@ -444,7 +444,7 @@ function seriesChart(el, s) {
 // ---------- библиотека, страница книги, читалка: assets/library.js ----------
 const libLoad = async () => {
   if (window.Lib) return;
-  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=96'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=97'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   window.Lib = window.LibInit({V, get, esc, toH, fmt, yr, PER, NAT, EN, C, getRoutes, inBox, ruOf, NAT_RU, ROLE_RU, crumbs, citeDialog, reportLinks, SITE_URL, pad5, setDestroy: (f) => { atlasDestroy = f; }});
 };
 async function library() { await libLoad(); return window.Lib.library(); }
@@ -598,121 +598,39 @@ async function book(id, par) { await libLoad(); if (par === 'read') return windo
 
 // ---------------- связи (assets/links.js) ----------------
 async function links() {
-  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=96'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=97'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Links.render(V, {get, esc, toH, fmt, PER, NAT, EN, CATC});
 }
 function loadScript(src) { return new Promise((res, rej) => { if (window.ForceGraph3D) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
 
-// ---------------- аналитика ----------------
+// ---------------- аналитика (assets/analytics.js) ----------------
 async function analytics() {
-  const [A, works, reuse, VF] = await Promise.all([get('analytics.json'), get('works.json'), get('reuse.json'), getV()]);
-  const W = Object.fromEntries(works.map((w) => [w.id, w]));
+  if (!window.Analytics) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/analytics.js?v=97'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  const [A, VF] = await Promise.all([get('analytics.json'), getV()]);
   const SA = !!(VF.sample_annotation && VF.sample_annotation.verified);  // оценки и отношения — только после проверки разметки
   const ex = (dim) => A.expert.filter((r) => r.dimension === dim);
   const FR = {ethno: 'этнографическое описание', contact: 'повседневный контакт', econ: 'хозяйство и торговля', decline: 'упадок, вымирание, болезни', civ: 'иерархия «цивилизованности»', relig: 'религия', conflict: 'конфликт', admin: 'власть и управление', other: 'прочее'};
   const TERM = {personal: 'личное наблюдение', brit: 'британский автор', transit: 'транзит, плавание, война', 'C(per3)[T.b_1881_1904]': '1881–1904 (относительно 1800–1880)', 'C(per3)[T.c_после1904]': 'после 1904 (относительно 1800–1880)'};
-  // при нуле случаев бутстреп даёт вырожденный интервал 0–0: показываем «нет случаев», а не ложную точность
   const ci2 = (r, a) => r[a] === 0 && r[a + '_hi'] === 0 ? `0%<br><span class="mute small" style="white-space:nowrap">нет случаев</span>` : `${fmt(100 * r[a], 1)}%<br><span class="mute small" style="white-space:nowrap">${fmt(100 * r[a + '_lo'], 0)}–${fmt(100 * r[a + '_hi'], 0)}</span>`;
   const ci = (r, a) => r[a] === 0 && r[a + '_hi'] === 0 ? `0% <span class="mute small">(нет случаев)</span>` : `${fmt(100 * r[a], 1)}% <span class="mute small">(${fmt(100 * r[a + '_lo'], 1)}–${fmt(100 * r[a + '_hi'], 1)})</span>`;
-  V.innerHTML = `<section class="band"><div class="wrap">
-    <h1>Аналитика</h1>
-    <div class="ctl scroll">${SA ? '<a class="btn" href="#analytics-eval">Оценки</a>' : ''}<a class="btn" href="#analytics-ngram">Ngram</a><a class="btn" href="#analytics-disc">Дискурсы</a>${SA ? '<a class="btn" href="#analytics-rel">Отношения</a>' : ''}<a class="btn" href="#analytics-topics">Темы</a><a class="btn" href="#analytics-reuse">Совпадения</a></div>
-    ${SA ? `<h2 id="analytics-eval">Факторы, связанные с оценкой народа</h2>
+  // разметка выборки (оценки, отношения) появится после экспертной проверки (флаг sample_annotation.verified)
+  const evalHTML = () => `${SA ? `<h2 id="analytics-eval">Факторы, связанные с оценкой народа</h2>
     <p>В расчёты вошли ${ex('all')[0].n} описаний коренных народов из ${pl(ex('all')[0].works, ['книги', 'книг', 'книг'])} (из 250 описаний выборки 20 при разметке признаны не относящимися к народам Сибири). Выборка стратифицирована по стране автора и периоду, доли взвешены, доверительные интервалы получены бутстрепом по книгам. Разметка выполнена по протоколу проекта и проверена экспертами.</p>
     <div class="cols">
       <div><h3>Рамка описания</h3><table class="stack"><thead><tr><th>Рамка</th><th class="n">n</th><th class="n">Отрицательные</th><th class="n">Положительные</th></tr></thead><tbody>${ex('frame').sort((a, b) => b.n - a.n).map((r) => `<tr><td>${FR[r.key] || esc(r.key)}</td><td class="n">${r.n}</td><td class="n">${ci(r, 'neg')}</td><td class="n">${ci(r, 'pos')}</td></tr>`).join('')}</tbody></table></div>
       <div><h3>Модель (отношение шансов)</h3><table class="stack"><thead><tr><th>Исход</th><th>Фактор</th><th class="n">ОШ</th><th class="n">95% ДИ</th></tr></thead><tbody>${A.models.filter((m) => m.term !== 'Intercept').map((m) => `<tr><td>${m.model.startsWith('neg') ? 'отрицательная' : 'положительная'}</td><td>${TERM[m.term] || esc(m.term)}</td><td class="n"><b>${fmt(m.OR, 2)}</b></td><td class="n">${fmt(m.lo, 2)}–${fmt(m.hi, 2)}</td></tr>`).join('')}</tbody></table><p class="small mute">ОШ больше 1 означает, что фактор связан с более высокой вероятностью исхода. Если интервал не включает 1, связь статистически значима для данной выборки (n = 230), но не доказывает причинной зависимости.</p></div>
     </div>
-    <div class="cols" style="margin-top:18px">${['observer', 'period', 'stay'].map((dim) => `<div><h3>${{observer: 'Страна автора', period: 'Период поездки', stay: 'Тип поездки'}[dim]}</h3><table class="stack"><thead><tr><th></th><th class="n">n</th><th class="n">Отриц.</th><th class="n">Полож.</th></tr></thead><tbody>${ex(dim).map((r) => `<tr><td>${esc(r.key)}</td><td class="n">${r.n}</td><td class="n">${ci2(r, 'neg')}</td><td class="n">${ci2(r, 'pos')}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>` : ''}
-
-    <h2 id="analytics-ngram" style="margin-top:36px">Ngram: частоты слов по годам</h2>
-    <p>Частота на миллион слов в англоязычных абзацах о Сибири по году издания; кривые сглажены скользящим окном. Можно ввести слово или сочетание длиной до трёх слов: этнонимы, слова-маркеры или сочетания с этнонимами.</p>
-    <div class="ctl"><input type="text" id="ngq" list="ngl" value="convicts, settlers, exiles" aria-label="Слова через запятую" style="min-width:min(100%,420px)"><datalist id="ngl"></datalist><label>сглаживание <select id="ngs"><option value="0">нет</option><option value="5" selected>±5 лет</option><option value="10">±10 лет</option></select></label></div>
-    <div class="chart" id="ngc"></div>
-
-    <h2 id="analytics-disc" style="margin-top:36px">Дискурсы по периодам</h2>
-    <p>Доля абзацев о коренных народах, в которых встречаются слова-маркеры дискурса (поиск по правилам для 9 языков; маркеры указывают на тему, а не на позицию автора). Вертикальные отрезки — 95%-е интервалы, рассчитанные по книгам.</p>
-    <div class="chart" id="dc"></div>
-    <details><summary>Примеры абзацев</summary>${A.discourse_examples.slice(0, 60).map((e) => `<div class="quote">${esc(e.quote)}<div class="m">${esc(e.discourse_ru)} · ${esc(e.work)} · <a href="#book-${toH(e.pid.split('_p')[0])}-p${esc(e.pid.split('_p')[1])}">абзац</a></div></div>`).join('')}</details>
-
-    ${SA ? `<h2 id="analytics-rel" style="margin-top:36px">Отношения: разметка выборки</h2>
+    <div class="cols" style="margin-top:18px">${['observer', 'period', 'stay'].map((dim) => `<div><h3>${{observer: 'Страна автора', period: 'Период поездки', stay: 'Тип поездки'}[dim]}</h3><table class="stack"><thead><tr><th></th><th class="n">n</th><th class="n">Отриц.</th><th class="n">Полож.</th></tr></thead><tbody>${ex(dim).map((r) => `<tr><td>${esc(r.key)}</td><td class="n">${r.n}</td><td class="n">${ci2(r, 'neg')}</td><td class="n">${ci2(r, 'pos')}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>` : ''}${SA ? `<h2 id="analytics-rel" style="margin-top:36px">Отношения: разметка выборки</h2>
     <p>84 предложения из 100 фрагментов выборки (в остальных 16 отношения не выражены), в которых коренная группа названа вместе с русскими, казаками, переселенцами или ссыльными и охарактеризованы отношения между ними. Выборка невелика, поэтому цифры лишь намечают вопросы для дальнейшей проверки.</p>
-    <div class="scroll" id="relT"></div>` : ''}
-
-    <h2 id="analytics-topics" style="margin-top:36px">Темы абзацев о коренных народах</h2>
-    <p>Тематическая модель (NMF, 18 тем) по английским абзацам. Насыщенность цвета клетки соответствует доле темы в данном периоде.</p>
-    <div class="scroll" id="topT"></div>
-
-    <h2 id="analytics-reuse" style="margin-top:36px">Текстовые совпадения между книгами</h2>
-    <p>Пары абзацев из разных книг с четырьмя и более общими 8-словными фрагментами (англоязычные тексты). Тип указывает, назван ли в абзаце автор более ранней книги и взят ли отрывок в кавычки; объясняется ли совпадение прямой цитатой, общим источником или пересказом, устанавливается чтением обоих отрывков.</p>
-    <div class="scroll"><table class="stack"><thead><tr><th>Более поздняя книга</th><th>Источник</th><th>Тип</th><th class="n">Общих 8-грамм</th><th>Фрагмент</th></tr></thead><tbody>${reuse.slice(0, 80).map((r) => `<tr><td><a href="#book-${toH(r.b)}-p${esc(r.bp.split('_p')[1])}">${esc(W[r.b] ? W[r.b].label : r.b)}</a></td><td><a href="#book-${toH(r.s)}-p${esc(r.sp.split('_p')[1])}">${esc(W[r.s] ? W[r.s].label : r.s)}</a></td><td>${esc(r.kind)}</td><td class="n">${r.n}</td><td class="small">${esc(r.bt)}…</td></tr>`).join('')}</tbody></table></div>
-  </div></section>`;
-  discChart(document.getElementById('dc'), A.discourse.filter((d) => d.dimension === 'period' && d.discourse !== 'civilizing_colonization'));
-  // отношения
-  const rel = A.relations_manual; const types = [...new Set(rel.map((r) => r.type_ru))];
-  const v = (t, p) => (rel.find((r) => r.type_ru === t && r.per === p) || {share: 0}).share;
-  types.sort((a, b) => (v(b, 'после 1880') + v(b, 'до 1880')) - (v(a, 'после 1880') + v(a, 'до 1880')));
-  if (document.getElementById('relT')) document.getElementById('relT').innerHTML = `<table><thead><tr><th>Тип отношения</th><th class="n">до 1880</th><th class="n">после 1880</th></tr></thead><tbody>${types.map((t) => `<tr><td>${esc(t)}</td><td class="n">${fmt(100 * v(t, 'до 1880'), 1)}%</td><td class="n">${fmt(100 * v(t, 'после 1880'), 1)}%</td></tr>`).join('')}</tbody></table>`;
-  // темы
-  const TP = A.topics; const pk = [...new Set(TP.shares.filter((s) => s.dimension === 'period').map((s) => s.key))];
-  const ord = ['до 1855', '1856–1880', '1881–1904', '1905–1917', '1918–1930']; pk.sort((a, b) => ord.findIndex((o) => a.startsWith(o)) - ord.findIndex((o) => b.startsWith(o)));
-  const sh = (k, t) => (TP.shares.find((s) => s.dimension === 'period' && s.key === k && s.topic === t) || {share: 0}).share;
-  document.getElementById('topT').innerHTML = `<table><thead><tr><th>Тема</th><th>Ключевые слова</th>${pk.map((k) => `<th class="n">${esc(k.split(' (')[0])}</th>`).join('')}</tr></thead><tbody>${TP.labels.map((l, t) => `<tr><td><b>${esc(l)}</b></td><td class="small mute">${esc(TP.words[t].slice(0, 8).join(', '))}</td>${pk.map((k) => { const s = sh(k, t); return `<td class="n" style="background:color-mix(in srgb,var(--acc2) ${Math.min(80, s * 400).toFixed(0)}%,transparent)">${fmt(100 * s, 1)}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`;
-  // ngram
-  const NG = await get('ngram_en.json');
-  document.getElementById('ngl').innerHTML = Object.keys(NG.ngrams).slice(0, 2500).map((k) => `<option value="${esc(k)}">`).join('');
-  let ngro = null;
-  const ngDraw = () => { const q = document.getElementById('ngq'); if (!q) { ngro?.disconnect(); return; } ngramChart(document.getElementById('ngc'), NG, q.value, +document.getElementById('ngs').value); };
-  ngDraw(); document.getElementById('ngq').addEventListener('change', ngDraw); document.getElementById('ngs').addEventListener('change', ngDraw);
-  ngro = new ResizeObserver(() => ngDraw()); ngro.observe(document.getElementById('ngc'));
-  if (location.hash.length > 11) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
-}
-function ngramChart(el, NG, q, sm) {
-  const words = q.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean).slice(0, 6);
-  const years = Object.keys(NG.year_totals).map(Number).sort((a, b) => a - b);
-  const y0 = years[0], y1 = years[years.length - 1];
-  const series = words.map((wd) => {
-    const c = NG.ngrams[wd] || {};
-    const pts = [];
-    for (let y = y0; y <= y1; y++) {
-      let n = 0, t = 0; for (let k = y - sm; k <= y + sm; k++) { if (NG.year_totals[k]) { t += NG.year_totals[k]; n += c[k] || 0; } }
-      if (t > 20000) pts.push([y, n / t * 1e6]);
-    }
-    return {wd, pts, found: !!NG.ngrams[wd]};
-  });
-  const w = el.clientWidth || 700, h = 300, m = {l: 46, r: 120, t: 12, b: 28};
-  const x = d3.scaleLinear().domain([y0, y1]).range([m.l, w - m.r]);
-  const ymax = d3.max(series.flatMap((s) => s.pts.map((p) => p[1]))) || 1;
-  const y = d3.scaleLinear().domain([0, ymax]).nice().range([h - m.b, m.t]);
-  const cols = ['#a3173a', '#3f7296', '#3c7a5a', '#9a6b1f', '#6a5a9e', '#6b7785'];
-  const line = d3.line().x((p) => x(p[0])).y((p) => y(p[1]));
-  const labs = series.filter((s) => s.pts.length).map((s, i) => ({s, i, y: y(s.pts[s.pts.length - 1][1])})).sort((a, b) => a.y - b.y);
-  for (let k = 1; k < labs.length; k++) if (labs[k].y - labs[k - 1].y < 15) labs[k].y = labs[k - 1].y + 15;
-  el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" height="${h}" role="img" aria-label="Частоты слов по годам">
-    ${y.ticks(4).map((t) => `<line x1="${m.l}" x2="${w - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${y(t) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${fmt(t)}</text>`).join('')}
-    ${x.ticks(Math.max(3, Math.floor(w / 90))).map((t) => `<text x="${x(t)}" y="${h - 8}" text-anchor="middle" font-size="12" fill="var(--mute)">${t}</text>`).join('')}
-    ${series.map((s, i) => `<path d="${line(s.pts) || ''}" fill="none" stroke="${cols[i]}" stroke-width="2.2"/>`).join('')}
-    ${labs.map((l) => `<text x="${w - m.r + 6}" y="${l.y + 4}" font-size="12.5" fill="${cols[series.indexOf(l.s)]}">${esc(l.s.wd)}</text>`).join('')}</svg>
-    ${series.filter((s) => !s.found).length ? `<p class="small mute">Нет в словаре n-грамм: ${series.filter((s) => !s.found).map((s) => esc(s.wd)).join(', ')} (в словарь включены n-граммы с частотой не менее 30).</p>` : ''}`;
-}
-function discChart(el, rows) {
-  const draw = () => {
-    const ds = [...new Set(rows.map((r) => r.discourse_ru))];
-    const ord = ['до 1855', '1856–1880', '1881–1904', '1905–1917', '1918–1930'];
-    const pk = (k) => ord.findIndex((o) => k.startsWith(o));
-    const w = el.clientWidth || 700, cols = w < 560 ? 1 : w < 900 ? 2 : 4, pw = w / cols, ph = 160;
-    const out = ds.map((d, i) => {
-      const R = rows.filter((r) => r.discourse_ru === d).sort((a, b) => pk(a.key) - pk(b.key));
-      const ym = Math.max(1, ...R.map((r) => 100 * r.hi)); const x0 = 34, x1 = pw - 12, yb = ph - 30, yt = 26;
-      const X = (j) => x0 + (j + .5) * (x1 - x0) / ord.length, Y = (v) => yb - (v / ym) * (yb - yt);
-      return `<g transform="translate(${(i % cols) * pw},${Math.floor(i / cols) * ph})"><text x="4" y="14" font-size="13" font-weight="700" fill="var(--ink)">${esc(d)}</text>
-        <line x1="${x0}" x2="${x1}" y1="${yb}" y2="${yb}" stroke="var(--line)"/><text x="${x0 - 4}" y="${yt + 4}" text-anchor="end" font-size="11" fill="var(--mute)">${fmt(ym, 0)}%</text>
-        ${R.map((r) => { const j = pk(r.key); return `<line x1="${X(j)}" x2="${X(j)}" y1="${Y(100 * r.lo)}" y2="${Y(100 * r.hi)}" stroke="var(--acc2)" stroke-opacity=".5" stroke-width="2"/><circle cx="${X(j)}" cy="${Y(100 * r.share)}" r="4.5" fill="var(--acc2)"><title>${esc(r.key)}: ${fmt(100 * r.share, 1)}% (${fmt(100 * r.lo, 1)}–${fmt(100 * r.hi, 1)}), ${r.works} книг</title></circle>`; }).join('')}
-        ${ord.map((o, j) => `<text x="${X(j)}" y="${ph - 12}" text-anchor="middle" font-size="10.5" fill="var(--mute)">${pw > 260 ? o.replace('1856–1880', '1856–80').replace('1905–1917', '1905–17').replace('1918–1930', '1918–30') : String(j + 1)}</text>`).join('')}</g>`;
-    });
-    el.innerHTML = `<svg viewBox="0 0 ${w} ${Math.ceil(ds.length / cols) * ph}" role="img" aria-label="Доли дискурсов по периодам">${out.join('')}</svg>`;
+    <div class="scroll" id="relT"></div>` : ''}`;
+  const afterEval = () => {
+    const el = document.getElementById('relT'); if (!el) return;
+    const rel = A.relations_manual; const types = [...new Set(rel.map((r) => r.type_ru))];
+    const v = (t, p) => (rel.find((r) => r.type_ru === t && r.per === p) || {share: 0}).share;
+    types.sort((a, b) => (v(b, 'после 1880') + v(b, 'до 1880')) - (v(a, 'после 1880') + v(a, 'до 1880')));
+    el.innerHTML = `<table><thead><tr><th>Тип отношения</th><th class="n">до 1880</th><th class="n">после 1880</th></tr></thead><tbody>${types.map((t) => `<tr><td>${esc(t)}</td><td class="n">${fmt(100 * v(t, 'до 1880'), 1)}%</td><td class="n">${fmt(100 * v(t, 'после 1880'), 1)}%</td></tr>`).join('')}</tbody></table>`;
   };
-  draw(); const ro = new ResizeObserver(draw); ro.observe(el);
+  await window.Analytics.render(V, {get, esc, toH, fmt, EN, PER, NAT, getV, evalHTML: SA ? evalHTML : null, afterEval: SA ? afterEval : null});
 }
 
 // ---------------- публикации ----------------
