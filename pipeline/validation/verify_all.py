@@ -159,6 +159,7 @@ for w, v in REV.items():
         t = para(w, p) if p else None
         forms = {s.get('name', '')} | ({PLC[s['place']]['name']} if s.get('place') in PLC else set())
         forms |= {conv(f) for f in list(forms) if f}
+        forms |= {x for f in list(forms) for x in TOPO.get(fold(f).split(' (')[0], ())}   # написания из книг корпуса (Peking, Ourga, Kiachta)
         if t and q and fold(q)[:60] in fold(t) and (named(q, forms) or named(t, forms)):
             stops_ok.append(k); good_names |= {x for f in forms for x in re.findall(r'[А-ЯЁ][а-яё\-]+', f)}
         else: stops_bad.append(k)

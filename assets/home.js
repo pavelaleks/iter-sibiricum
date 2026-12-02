@@ -5,7 +5,7 @@
    совместными упоминаниями и наброском проверенных маршрутов для статичной карты.
    Весь текст здесь двуязычный (T), поэтому разделы помечены data-noi18n: словарь интерфейса их не трогает. */
 window.HomeInit = (X) => {
-  const {V, get, esc, toH, fmt, pl, EN, getRoutes, getV, project, citation, REPO, pad5, PER} = X;
+  const {V, get, esc, toH, fmt, pl, EN, getRoutes, getV, project, citation, REPO, pad5, PER, getIll, illBy} = X;
   const T = (ru, en) => (EN ? en : ru);
   const LS = {get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* недоступно */ } }};
   const MAIL = 'pavel.alekseev.gasu@gmail.com';
@@ -210,7 +210,11 @@ window.HomeInit = (X) => {
         <div class="hm-panel" role="tabpanel" id="hmP" aria-labelledby="hmT0" tabindex="0"></div>
       </div>
     </div></section>
-    <section class="band"><div class="wrap">
+    <section class="band hm-ill"><div class="wrap">
+      <div class="sechead"><h2>${T('Иллюстрации из книг', 'Illustrations from the books')}</h2><span><button type="button" id="hmIllMore">${T('Другие', 'Show others')}</button> <a href="#illustrations">${T('Все иллюстрации', 'All illustrations')}</a></span></div>
+      <div class="hm-illg" id="hmIll" aria-live="polite"></div>
+    </div></section>
+    <section class="band alt"><div class="wrap">
       <div class="sechead"><h2>${T('Что видно в корпусе', 'What the corpus shows')}</h2><a href="#analytics">${T('Аналитика', 'Analytics')}</a></div>
       <p class="mute hm-sub">${T('Предварительные наблюдения по данным корпуса; каждое можно проверить по абзацам, на которых оно основано.', 'Preliminary observations from the corpus data; each can be checked against the paragraphs on which it rests.')}</p>
       <div class="hm-find">${findingsHTML(D.findings, {e0, e3, e4, e5, pc, ext}, D, routes.length)}</div>
@@ -290,6 +294,22 @@ window.HomeInit = (X) => {
     });
     panel.addEventListener('focusin', stop);
     drawVoice(); drawStep();
+    illStrip(works);
+  }
+
+  // ---------- полоса иллюстраций: шесть случайных из отобранных (hero); без автосмены ----------
+  async function illStrip(works) {
+    const box = document.getElementById('hmIll'); if (!box || !getIll) return;
+    let D; try { D = await getIll(); } catch (e) { box.closest('section').hidden = true; return; }
+    const by = Object.fromEntries(D.items.map((x) => [x.id, x])), W = Object.fromEntries(works.map((w) => [w.id, w]));
+    const L = (D.hero || []).map((id) => by[id]).filter((x) => x && !x.rx); if (!L.length) { box.closest('section').hidden = true; return; }
+    const draw = () => {
+      const pick = [...L].sort(() => Math.random() - 0.5).slice(0, 6);
+      box.innerHTML = pick.map((x) => `<figure><a href="#illustrations?i=${encodeURIComponent(x.id)}"><img src="${esc(x.t)}" width="${x.tw}" height="${x.th}" loading="lazy" decoding="async" alt="${esc(x.c || T('Иллюстрация', 'Illustration'))}"></a>
+        <figcaption><a href="#illustrations?i=${encodeURIComponent(x.id)}" lang="${esc((W[x.w] || {}).lang || 'en')}">${esc(x.c || T('Без подписи', 'Untitled'))}</a>${x.ru && !EN ? `<span class="tr">${esc(x.ru)}</span>` : ''}<span class="mute">${esc(illBy(x.w, W))}</span></figcaption></figure>`).join('');
+    };
+    draw();
+    const more = document.getElementById('hmIllMore'); if (more) more.addEventListener('click', draw);
   }
 
   // ---------- О проекте ----------
