@@ -1060,3 +1060,4 @@ h1:focus{outline:none}h1:focus-visible{outline:2px solid var(--acc2);outline-off
 .foot-logos a,.foot-logos span{display:inline-flex;padding:6px 10px;border-radius:8px;background:#fff;border:1px solid var(--line);line-height:0}
 .foot-logos a:hover{border-color:var(--acc2)}
 .foot-logos img{height:46px;width:auto}
+h1[tabindex="-1"]:focus,h1[tabindex="-1"]:focus-visible{outline:none;box-shadow:none}
