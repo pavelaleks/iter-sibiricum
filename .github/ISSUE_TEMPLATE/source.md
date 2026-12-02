@@ -8,4 +8,4 @@ labels: источник
 
 **Где есть скан или текст** (where a scan or text is available):
 
-**Почему это важно для корпуса** (why it matters, optional):
+**Чем источник дополняет корпус** (what the source adds to the corpus; optional):

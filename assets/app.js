@@ -157,7 +157,10 @@ function citation(P, extra = '') {
     const by = names.length ? ` By ${names.slice(0, -1).join(', ')}${names.length > 1 ? ', and ' : ''}${names[names.length - 1]}.` : '';
     return `Iter Sibiricum: European Travelogues of Siberia and Its Peoples, 1800–1930. Digital resource.${by}${P.grant ? ` Russian Science Foundation grant no. ${P.grant}.` : ''} Version ${P.version || '1.0'}, ${P.year || d.getFullYear()}. ${url}${extra} (accessed ${d.toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'})}).`;
   }
-  return `Iter Sibiricum: европейские травелоги о Сибири и её народах, 1800–1930 : цифровой ресурс${team}${grant}. Версия ${P.version || '1.0'}. ${P.year || d.getFullYear()}. URL: ${url}${extra} (дата обращения: ${dd}).`;
+  // ГОСТ Р 7.0.100-2018: до трёх авторов, далее «[и др.]»; грант — в благодарности, не в ссылке
+  const nm = (P.team || []).map((t) => typeof t === 'string' ? t : t.name.replace(/^(\S+) (.+)$/, '$2 $1'));
+  const resp = nm.length ? ` / ${nm.slice(0, 3).join(', ')}${nm.length > 3 ? ' [и др.]' : ''}` : '';
+  return `Iter Sibiricum: европейские травелоги о Сибири и её народах, 1800–1930 : [сайт]${resp}. — Версия ${P.version || '1.0'}. — Горно-Алтайск, ${P.year || d.getFullYear()}. — URL: ${url}${extra} (дата обращения: ${dd}). — Текст : электронный.`;
 }
 // У участников коллектива на сайте показывается только ORCID (решение руководителя, 29.11.2026).
 const profiles = () => '';

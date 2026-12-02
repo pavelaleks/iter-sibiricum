@@ -12,7 +12,7 @@
 и т. п., на первый экран не берутся: такие суждения нужно показывать с комментарием, а не как витрину ресурса. Для каждого — 3 строки конкорданса
 о том же народе из других книг (разные десятилетия) и число книг и упоминаний.
 Запуск: python3 pipeline/tools/home_demo.py (в run_all — после evidence_joins и verify_all)."""
-import json, pathlib, random, re
+import collections, json, pathlib, random, re
 
 SITE = pathlib.Path(__file__).resolve().parents[2]
 J = lambda p: json.load(open(SITE / p, encoding='utf-8'))
@@ -30,6 +30,9 @@ OK_OCR = ('good', 'pg')
 # номер страницы, застрявший посреди фразы, убирается только в этих книгах (проверено по скану)
 UNPAGE = {'nansen1914'}
 # подпись места, если в абзаце названо не само место, а область вокруг него
+# падежные формы названий народов для подписей на главной (родительный, творительный)
+GCASE = {'buryat': ('бурят', 'бурятами'), 'sakha': ('якутов (саха)', 'якутами (саха)'), 'ket': ('кетов', 'кетами'), 'evenki_even': ('эвенков и эвенов', 'эвенками и эвенами'),
+         'chukchi': ('чукчей', 'чукчами'), 'chinese': ('китайцев', 'китайцами'), 'korean': ('корейцев', 'корейцами')}
 PNAME = {'stadling1901': ('Иркутская губерния', 'Irkutsk Governorate')}
 # строки конкорданса с ошибками распознавания, которые не ловит фильтр
 KWIC_SKIP = {('meakin1901', None), ('dobell1830', None)}
@@ -38,7 +41,7 @@ TR = {
  'stadling1901': ('The so-called Barga-Buriats live in the government of Irkutsk, and the Mongolian-Buriats in Transbaikalia.',
    'Так называемые барга-буряты живут в Иркутской губернии, а монгольские буряты — в Забайкалье.', None),
  'lansdell1883': ('The town of Yakutsk, which the natives proudly call "the city of the Yakutes," presents a curious medley of dwellings; for there are seen not only the Government buildings, and the wooden houses of the Russians, but also the less pretentious winter dwellings of the Yakutes, and even their summer yourts.',
-   'Город Якутск, который местные жители с гордостью называют «городом якутов», представляет любопытную смесь жилищ: здесь видны не только казённые здания и деревянные дома русских, но и более скромные зимние жилища якутов и даже их летние юрты.', None),
+   'Город Якутск, который местные жители с гордостью называют «городом якутов», застроен вперемешку самыми разными жилищами: здесь не только казённые здания и деревянные дома русских, но и более скромные зимние жилища якутов и даже их летние юрты.', None),
  'nansen1914': ('We have now left Samoyedes and Yuraks behind and are in the land of the Yenisei-Ostiaks and Tunguses.',
    'Самоеды и юраки остались позади: теперь мы в краю енисейских остяков и тунгусов.', None),
  'cochrane1829': ('Having parted with the Tongousians, for a long time I was delivered over to the Yakuti.',
@@ -148,6 +151,7 @@ def main():
             sp_ = sorted(k[1] for k in stops if k[0] == w and k[2] == pl and k[1] != pid)
             if sp_ and not x['stop']:
                 x['stop_pid'] = min(sp_, key=lambda q: abs(q - pid))
+        x['gname_gen'], x['gname_ins'] = GCASE[gid]
         if w in SPREAD:
             x['spread'] = True
         x['more'] = not re.search(r'[.!?…»"”)]\s*$', x['text'])
@@ -203,7 +207,46 @@ def main():
         lines = [g['coordinates']] if g['type'] == 'LineString' else g['coordinates']
         rivers += [path(l, False) for l in lines if inside(l)]
     base = {'land': ''.join(land), 'rivers': ''.join(r for r in rivers if r)}
-    json.dump({'examples': out, 'sketch': sketch, 'base': base, 'per': {w: W[w]['period'] for w in sketch}}, open(SITE / 'data/home_demo.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    # ---- наблюдения корпуса для главной: только по проверенным данным (evidence, сеть, ссылки, ngram) ----
+    PK = sorted({ww['period'] for ww in W.values()})
+    NPER = collections.Counter(ww['period'] for ww in W.values())
+    def books_by_period(counter, th=2):   # доля книг периода, где название встречается не реже th раз
+        c = collections.Counter(W[w_]['period'] for w_, n_ in counter.items() if w_ in W and n_ >= th)
+        return [[c[k], NPER[k]] for k in PK]
+    def place_counter(pl_):
+        return collections.Counter(r[0] for r in json.load(open(SITE / f'data/evidence/p/{pl_}.json', encoding='utf-8'))['r'])
+    def group_counter(g_):
+        bw = G[g_]['by_work']
+        return collections.Counter(bw if isinstance(bw, dict) else {r[0]: r[1] for r in bw})
+    NG = J('data/ngram_en.json')
+    BINS = [(1800, 1855), (1856, 1880), (1881, 1904), (1905, 1917), (1918, 1930)]
+    def ngram(word):
+        Y, C_ = NG['year_totals'], NG['ngrams'].get(word, {})
+        return [round(sum(v for y, v in C_.items() if a_ <= int(y) <= b_) / max(1, sum(v for y, v in Y.items() if a_ <= int(y) <= b_)) * 1e6) for a_, b_ in BINS]
+    IT = J('data/net/intertext.json')
+    lab = {n_['id']: n_['label'] for n_ in IT['nodes']}
+    cited = collections.defaultdict(set)
+    for l_ in IT['links']:
+        if l_['type'] == 'cites':
+            cited[l_['t']].add(l_['s'])
+    AUTH_RU = {'Pallas': 'П. С. Паллас', 'Humboldt': 'А. фон Гумбольдт', 'Wrangell': 'Ф. П. Врангель', 'Gmelin': 'И. Г. Гмелин', 'Middendorff': 'А. Ф. Миддендорф',
+               'Erman 1833': 'А. Эрман', 'Kennan': 'Дж. Кеннан', 'Lansdell 1883': 'Г. Лансделл', 'Atkinson 1858': 'Т. Аткинсон', 'Cochrane 1829': 'Дж. Кокрейн', 'Castrén 1856': 'М. А. Кастрен', 'Krapotkin': 'П. А. Кропоткин'}
+    AUTH_EN = {'Pallas': 'P. S. Pallas', 'Humboldt': 'A. von Humboldt', 'Wrangell': 'F. von Wrangel', 'Gmelin': 'J. G. Gmelin', 'Middendorff': 'A. von Middendorff', 'Erman 1833': 'A. Erman', 'Kennan': 'G. Kennan',
+               'Lansdell 1883': 'H. Lansdell', 'Atkinson 1858': 'T. W. Atkinson', 'Cochrane 1829': 'J. D. Cochrane', 'Castrén 1856': 'M. A. Castrén', 'Krapotkin': 'P. Kropotkin'}
+    auth = [{'id': t_, 'ru': AUTH_RU.get(lab.get(t_, t_.split(':', 1)[-1]), lab.get(t_, t_)), 'en': AUTH_EN.get(lab.get(t_, t_.split(':', 1)[-1]), lab.get(t_, t_)), 'books': len(s_)} for t_, s_ in sorted(cited.items(), key=lambda kv: -len(kv[1]))[:6]]
+    pairs = [{'a': e['a'], 'b': e['b'], 'books': len(e['w'])} for e in sorted(NET['edges'], key=lambda e: -len(e['w']))
+             if all(G.get(g_, {}).get('category') not in ('generic', 'social') for g_ in (e['a'], e['b']))][:5]
+    short = lambda t_: re.sub(r'\s*\(.*?\)', '', t_).split(' / ')[0].strip()
+    gnames = {g_: [short(G[g_]['name']), short(G[g_].get('name_en') or G[g_]['name'])] for p_ in pairs for g_ in (p_['a'], p_['b'])}
+    findings = {
+        'periods': PK,
+        'cities': {'vladivostok': books_by_period(place_counter('vladivostok')), 'tobolsk': books_by_period(place_counter('tobolsk'))},
+        'polit': books_by_period(group_counter('political_exiles')),
+        'ngram': {'convicts': ngram('convicts'), 'settlers': ngram('settlers')},
+        'auth': auth, 'pairs': pairs, 'gnames': gnames,
+        'reuse': len(J('data/reuse.json')), 'kennan': len(cited.get('auth:Kennan', ())),
+    }
+    json.dump({'findings': findings, 'examples': out, 'sketch': sketch, 'base': base, 'per': {w: W[w]['period'] for w in sketch}}, open(SITE / 'data/home_demo.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(f'home_demo: {len(out)} примеров:', ', '.join(f"{x['label']} / {x['gname']} / {x['pname']}" for x in out))
 
 

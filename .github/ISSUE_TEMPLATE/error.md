@@ -8,4 +8,4 @@ labels: данные
 
 **Что не так** (what is wrong):
 
-**Как должно быть и на чём основано** (correction and its basis — source, page, literature):
+**Предлагаемое исправление и его обоснование** (proposed correction and its basis: source, page, literature):

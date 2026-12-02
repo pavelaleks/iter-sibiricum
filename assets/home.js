@@ -60,35 +60,98 @@ window.HomeInit = (X) => {
       <circle cx="${cx}" cy="${cy + 40}" r="11" fill="var(--acc)"/><text x="${cx}" y="${cy + 74}" text-anchor="middle" class="hm-clbl b">${esc(gname(x))}</text></svg>`;
   }
 
-  // ---------- шаги «Как абзац становится данными» ----------
+  // ---------- шаги «Разметка текста на примере одного абзаца» ----------
+  const gGen = (x) => EN ? 'the ' + gprose(x) : x.gname_gen, gIns = (x) => EN ? 'the ' + gprose(x) : x.gname_ins;
   const STEPS = [
-    [T('Абзац', 'Paragraph'), (x) => `<p class="hm-sk">${T('Книга распознана со скана и разбита на абзацы. У каждого абзаца постоянный адрес — на него можно сослаться.', 'The book is OCR-ed from a scan and split into paragraphs. Every paragraph has a permanent address you can cite.')}</p>
+    [T('Абзац', 'Paragraph'), (x) => `<p class="hm-sk">${T('Текст книги получен распознаванием скана и разделён на абзацы. Каждый абзац имеет постоянный адрес, по которому на него можно сослаться.', 'The text was produced from the scanned book by OCR and divided into paragraphs; each paragraph has a permanent address for citation.')}</p>
       <blockquote class="hm-q" lang="${esc(x.lang)}">${esc(x.text)}${ell(x)}</blockquote>
       <p class="small mute">${esc(x.author)}. <i>${esc(x.title)}</i>, ${x.year} · ${T('абзац', 'paragraph')} ${x.pid} · <code>${esc(paraH(x))}</code></p>`],
-    [T('Названия', 'Names'), (x) => `<p class="hm-sk">${T('Словарь этнонимов и топонимов находит в тексте исторические и иноязычные формы и сводит их к единым названиям. Отождествление — решение редакции, его можно оспорить.', 'A dictionary of ethnonyms and place names finds historical and foreign-language forms in the text and maps them to standard names. The identification is an editorial decision and can be challenged.')}</p>
+    [T('Названия', 'Names'), (x) => `<p class="hm-sk">${T('Исторические и иноязычные формы этнонимов и топонимов отмечены в тексте по словарю и сопоставлены с принятыми названиями. Отождествления выполнены редакцией и могут быть оспорены.', 'Historical and foreign-language forms of ethnonyms and place names are marked in the text from a dictionary and matched to standard names. The identifications are made by the editors and are open to challenge.')}</p>
       <blockquote class="hm-q" lang="${esc(x.lang)}">${marked({...x, tr: null})}${ell(x)}</blockquote>
-      <ul class="hm-map-l">${forms(x).map((f) => `<li><span class="mute">${T('в источнике', 'in the source')}:</span> <b class="hm-g">${esc(f)}</b> → <span class="mute">${T('в ресурсе', 'in the resource')}:</span> <a href="#people-${toH(x.g)}">${esc(gname(x))}</a> <span class="small mute">(${T('отождествление редакции', 'editorial identification')})</span></li>`).join('')}
-      ${pforms(x).length ? `<li><span class="mute">${T('место', 'place')}:</span> <b class="hm-p">${esc(pforms(x).join(', '))}</b> → ${esc(pname(x))}</li>` : ''}</ul>`],
+      <ul class="hm-map-l">${forms(x).map((f) => `<li><b class="hm-g">${esc(f)}</b> — <a href="#people-${toH(x.g)}">${esc(gname(x))}</a></li>`).join('')}
+      ${pforms(x).length ? `<li><b class="hm-p">${esc(pforms(x).join(', '))}</b> — ${esc(pname(x))}</li>` : ''}</ul>`],
     [T('Место', 'Place'), (x, D) => { const R = D.sketch[x.w], P = esc(pname(x));
       const txt = !x.psp.length
         ? T('В этом абзаце место не названо.', 'No place is named in this paragraph.')
         : x.stop
-          ? T(`${P} — <b>остановка маршрута</b>: этот абзац подтверждает, что автор там был.`, `${P} is a <b>stop on the route</b>: this paragraph confirms that the author was there.`)
+          ? T(`${P} — <b>остановка маршрута</b>: этот абзац подтверждает, что автор там побывал.`, `${P} is a <b>stop on the route</b>: this paragraph confirms that the author was there.`)
           : x.stop_pid
-            ? T(`${P} в этом абзаце только названо. Остановка маршрута здесь подтверждена другим абзацем книги — <a href="#book-${toH(x.w)}-p${pad5(x.stop_pid)}">№ ${x.stop_pid}</a>.`, `${P} is only named in this paragraph. The stop on the route is confirmed by another paragraph of the book, <a href="#book-${toH(x.w)}-p${pad5(x.stop_pid)}">no. ${x.stop_pid}</a>.`)
-            : T(`${P} в этом абзаце только названо; само упоминание не означает, что автор там был.`, `${P} is only named in this paragraph, which does not by itself mean the author was there.`);
+            ? T(`Место (${P}) в этом абзаце только упомянуто. Остановка маршрута здесь подтверждена другим абзацем книги — <a href="#book-${toH(x.w)}-p${pad5(x.stop_pid)}">№ ${x.stop_pid}</a>.`, `${P} is only mentioned in this paragraph. The stop on the route is confirmed by another paragraph of the book, <a href="#book-${toH(x.w)}-p${pad5(x.stop_pid)}">no. ${x.stop_pid}</a>.`)
+            : T(`Место (${P}) в этом абзаце только упомянуто; упоминание не означает, что автор там побывал.`, `${P} is only mentioned in this paragraph, which does not by itself mean the author was there.`);
       return `<p class="hm-sk">${txt}${R ? T(' Проверенный маршрут книги выделен.', ' The book’s verified route is highlighted.') : ''}</p>
       ${mapSVG(D, {work: x.w, pt: x.psp.length ? x.xy : null, label: pname(x), aria: T(`Схема: ${pname(x)} и маршрут книги ${x.label}`, `Sketch: ${pname(x)} and the route of ${x.label}`)})}
       <p class="small mute">${T('Серые линии — другие проверенные маршруты корпуса. Схема упрощена; подробная карта — в <a href="#atlas">атласе</a>.', 'Grey lines are other verified routes in the corpus. The sketch is simplified; the full map is in the <a href="#atlas">atlas</a>.')}</p>`; }],
-    [T('Конкорданс', 'Concordance'), (x) => `<p class="hm-sk">${T(`Все упоминания народа собираются в строки «ключевое слово в контексте» из разных книг и десятилетий. Строки о народе «${esc(gprose(x))}» из других книг:`, `All mentions of a people are collected as key-word-in-context lines from different books and decades. Lines on the ${esc(gprose(x))} from other books:`)}</p>
+    [T('Конкорданс', 'Concordance'), (x) => `<p class="hm-sk">${T(`Упоминания народа во всех книгах сведены в конкорданс (ключевое слово в контексте). Упоминания ${esc(gGen(x))} в других книгах:`, `Mentions of a people in all the books are collected in a concordance (key word in context). Mentions of ${esc(gGen(x))} in other books:`)}</p>
       <div class="hm-kwic" role="list">${x.kwic.map((k) => `<a role="listitem" href="#book-${toH(k.w)}-p${pad5(k.pid)}"><span class="l">${esc(k.l)}</span><b>${esc(k.k)}</b><span class="r">${esc(k.r)}</span><span class="s">${esc(k.label)}</span></a>`).join('')}</div>
       <p><a href="#concordance?g=${esc(x.g)}">${T('Все строки в конкордансе', 'All lines in the concordance')}</a></p>`],
-    [T('Связи', 'Links'), (x) => `<p class="hm-sk">${T(`С какими народами ${esc(gprose(x))} чаще всего названы в одних предложениях. Число — сколько книг дают такие предложения.`, `The peoples most often named in the same sentences as the ${esc(gprose(x))}. The figure is the number of books with such sentences.`)}</p>
+    [T('Связи', 'Networks'), (x) => `<p class="hm-sk">${T(`Народы, чаще всего упоминаемые в одном предложении с ${esc(gIns(x))}; цифра — число книг, где есть такие предложения.`, `Peoples most often mentioned in the same sentence as ${esc(gIns(x))}; the figure is the number of books containing such sentences.`)}</p>
       ${x.co.length ? coSVG(x) : ''}
-      <p><a href="#links?sel=n:${esc(x.g)}">${T('Открыть в сети «Связи»', 'Open in the Links network')}</a></p>`],
-    [T('Итог', 'Result'), (x) => `<p class="hm-big">${T(`${esc(gprose(x)).replace(/^./, (c) => c.toUpperCase())} (в источниках — ${esc(forms(x).join(', '))} и другие формы) упоминаются в корпусе ${pl(x.g_mentions, ['раз', 'раза', 'раз'])} в ${books(x.g_works)}.`, `The ${esc(gprose(x))} (in the sources: ${esc(forms(x).join(', '))} and other forms) are mentioned ${fmt(x.g_mentions)} times in ${books(x.g_works)} of the corpus.`)}</p>
-      <p class="hm-sk">${T('От абзаца можно перейти к другим описаниям того же народа, к маршруту книги и к сравнению авторов.', 'From the paragraph you can go on to other descriptions of the same people, to the book’s route and to a comparison of authors.')}</p>
-      <p class="hm-acts"><a class="btn primary" href="#people-${toH(x.g)}">${T('Карточка народа', 'People profile')}</a> <a class="btn ghost" href="${paraH(x)}">${T('Абзац в книге', 'Paragraph in the book')}</a></p>`]];
+      <p><a href="#links?sel=n:${esc(x.g)}">${T('Открыть в разделе «Связи»', 'Open in Networks')}</a></p>`],
+    [T('Сводка', 'Summary'), (x) => `<p class="hm-big">${T(`${esc(gprose(x)).replace(/^./, (c) => c.toUpperCase())} (в источниках — ${esc(forms(x).join(', '))} и другие формы) упоминаются в корпусе ${pl(x.g_mentions, ['раз', 'раза', 'раз'])} в ${books(x.g_works)}.`, `The ${esc(gprose(x))} (in the sources: ${esc(forms(x).join(', '))} and other forms) are mentioned ${fmt(x.g_mentions)} times in ${books(x.g_works)} of the corpus.`)}</p>
+      <p class="hm-sk">${T('Отсюда можно перейти к карточке народа и к полному тексту абзаца.', 'From here you can go to the profile of the people and to the full paragraph.')}</p>
+      <p class="hm-acts"><a class="btn primary" href="#people-${toH(x.g)}">${T('Карточка народа', 'Profile of the people')}</a> <a class="btn ghost" href="${paraH(x)}">${T('Абзац в книге', 'Paragraph in the book')}</a></p>`]];
+
+  // ---------- наблюдения корпуса ----------
+  const PSHORT = EN ? ['before 1855', '1856–80', '1881–1904', '1905–17', '1918–30'] : ['до 1855', '1856–80', '1881–1904', '1905–17', '1918–30'];
+  // столбики по пяти периодам (одна или две серии); подписи периодов под осью
+  function perBars(series, opt = {}) {
+    const w = opt.w || 300, h = 96, top = 14, bot = 22, n = 5, gw = w / n, k = series.length, bw = Math.min(20, (gw - 14) / k);
+    const mx = opt.max || Math.max(...series.flatMap((s_) => s_.v), ...(opt.ci || []).map((c) => c[1]), 1e-9);
+    const bars = series.map((s_, j) => s_.v.map((v, i) => { const bh = (h - top - bot) * v / mx, x = i * gw + gw / 2 - (k * bw) / 2 + j * bw, y = h - bot - bh;
+      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${Math.max(0.8, bh).toFixed(1)}" fill="${s_.c}"><title>${esc(PSHORT[i])}: ${esc(s_.t ? s_.t(i) : String(v))}</title></rect>${opt.lab && j === 0 && k === 1 ? `<text x="${(x + bw / 2 - 1).toFixed(1)}" y="${(y - 3).toFixed(1)}" text-anchor="middle" class="hm-bv">${esc(opt.lab(v, i))}</text>` : ''}`; }).join('')).join('');
+    const sc = (v) => h - bot - (h - top - bot) * v / mx;
+    const ci = (opt.ci || []).map(([lo, hi], i) => hi > lo ? `<line x1="${(i * gw + gw / 2 - 1).toFixed(1)}" x2="${(i * gw + gw / 2 - 1).toFixed(1)}" y1="${sc(lo).toFixed(1)}" y2="${sc(hi).toFixed(1)}" stroke="var(--ink)" stroke-width="1"/><line x1="${(i * gw + gw / 2 - 5).toFixed(1)}" x2="${(i * gw + gw / 2 + 3).toFixed(1)}" y1="${sc(hi).toFixed(1)}" y2="${sc(hi).toFixed(1)}" stroke="var(--ink)"/><line x1="${(i * gw + gw / 2 - 5).toFixed(1)}" x2="${(i * gw + gw / 2 + 3).toFixed(1)}" y1="${sc(lo).toFixed(1)}" y2="${sc(lo).toFixed(1)}" stroke="var(--ink)"/>` : '').join('');
+    const axis = PSHORT.map((l, i) => `<text x="${(i * gw + gw / 2).toFixed(1)}" y="${h - 6}" text-anchor="middle" class="hm-bx">${esc(l)}</text>`).join('');
+    return `<svg class="hm-bars" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(opt.aria || '')}"><line x1="0" x2="${w}" y1="${h - bot}" y2="${h - bot}" stroke="var(--line)"/>${bars}${ci}${axis}</svg>`
+      + (series.length > 1 ? `<p class="hm-leg">${series.map((s_) => `<span><i style="background:${s_.c}"></i>${esc(s_.name)}</span>`).join('')}</p>` : '');
+  }
+  // горизонтальные полосы: подпись — число
+  const hbars = (rows) => { const mx = Math.max(...rows.map((r) => r[1]), 1);
+    return `<ul class="hm-hb">${rows.map(([l, v, href]) => `<li><span class="l">${href ? `<a href="${href}">${esc(l)}</a>` : esc(l)}</span><span class="b"><i style="width:${(100 * v / mx).toFixed(1)}%"></i></span><span class="v">${fmt(v)}</span></li>`).join('')}</ul>`; };
+  function findingsHTML(F, X, D, routesN) {
+    if (!F) return '';
+    const sh = (r) => r[1] ? r[0] / r[1] : 0, pct = (r) => `${Math.round(100 * sh(r))}%`;
+    const ofB = (a, b) => T(`${a} из ${b} ${b % 10 === 1 && b % 100 !== 11 ? 'книги' : 'книг'}`, `${a} of ${b} books`);
+    const cityT = (r) => (i) => ofB(r[i][0], r[i][1]);
+    const C1 = 'var(--acc)', C2 = 'var(--acc2)';
+    const V = F.cities.vladivostok, Tb = F.cities.tobolsk, Pp = F.polit, N = F.ngram;
+    const card = (cls, h, hyp, chart, text, links) => `<article class="hm-fc ${cls}"><h3>${h}${hyp ? ` <i class="hm-hyp">(${T('гипотеза', 'hypothesis')})</i>` : ''}</h3><div class="hm-fch">${chart}</div><div class="hm-fct"><p>${text}</p><p class="hm-fl">${links}</p></div></article>`;
+    const out = [];
+    out.push(card('wide', T('Тобольск и Владивосток в книгах разных периодов', 'Tobolsk and Vladivostok in books of different periods'), false,
+      perBars([{v: Tb.map(sh), c: C2, name: T('Тобольск', 'Tobolsk'), t: cityT(Tb)}, {v: V.map(sh), c: C1, name: T('Владивосток', 'Vladivostok'), t: cityT(V)}], {max: 1, w: 420, aria: T('Доля книг, где назван город, по периодам', 'Share of books naming the city, by period')}),
+      T(`Доля книг, где город назван не менее двух раз. Тобольск назван в ${ofB(Tb[0][0], Tb[0][1])} о поездках до 1855 г. и в ${ofB(Tb[3][0], Tb[3][1])} о поездках 1905–1917 гг. Владивосток (основан в 1860 г.) назван в ${ofB(V[2][0], V[2][1])} о поездках 1881–1904 гг. Вероятная причина — смена путей: Транссибирская магистраль прошла южнее Тобольска, а во Владивосток приходили пароходы из Европы и японских портов.`,
+        `Share of books naming the city at least twice. Tobolsk is named in ${Tb[0][0]} of ${Tb[0][1]} books on journeys before 1855 and in ${Tb[3][0]} of ${Tb[3][1]} books on journeys of 1905–1917. Vladivostok (founded 1860) is named in ${V[2][0]} of ${V[2][1]} books on journeys of 1881–1904. The likely reason is a change of routes: the Trans-Siberian Railway bypassed Tobolsk to the south, while steamers from Europe and Japan called at Vladivostok.`),
+      `<a href="#concordance?pl=vladivostok">${T('Владивосток в текстах', 'Vladivostok in the texts')}</a> · <a href="#concordance?pl=tobolsk">${T('Тобольск в текстах', 'Tobolsk in the texts')}</a>`));
+    out.push(card('', T('Политическая ссылка в книгах 1881–1904 гг.', 'Political exile in books of 1881–1904'), false,
+      perBars([{v: Pp.map(sh), c: C1, t: cityT(Pp)}], {max: 1, lab: (v) => `${Math.round(100 * v)}%`, aria: T('Доля книг, где названы политические ссыльные', 'Share of books naming political exiles')}),
+      T(`Политические ссыльные названы в ${ofB(Pp[2][0], Pp[2][1])} о поездках 1881–1904 гг. (${pct(Pp[2])}) и в ${ofB(Pp[0][0], Pp[0][1])} о поездках до 1855 г. (${pct(Pp[0])}). В эти годы сибирская ссылка широко обсуждалась в европейской и американской печати; на Дж. Кеннана, автора книги «Siberia and the Exile System» (1891), ссылаются ${pl(F.kennan, ['книга', 'книги', 'книг'])} корпуса.`,
+        `Political exiles are named in ${Pp[2][0]} of ${Pp[2][1]} books on journeys of 1881–1904 (${pct(Pp[2])}) and in ${Pp[0][0]} of ${Pp[0][1]} books on journeys before 1855 (${pct(Pp[0])}). In these years Siberian exile was widely discussed in the European and American press; George Kennan, author of <i>Siberia and the Exile System</i> (1891), is cited in ${fmt(F.kennan)} books of the corpus.`),
+      `<a href="#concordance?g=political_exiles">${T('Политические ссыльные в текстах', 'Political exiles in the texts')}</a>`));
+    out.push(card('', T('Convicts и settlers в английских текстах', 'Convicts and settlers in English texts'), false,
+      perBars([{v: N.convicts, c: C2, name: 'convicts', t: (i) => T(`${N.convicts[i]} на млн слов`, `${N.convicts[i]} per million words`)}, {v: N.settlers, c: C1, name: 'settlers', t: (i) => T(`${N.settlers[i]} на млн слов`, `${N.settlers[i]} per million words`)}], {aria: T('Частота слов convicts и settlers по периодам', 'Frequency of convicts and settlers by period')}),
+      T(`В английских абзацах о Сибири из книг 1881–1904 гг. слово <i>convicts</i> встречается втрое чаще, чем <i>settlers</i> (${N.convicts[2]} и ${N.settlers[2]} на миллион слов), в книгах 1905–1917 гг. — почти одинаково часто (${N.convicts[3]} и ${N.settlers[3]}). Слово-маркер каторги перестаёт преобладать; насколько это отражает перемену в образе Сибири, нужно проверять по контекстам.`,
+        `In English paragraphs on Siberia from books of 1881–1904, <i>convicts</i> is three times as frequent as <i>settlers</i> (${N.convicts[2]} and ${N.settlers[2]} per million words); in books of 1905–1917 the two are almost equally frequent (${N.convicts[3]} and ${N.settlers[3]}). The marker of penal servitude no longer predominates; whether this reflects a changing image of Siberia must be checked in context.`),
+      `<a href="#analytics-ngram">${T('Частоты слов по годам', 'Word frequencies by year')}</a>`));
+    const E = X.ext || [];
+    if (X.e0 && X.e3) out.push(card('', T('Мотив вымирания', 'The motif of extinction'), true,
+      perBars([{v: E.map((r) => r.share), c: C1, t: (i) => `${X.pc(E[i].share)}% (${X.pc(E[i].lo)}–${X.pc(E[i].hi)}%), ${E[i].works} ${T('кн.', 'books')}`}], {ci: E.map((r) => [r.lo, r.hi]), aria: T('Доля абзацев с мотивом вымирания по периодам, с 95-процентными интервалами', 'Share of paragraphs with the extinction motif by period, with 95% intervals')})
+        + `<span class="hm-note">${T('Столбик — доля абзацев, отрезок — 95-процентный доверительный интервал.', 'Bar: share of paragraphs; line: 95% confidence interval.')}</span>`,
+      T(`Слова-маркеры этого мотива (<i>dying out</i>, <i>extinct</i>, <i>aussterben</i>, <i>s’éteindre</i> и др.) есть в ${X.pc(X.e0.share)}% абзацев о коренных народах в книгах о поездках до 1855 г. и в ${X.pc(X.e3.share)}% — в книгах о поездках 1881–1904 гг.; интервалы не пересекаются. Для 1905–1917 гг. оценка ненадёжна (${X.pc(X.e4.lo)}–${X.pc(X.e4.hi)}%), в четырёх книгах о поездках 1918–1930 гг. мотива нет.`,
+        `Marker words of the motif (<i>dying out</i>, <i>extinct</i>, <i>aussterben</i>, <i>s’éteindre</i> and others) occur in ${X.pc(X.e0.share)}% of paragraphs on indigenous peoples in books on journeys before 1855 and in ${X.pc(X.e3.share)}% in books on journeys of 1881–1904; the intervals do not overlap. For 1905–1917 the estimate is unreliable (${X.pc(X.e4.lo)}–${X.pc(X.e4.hi)}%); the four books on journeys of 1918–1930 do not contain the motif.`),
+      `<a href="#analytics-disc">${T('Дискурсы по периодам', 'Discourses by period')}</a>`));
+    out.push(card('', T('Предшественники, на которых ссылаются', 'Predecessors cited'), false,
+      hbars(F.auth.map((a) => [EN ? a.en : a.ru, a.books])),
+      T(`Число книг корпуса, где назван предшественник. Чаще других называют П. С. Палласа, руководителя академической экспедиции 1768–1774 гг. Кроме прямых ссылок, выявлено ${fmt(F.reuse)} пар абзацев с совпадающими фрагментами текста; часть из них — заимствования без указания источника.`,
+        `Number of books in the corpus that name the predecessor. P. S. Pallas, leader of the Academy expedition of 1768–1774, heads the list. Besides explicit references, ${fmt(F.reuse)} pairs of paragraphs share passages of text; some of them are borrowings without acknowledgement.`),
+      `<a href="#links?m=i">${T('Ссылки и общие отрывки', 'References and shared passages')}</a>`));
+    out.push(card('', T('Народы, названные в одном предложении', 'Peoples named in the same sentence'), false,
+      hbars(F.pairs.map((p) => [`${F.gnames[p.a][EN ? 1 : 0]} — ${F.gnames[p.b][EN ? 1 : 0]}`, p.books, `#concordance?g=${p.a}&g2=${p.b}`])),
+      T(`Число книг, где пара народов названа в одном предложении. Чаще всего с русскими упоминаются китайцы (${F.pairs[0].books} книга) и татары (${F.pairs[1].books}). Контексты этих упоминаний собраны в конкордансе.`.replace(/\((\d+) книга\)/, (m, n) => `(${pl(+n, ['книга', 'книги', 'книг'])})`),
+        `Number of books in which the pair of peoples is named in one sentence. The Russians are most often mentioned together with the Chinese (${F.pairs[0].books} books) and the Tatars (${F.pairs[1].books}). The contexts of these mentions are collected in the concordance.`),
+      `<a href="#links">${T('Сеть совместных упоминаний', 'Co-mention network')}</a>`));
+    out.push(`<a class="hm-fc hm-mapcard" href="#atlas"><h3>${T('Маршруты путешествий', 'Travel routes')}</h3>${mapSVG(D, {aria: T('Схема проверенных маршрутов корпуса', 'Sketch of the verified routes of the corpus')})}<span class="hm-per">${PERK.map((k, i) => `<span><i style="background:var(${PERV[i]})"></i>${esc(PSHORT[i])}</span>`).join('')}</span><span class="hm-mapc-d">${T(`${pl(routesN, ['маршрут', 'маршрута', 'маршрутов'])}; каждая остановка подтверждена абзацем источника. Открыть атлас`, `${fmt(routesN)} routes; every stop is confirmed by a paragraph of the source. Open the atlas`)}</span></a>`);
+    return out.join('');
+  }
 
   async function home() {
     const [D, A, works, groups, places, reuse, P, CL, VF, routes] = await Promise.all([get('home_demo.json'), get('analytics.json'), get('works.json'), get('groups.json'), get('places.json'), get('reuse.json'), project(), get('changelog.json').catch(() => []), getV(), getRoutes()]);
@@ -104,39 +167,33 @@ window.HomeInit = (X) => {
     const upd = CL.length ? CL[0].date : '';
     const ds = (P.datasets || [])[0];
     const Q = [
-      [T('Читать', 'Read'), [
-        [T('Что европейцы писали о якутах, бурятах, казахах?', 'What did Europeans write about the Sakha, the Buryats and the Kazakhs?'), '#peoples', T('Карточки народов с цитатами', 'Profiles of peoples with quotations')],
-        [T(`Прочитать путешествие целиком — ${booksN(works.length)} на ${langs} языках`, `Read a journey in full — ${booksN(works.length)} in ${langs} languages`), '#library', T('Библиотека с постоянной ссылкой на абзац', 'Library with a permanent link to every paragraph')],
-        [T('Какими Сибирь и её жители предстают на гравюрах и фотографиях?', 'How do engravings and photographs show Siberia and its people?'), '#illustrations', T('Иллюстрации из книг корпуса', 'Illustrations from the books')]]],
-      [T('Искать и сравнивать', 'Search and compare'), [
-        [T('Где в текстах встречается слово, имя или название?', 'Where in the texts does a word, name or place occur?'), '#concordance?m=w', T('Конкорданс по всем книгам', 'Concordance across all books')],
-        [T('Как пишут о якутах и русских, когда они названы в одном абзаце?', 'How are the Sakha and the Russians described when they are named in the same paragraph?'), '#concordance?g=sakha&g2=russian', T('Два народа в одном абзаце', 'Two peoples in one paragraph')],
-        [T('Какими путями ехали путешественники?', 'Which routes did the travellers take?'), '#atlas', T(`${pl(routes.length, ['маршрут', 'маршрута', 'маршрутов'])}, проверенных по тексту`, `${fmt(routes.length)} routes checked against the text`)],
-        [T('С какими народами буряты названы в одних предложениях?', 'Which peoples are named in the same sentences as the Buryats?'), '#links?sel=n:buryat', T('Сеть совместных упоминаний', 'Co-mention network')],
-        [T('Кто у кого заимствовал отрывки?', 'Who borrowed passages from whom?'), '#links?m=i', T('Ссылки и общие отрывки', 'References and shared passages')]]],
-      [T('Скачать и проверить', 'Download and verify'), [
-        [T('Откуда берутся цифры и где границы метода?', 'Where do the figures come from, and what are the limits of the method?'), '#method', T('Этапы работы и проверки', 'Workflow and checks')],
-        [T('Скачать тексты, таблицы и маршруты', 'Download texts, tables and routes'), '#data', T('Открытые данные с DOI', 'Open data with DOIs')],
-        [T('Посмотреть код и историю изменений', 'See the code and the change history'), REPO, 'GitHub'],
-        [T('Что опубликовано по материалам проекта?', 'What has been published from the project?'), '#publications', T('Статьи коллектива', 'Articles by the team')]]]];
+      [T('Тексты', 'Texts'), [
+        [T('Народы Сибири в описаниях путешественников', 'The peoples of Siberia in travellers’ accounts'), '#peoples', T('Карточки народов с цитатами', 'Profiles of peoples with quotations')],
+        [T(`Полные тексты: ${booksN(works.length)} на ${langs} языках`, `Full texts: ${booksN(works.length)} in ${langs} languages`), '#library', T('Библиотека; у каждого абзаца постоянная ссылка', 'Library; every paragraph has a permanent link')],
+        [T('Иллюстрации: гравюры и фотографии', 'Illustrations: engravings and photographs'), '#illustrations', T('Из книг корпуса', 'From the books of the corpus')]]],
+      [T('Поиск и сравнение', 'Search and comparison'), [
+        [T('Поиск слова, имени или названия по всем текстам', 'Search for a word, name or place in all texts'), '#concordance?m=w', T('Конкорданс', 'Concordance')],
+        [T('Якуты и русские в одном абзаце', 'The Sakha and the Russians in the same paragraph'), '#concordance?g=sakha&g2=russian', T('Пример сравнения в конкордансе', 'An example comparison in the concordance')],
+        [T('Маршруты путешествий', 'Travel routes'), '#atlas', T(`${pl(routes.length, ['маршрут', 'маршрута', 'маршрутов'])}, проверенных по тексту`, `${fmt(routes.length)} routes checked against the text`)],
+        [T('Буряты и соседние народы: совместные упоминания', 'The Buryats and neighbouring peoples: co-mentions'), '#links?sel=n:buryat', T('Сеть совместных упоминаний', 'Co-mention network')],
+        [T('Заимствования и общие отрывки', 'Borrowings and shared passages'), '#links?m=i', T('Ссылки на предшественников', 'References to predecessors')]]],
+      [T('Данные и метод', 'Data and method'), [
+        [T('Метод и его ограничения', 'Method and its limitations'), '#method', T('Этапы работы и проверки', 'Workflow and checks')],
+        [T('Скачать данные', 'Download the data'), '#data', T('Тексты, таблицы и маршруты; DOI', 'Texts, tables and routes; DOIs')],
+        [T('Исходный код и история изменений', 'Source code and change history'), REPO, 'GitHub'],
+        [T('Публикации по проекту', 'Publications of the project'), '#publications', T('Статьи коллектива', 'Articles by the team')]]]];
     V.innerHTML = `<div data-noi18n>
     <section class="wrap hm-hero">
       <div class="hm-lead">
         <p class="hm-name">Iter Sibiricum<span class="ast" aria-hidden="true">*</span></p>
-        <h1>${T('Народы Сибири и отношения между ними в описаниях европейских путешественников, 1800–1930', 'The peoples of Siberia and the relations between them in the accounts of European travellers, 1800–1930')}</h1>
-        <p class="purpose">${T(`Открытый исследовательский ресурс: полные тексты ${pl(works.length, ['книги', 'книг', 'книг'])}, маршруты путешествий, карточки народов и данные для исследований. Цитаты, места и остановки маршрутов ведут к абзацам источника.`, `An open research resource: full texts of ${fmt(works.length)} books, travel routes, profiles of peoples and research data. Quotations, places and route stops link back to paragraphs of the source.`)}</p>
+        <h1>${T('Народы Сибири и межнациональные отношения в описаниях европейских путешественников, 1800–1930', 'The peoples of Siberia and interethnic relations in the accounts of European travellers, 1800–1930')}</h1>
+        <p class="purpose">${T(`Полные тексты ${pl(works.length, ['книги', 'книг', 'книг'])} на ${langs} языках (${fmt(S.words_siberia / 1e6, 1)} млн слов в абзацах о Сибири), маршруты путешествий, сведения о народах и социальных группах, открытые наборы данных. Каждая цитата, место и остановка маршрута снабжены ссылкой на абзац источника.`, `Full texts of ${fmt(works.length)} books in ${langs} languages (${fmt(S.words_siberia / 1e6, 1)} million words in paragraphs on Siberia), travel routes, information on peoples and social groups, and open datasets. Every quotation, place and route stop carries a link to a paragraph of the source.`)}</p>
         <div class="finder">
           <label for="q" class="sr">${T('Поиск по ресурсу', 'Search the resource')}</label>
           <input id="q" type="search" placeholder="${esc(T('Автор, книга, народ или место — например, Lansdell, буряты, Иркутск', 'Author, book, people or place — e.g. Lansdell, Buryats, Irkutsk'))}" autocomplete="off" aria-describedby="qhint">
           <span id="qhint" class="sr">${T('Результаты появятся ниже; стрелка вниз переходит к ним.', 'Results appear below; press the down arrow to move to them.')}</span>
           <ul id="qres" class="qres" hidden></ul><p id="qlive" class="sr" aria-live="polite"></p>
         </div>
-        <dl class="facts">
-          <div><dt>${T('книг', 'books')}</dt><dd>${fmt(S.works)}</dd></div>
-          <div><dt>${T('языков', 'languages')}</dt><dd>${langs}</dd></div>
-          <div><dt>${T('слов о Сибири', 'words on Siberia')}</dt><dd>${fmt(S.words_siberia / 1e6, 1)} ${T('млн', 'million')}</dd></div>
-          <div><dt>${T('групп и народов', 'groups and peoples')}</dt><dd>${groups.length}</dd></div>
-        </dl>
         <p class="name-note"><span class="ast" aria-hidden="true">*</span> ${T('<i>Iter Sibiricum</i> — «сибирское путешествие»: латинским словом <i>iter</i> называли и путешествие, и его описание (ср. <i>Iter Lapponicum</i> К. Линнея: путешествие 1732 г., впервые издано в английском переводе в 1811 г.).', '<i>Iter Sibiricum</i> means “Siberian journey”: the Latin word <i>iter</i> was used both for a journey and for its written account (cf. Linnaeus’s <i>Iter Lapponicum</i>: journey of 1732, first published in English translation in 1811).')}</p>
       </div>
       <article class="hm-voice" id="voice" aria-labelledby="voiceH"></article>
@@ -146,7 +203,7 @@ window.HomeInit = (X) => {
       <div class="hm-qgrid">${Q.map(([h, items]) => `<div class="hm-qcol"><h3>${h}</h3><ul>${items.map(([q, href, d]) => `<li><a href="${esc(href)}"${href.startsWith('http') ? ' rel="noopener"' : ''}><span class="q">${q}</span><span class="d">${d}</span></a></li>`).join('')}</ul></div>`).join('')}</div>
     </div></section>
     <section class="band alt"><div class="wrap">
-      <div class="sechead"><h2 id="stepsH">${T('Как абзац становится данными', 'How a paragraph becomes data')}</h2><button type="button" class="hm-play" id="hmPlay" aria-pressed="false">${T('▶ Показать по шагам', '▶ Play the steps')}</button></div>
+      <div class="sechead"><h2 id="stepsH">${T('Разметка текста на примере одного абзаца', 'Annotation of the text: one paragraph as an example')}</h2><button type="button" class="hm-play" id="hmPlay" aria-pressed="false">${T('Показать последовательно', 'Play through')}</button></div>
       <p class="mute hm-sub" id="stepsSub"></p>
       <div class="hm-steps">
         <div class="hm-tabs" role="tablist" aria-labelledby="stepsH">${STEPS.map(([t], i) => `<button type="button" role="tab" id="hmT${i}" aria-controls="hmP" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? -1 : 0}"><span class="n">${i + 1}</span>${t}</button>`).join('')}</div>
@@ -155,17 +212,13 @@ window.HomeInit = (X) => {
     </div></section>
     <section class="band"><div class="wrap">
       <div class="sechead"><h2>${T('Что видно в корпусе', 'What the corpus shows')}</h2><a href="#analytics">${T('Аналитика', 'Analytics')}</a></div>
-      <p class="mute hm-sub">${T('Это наблюдения, а не доказанные выводы: их стоит проверять по абзацам, на которых они основаны.', 'These are observations, not proven conclusions: check them against the paragraphs they rest on.')}</p>
-      <div class="hm-find">
-        ${e0 && e3 ? `<div><div class="k">${pc(e0.share)} → ${pc(e3.share)}%</div><h3>${T('Мотив вымирания чаще встречается в книгах 1880–1900-х годов', 'The motif of extinction is more frequent in books of the 1880s–1900s')} <i class="hm-hyp">${T('(гипотеза)', '(hypothesis)')}</i></h3><p>${T(`Доля абзацев о коренных народах со словами-маркерами этого мотива: в книгах о поездках до 1855 года — ${pc(e0.share)}% (${e0.works} книг), 1881–1904 годов — ${pc(e3.share)}% (${e3.works} книги); 95-процентные интервалы не пересекаются.${e4 ? ` В книгах 1905–1917 годов доля ещё выше (${pc(e4.share)}%), но оценка ненадёжна: интервал ${pc(e4.lo)}–${pc(e4.hi)}%, ${e4.works} книг.` : ''}${e5 ? ` В ${e5.works} книгах 1918–1930 годов мотив не встречается.` : ''}`, `Share of paragraphs on indigenous peoples that contain marker words of this motif: ${pc(e0.share)}% in books on journeys before 1855 (${e0.works} books) and ${pc(e3.share)}% in 1881–1904 (${e3.works} books); the 95% intervals do not overlap.${e4 ? ` Books of 1905–1917 show a higher share (${pc(e4.share)}%), but the estimate is unreliable: interval ${pc(e4.lo)}–${pc(e4.hi)}%, ${e4.works} books.` : ''}${e5 ? ` The motif does not occur in the ${e5.works} books of 1918–1930.` : ''}`)}</p><a href="#analytics-disc">${T('Дискурсы по периодам', 'Discourses by period')}</a></div>` : ''}
-        <div><div class="k">${fmt(reuse.length)}</div><h3>${T('Общие отрывки в разных книгах', 'Shared passages across books')} <i class="hm-hyp">${T('(наблюдение)', '(observation)')}</i></h3><p>${T('Пар абзацев из разных книг с общими фрагментами текста: цитаты с указанием автора, цитаты в кавычках, самоповторы и совпадения без указания источника. Часть совпадений — неотмеченные заимствования.', 'Pairs of paragraphs from different books that share passages: attributed quotations, quotations in inverted commas, self-repetition and unattributed overlaps. Some of the overlaps are unacknowledged borrowings.')}</p><a href="#links?m=i">${T('Сеть ссылок и общих отрывков', 'Network of references and shared passages')}</a></div>
-        <a class="hm-mapcard" href="#atlas"><span class="hm-mapc-h">${T('Атлас маршрутов', 'Route atlas')}</span>${mapSVG(D, {aria: T('Схема проверенных маршрутов корпуса', 'Sketch of the verified routes of the corpus')})}<span class="hm-per">${PERK.map((k, i) => `<span><i style="background:var(${PERV[i]})"></i>${esc(EN ? ['before 1855', '1856–1880', '1881–1904', '1905–1917', '1918–1930'][i] : PER[k])}</span>`).join('')}</span><span class="hm-mapc-d">${T(`${pl(routes.length, ['маршрут', 'маршрута', 'маршрутов'])}; каждая остановка подтверждена абзацем источника. Открыть интерактивную карту →`, `${fmt(routes.length)} routes; every stop is confirmed by a paragraph of the source. Open the interactive map →`)}</span></a>
-      </div>
+      <p class="mute hm-sub">${T('Предварительные наблюдения по данным корпуса; каждое можно проверить по абзацам, на которых оно основано.', 'Preliminary observations from the corpus data; each can be checked against the paragraphs on which it rests.')}</p>
+      <div class="hm-find">${findingsHTML(D.findings, {e0, e3, e4, e5, pc, ext}, D, routes.length)}</div>
     </div></section>
     <section class="band hm-proj"><div class="wrap">
-        <h2>${T('Ресурс развивается', 'A resource in progress')}</h2>
-        <p>${T('Библиотека пополняется новыми изданиями и журнальными публикациями, разметка народов, мест и маршрутов проходит экспертную проверку, данные выходят новыми версиями с DOI. Если вы нашли ошибку, знаете источник, которого здесь нет, или хотите вести на материале корпуса своё исследование, напишите нам — о том, как это устроено, рассказано на странице', 'New editions and periodical pieces are being added to the library, the annotation of peoples, places and routes is under expert review, and the data are released in new versions with DOIs. If you have found an error, know a source that is missing, or would like to pursue your own research on the corpus, write to us; how this works is explained on the page')} <a href="#about?s=join">${T('«О проекте»', 'About the project')}</a>.</p>
-        <p class="hm-ver">${ds ? `${T('Данные', 'Data')} v${esc(P.version || '1.0')} · <a href="https://doi.org/${esc(ds.doi)}">DOI ${esc(ds.doi)}</a>` : ''}${upd ? ` · ${T('сайт обновлён', 'site updated')} ${dd(upd)}` : ''} · <a href="#about?s=news">${T('Что нового', 'What’s new')}</a></p>
+        <h2>${T('Работа продолжается', 'Work in progress')}</h2>
+        <p>${T('Библиотека пополняется книгами и журнальными публикациями; разметка народов, мест и маршрутов проходит экспертную проверку; обновлённые данные публикуются новыми версиями с DOI. Об ошибках, недостающих источниках и предложениях о совместной работе просим писать руководителю проекта (см. <a href="#about?s=join">«О проекте»</a>).', 'New books and periodical pieces are being added to the library; the annotation of peoples, places and routes is under expert review; updated data are published as new versions with DOIs. Please write to the project leader about errors, missing sources or proposals for joint work (see <a href="#about?s=join">About the project</a>).')}</p>
+        <p class="hm-ver">${ds ? `${T('Данные', 'Data')} v${esc(P.version || '1.0')} · <a href="https://doi.org/${esc(ds.doi)}">DOI ${esc(ds.doi)}</a>` : ''}${upd ? ` · ${T('сайт обновлён', 'site updated')} ${dd(upd)}` : ''} · <a href="#about?s=news">${T('Обновления', 'Updates')}</a></p>
     </div></section></div>`;
 
     // ---------- поиск ----------
@@ -189,14 +242,14 @@ window.HomeInit = (X) => {
     const drawVoice = () => {
       const x = EX[cur], tr = trText(x), fs = forms(x);
       const onMap = D.sketch[x.w] ? `#atlas?work=${esc(x.w)}` : `#atlas?g=${esc(x.g)}`;
-      voice.innerHTML = `<header><h2 id="voiceH">${T('Голос источника', 'From the sources')}</h2><button type="button" class="hm-next" id="hmNext" aria-label="${esc(T('Показать другой пример', 'Show another example'))}">${T('Другой пример', 'Another example')} <span aria-hidden="true">↻</span></button></header>
+      voice.innerHTML = `<header><h2 id="voiceH">${T('Из источников', 'From the sources')}</h2><button type="button" class="hm-next" id="hmNext" aria-label="${esc(T('Показать другой пример', 'Show another example'))}">${T('Другой пример', 'Another example')}</button></header>
         <div class="hm-vbody${x.spread ? ' spread' : ''}">
-          <a class="hm-scan${x.spread ? ' spread' : ''}" href="${iaH(x)}" rel="noopener" title="${esc(T('Страница в Internet Archive', 'Page in the Internet Archive'))}"><img src="data/home/${esc(x.w)}-${x.pid}.webp" width="${x.spread ? 520 : 360}" alt="${esc(T(`Страница книги ${x.author} «${x.title}» (${x.year}), скан Internet Archive`, `Page of ${x.author}, ${x.title} (${x.year}), Internet Archive scan`))}" decoding="async"><span>${T('скан', 'scan')} ↗</span></a>
+          <a class="hm-scan${x.spread ? ' spread' : ''}" href="${iaH(x)}" rel="noopener" title="${esc(T('Страница в Internet Archive', 'Page in the Internet Archive'))}"><img src="data/home/${esc(x.w)}-${x.pid}.webp" width="${x.spread ? 520 : 360}" alt="${esc(T(`Страница книги ${x.author} «${x.title}» (${x.year}), скан Internet Archive`, `Page of ${x.author}, ${x.title} (${x.year}), Internet Archive scan`))}" decoding="async"><span>${T('скан', 'scan')}</span></a>
           <div class="hm-vtext">
             <blockquote class="hm-orig" lang="${esc(x.lang)}">${marked(x)}${ell(x)}</blockquote>
             ${tr ? `<p class="hm-tr"><span class="lbl">${T('Перевод фразы', 'Translation')}:</span> ${esc(tr)}</p>` : ''}
             <p class="hm-src">${esc(x.author)}. <i lang="${esc(x.lang)}">${esc(x.title)}</i>, ${x.year} <span class="mute">· ${esc(T(...LANGN[x.lang] || [x.lang, x.lang]))} · ${T('абзац', 'paragraph')} ${x.pid}</span></p>
-            <p class="hm-tag"><span class="mute">${T('в источнике', 'in the source')}:</span> <b class="hm-g">${esc(fs.join(', '))}</b> → <span class="mute">${T('в ресурсе', 'in the resource')}:</span> <a href="#people-${toH(x.g)}">${esc(gname(x))}</a></p>
+            <p class="hm-tag"><span class="mute">${T('в источнике', 'in the source')}:</span> <b class="hm-g">${esc(fs.join(', '))}</b>; <span class="mute">${T('принятое название', 'standard name')}:</span> <a href="#people-${toH(x.g)}">${esc(gname(x))}</a></p>
           </div>
         </div>
         <nav class="hm-acts" aria-label="${esc(T('Куда перейти от этого отрывка', 'Where to go from this passage'))}">
@@ -204,7 +257,7 @@ window.HomeInit = (X) => {
           <a class="btn ghost" href="${onMap}">${D.sketch[x.w] ? T('Маршрут на карте', 'Route on the map') : T('Народ на карте', 'People on the map')}</a>
           <a class="btn ghost" href="#concordance?g=${esc(x.g)}">${T(`Все упоминания (${fmt(x.g_mentions)} в ${books(x.g_works)})`, `All mentions (${fmt(x.g_mentions)} in ${booksN(x.g_works)})`)}</a>
         </nav>
-        <p class="hm-cav">${T('Цитаты передают взгляд автора своей эпохи; названия народов и мест — в написании источника; перевод — редакции ресурса.', 'Quotations convey the author’s view in its own time; names of peoples and places are spelled as in the source; translations are by the editors of the resource.')}</p>`;
+        <p class="hm-cav">${T('Цитаты отражают представления своего времени. Названия народов и мест даны в написании источника, перевод выполнен редакцией.', 'Quotations reflect the views of their time. Names of peoples and places are spelled as in the source; translations are by the editors.')}</p>`;
       document.getElementById('hmNext').addEventListener('click', () => { cur = (cur + 1) % EX.length; LS.set('is:hm', cur); drawVoice(); drawStep(); document.getElementById('hmNext').focus(); });
     };
 
@@ -221,10 +274,10 @@ window.HomeInit = (X) => {
     const go = (i, focus) => { step = (i + STEPS.length) % STEPS.length; drawStep(); if (focus) tabs[step].focus(); };
     const play = document.getElementById('hmPlay');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) play.hidden = true;   // без автоматической смены шагов
-    const stop = () => { clearInterval(timer); timer = null; play.setAttribute('aria-pressed', 'false'); play.textContent = T('▶ Показать по шагам', '▶ Play the steps'); };
+    const stop = () => { clearInterval(timer); timer = null; play.setAttribute('aria-pressed', 'false'); play.textContent = T('Показать последовательно', 'Play through'); };
     play.addEventListener('click', () => {
       if (timer) { stop(); return; }
-      play.setAttribute('aria-pressed', 'true'); play.textContent = T('❚❚ Пауза', '❚❚ Pause');
+      play.setAttribute('aria-pressed', 'true'); play.textContent = T('Пауза', 'Pause');
       if (step === STEPS.length - 1) go(0);
       timer = setInterval(() => { if (!panel.isConnected) { clearInterval(timer); return; } if (step === STEPS.length - 1) { stop(); return; } go(step + 1); }, 6000);
     });
@@ -245,31 +298,32 @@ window.HomeInit = (X) => {
     const team = P.team || [], lead = team[0], rest = team.slice(1);
     const papers = PUB.filter((p) => p.type === 'article' || p.type === 'conference');
     const pubN = papers.filter((p) => p.status === 'published').length, pressN = papers.filter((p) => p.status === 'accepted' || p.status === 'in_press').length;
-    const nm = (t) => EN ? (t.name_short_en || t.name_en || enName(t.name)) : t.name;
+    const nm = (t) => EN ? (t.name_short_en || t.name_en || enName(t.name)) : t.name.replace(/^(\S+) (.+)$/, '$2 $1');   // «Жданов С. С.» → «С. С. Жданов»
+    const nb = (v) => String(v || '').replace(/(^|[\s(])([А-ЯЁA-Z]\.) (?=[А-ЯЁA-Z])/g, '$1$2\u00a0');   // неразрывный пробел после инициала
     const orcid = (t) => t.orcid ? `<a class="oid" href="https://orcid.org/${esc(t.orcid)}" aria-label="ORCID ${esc(nm(t))}"><span class="orcid">iD</span>${esc(t.orcid)}</a>` : '';
     const subj = (s) => `mailto:${MAIL}?subject=${encodeURIComponent('Iter Sibiricum: ' + s)}`;
     const ROAD = [
-      ['run', T('идёт', 'in progress'), T('Экспертная проверка автоматической разметки народов, мест и маршрутов', 'Expert review of the automatic annotation of peoples, places and routes')],
+      ['run', T('идёт', 'in progress'), T('Экспертная проверка разметки (народы, места, маршруты)', 'Expert review of the annotation (peoples, places, routes)')],
       ['run', T('идёт', 'in progress'), T('Пополнение библиотеки новыми изданиями и травелогами из журналов', 'Adding new editions and travelogues from periodicals to the library')],
       ['plan', T('планируется', 'planned'), T('Переводы ключевых фрагментов на русский язык с комментарием', 'Annotated Russian translations of key passages')],
-      ['plan', T('планируется', 'planned'), T('Консультации с представителями народов Сибири о названиях и описаниях', 'Consultations with members of the peoples of Siberia on names and descriptions')],
-      ['fund', T('при финансировании', 'if funded'), T('Ручная выверка распознанного текста книг с ошибками распознавания', 'Manual correction of OCR text for books with recognition errors')]];
+      ['plan', T('планируется', 'planned'), T('Консультации с представителями народов Сибири о названиях и описаниях', 'Consultation with members of Siberian peoples on names and descriptions')],
+      ['fund', T('при финансировании', 'if funded'), T('Ручная выверка текста книг с низким качеством распознавания', 'Manual correction of books with poor OCR')]];
     const JOIN = [
-      [T('Ошибки', 'Errors'), T('Неверная цитата, место, отождествление народа или опечатка в распознанном тексте. В читалке у каждого абзаца есть ссылка «Сообщить об ошибке»; можно и написать письмо.', 'A wrong quotation, place, identification of a people or an OCR error. In the reader every paragraph has a “Report an error” link; you can also write by email.'), `<a href="${REPO}/issues/new/choose">GitHub</a> · <a href="${subj(T('ошибка', 'error'))}">${T('письмо', 'email')}</a>`],
-      [T('Новые источники', 'New sources'), T('Европейский травелог о Сибири, которого нет в библиотеке, — книга или журнальная публикация. Укажите автора, название, год и, если знаете, где есть скан.', 'A European travelogue on Siberia that is missing from the library, whether a book or a periodical piece. Give the author, title and year and, if you know it, where a scan is available.'), `<a href="${subj(T('предложение источника', 'source suggestion'))}">${T('письмо руководителю', 'email the project leader')}</a>`],
-      [T('Студенческая практика', 'Student placements'), T('Сверка распознанных текстов и разметки с оригиналом под руководством коллектива, как учебная или научная практика по договору с вузом.', 'Checking OCR text and annotation against the original under the team’s supervision, as a study or research placement under an agreement with the university.'), `<a href="${subj(T('практика', 'placement'))}">${T('письмо руководителю', 'email the project leader')}</a>`],
-      [T('Соисследование', 'Co-research'), T('Своё направление на материале корпуса: народ, регион, язык или тема. Опишите в письме тему и то, что вам нужно от ресурса.', 'Your own line of research on the corpus: a people, a region, a language or a theme. Describe your topic and what you need from the resource.'), `<a href="${subj(T('соисследование', 'co-research'))}">${T('письмо руководителю', 'email the project leader')}</a>`],
-      [T('Консультации представителей народов', 'Consultations with members of the peoples'), T('Нам важно знать, как сегодня воспринимаются исторические названия и где описания путешественников ошибочны или требуют комментария.', 'We want to know how historical names are perceived today, and where travellers’ descriptions are wrong or need comment.'), `<a href="${subj(T('консультация', 'consultation'))}">${T('письмо руководителю', 'email the project leader')}</a>`]];
+      [T('Ошибки', 'Errors'), T('Неверная цитата, место, отождествление народа или опечатка в распознанном тексте. В читалке у каждого абзаца есть ссылка «Сообщить об ошибке»; сообщить об ошибке можно также через <a href="' + REPO + '/issues/new/choose">GitHub</a> или по электронной почте.', 'A wrong quotation, place, identification of a people or an OCR error. In the reader every paragraph has a “Report an error” link; errors can also be reported through <a href="' + REPO + '/issues/new/choose">GitHub</a> or by email.')],
+      [T('Новые источники', 'New sources'), T('Европейские описания Сибири, которых нет в библиотеке, — книги и журнальные публикации. В письме достаточно указать автора, название, год и, если известно, где есть скан.', 'European accounts of Siberia missing from the library, whether books or periodical pieces. It is enough to give the author, title and year and, if known, where a scan is available.')],
+      [T('Студенческая практика', 'Student placements'), T('Сверка распознанного текста и разметки с оригиналом под руководством участников проекта; оформляется как учебная или научно-исследовательская практика по договору с вузом.', 'Checking OCR text and annotation against the original under the supervision of project members, arranged as a study or research placement under an agreement with the university.')],
+      [T('Совместные исследования', 'Joint research'), T('Самостоятельная тема на материале корпуса (народ, регион, язык, проблема). В письме просим описать тему и то, какие данные ресурса для неё нужны.', 'An independent topic based on the corpus (a people, region, language or problem). Please describe the topic and the data you need from the resource.')],
+      [T('Консультации с представителями народов Сибири', 'Consultation with members of Siberian peoples'), T('Мы просим представителей народов Сибири сообщать, как сегодня воспринимаются исторические названия и какие описания путешественников ошибочны или нуждаются в комментарии.', 'We ask members of the peoples of Siberia to tell us how historical names are perceived today and which travellers’ descriptions are wrong or need comment.')]];
     const PRIN = [
-      [T('Ссылка на абзац', 'Link to the paragraph'), T('Цитаты, места, остановки маршрутов и связи между народами ведут к абзацам источника, на которых они основаны.', 'Quotations, places, route stops and links between peoples lead to the source paragraphs they rest on.')],
+      [T('Ссылка на абзац', 'Link to the paragraph'), T('Цитаты, места, остановки маршрутов и связи между народами снабжены ссылкой на абзацы источника, на которых они основаны.', 'Quotations, places, route stops and links between peoples carry links to the source paragraphs on which they rest.')],
       [T('Открытые данные и код', 'Open data and code'), T('Тексты, таблицы и скрипты открыты: каталог и разметка — CC BY 4.0, атлас — CC BY-NC 4.0, код — MIT. Наборы данных опубликованы на Zenodo с DOI.', 'Texts, tables and scripts are open: catalogue and annotation under CC BY 4.0, atlas under CC BY-NC 4.0, code under MIT. Datasets are published on Zenodo with DOIs.')],
-      [T('Что показывает сайт', 'What the site shows'), T('Названия народов и мест размечены автоматически, по словарю. На сайте показано только то, что найдено в тексте источника при автоматической сверке; экспертная проверка разметки продолжается. Рабочие файлы, включая непроверенные, открыты в репозитории для желающих проверить промежуточные результаты.', 'Names of peoples and places are annotated automatically from a dictionary. The site shows only what automatic checking has found in the text of the source; expert review of the annotation continues. Working files, including unverified ones, are open in the repository for anyone who wants to check the intermediate results.')],
-      [T('Как мы называем народы', 'How we name peoples'), T('В интерфейсе — современные названия (якуты (саха), эвенки / эвены); в цитатах — написание источника, со всеми устаревшими и оценочными словами эпохи. Отождествление исторического названия с народом — решение редакции; спорные случаи (Tartar, Kalmyk, Ostiak) отмечены.', 'The interface uses present-day names (Sakha (Yakuts), Evenki / Even); quotations keep the spelling of the source, with all the outdated and judgmental words of the period. Identifying a historical name with a people is an editorial decision; contested cases (Tartar, Kalmyk, Ostiak) are flagged.') + ` <a href="#scope">${T('Границы и категории', 'Scope and categories')}</a>`]];
+      [T('Состав данных и проверка', 'Data and checking'), T('Названия народов и мест размечены автоматически по словарю. На сайте показаны только те данные, которые при автоматической сверке подтвердились текстом источника; экспертная проверка продолжается. Рабочие файлы, включая непроверенную разметку, открыты в репозитории.', 'Names of peoples and places are annotated automatically from a dictionary. The site shows only data confirmed by the text of the source in automatic checking; expert review continues. Working files, including unverified annotation, are open in the repository.')],
+      [T('Названия народов', 'Names of peoples'), T('В интерфейсе используются современные названия (например: якуты (саха); эвенки, эвены), в цитатах сохраняется написание источника, включая устаревшие и оценочные наименования. Отождествление исторического названия с народом — решение редакции; спорные случаи (Tartar, Kalmyk, Ostiak) отмечены.', 'The interface uses present-day names (for example, Sakha (Yakuts); Evenki, Even); quotations keep the spelling of the source, including outdated and pejorative names. Identifying a historical name with a people is an editorial decision; contested cases (Tartar, Kalmyk, Ostiak) are flagged.') + ` <a href="#scope">${T('Границы и категории', 'Scope and categories')}</a>`]];
     const sec = new URLSearchParams(location.hash.split('?')[1] || '').get('s');
     V.innerHTML = `<div data-noi18n><section class="band"><div class="wrap ab">
       <h1>${T('О проекте', 'About the project')}</h1>
-      <p class="lede">${T(`Iter Sibiricum собирает европейские описания Сибири 1800–1930 годов и показывает, как путешественники видели её народы и отношения между ними. Ресурс вырос из проекта Российского научного фонда № ${esc(P.grant)} «Межнациональные отношения в Сибири в рецепции европейских путешественников конца XIX — начала XX вв.» (2025–2026). Корпус намеренно шире рамок гранта: чтобы понять, откуда берутся устойчивые образы, нужны и книги начала XIX века, и книги 1920-х.`, `Iter Sibiricum collects European accounts of Siberia from 1800 to 1930 and shows how travellers saw its peoples and the relations between them. The resource grew out of Russian Science Foundation project No. ${esc(P.grant)}, “Interethnic relations in Siberia as perceived by European travellers of the late 19th and early 20th centuries” (2025–2026). The corpus is deliberately wider than the grant: to see where persistent images come from, it needs books from the early nineteenth century as well as from the 1920s.`)}</p>
-      <p>${T(`Сейчас в библиотеке ${pl(works.length, ['книга', 'книги', 'книг'])}. По материалам проекта опубликовано ${pl(pubN, ['работа', 'работы', 'работ'])}${pressN ? `, ещё ${pressN} принято к печати` : ''}.`, `The library now holds ${fmt(works.length)} books. ${fmt(pubN)} papers based on the project have been published${pressN ? `, and ${pressN} more have been accepted` : ''}.`)} <a href="#publications">${T('Публикации', 'Publications')}</a></p>
+      <p class="lede">${T(`Iter Sibiricum — собрание европейских описаний Сибири 1800–1930 гг. с разметкой упоминаний народов, мест и маршрутов. Ресурс создан в рамках проекта Российского научного фонда № ${esc(P.grant)} «Межнациональные отношения в Сибири в рецепции европейских путешественников конца XIX — начала XX вв.» (2025–2026). Хронологические рамки корпуса шире рамок проекта: материал начала XIX в. и 1920-х гг. позволяет проследить, как складывались и менялись устойчивые представления о народах Сибири.`, `Iter Sibiricum is a collection of European accounts of Siberia from 1800 to 1930, annotated for mentions of peoples, places and routes. The resource was created within Russian Science Foundation project No. ${esc(P.grant)}, ‘Interethnic relations in Siberia as perceived by European travellers of the late 19th and early 20th centuries’ (2025–2026). The chronological range of the corpus is wider than that of the project: material from the early nineteenth century and the 1920s makes it possible to trace how persistent images of the peoples of Siberia formed and changed.`)}</p>
+      <p>${T(`На декабрь 2026 г. в библиотеке ${pl(works.length, ['книга', 'книги', 'книг'])}. По материалам проекта опубликовано ${pl(pubN, ['работа', 'работы', 'работ'])}${pressN ? `, ещё ${pressN} ${pressN === 1 ? 'принята' : 'приняты'} к печати` : ''} (см. <a href="#publications">«Публикации»</a>).`, `As of December 2026 the library holds ${fmt(works.length)} books. ${pubN === 7 ? 'Seven' : fmt(pubN)} papers based on the project have been published${pressN ? ` and ${pressN === 3 ? 'three' : pressN} more are in press` : ''} (see <a href="#publications">Publications</a>).`)}</p>
 
       <h2>${T('Руководитель', 'Project leader')}</h2>
       ${lead ? `<div class="ab-lead">
@@ -280,30 +334,31 @@ window.HomeInit = (X) => {
       </div>` : ''}
 
       <h2>${T('Коллектив', 'Team')}</h2>
-      <ul class="ab-team">${rest.map((t) => `<li><p class="ab-nm">${esc(nm(t))}</p>${t.role && t.role !== 'исполнитель' ? `<p class="ab-role">${esc(EN ? t.role_en || t.role : t.role)}</p>` : ''}<p class="ab-deg">${esc(EN ? t.degree_en || t.degree : t.degree)}<br>${t.position ? esc(EN ? t.position_en || t.position : t.position) + ', ' : ''}${esc(EN ? t.org_en || enName(t.org) : t.org)}</p><p>${esc(EN ? t.bio_en : t.bio)}</p>${orcid(t)}</li>`).join('')}</ul>
+      <ul class="ab-team">${rest.map((t) => `<li><p class="ab-nm">${esc(nb(nm(t)))}</p>${t.role && t.role !== 'исполнитель' ? `<p class="ab-role">${esc(EN ? t.role_en || t.role : t.role)}</p>` : ''}<p class="ab-deg">${esc(EN ? t.degree_en || t.degree : t.degree)}<br>${t.position ? esc(EN ? t.position_en || t.position : t.position) + ', ' : ''}${esc(EN ? t.org_en || enName(t.org) : t.org)}</p><p>${esc(nb(EN ? t.bio_en : t.bio))}</p>${orcid(t)}</li>`).join('')}</ul>
 
       <h2>${T('Принципы', 'Principles')}</h2>
       <dl class="ab-prin">${PRIN.map(([h, d]) => `<div><dt>${h}</dt><dd>${d}</dd></div>`).join('')}</dl>
 
-      <h2 id="join">${T('Как принять участие', 'How to take part')}</h2>
-      <p>${T('Ресурс открыт для всех, кто хочет сделать его точнее и полнее: исследователей, студентов, краеведов, носителей языков и знатоков своих народов. Формы заявки нет — напишите руководителю проекта, коротко о себе и о том, чем хотите заняться.', 'The resource is open to anyone who wants to make it more accurate and complete: researchers, students, local historians, speakers of the languages and people who know their own communities. There is no application form — write to the project leader, briefly about yourself and what you would like to do.')}</p>
-      <dl class="ab-prin ab-join">${JOIN.map(([h, d, a]) => `<div><dt>${h}</dt><dd>${d} <span class="small">${a}</span></dd></div>`).join('')}</dl>
+      <h2 id="join">${T('Участие в работе', 'Taking part')}</h2>
+      <p>${T('К работе приглашаются исследователи, студенты, краеведы, носители языков народов Сибири. Специальной формы заявки нет: достаточно письма руководителю проекта с кратким рассказом о себе и о предполагаемой работе.', 'Researchers, students, local historians and speakers of the languages of Siberia are welcome to take part. There is no application form; a short email to the project leader about yourself and the work you propose is enough.')}</p>
+      <dl class="ab-prin ab-join">${JOIN.map(([h, d]) => `<div><dt>${h}</dt><dd>${d}</dd></div>`).join('')}</dl>
+      <p class="ab-contact">${T('Руководитель проекта', 'Project leader')}: ${esc(EN ? 'Pavel Alekseev' : 'Павел Викторович Алексеев')}, <a href="${subj(T('участие в проекте', 'taking part'))}">${esc(MAIL)}</a></p>
       <div class="ab-terms">
-        <div><h3>${T('Как учитывается вклад', 'How contributions are credited')}</h3><p>${T('Участники перечисляются на сайте и в описании наборов данных на Zenodo с указанием роли. Совместные публикации и соавторство обсуждаются и закрепляются письменно до начала работы. Условия использования вклада согласуются в переписке и совместимы с открытыми лицензиями ресурса.', 'Contributors are listed on the site and in the Zenodo dataset records with their roles. Joint publications and co-authorship are agreed in writing before work begins. Terms of use for contributions are agreed by correspondence and are compatible with the resource’s open licences.')}</p></div>
-        <div><h3>${T('Правила общения', 'Code of conduct')}</h3><p>${T('Уважение к участникам и к народам, о которых идёт речь. Исторические названия и оценки из источников обсуждаются как свидетельства эпохи, а не как позиция проекта; в собственных текстах мы используем принятые сегодня названия. Споры об отождествлениях решаются по текстам и научной литературе, и мнение представителей самих народов учитывается особо.', 'Respect for participants and for the peoples under discussion. Historical names and judgments in the sources are discussed as evidence of their time, not as the project’s position; in our own texts we use names accepted today. Disputes over identifications are settled by the texts and the scholarship, with particular weight given to members of the peoples concerned.')} <a href="${REPO}/blob/main/CODE_OF_CONDUCT.md">${T('Полный текст', 'Full text')}</a></p></div>
+        <div><h3>${T('Учёт вклада', 'Credit for contributions')}</h3><p>${T('Участники перечисляются на сайте и в описании наборов данных на Zenodo с указанием роли. Совместные публикации и соавторство обсуждаются и закрепляются письменно до начала работы. Условия использования вклада согласуются в переписке и совместимы с открытыми лицензиями ресурса.', 'Contributors are listed on the site and in the Zenodo dataset records with their roles. Joint publications and co-authorship are agreed in writing before work begins. Terms of use for contributions are agreed by correspondence and are compatible with the resource’s open licences.')}</p></div>
+        <div><h3>${T('Правила общения', 'Code of conduct')}</h3><p>${T('Участники обсуждений относятся с уважением друг к другу и к народам, о которых идёт речь. Исторические названия и оценки из источников обсуждаются как свидетельства эпохи, а не как позиция проекта; в собственных текстах используются принятые сегодня названия. Споры об отождествлениях решаются по текстам и научной литературе; при этом учитывается мнение представителей самих народов.', 'Participants treat one another and the peoples under discussion with respect. Historical names and judgements in the sources are discussed as evidence of their time, not as the project’s position; our own texts use names accepted today. Disputes over identifications are settled by the texts and the scholarship, giving particular weight to the views of members of the peoples concerned.')} <a href="${REPO}/blob/main/CODE_OF_CONDUCT.md">${T('Полный текст', 'Full text')}</a></p></div>
       </div>
 
-      <h2>${T('Что дальше', 'What’s next')}</h2>
+      <h2>${T('Планы', 'Plans')}</h2>
       <ul class="ab-road">${ROAD.map(([k, s, d]) => `<li class="${k}"><span class="st">${s}</span>${d}</li>`).join('')}</ul>
 
-      <h2 id="news">${T('Что нового', 'What’s new')}</h2>
+      <h2 id="news">${T('Обновления', 'Updates')}</h2>
       <ul class="changelog">${CL.slice(0, 3).map((c) => `<li><span class="mute small">${esc(dd(c.date))}</span> ${esc(EN ? c.en : c.ru)}</li>`).join('')}</ul>
-      <p class="small"><a href="#method">${T('Вся история изменений — на странице «Метод»', 'Full change history on the Method page')}</a> · <a href="${REPO}/commits/main">${T('журнал изменений в репозитории', 'commit log in the repository')}</a></p>
+      <p class="small"><a href="#method">${T('Полная история изменений — на странице «Метод»', 'Full change history on the Method page')}</a> · <a href="${REPO}/commits/main">${T('журнал изменений в репозитории', 'commit log in the repository')}</a></p>
 
       <h2>${T('Как цитировать', 'How to cite')}</h2>
       <div class="cite" id="citeBox">${esc(citation(P))}</div>
       <p class="small mute">${T('У каждого абзаца в библиотеке постоянный адрес: ссылка вида', 'Every paragraph in the library has a permanent address: a link such as')} <code>#book-lansdell1883-p00502</code> ${T('откроет именно его.', 'opens exactly that paragraph.')}</p>
-      <button type="button" id="copyCite">${T('Скопировать ссылку', 'Copy the reference')}</button>
+      <button type="button" id="copyCite">${T('Скопировать библиографическую ссылку', 'Copy the reference')}</button>
     </div></section></div>`;
     document.getElementById('copyCite').addEventListener('click', async (e) => { try { await navigator.clipboard.writeText(document.getElementById('citeBox').textContent); e.target.textContent = T('Ссылка скопирована', 'Reference copied'); } catch (err) { e.target.textContent = T('Скопируйте текст вручную', 'Copy the text manually'); } });
     if (sec) { const el = document.getElementById(sec); if (el) setTimeout(() => el.scrollIntoView(), 0); }

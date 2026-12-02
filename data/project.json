@@ -20,8 +20,8 @@
       "scopus": "58102647800",
       "wos": "K-5045-2017",
       "position": "профессор кафедры русского языка и литературы",
-      "bio": "Исследует русский и европейский ориентализм, имагологию, литературу путешествий, образы Алтая и Сибири в травелогах и сибирской периодике, национальную идентичность в литературе.",
-      "bio_en": "Works on Russian and European Orientalism, imagology, travel writing, images of the Altai and Siberia in travelogues and the Siberian press, and national identity in literature.",
+      "bio": "Научные интересы: русский и европейский ориентализм, имагология, литература путешествий, образы Алтая и Сибири в травелогах и сибирской периодике, национальная идентичность в литературе.",
+      "bio_en": "Research interests: Russian and European Orientalism, imagology, travel writing, images of the Altai and Siberia in travelogues and the Siberian press, national identity in literature.",
       "works": [
         "Сибирь как поле межкультурных взаимодействий: литература, антропология, историография, этнология / под ред. Е. Дмитриевой, П. Алексеева, М. Эспаня. М.: ИМЛИ РАН; Азбуковник, 2021.",
         "La Sibérie comme champ de transferts culturels: de l’Altaï à la Iakoutie / éd. M. Espagne, P. Alexeiev, E. Dmitrieva. Paris: Demopolis, 2018."
@@ -58,8 +58,8 @@
       "degree": "аспирантка",
       "org": "Национальный исследовательский Томский государственный университет",
       "orcid": "0000-0001-8743-6584",
-      "bio": "Сибирское областничество, текстология; соавтор статей руководителя проекта.",
-      "bio_en": "Siberian regionalism (oblastnichestvo), textual criticism; co-author of articles with the project leader.",
+      "bio": "Сибирское областничество, текстология; соавтор статей проекта.",
+      "bio_en": "Siberian regionalism (oblastnichestvo), textual criticism; co-author of the project’s articles.",
       "org_en": "National Research Tomsk State University",
       "name_en": "V. S. Sharypova",
       "degree_en": "PhD student",
@@ -72,8 +72,8 @@
       "org": "Горно-Алтайский государственный университет",
       "orcid": "0009-0006-6296-8895",
       "name_en": "Sarbinaz Alekseeva",
-      "bio": "Соавтор исследований проекта (травелоги М. Уйфальви-Бурдон, С. Соммье); графический дизайн и визуализация данных ресурса.",
-      "bio_en": "Co-author of project studies (travelogues by M. Ujfalvy-Bourdon and S. Sommier); graphic design and data visualisation for the resource.",
+      "bio": "Травелоги М. Уйфальви-Бурдон и С. Соммье; в проекте — графический дизайн и визуализация данных.",
+      "bio_en": "Travelogues of M. Ujfalvy-Bourdon and S. Sommier; graphic design and data visualisation for the project.",
       "org_en": "Gorno-Altaisk State University",
       "degree_en": "Junior Researcher",
       "name_short_en": "S. P. Alekseeva"
@@ -91,7 +91,7 @@
       "org_en": "Alikhan Bokeikhan University (Semey, Kazakhstan)",
       "degree_en": "PhD",
       "name_short_en": "D. N. Dyussekenev",
-      "role_en": "invited international researcher"
+      "role_en": "Invited International Researcher"
     }
   ],
   "datasets": [
