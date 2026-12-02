@@ -193,7 +193,7 @@ window.HomeInit = (X) => {
           <span class="hm-qex mute small">${T('Например: Lansdell, буряты, Иркутск', 'For example: Lansdell, Buryats, Irkutsk')}</span><span id="qhint" class="sr">${T('Результаты появятся ниже; стрелка вниз переходит к ним.', 'Results appear below; press the down arrow to move to them.')}</span>
           <ul id="qres" class="qres" hidden></ul><p id="qlive" class="sr" aria-live="polite"></p>
         </div>
-        <p class="name-note">${T('Название <i>Iter Sibiricum</i> означает «сибирское путешествие»: латинским словом <i>iter</i> называли и путешествие, и его описание (ср. <i>Iter Lapponicum</i> К. Линнея: путешествие 1732 г., впервые издано в английском переводе в 1811 г.).', 'The name <i>Iter Sibiricum</i> means “Siberian journey”: the Latin word <i>iter</i> was used both for a journey and for its written account (cf. Linnaeus’s <i>Iter Lapponicum</i>: journey of 1732, first published in English translation in 1811).')}</p>
+        <p class="name-note">${T('Название <i class="nm">Iter Sibiricum</i> означает «сибирское путешествие»: латинским словом <i>iter</i> называли и путешествие, и его описание (ср. <i>Iter Lapponicum</i> К. Линнея: путешествие 1732 г., впервые издано в английском переводе в 1811 г.).', 'The name <i class="nm">Iter Sibiricum</i> means “Siberian journey”: the Latin word <i>iter</i> was used both for a journey and for its written account (cf. Linnaeus’s <i>Iter Lapponicum</i>: journey of 1732, first published in English translation in 1811).')}</p>
       </div>
       <article class="hm-voice" id="voice" aria-labelledby="voiceH"></article>
     </section>
