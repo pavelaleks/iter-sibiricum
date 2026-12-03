@@ -58,15 +58,17 @@ window.Studies = (() => {
   const enScore = (s) => (` ${(s || '').toLowerCase()} `.match(/ (the|of|and|in|on|a|to|from|as|by|with) /g) || []).length;
   const fitsLang = (t, l) => (l === 'ru' || l === 'kk' ? /[а-яё]/i.test(t) : l === 'en' ? !/[а-яё]/i.test(t) && enScore(t) >= 1 : !/[а-яё]/i.test(t) && enScore(t) === 0);
   const mainTitle = (r) => (r.title_alt && !fitsLang(r.title, r.lang) && fitsLang(r.title_alt, r.lang) ? [r.title_alt, r.title] : [r.title, r.title_alt]);
-  // «Сергей Сергеевич Жданов» / «Китов Юрий Валентинович» / «Zbigniew J. Wójcik» → «Жданов С. С.», «Китов Ю. В.», «Wójcik Z. J.»
-  const shortName = (n) => {
-    const p = String(n || '').replace(/\s+/g, ' ').trim().split(' ');
-    if (p.length < 2) return n || '';
+  // Имена: «Сергей Сергеевич Жданов» / «Китов Юрий Валентинович» / «Zbigniew J. Wójcik» / «Wójcik, Zbigniew J.» → {last, given[]}
+  const parseName = (n) => {
+    n = String(n || '').replace(/\s+/g, ' ').trim();
+    if (n.includes(',')) { const [l, g] = n.split(/,\s*/); return {last: l, given: (g || '').split(' ').filter(Boolean)}; }
+    const p = n.split(' ');
+    if (p.length < 2) return {last: n, given: []};
     const patr = (x) => /(вич|вна|ична|ович|евич|оглы|кызы)$/i.test(x);
-    let last, rest;
-    if (patr(p[p.length - 1]) && p.length === 3) { last = p[0]; rest = p.slice(1); } else { last = p[p.length - 1]; rest = p.slice(0, -1); }
-    return `${last} ${rest.map((x) => x.replace(/\.$/, '').split('-').map((y) => y[0].toUpperCase() + '.').join('-')).join(' ')}`;
+    return patr(p[p.length - 1]) && p.length === 3 ? {last: p[0], given: p.slice(1)} : {last: p[p.length - 1], given: p.slice(0, -1)};
   };
+  const inits = (g) => g.map((x) => x.replace(/\.$/, '').split('-').map((y) => (y[0] || '').toUpperCase() + '.').join('-')).join(' ');
+  const shortName = (n) => { const {last, given} = parseName(n); return given.length ? `${last} ${inits(given)}` : last; };
   const auth = (r, T) => (r.authors && r.authors.length ? r.authors.slice(0, 6).join(', ') + (r.authors.length > 6 ? T(' и др.', ' et al.') : '') : T('Авторы не указаны в источнике', 'Authors not given in the source'));
   const venue = (r, C) => [r.venue, r.vol ? (C.EN ? 'vol. ' : 'т. ') + r.vol : '', r.issue ? '№ ' + r.issue : '', r.pages ? (C.EN ? 'pp. ' : 'с. ') + r.pages : ''].filter(Boolean).join(', ');
   const bib = (r) => {
@@ -76,13 +78,37 @@ window.Studies = (() => {
     return `@${typ}{${k},\n  author = {${(r.authors || []).join(' and ')}},\n  title = {${r.title}},\n  ${src} = {${r.venue || ''}},\n  year = {${r.year}},${r.vol ? `\n  volume = {${r.vol}},` : ''}${r.issue ? `\n  number = {${r.issue}},` : ''}${r.pages ? `\n  pages = {${r.pages.replace('–', '--')}},` : ''}\n  doi = {${r.doi}}\n}`;
   };
 
-  const gost = (r, EN) => {
-    const au = (r.authors || []).slice(0, 4).map(shortName).join(', ') + ((r.authors || []).length > 4 ? (EN ? ' et al.' : ' [и др.]') : '');
-    const t = mainTitle(r)[0];
-    if (EN) return `${au ? au.replace(/\.$/, '') + '. ' : ''}${r.type === 'article' || !r.type ? `“${t}.” ${r.venue || ''}` : t + (r.venue ? '. ' + r.venue : '')}${r.vol ? ' ' + r.vol : ''}${r.issue ? ', no. ' + r.issue : ''} (${r.year})${r.pages ? ': ' + r.pages : ''}. https://doi.org/${r.doi}`;
-    const au_ = au ? au.replace(/\.$/, '') + '. ' : '';
-    return `${au_}${t}${r.venue ? ' // ' + r.venue : ''}. — ${r.year}${r.vol ? '. — Т. ' + r.vol : ''}${r.issue ? (r.vol ? ', ' : '. — ') + '№ ' + r.issue : ''}${r.pages ? '. — С. ' + r.pages : ''}. — DOI: ${r.doi}.`;
+  // ---------- библиографические стили: ГОСТ Р 7.0.100–2018, APA 7, Chicago 17 (библиография) ----------
+  const dot = (x) => String(x || '').replace(/[.\s]+$/, '');
+  const inQ = (t) => t.replace(/[“«„]([^”»“]*)[”»“]/g, '‘$1’').replace(/"([^"]*)"/g, '‘$1’');  // кавычки внутри заглавия в кавычках — одинарные
+  const isLat = (r) => !/[а-яё]/i.test(mainTitle(r)[0] + ' ' + (r.venue || ''));
+  const STYLES = {
+    gost(r) {
+      const A = r.authors || [], t = dot(mainTitle(r)[0]), lat = isLat(r);
+      const head = A.length && A.length <= 3 ? shortName(A[0]) + ' ' : '';
+      const resp = A.length ? ' / ' + A.slice(0, 3).map((n) => { const {last, given} = parseName(n); return given.length ? `${inits(given)} ${last}` : last; }).join(', ') + (A.length > 3 ? (lat ? ' [et al.]' : ' [и др.]') : '') : '';
+      const src = r.type === 'book' ? `. — ${r.venue ? dot(r.venue) + ', ' : ''}${r.year}` : ` // ${dot(r.venue) || '—'}. — ${r.year}${r.vol ? `. — ${lat ? 'Vol.' : 'Т.'} ${r.vol}` : ''}${r.issue ? `${r.vol ? ', ' : '. — '}${lat ? 'no.' : '№'} ${r.issue}` : ''}${r.pages ? `. — ${lat ? 'P.' : 'С.'} ${r.pages}` : ''}`;
+      return `${head}${t}${resp}${src}. — DOI: ${r.doi}.`;
+    },
+    apa(r) {
+      const A = (r.authors || []).map(parseName).map(({last, given}) => (given.length ? `${last}, ${inits(given)}` : last));
+      const au = A.length === 0 ? '' : A.length === 1 ? A[0] : A.length <= 20 ? A.slice(0, -1).join(', ') + ', & ' + A[A.length - 1] : A.slice(0, 19).join(', ') + ', . . . ' + A[A.length - 1];
+      const t = dot(mainTitle(r)[0]);
+      const tail = r.type === 'book' ? `${r.venue ? dot(r.venue) + '. ' : ''}` : r.type === 'book-chapter' ? `In ${dot(r.venue)}${r.pages ? ` (pp. ${r.pages})` : ''}. ` : `${dot(r.venue)}${r.vol ? `, ${r.vol}` : ''}${r.issue ? `(${r.issue})` : ''}${r.pages ? `, ${r.pages}` : ''}. `;
+      return au ? `${dot(au)}. (${r.year}). ${t}. ${tail}https://doi.org/${r.doi}` : `${t}. (${r.year}). ${tail}https://doi.org/${r.doi}`;
+    },
+    chicago(r) {
+      const N = (r.authors || []).map(parseName), full = (x) => [...x.given, x.last].join(' ');
+      const L = N.length > 10 ? N.slice(0, 7) : N;
+      const names = L.map((x, i) => (i === 0 ? (x.given.length ? `${x.last}, ${x.given.join(' ')}` : x.last) : full(x)));
+      const au = names.length === 0 ? '' : names.length === 1 ? names[0] : names.length === 2 && N.length <= 10 ? `${names[0]}, and ${names[1]}` : N.length > 10 ? names.join(', ') + ', et al' : names.slice(0, -1).join(', ') + ', and ' + names[names.length - 1];
+      const t = dot(mainTitle(r)[0]);
+      const body = r.type === 'book' ? `${t}. ${r.venue ? dot(r.venue) + ', ' : ''}${r.year}.` : r.type === 'book-chapter' ? `“${inQ(t)}.” In ${dot(r.venue)}${r.pages ? ', ' + r.pages : ''}. ${r.year}.` : `“${inQ(t)}.” ${dot(r.venue)}${r.vol ? ' ' + r.vol : ''}${r.issue ? ', no. ' + r.issue : ''} (${r.year})${r.pages ? ': ' + r.pages : ''}.`;
+      return `${au ? dot(au) + '. ' : ''}${body} https://doi.org/${r.doi}.`;
+    },
   };
+  const STYLE_NAMES = {gost: 'ГОСТ Р 7.0.100–2018', apa: 'APA (7th ed.)', chicago: 'Chicago (17th ed.)'};
+  const sortKey = (r) => ((r.authors && r.authors[0] ? parseName(r.authors[0]).last : mainTitle(r)[0]) || '').toLowerCase();
   const SEL_KEY = 'is:studies-sel';
   const selGet = () => { try { return JSON.parse(localStorage.getItem(SEL_KEY) || '[]'); } catch (e) { return []; } };
   const selSet = (a) => { try { localStorage.setItem(SEL_KEY, JSON.stringify(a)); } catch (e) { /* хранилище недоступно: подборка живёт до перезагрузки */ } };
@@ -178,9 +204,11 @@ window.Studies = (() => {
       const more = $('stMore'); if (more) more.addEventListener('click', () => { st.n += PAGE; draw(); });
     };
     // ---------- подборка: без регистрации, хранится в этом браузере ----------
-    let sfmt = 'gost';
-    const selItems = () => SEL.map((d) => items.find((r) => r.doi === d)).filter(Boolean);
-    const selText = () => selItems().map((r, i) => `${i + 1}. ${sfmt === 'gost' ? gost(r, EN) : `${(r.authors || []).join(', ')}. ${mainTitle(r)[0]}. ${r.venue || ''}, ${r.year}. https://doi.org/${r.doi}`}`).join('\n\n');
+    let sfmt = (() => { try { return localStorage.getItem('is:studies-style') || (EN ? 'apa' : 'gost'); } catch (e) { return EN ? 'apa' : 'gost'; } })();
+    if (!STYLES[sfmt]) sfmt = 'gost';
+    // в списке литературы — по алфавиту первого автора (кириллица и латиница по правилам локали)
+    const selItems = () => SEL.map((d) => items.find((r) => r.doi === d)).filter(Boolean).sort((a, b) => sortKey(a).localeCompare(sortKey(b), EN ? 'en' : 'ru'));
+    const selText = () => selItems().map((r, i) => `${i + 1}. ${STYLES[sfmt](r)}`).join('\n\n');
     const head = () => T('Подборка исследований — Iter Sibiricum', 'Research list — Iter Sibiricum');
     function drawSel() {
       const n = selItems().length, bar = $('stSelBar'), box = $('stSel');
@@ -189,10 +217,10 @@ window.Studies = (() => {
       if (box.hidden) return;
       box.innerHTML = `<h3>${T('Ваша подборка', 'Your list')} <span class="mute small">${n}</span></h3>
         <p class="small mute">${T('Подборка хранится только в этом браузере, регистрация не нужна.', 'The list is kept only in this browser; no registration needed.')}</p>
-        <div class="row fmt"><span class="small">${T('Оформление', 'Style')}:</span><label><input type="radio" name="stFmt" value="gost" ${sfmt === 'gost' ? 'checked' : ''}> ${EN ? 'Chicago-like' : 'ГОСТ'}</label><label><input type="radio" name="stFmt" value="plain" ${sfmt === 'plain' ? 'checked' : ''}> ${T('кратко', 'short')}</label></div>
-        <ol>${selItems().map((r) => `<li data-noi18n>${esc(sfmt === 'gost' ? gost(r, EN) : `${(r.authors || []).join(', ')}. ${mainTitle(r)[0]}. ${r.venue || ''}, ${r.year}`)} <button type="button" data-unpick="${esc(r.doi)}" aria-label="${T('Убрать из подборки', 'Remove from the list')}">${T('убрать', 'remove')}</button></li>`).join('')}</ol>
+        <div class="row fmt" role="radiogroup" aria-label="${T('Стиль оформления', 'Citation style')}"><span class="small">${T('Оформление', 'Style')}:</span>${Object.keys(STYLES).map((k) => `<label><input type="radio" name="stFmt" value="${k}" ${sfmt === k ? 'checked' : ''}> ${k === 'gost' ? T('ГОСТ', 'GOST (Russian)') : k === 'apa' ? 'APA' : 'Chicago'}</label>`).join('')}<span class="small mute" style="margin-left:10px">${esc(STYLE_NAMES[sfmt])}</span></div>
+        <ol>${selItems().map((r) => `<li data-noi18n>${esc(STYLES[sfmt](r))} <button type="button" data-unpick="${esc(r.doi)}" aria-label="${T('Убрать из подборки', 'Remove from the list')}">${T('убрать', 'remove')}</button></li>`).join('')}</ol>
         <div class="row"><input type="email" id="stMail" style="min-height:44px;font-size:16px;padding:0 12px;flex:1 1 240px" autocomplete="email" placeholder="${T('Ваш e-mail (необязательно)', 'Your e-mail (optional)')}" aria-label="${T('Адрес, на который отправить список', 'Address to send the list to')}"><button type="button" id="stSend">${T('Отправить на почту', 'Send by e-mail')}</button></div>
-        <div class="row"><button type="button" id="stSelPrint2">${T('Распечатать', 'Print')}</button><button type="button" id="stCopy">${T('Копировать список', 'Copy the list')}</button><button type="button" id="stBib">${T('Скачать BibTeX', 'Download BibTeX')}</button><button type="button" id="stRis">${T('Скачать RIS (Zotero, EndNote)', 'Download RIS (Zotero, EndNote)')}</button><button type="button" id="stClear">${T('Очистить подборку', 'Clear the list')}</button></div>
+        <div class="row"><button type="button" id="stSelPrint2">${T('Распечатать', 'Print')}</button><button type="button" id="stCopy">${T('Копировать список', 'Copy the list')}</button><button type="button" id="stTxt">${T('Скачать список (.txt)', 'Download the list (.txt)')}</button><button type="button" id="stDoc">${T('Скачать для Word (.doc)', 'Download for Word (.doc)')}</button><button type="button" id="stBib">${T('Скачать BibTeX', 'Download BibTeX')}</button><button type="button" id="stRis">${T('Скачать RIS (Zotero, EndNote)', 'Download RIS (Zotero, EndNote)')}</button><button type="button" id="stClear">${T('Очистить подборку', 'Clear the list')}</button></div>
         <p class="small mute" id="stSelMsg" aria-live="polite"></p>`;
     }
     const msg = (t) => { const m = $('stSelMsg'); if (m) m.textContent = t; };
@@ -200,18 +228,18 @@ window.Studies = (() => {
     const ris = (r) => [`TY  - ${r.type === 'book' ? 'BOOK' : r.type === 'book-chapter' ? 'CHAP' : 'JOUR'}`, ...(r.authors || []).map((a) => `AU  - ${a}`), `TI  - ${r.title}`, r.venue ? `${r.type === 'article' ? 'JO' : 'T2'}  - ${r.venue}` : '', `PY  - ${r.year}`, r.vol ? `VL  - ${r.vol}` : '', r.issue ? `IS  - ${r.issue}` : '', r.pages ? `SP  - ${r.pages.split('–')[0]}` : '', r.pages && r.pages.includes('–') ? `EP  - ${r.pages.split('–')[1]}` : '', `DO  - ${r.doi}`, `UR  - https://doi.org/${r.doi}`, 'ER  - '].filter(Boolean).join('\r\n');
     function printSel() {
       let pr = document.getElementById('stPrint'); if (!pr) { pr = document.createElement('section'); pr.id = 'stPrint'; document.body.appendChild(pr); }
-      pr.innerHTML = `<h1>${esc(head())}</h1><p>${esc(C.SITE_URL)}#studies · ${esc(new Date().toLocaleDateString(EN ? 'en-GB' : 'ru-RU'))}</p><ol>${selItems().map((r) => `<li>${esc(gost(r, EN))}</li>`).join('')}</ol>`;
+      pr.innerHTML = `<h1>${esc(head())}</h1><p>${esc(C.SITE_URL)}#studies · ${esc(new Date().toLocaleDateString(EN ? 'en-GB' : 'ru-RU'))} · ${esc(STYLE_NAMES[sfmt])}</p><ol>${selItems().map((r) => `<li>${esc(STYLES[sfmt](r))}</li>`).join('')}</ol>`;
       document.documentElement.classList.add('st-printing');
       const done = () => { document.documentElement.classList.remove('st-printing'); window.removeEventListener('afterprint', done); };
       window.addEventListener('afterprint', done); window.print(); setTimeout(done, 1500);
     }
     function sendSel() {
-      const to = ($('stMail').value || '').trim(), body = `${head()}\n${C.SITE_URL}#studies\n\n${selText()}`;
+      const to = ($('stMail').value || '').trim(), body = `${head()}\n${C.SITE_URL}#studies\n${STYLE_NAMES[sfmt]}\n\n${selText()}`;
       let b = body; if (b.length > 1800) { b = body.slice(0, 1700) + '\n…\n' + T('Список длинный: полный текст скопирован, вставьте его в письмо (Ctrl+V / Cmd+V).', 'The list is long: the full text has been copied, paste it into the e-mail (Ctrl+V / Cmd+V).'); navigator.clipboard && navigator.clipboard.writeText(body).catch(() => {}); }
       location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(head())}&body=${encodeURIComponent(b)}`;
       msg(T('Открывается ваша почтовая программа с готовым письмом. Если ничего не открылось, нажмите «Копировать список» и вставьте текст в письмо вручную.', 'Your e-mail program should open with the message ready. If nothing opens, use “Copy the list” and paste the text into a message.'));
     }
-    V.addEventListener('change', (e) => { if (e.target.name === 'stFmt') { sfmt = e.target.value; drawSel(); } });
+    V.addEventListener('change', (e) => { if (e.target.name === 'stFmt') { sfmt = e.target.value; try { localStorage.setItem('is:studies-style', sfmt); } catch (er) { /* не сохраняем */ } drawSel(); } });
     V.addEventListener('click', (e) => {
       const pk = e.target.closest('[data-pick]'); if (pk) { const d = pk.dataset.pick; SEL = SEL.includes(d) ? SEL.filter((x) => x !== d) : [...SEL, d]; selSet(SEL); const on = SEL.includes(d); pk.setAttribute('aria-pressed', on); pk.textContent = on ? T('В подборке ✓', 'In your list ✓') : T('+ В подборку', '+ Add to list'); drawSel(); return; }
       const up = e.target.closest('[data-unpick]'); if (up) { SEL = SEL.filter((x) => x !== up.dataset.unpick); selSet(SEL); draw(); return; }
@@ -220,6 +248,9 @@ window.Studies = (() => {
       if (id === 'stSelPrint' || id === 'stSelPrint2') { printSel(); return; }
       if (id === 'stSend') { sendSel(); return; }
       if (id === 'stCopy') { navigator.clipboard.writeText(`${head()}\n\n${selText()}`).then(() => msg(T('Список скопирован.', 'The list has been copied.')), () => msg(T('Не удалось скопировать.', 'Could not copy.'))); return; }
+      if (id === 'stTxt') { download(`iter-sibiricum-podborka-${sfmt}.txt`, `${head()}\n${STYLE_NAMES[sfmt]}\n\n${selText()}\n`, 'text/plain;charset=utf-8'); return; }
+      if (id === 'stDoc') { const html = `<html><head><meta charset="utf-8"><title>${esc(head())}</title></head><body style="font-family:'Times New Roman',serif;font-size:14pt;line-height:1.5"><p><b>${esc(head())}</b><br>${esc(STYLE_NAMES[sfmt])}</p><ol>${selItems().map((r) => `<li>${esc(STYLES[sfmt](r))}</li>`).join('')}</ol></body></html>`;
+        download(`iter-sibiricum-podborka-${sfmt}.doc`, '\ufeff' + html, 'application/msword'); return; }
       if (id === 'stBib') { download('iter-sibiricum-podborka.bib', selItems().map(bib).join('\n\n'), 'application/x-bibtex'); return; }
       if (id === 'stRis') { download('iter-sibiricum-podborka.ris', selItems().map(ris).join('\r\n'), 'application/x-research-info-systems'); return; }
       if (id === 'stClear') { SEL = []; selSet(SEL); $('stSel').hidden = true; draw(); return; }
