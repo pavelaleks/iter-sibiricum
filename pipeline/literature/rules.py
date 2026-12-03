@@ -38,7 +38,7 @@ TRAVEL = rx(
     r"\breise", r"\bforschungsreise", r"\bexpedition", r"récit de voyage", r"\bvoyageur", r"\bpodróż", r"\bwyprawa", r"\bviaggi",
     r"\bexile", r"\bexiles\b", r"\bpenal", r"\bkatorga", r"ссыл", r"каторг", r"zesła", r"sybirak", r"verbann",
     r"trans-?siberian", r"транссиб", r"\broads?\b", r"\btract\b", r"тракт", r"\bdorog", r"railway", r"железн\w* дорог",
-    r"foreign(er)?s?\b", r"иностран", r"\beuropean (eyes|observers|authors|visitors)",
+    r"\bforeigners\b", r"иностранц", r"\beuropean (eyes|observers|authors|visitors)",
 )
 # Жанр путевого текста прямо назван — исторический маркер не нужен
 TRAVELOGUE = rx(r"travelogue", r"travel writing", r"travel (account|narrative|notes|literature)", r"травелог", r"путев\w+ (запис|очерк|дневник|литератур|проз)",
@@ -62,6 +62,8 @@ NEG = rx(
     r"genetic", r"генети", r"patient", r"пациент", r"covid", r"sustainab", r"ecolog", r"эколог", r"hydro", r"гидро", r"\bsoil", r"почв",
     r"wildfire", r"пожар", r"investment", r"инвестиц", r"agricultur", r"сельск\w* хозяйств", r"mineral", r"минерал", r"\bfish", r"рыб",
     r"\bbird", r"птиц", r"parasit", r"паразит", r"hirudinea", r"\bmammal", r"млекопит", r"\bcrop", r"\bgrain\b", r"зерн",
+    r"kurgan", r"курган", r"burial", r"могильник", r"погребен", r"cemetery", r"neolith", r"неолит", r"bronze age", r"бронзов\w* век", r"iron age",
+    r"\bflights?\b", r"aviation", r"авиац", r"energet", r"энергетик", r"\b(BCE|CE)\b", r"н\.\s?э\.", r"\blarch", r"лиственниц", r"\bdiet\b", r"радиоуглерод", r"radiocarbon",
 )
 
 TOPICS = {
@@ -136,6 +138,10 @@ AMBIG = {"Hill", "Rose", "Norman", "Ward", "Fell", "Peel", "Johnson", "Simpson",
          "Swayne", "Pistor", "Legras", "Rabot", "Baye", "Heller", "Rosenberg", "Bergman", "Tilley", "Marsden", "Whyte",
          "Fell", "Wenyon", "Erman", "Hill", "Holman", "Cottrell", "Asselin", "Grondijs", "Joest", "Lasies", "Hooper",
          "Whittingham", "Norman", "Tytgat", "Guillemard", "Harrison", "Gerrare", "Boulangier", "Scarfoglio"}
+
+# Советский и постсоветский период — вне рамок корпуса (1800–1930)
+LATE = rx(r"great patriotic", r"велик\w* отечественн", r"world war ii", r"second world war", r"второй мировой", r"post-?soviet", r"постсоветск",
+          r"late soviet", r"позднесоветск", r"stalin", r"сталинск", r"\bthaw\b", r"оттепел", r"perestroika", r"перестройк", r"\bgulag", r"гулаг")
 
 # Авторы первоисточников вне корпуса: их переиздания — не исследования
 HISTORICAL_AUTHORS = rx(r"\bkennan\b", r"\bkrausse\b", r"\bradishchev\b", r"\bknox\b", r"\bcurtin\b", r"\bvanderlip\b",

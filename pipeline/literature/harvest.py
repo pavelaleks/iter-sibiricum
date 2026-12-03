@@ -400,10 +400,15 @@ def judge(rec, project_dois, cites_project):
         return ""
     if not geo_t:
         return "нет Сибири в названии"
-    if re.search(r"\b20[0-2]\d\b", t):
+    if re.search(r"\b20[0-2]\d\b", t) or R.LATE.search(t):
         return "о современности"
+    yrs = [int(y) for y in re.findall(r"\b(1[5-9]\d\d)\b", t)]
+    if yrs and min(yrs) > 1930:
+        return "позже периода корпуса"
     hist = R.HIST.search(t) or R.HIST.search(ab[:2000])
-    if R.TRAVELOGUE.search(t) or ((R.TRAVEL.search(t) or R.TRAVEL.search(ab[:1500])) and hist):
+    # в названии — жанр путевого текста; или тема путешествия/ссылки/экспедиции в названии + исторический маркер;
+    # по аннотации — только явное «путешественник / травелог / путевые записки» + исторический маркер
+    if R.TRAVELOGUE.search(t) or (R.TRAVEL.search(t) and hist) or (R.TRAVELOGUE.search(ab[:2000]) and hist):
         return ""
     if R.IMAGE.search(t) and hist:
         return ""

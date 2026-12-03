@@ -24,8 +24,8 @@ jobs:
         with: {python-version: '3.12'}
       - name: harvest
         env:
-          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY || secrets.OPENALEX_KEY || secrets.OPEN_ALEX_API_KEY || secrets.OPENALEX }}
-          S2_API_KEY: ${{ secrets.S2_API_KEY || secrets.SEMANTIC_SCHOLAR_API_KEY || secrets.SEMANTIC_SCHOLAR_KEY || secrets.S2_KEY || secrets.SEMANTICSCHOLAR_API_KEY }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY || secrets.OPENALEX_KEY || secrets.OPEN_ALEX_API_KEY || secrets.OPENALEX || vars.OPENALEX_API_KEY || vars.OPENALEX_KEY }}
+          S2_API_KEY: ${{ secrets.S2_API_KEY || secrets.SEMANTIC_SCHOLAR_API_KEY || secrets.SEMANTIC_SCHOLAR_KEY || secrets.S2_KEY || secrets.SEMANTICSCHOLAR_API_KEY || vars.S2_API_KEY || vars.SEMANTIC_SCHOLAR_API_KEY }}
         run: python3 pipeline/literature/harvest.py
       - name: commit
         run: |
