@@ -62,11 +62,11 @@ S2_QUERIES = ['siberia + (travelogue | "travel writing" | travelers | travellers
 
 # ---------------- сеть ----------------
 START = time.time()
-BUDGET = float(os.environ.get("RESEARCH_BUDGET_MIN", "30")) * 60  # общий лимит на опрос источников
+BUDGET = float(os.environ.get("RESEARCH_BUDGET_MIN", "40")) * 60  # общий лимит на опрос источников
 DEAD = {}  # источник → число неудач подряд; после 6 подряд источник пропускается до конца прогона
 
 
-def fetch(url, headers=None, tries=3, src="openalex"):
+def fetch(url, headers=None, tries=4, src="openalex"):
     global OA_KEY
     if DEAD.get(src, 0) >= 6:
         return None
@@ -88,6 +88,10 @@ def fetch(url, headers=None, tries=3, src="openalex"):
                 LOG["notes"].append(f"OpenAlex не принял ключ (HTTP {e.code}): дальше без ключа")
                 OA_KEY = ""
                 url = re.sub(r"([?&])api_key=[^&]*&?", r"\1", url)
+                continue
+            if e.code == 429 and "every 5 minutes" in body.lower() and time.time() - START + 310 < BUDGET:
+                LOG["notes"].append(f"{src}: новый ключ — лимит $0.10 за 5 минут, пауза")
+                time.sleep(305)
                 continue
             if e.code == 429 and ("budget" in body.lower() or "upgrade" in body.lower()):
                 LOG["notes"].append(f"{src}: дневной лимит исчерпан ({body[:120]})")
