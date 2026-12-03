@@ -1,0 +1,224 @@
+# Прогон 2026-12-03
+
+- Записей в разделе: 394, новых: 394
+- Кандидатов рассмотрено: 6652
+- Ключ OpenAlex: нет; ключ Semantic Scholar: нет
+- Запросы: OpenAlex {'ok': 110, 'fail': 25}, Semantic Scholar {'ok': 2, 'fail': 3}, Crossref {'ok': 386, 'fail': 0}
+
+## Отсеяно
+
+- нет Сибири в названии: 4155
+- естественные науки, туризм и т. п.: 861
+- нет темы путешествия или образа: 719
+- нет DOI: 487
+- о современности: 20
+- глава без авторов: 13
+- переиздание первоисточника: 2
+
+## Замечания
+
+- openalex: HTTP 401 {"error":"API key required for cursor paging","message":"Paging past the first page with cursor= needs a free API key. A
+- openalex: дневной лимит исчерпан ({"error":"Rate limit exceeded","message":"Insufficient budget. This request has no API key, so it counts against the fre)
+
+## Новые записи
+
+- 2026 · A. V. Prokopyeva, Ekaterina Aleksandrovna Shatskaya · Poles in Siberia (XIX - Early XXI Century): Adaptation, Professional Activity and Historical Memory · doi:10.56654/ropi-2026-3(20)-40-60
+- 2026 · Сергей Сергеевич Жданов · “Great Transformation”: Representations of Siberia and Siberians in Travelogue of M. and A. Lethbridge · doi:10.24224/2227-1295-2026-15-8-291-315
+- 2026 · Mikhail K. Churkin · БЕЗ РОССИИ...: ОБРАЗ БУДУЩЕГО СИБИРИ В ДИСКУРСЕ ЛИДЕРОВ ОБЛАСТНИЧЕСКОГО ДВИЖЕНИЯ (ВТОРАЯ ПОЛОВИНА ХIХ – НАЧАЛО ХХ ВВ.) · doi:10.25713/hs.2026.4.3.004
+- 2026 · Китов Юрий Валентинович, Егорова Мария Валерьевна · ГЕНЕЗИС И РАЗВИТИЕ ЭВЕНКИЙСКИХ КРУГОВЫХ ТАНЦЕВ КАК ФЕНОМЕНА КУЛЬТУРЫ ИСТОРИЧЕСКОЙ И СОВРЕМЕННОЙ ЯКУТИИ · doi:10.34685/hi.2026.22.39.013
+- 2026 · Лаптева Марина Юрьевна · From the history of classical education in Western Siberia: senior teacher of the Main Public School of Tobolsk Timofey Mikhailovich Voskresensky (1766–1815) · doi:10.33693/2658-4654-2026-8-3-151-159
+- 2026 · Zbigniew J. Wójcik · Rysunki przyrodników zesłańców z powstania styczniowego na Syberii · doi:10.14746/pspsl.2026.50.10
+- 2026 · Magdalena Dąbrowska · Swoja czy obca? Syberia na trasie podróży dookoła świata w świetle Fregaty „Pallada” Iwana Gonczarowa · doi:10.14746/pspsl.2026.50.12
+- 2026 · Дамир Дюсекенев, Сарбиназ Алексеева · КОРЕННЫЕ ЭТНОСЫ ЗАУРАЛЬСКОЙ И СТЕПНОЙ ПЕРИФЕРИИ В ТРАВЕЛОГЕ С. СОММЬЕ «UN’ESTATE IN SIBERIA» (1885) · doi:10.53360/3080-3861-2026-3(7)-11
+- 2026 · Z. Akhan, M. Akıncı · THE SPREAD OF ISLAM IN THE KAZAKH STEPPE DESPITE RUSSIA’S COLONIAL POLICY · doi:10.47649/vau.26.v81.i2.04
+- 2026 · И.В. Дмитриев · Цель и содержание служения миссионеров Западной Сибири и Степного края в репрезентациях периодических изданий православного миссионерского общества (вторая половина XIX – начало XX вв.) · doi:10.58224/2658-5685-2026-9-6-259-265
+- 2026 · Дана Рамильевна Ахмедшина · Akhmedshina D.R. Imaginary space as a reflection of the myth about Siberia in the stories of Tomsk‑based science‑fiction writers · doi:10.5281/zenodo.22932341
+- 2026 · Неженцева Наталья Владимировна, Чекрыжова Оксана Ивановна, Брюханова Елена Александровна · Иностранцы в городах Сибири и Дальнего Востока в конце XIX–начале XX вв.: социально-профессиональный портрет (по материалам переписи населения 1897 г.) · doi:10.24412/2072-9286-2026-389-150-172
+- 2026 ·  · Indigenous Peoples of the Tobolsk North in Representations of Political Exiles of the second half of the 19th century · doi:10.13187/bg.2026.3.1425
+- 2026 · Марина Васильевна Трунова · Perceptual Image of Siberia in Boris Klimychev’s Poetry: Cultural and Linguistic Aspects · doi:10.21603/sibscript-2026-28-4-792-803
+- 2026 · Vadim P. Shakherov · Food Security Measures in the Irkutsk Province in the Late 18th and the First Half of the 19th Century · doi:10.31518/2618-9100-2026-4-3
+- 2026 · A E Goncharov · Yenisei River Shipping in the Pre-Steamboat Era and the Supply of the Turukhansk Region (First Half of the 19th Century) · doi:10.31518/2618-9100-2026-4-4
+- 2026 · Ksenia Viktorovna Valkova, Ekaterina Sergeevna Sablina · Practices of preserving children’s lives and health in the first half and middle of the 19th century: based on materials from Western Siberian cities · doi:10.30853/mns20260194
+- 2026 · Дмитриев Иван Вячеславович · PROFESSIONAL IDENTITY OF THE COMMUNITY OF MISSIONARY PRIESTS IN SELF-REPRESENTATIONS OF THE SERVANTS OF THE ALTAI SPIRITUAL MISSION IN THE SECOND HALF OF THE 19TH - BEGINNING OF THE 20TH CENTURIES · doi:10.36945/2658-3852-2026-2-76-91
+- 2026 · A.A. Stegniushin · Ссылка в Сибирь как инструмент колонизации окраин в дискурсе лидеров сибирского областничества (вторая половина ХIХ – начало ХХ вв. · doi:10.58224/2658-5685-2026-9-5-143-149
+- 2026 · S.V. Kolosova · Журнал «Русский архив» о жизни каторжных в Восточной Сибири · doi:10.58224/2658-5685-2026-9-5-184-191
+- 2026 · Lâle Can · Creating an “Ottoman Siberia”: Punitive Mobility and Imperial Governance in the Late Ottoman Empire · doi:10.1017/s0010417526100632
+- 2026 · Илья Александрович Шипилов · Peter the Great’s Scientific Expeditions to Siberia Project in the 18th − First Half of the 19th Century: A Rhythmic Research Paradigm · doi:10.31518/2618-9100-2026-3-1
+- 2026 · Larisa D. Bondar, Alla Sizova · Kalmyk (Oirat) Language in the Works of D.G. Messerschmidt and Ph.J. von Strahlenberg · doi:10.31518/2618-9100-2026-3-2
+- 2026 · Evgeniya E. Anisimova, Violetta S. Srmikyan · Local text as narrative: Articulations of Krasnoyarsk space in the literary dialogue of Maximilian Voloshin and Vasily Surikov · doi:10.17223/18137083/95/5
+- 2026 · Igor A. Konovalov, Коновалов Матвей Игоревич · The Fight against Corruption in Siberia in the Second Half of the 18th Century · doi:10.24147/2312-1300.2026.13(2).28-34
+- 2026 · М К Чуркин, A.A. Stegniushin · КАЗУС Д. ЛЕЙВИНА: ИДЕНТИЧНОСТЬ ПОЛИТИЧЕСКИХ ССЫЛЬНЫХ В ЗАПАДНОЙ СИБИРИ В 1870-Х‑1880-Х ГГ. · doi:10.69571/sspu.2026.102.3.006
+- 2026 · Орынбай Жаңабайұлы Ошанов · Altai-Tarbagatai Region in the XIII-XIV Centuries (based on the Writings of Guillaume de Rubruck and Plano Carpini) · doi:10.34257/gjhssd257280
+- 2026 · Oleg Valerievich Razdobreev · Развитие сети драматических театров Западной Сибири в 1930-е – 1940-е годы · doi:10.58224/2658-5685-2026-9-4-282-289
+- 2026 ·  · Of “Ours” and “Them”: Representations of the Kazakh Steppe in the Mid-19th century in the Travelogue of Merchant Yakov Prokhorovich Zharkov · doi:10.13187/bg.2026.2.763
+- 2026 · Darina Evgenevna Gerasimenko · The image of nomadic culture in contemporary Siberian Art: artistic interpretation of tradition in the work of Zorikto Dorzhiev · doi:10.30853/pa20260038
+- 2026 · Вікторія Білявська · The Experience of Siberian Exile in the Memoirs of Eva Felinska and Rufin Piotrowski · doi:10.35433/2220-4555.25.2026.fil-2
+- 2026 · П В Алексеев, С С Жданов, В С Шарыпова · Образы калмыков в англоязычных травелогах конца XIX – начала XX века · doi:10.33764/2618-981x-2026-5-23-37
+- 2026 · С С Жданов · Этнические образы Сибири в травелоге «По крыше мира» П. Т. Этертона · doi:10.33764/2618-981x-2026-5-3-15
+- 2026 · С П Алексеева, П В Алексеев, С С Жданов · Рецепция межнациональных отношений в Сибири в травелоге М. Уйфальви-Бурдон «От Парижа до Самарканда» (1880) · doi:10.33764/2618-981x-2026-5-45-64
+- 2026 · Ksenia Viktorovna Valkova, Ekaterina Sergeevna Sablina · Формирование исторических представлений у детей в городах Сибири в 1802–1864 годах · doi:10.25629/hc.2026.05.01
+- 2026 · Сергей Сергеевич Жданов · Representation of Ethnic Images of Siberian Space in the Travelogue by M. F. Price · doi:10.46539/jfs.v11i2.723
+- 2026 · Elena Nikolaevna Ertner, Natalia Rogacheva · Siberian Eden: The Lifeworld of the Tyumen Merchant Estate · doi:10.15826/qr.2026.1.1049
+- 2026 · А. Г. Дружинин, O. V. Kuznetsova · Priorities in Russia’s Spatial Development. “Siberian Focus” or a Balanced Multidirectional Approach? · doi:10.21686/2073-1051-2026-1-21-43
+- 2026 · V. Terentev · Siberian and Pacific Expeditions of the Yekaterinburg Field Battalion (1775-1796) · doi:10.7256/2454-0609.2026.4.80515
+- 2026 · Дмитрий Викторович Трубицын, Ирина Сергеевна Дорогавцева · Transbaikalian Identity: Stereotypes in the Structure of Regional Self-Consciousness · doi:10.15507/2413-1407.134.034.202601.159-180
+- 2026 · Sergey I. Filippov · Conditions for the Loyalty of the Siberian Military-Civil Administration to the Central Power · doi:10.47850/rl.2026.7.1.122-135
+- 2026 · Salise Hilal ERGÜN · Russia-China relations on the Siberian axis: Expansion, diplomacy, and trade in the 17th century · doi:10.48146/odusobiad.1730207
+- 2026 · Anna Smelova · From Tsarist Russia to the Kolyma Republic: Gender, Colonialism, and the Making of a Female Anthropologist in Dina Brodskaia’s Siberian Travel Accounts · doi:10.1111/russ.70135
+- 2026 · V. A. Shiplyuk · The Siberian Diary of the Japanese Diplomat Enomoto Takeaki as a Source on the History of Russia in the 2nd Half of the 19th Century · doi:10.25205/1818-7919-2026-25-1-153-167
+- 2026 · Александр Русланович Мосолов · Virtual reconstruction of a Class 3 railway station of the Trans-Siberian Railway from the late 19th to early 20th century · doi:10.7256/2585-7797.2026.2.80706
+- 2026 · Елена Александровна Шершнева · The Status of Exiled Muslims in Siberia in the Context of the Russian Empire’s State Policy toward Religious Communities · doi:10.14258/nreur(2026)3-12
+- 2026 · Анисимова Евгения Евгеньевна, Евгения Алексеевна Обухова · The problem of short narratives in texts about Siberia · doi:10.17223/15617793/522/2
+- 2026 · Ануш Артаваздовна Геворкян, Alexey A. Mitsuk · "But the doctor has a duty, that's all": The image of the physician in the periodical press of Western Siberia in the late 19th and early 20th сenturies · doi:10.17223/15617793/525/15
+- 2026 · Головинов Александр Викторович · Representations of the image of N. M. Yadrintsev as a symbol of the historical policy of the Siberian region in the publications "Siberian Notes" and "Siberian Life" for 1919 · doi:10.17223/19988613/102/21
+- 2026 · Анисимова Евгения Евгеньевна · Stepan Krasheninnikov’s “Description of the Land of Kamchatka” in Alexander Pushkin’s creative consciousness: Russian explorers and the historical imagination of the first half of the 19th century · doi:10.17223/24099554/25/12
+- 2026 · В. И. Молодин, Ирина Владимировна Сальникова · Icons, Objects of Metal Plastic Art, and Sculpture from the Collection of the Museum of History and Culture of Peoples of Siberia and Russian Far East · doi:10.17746/2658-6193.2026.32.1.612-621
+- 2026 · Елизарьев Виталий Николаевич · Малоизвестные страницы покорения Сибири и Дальнего Востока XVII в. Особенности первого исторического похода отряда В.Д. Пояркова по р. Амур: по следам архивных источников · doi:10.24412/1026-8804-2026-1-5-29
+- 2026 · Vanda B. Ignatyeva, I.A. Danilov · Linguistic landscape of Yakutia: a historical retrospective of transformation factors (17th–21st centuries) · doi:10.25205/2312-6337-2026-1-73-92
+- 2026 · Кушнарева Маргарита Дмитриевна · The Olsko-Kolyma Highway and Its Importance for the Development of the Region: from the Travel Diary 1894 of the Okhotsk District Police Chief S. A. Khersonsky · doi:10.26516/2222-9124.2026.55.38
+- 2026 · Elena A. Berman · Interfaith Marriages and the Transformation of Ethnocultural Identity in Jewish and Subbotnik Families of the Irkutsk Governorate (19th – First Quarter of the 20th Century) · doi:10.31168/2658-3356.2026.7
+- 2026 · Хилько Н.Ф. · REPRESENTING IMAGES OF THE TWENTIETH-CENTURY CITY’S HISTORICAL AND CULTURAL MEMORY ASSOCIATED IN PHOTOGRAPHY IN THE CULTURAL PRACTICES OF WESTERN SIBERIA (USING OMSK AND TYUMEN AS EXAMPLES) · doi:10.32340/2949-2912-2026-2-36-49
+- 2026 · Ivan P. Kameneckii · Ataman Dmitry Kopylov’s and His Descendants’ Service in Siberia in the 17th Century: Touches on the Portrait of a Russian Explorer · doi:10.17223/19988613/99/5
+- 2026 · N. Seregin, N. Stepanova · Looped Stirrups of the Early Middle Ages from the Gorny-10 Necropolis (Northern Altai) · doi:10.17746/2658-6193.2026.32.1.451-458
+- 2026 · S. Lyubichankovskiy · "ARASAN - THE HOLY SPRING": CONSTRUCTING THE KAZAKH STEPPE IMAGE IN THE RUSSIAN "MAIDEN" MAGAZINE OF THE MID-19TH CENTURY · doi:10.35231/25422375_2026_2_136
+- 2025 · Виктор Билотас · Коллективный портрет сибирских католиков начала XIX века на основе данных метрических книг Иркутской миссии иезуитов · doi:10.11649/abs.3459
+- 2025 · Илья Александрович Шипилов · МАТЕРИАЛЫ НАУЧНЫХ ЭКСПЕДИЦИЙ В СИБИРЬ И НА ДАЛЬНИЙ ВОСТОК В ИСТОРИИ РОССИЙСКОЙ КАРТОГРАФИИ XVIII - ПЕРВОЙ ПОЛОВИНЫ XIX В · doi:10.15372/gipr20250506
+- 2025 · Meltem AKINCI, Zharas Akhan · Religious beliefs in the kazakh steppe during the late middle ages: a brief survey through the eyes of contemporary researchers and travelers · doi:10.62687/mhce.8.1.2025.14
+- 2025 · Ning Chia · Language Translation and the Treaty of Nerchinsk: Linguistic Aspects of Seventeenth-Century Qing-Russian Diplomacy · doi:10.25365/jeacs.2025.6.2.chia
+- 2025 · Tatiana Argounova‐Low · Reaching for Ancestral Heritage: Sakha Collections in the Museums of the World · doi:10.1111/muan.70029
+- 2025 · Oksana Vladimirovna Ishchenko · Women's Charity in the System of Assistance to Political Prisoners in Siberia at the Beginning of the 20th Century · doi:10.24147/2312-1300.2025.12(4).42-48
+- 2025 · Aleksandra Paprot-Wielopolska, Aleksandra Girsztoft-Biskup · Stanisława Girsztoft: „Żeby nigdy się nie załamać w życiu, jeżeli spotykają [człowieka] jakieś trudności, trzeba trochę cierpliwości i mieć nadzieję”. Wspomnienia z deportacji na Syberię · doi:10.26774/wrhm.428
+- 2025 · К.Т.к. Абдурауфова, Т.В. Федосеева · Жанрово-стилевое своеобразие путевых очерков И. А. Гончарова и А. П. Чехова о Сибири · doi:10.37724/rsu.2025.88.3.013
+- 2025 · Danila Rygovskiy · Vernacular Writings as a Source of Ethnographic Knowledge on Chasovennye Old Believers in Eastern Siberia · doi:10.23991/ef.146504
+- 2025 · I. Zakirova, I. Fazlutdinov · Wedding songs as part of the Siberian Tatars’ ritual culture · doi:10.26907/2782-4756-2025-82-4-152-157
+- 2025 · Karina Gaibulina · Oriental Afterimages: The Reproduction of Postcolonial Discourse in Polish Exiles’ Ethnographic Texts on Siberia · doi:10.24917/24504475.21.7
+- 2025 · O. Polyanskaya · The Correlation of the Status of a Woman in the Traditional Buryat Society with Family Law Provisions in the Studies of the East Siberian Branch of the Russian Geographical Society of the Late 19th to the Early 20th Century · doi:10.18572/1813-1247-2025-12-46-51
+- 2025 · Irina N. Nikulina, Elena V. Serak · Exiled Representatives of the Catholic Clergy in Western Siberia (1880s — Early 20th Century) · doi:10.14258/izvasu(2025)5-03
+- 2025 ·  · The Content and Significance of N.M. Yadrintsev's Expedition to the Altai Mountain District in 1880 · doi:10.13187/bg.2025.4.1940
+- 2025 ·  · The Features of Transport Communications Development in Pre-Revolutionary Krasnoyarsk · doi:10.13187/bg.2025.4.1991
+- 2025 · Evgeniia Sidorova · “The Elders Called Her Aaghylyya Kyyha”: Reconstructing Kate Marsden's Visit to Vilyui, Yakut Province, Russian Empire, 1891–1892 · doi:10.3167/sib.2025.240302
+- 2025 · Костецкая Екатерина Викторовна, Л. Н. Суслова, K. E. Miryugina · Protestant Sects in Tobolsk Province during Late Nineteenth to Early Twentieth Century · doi:10.24224/2227-1295-2025-14-9-476-494
+- 2025 · Heather Jay Huson, Krishnamoorthy Srikanth, Karolynn M. Ellis · Breeding Selection for U.S. Siberian Huskies Has Altered Genes Regulating Metabolism, Endurance, Development, Body Conformation, Immune Function, and Behavior · doi:10.3390/genes16111355
+- 2025 · Владимир Михайлович Чекмарёв · Городские и загородные постройки Азиатской России в английской графике · doi:10.51461/issn.2309-3072/85.2644
+- 2025 · Л. С. Ефимова · Terms of the national gastronomic culture of the Yakuts in the records of Jacob Lindenau (first half of the 18th century) · doi:10.25587/2782-6627-2025-3-26-40
+- 2025 · Шаламова Светлана Александровна · ВЛИЯНИЕ ГОРОДСКОЙ СРЕДЫ ОБЛАСТНЫХ И ГУБЕРНСКИХ ЦЕНТРОВ ВОСТОЧНОЙ СИБИРИ НА НОРМЫ ПОВЕДЕНИЯ МОЛОДЕЖИ В КОНЦЕ XIX – НАЧАЛЕ XX ВВ. · doi:10.24866/1997-2857/2025-3/23-32
+- 2025 · Лаптева Марина Юрьевна · Exiled Settler P. O. Lehman: A Teacher of German and French at Tobolsk Classical Gymnasium (1830–1840) · doi:10.24224/2227-1295-2025-14-7-429-445
+- 2025 · Rozalia I. Bravina, Александра Николаевна Прокопьева, D.M. Petrov · Yakut elite of the 17th century: the grave of toyon Mazary Bozekov · doi:10.20874/2071-0437-2025-70-3-10
+- 2025 ·  · Turukhansk Expeditions in 1905 in the Materials of the Krasnoyarsk Subdivision of the East Siberian Department of the Russian Geographical Society · doi:10.13187/bg.2025.3.1591
+- 2025 · Ksenia Viktorovna Valkova, Ekaterina Sergeevna Sablina · Imperial journeys to Siberia in the 19th century: from inspection to symbol · doi:10.25136/2409-868x.2025.9.75948
+- 2025 · Pavel V. Alekseev · THE IMAGE OF THE KAZAKH STEPPE IN ANNETTE MEAKIN’S “A RIBBON OF IRON”(1901) · doi:10.51889/2959-5657.2025.93.3.007
+- 2025 · Vladimir Nikolaevich Kurilov · Siberian Trace of Russian Avant-garde 1920-1930 · doi:10.26855/ssp.2025.09.007
+- 2025 · Мухтар Бакадырулы Кожа, Zibagul S. Ilyassova, Bagdaulet S. Sizdikov · Планы городов Туркестана и Бухары по материалам экспедиции Д. Г. Мессершмидта · doi:10.22162/2619-0990-2025-77-1-169-190
+- 2025 ·  · FROM UNCHARTED FRONTIER TO IMPERIAL DOMAIN: RECONNAISSANCE EXPEDITIONS IN THE KAZAKH STEPPE · doi:10.51943/2788-9718_2025_28_2_272-289
+- 2025 · Илья Александрович Шипилов · Works and Materials of Participants of Academic and Government Expeditions of the 18th Century as Sources for Historical Urban Studies of Siberia · doi:10.31518/2618-9100-2025-3-18
+- 2025 · Саттарова Лиана Сибагатовна · Evaluative representations of human appearance in the Siberian Tatar milieu of the 18th – early 19th centuries · doi:10.30853/phil20250364
+- 2025 · М К Чуркин · РЕСУРСНОЕ ОСВОЕНИЕ СТЕПНОГО КРАЯ ВО ВТОРОЙ ПОЛОВИНЕ ХIХ — НАЧАЛЕ ХХ ВВ. В ДИСКУРСЕ ИМПЕРСКИХ ЭКСПЕРТОВ · doi:10.69571/sspu.2025.3.96.019
+- 2025 · Кубарев Глеб Владимирович, Vladimir Dmitrievich Kubarev · Historiography of Early Medieval Sculptures of Altai · doi:10.24852/pa2025.2.52.120.136
+- 2025 · Орынбай Жаңабайұлы Ошанов · Алтай-Тарбағатай аймағының көне қатынас жолдары · doi:10.52967/3007-6528.2025.91.97
+- 2025 ·  · Formation of the Old-Faith Population of Rudny Altai in the XVII–XIX centuries · doi:10.13187/rs.2025.1.45
+- 2025 · Марианна Тимофеевна Сатанар · Образ верховного бога якутского пантеона божеств в эпосе олонхо: семантические признаки статики и динамики · doi:10.25178/nit.2025.2.15
+- 2025 ·  · Problems of Transport Communication and Tariff Regulation in the Economic Development of Siberia in the late 19th – early 20th centuries · doi:10.13187/bg.2025.2.902
+- 2025 ·  · Alikhan Bukeikhan's Activities in the West Siberian Department of the Imperial Russian Geographical Society · doi:10.13187/bg.2025.2.960
+- 2025 · Semenov Evgeniy V., V. A. Pokatsky · The Social Status of the Artist in the Baikal Region in the 19th Century: Exemplified by Polish Exiles · doi:10.21209/1996-7853-2025-20-2-81-90
+- 2025 · G. Gaidarov, T. Alekseevskaya, T. Demidova · Prof. Perevodchikov’s contribution to the Early 20th Century Fight Against Syphilis and Leprosy in Eastern Siberia · doi:10.17816/kmj642103
+- 2025 · Выхрыстюк Маргарита Степановна · Жизнь и деятельность поляков в Тобольске в 60-е годы XIX века в архивных документах · doi:10.23951/2307-6119-2025-2-120-130
+- 2025 · С.В. Жданов · Рецепция межнациональных отношений в Сибири в травелоге «Из Пекина в Петербург» А. Рида · doi:10.33764/2618-981x-2025-5-30-41
+- 2025 · Kiyoyasu Tanaka · Face-to-face communication and production networks: evidence from first trans-Siberian flights · doi:10.1007/s10290-025-00589-1
+- 2025 · Роман Владимирович Белоусов · Altai Scientific Expedition of the Kamensky Museum of Local Lore in 1924 · doi:10.31250/2618-8619-2025-1(27)-154-167
+- 2025 · Se-Hyun Cho · Chinese Intellectuals’ Journey to Soviet Russia via the Trans-Siberian Railway and Their Exploration of the Revolution · doi:10.17856/jahs.2025.3.170.281
+- 2025 · Е.В. Лебедева · Образ мира в графике Алтая: этноархаика в современном искусстве · doi:10.46748/arteuras.2025.01.009
+- 2025 · Zh.B. Absattarova Absattarova, Zhanna Mazhitova, Jamyikat Omurova · Colonial Mediation in the Biographical Discourse of Kazakh Steppe Elites (mid-19th to early 20th Century) · doi:10.65076/3105-0042.2025.1.90.104
+- 2025 · Alexander Yu. Mayorov, Yulia V. Biktimirova · Cursive Copies of Siberian Documents from 17th Century: A Paleographic Description · doi:10.24224/2227-1295-2025-14-2-72-93
+- 2025 · I. Kamenetskii · Ambassador’s Mission of the Siberian Cossack Fyodor Skibin to the Kazakh Horde in 1694–1696 · doi:10.15688/jvolsu4.2025.1.2
+- 2025 · Aleksey Yu. Oleynikov, Sergey A. Kolchin, Galina P. Salkina · Tigers on thin ice: traffic mortality incidents and Amur tiger conservation in the Russian Far East · doi:10.1017/s0030605324000346
+- 2025 · Daniel Jordan · A Letter from Siberia: Tālivaldis Ķeniņš and the Reconstruction of the Latvian Nation-State (1945–91) · doi:10.1093/musqtl/gdaf007
+- 2025 · Joanna Gorska · Guarding the House of the Dead: Inorodets Elites and Policing Practices in Early Nineteenth-Century Siberia · doi:10.3167/sib.2025.240102
+- 2025 · Светлана Борисовна Белоглазова · To the History of the Discovery and Study of the New Siberian Islands: Expedition of M.M. Gedenstrom 1809-1810 · doi:10.56654/ropi-2024-4(13)-26-41
+- 2025 · Kyunney Takasaeva, Marta Czerwieniec-Ivasyk, Tomasz Ewertowski · Two journeys to Siberia · doi:10.4324/9781032723389-4
+- 2025 · A. Borisenko · The russian population of the Irkutsk province based on the materials of academic expeditions of the XVIII century · doi:10.25205/2499-9997-2024-1-8-28
+- 2025 · Petr Konstantinovich Dashkovskiy, Елена Александровна Шершнева · The ethno-religious factor in the socio-economic adaptation of the Muslim population of the Yenisei province in the XIX — early XX centuries · doi:10.14258/nreur(2025)3-12
+- 2025 · Maria Yu. Charyshova · The horse and the image of the horse in the culture of the Altaians · doi:10.17223/15617793/511/16
+- 2025 · Denis A. Anan’ev · Contemporary English- and German-language historiography of Siberia's sociocultural development in the "imperial period" · doi:10.17223/15617793/513/13
+- 2025 · Подрезова Наталья Николаевна · The image of Lake Baikal in the novel “The Daughter of the Merchant Zholobov” by I.T. Kalashnikov · doi:10.17223/18137083/90/4
+- 2025 · Alexandr E. Mazurov, Natalia V. Zhilyakova · The controversy between Sibirskaya Gazeta and Sibirskiy Vestnik in the feuilletons of Feliks Volkhovsky (1882–1888) · doi:10.17223/19986645/93/15
+- 2025 · Гавриил Николаевич Малышев · From Yaranga to Cottage: The Dynamics of Relations Between Indigenous People of Chukotka and the State Through the Lens of Architectural and Construction History in National Settlements · doi:10.17223/2312461x/47/6
+- 2025 · Яна Вячеславовна Баженова · On the history of commemorative representations of the plot about the conquest of Siberia: The icebreaker Ermak as a rhetorical and imagological phenomenon · doi:10.17223/24099554/23/13
+- 2025 · Yelena V. Perevalova · The theme of Siberian exile and penal servitude in Dmitrii Zavalishin’s series of essays Letters about Siberia (Moskovskie Vedomosti, 1864–1866) · doi:10.17223/26188422/17/8
+- 2025 · Корусенко Светлана Николаевна · Identification of the Bukharans in Siberia (17th–21st Century) · doi:10.17746/2658-6193.2025.31.1093-1097
+- 2025 · С. Г. Злотникова · WOMEN'S CHARITY IN THE FORMATION OF THE SOCIO-CULTURAL ENVIRONMENT OF THE YENISEI PROVINCE IN THE LATE XIX - EARLY XX CENTURY · doi:10.18324/2224-1833-2025-2-125-132
+- 2025 · Н.Ю. Альмеева · Song folklore of the Kryashen settlers in the Irkutsk region: genre and style attribution based on the 1971 recordings of L. S. Zamaletdinov · doi:10.25205/2312-6337-2025-3-62-96
+- 2025 · Violetta S. Srmikyan · “KRASNOYARSK CHAPTERS” OF EASTERN TRAVELS OF ANTON CHEKHOV AND NICHOLAY ALEXANDROVICH, THE HEIR TO THE THRONE: RECEPTIVE ASPECT · doi:10.37386/2305-4077-2025-1-27-45
+- 2025 · Viktoriia Slugina, Andrey S. Zuev · The Aboriginal Peoples of Siberia’s Oath of Allegiance to the Russian Tsar in the Seventeenth Century: Rights and Obligations · doi:10.38210/rustudh.2025.7.10
+- 2025 · Michel Espagne · Premières découvertes des langues sibériennes et caucasiennes: De l’anthropologie à la lexicologie · doi:10.4000/138mo
+- 2025 · Anne Dalles Maréchal · The Construction of Otherness in British and American Explorations of the Amur Region: Representing Hunting Practices among the Tunguso-Mandchu Populations in the 19th Century · doi:10.4000/159op
+- 2025 · A. I. Makurin, D. M. Nechiporuk · The truth is in the middle: the experience of studying the Siberian exile by the Scottish scientist James Young Simpson · doi:10.51255/2311-603x_2025_1_112
+- 2025 · Костомаров В.М., Kirill Yu. Krestyannikov, D. P. Turnov · Reconstructing the Soundscape of a Siberian City from the 17th to the Early 20th Century: Methodological and Source Study Opportunities (The Case of Tyumen) · doi:10.58529/2782-6511-2025-4-3-52-61
+- 2025 · E. Antonov · On the question of the origin of the subethnic group of Russian Arctic old-timers of Yakutia · doi:10.7256/2453-8922.2025.1.72620
+- 2025 · S. Voloshina, T. A. Demeshkina · Conceptualization of an artificial landscape in Siberian old-timers’ speech: Ogorod (based on the speech of Tomsk Oblast rural residents) · doi:10.17223/19986645/91/1
+- 2025 · Ivan A. Takmyanin · Genre and thematic specificity of the educational yearbook Trudy Tomskogo Obshchestva Estestvoispytateley i Vrachey (1889–1895, 1913–1915) · doi:10.17223/26188422/17/10
+- 2025 · S. Akhmetova · Childbirth and Transitional Rites of the Shilde Period among the Kazakhs of Western Siberia · doi:10.17746/2658-6193.2025.31.1050-1054
+- 2024 · Zbigniew Kopeć · Polska i Syberia. Przypadek Igora Newerlego. O "Wzgórzu Błękitnego Snu" · doi:10.14746/por.2024.1.11
+- 2024 ·  · Dynamics of Religiosity in the Yenisei Province in the 19th century · doi:10.13187/bg.2024.4.1887
+- 2024 · Pavel V. Alekseev · The Altai Mountains as the ‘Inner East of Russia’ in English Travelogues from the Second Half of the 19th to the Early 20th Centuries · doi:10.46539/jfs.v9i4.558
+- 2024 · Vadim B. Borodaev, Arkadii V. Kontev · Captive swedes and the formation of mathematical cartography in Siberia (1711–1722) · doi:10.31857/s0205960624030019
+- 2024 · I. А. Kirpichev · Миссионерская деятельность Тобольской епархии в отношении коренных народов Севера: к историографии вопроса · doi:10.31802/ch.2024.16.2.002
+- 2024 · Илья Александрович Шипилов · The History of Academic and Government Expeditions to Siberia in the 18th Century in the Light of the Relationship between Government and Scientists · doi:10.31518/2618-9100-2024-5-15
+- 2024 · Mark Frost · Georg Adolph Erman, ‘Journey to Obdorsk’, Travels in Siberia: Including Excursions Northwards Down the Ob, to the Polar Circle, and Southwards, to the Chinese Frontier, 2 Vols., Vol. 1, Trans. William Desborough Cooley · doi:10.4324/9780429355660-130
+- 2024 · Илизаров Симон Семенович · Leader of the Academic Party of the Second Kamchatka Expedition, Academician G.F. Müller, in Yekaterinburg. 1734 · doi:10.33693/2658-4654-2024-6-3-29-41
+- 2024 · Полянская О. Н., Кузьмин Ю. В. · ИЗУЧЕНИЕ ЭТНОГРАФИИ МОНГОЛЬСКИХ НАРОДОВ В ТРОИЦКОСАВСКО-КЯХТИНСКОМ ОТДЕЛЕНИИ ПРИАМУРСКОГО ОТДЕЛА РГО: ДЕЯТЕЛЬНОСТЬ Я.С. СМОЛЕВА · doi:10.15372/hss20240314
+- 2024 · Nikolay A. Tomilov · Food of the Siberian Tatars in the ethno-cultural processes of the 17th–18th centuries (by the materials of the culture of the Tomsk group of Tatars) · doi:10.20874/2071-0437-2024-66-3-13
+- 2024 · Zhanar Nurkina, Erkin Abil, Zhanna Mazhitova · Колонизация Азиатской России в представлениях Г.Б. Валиханова (на материалах празднования 300-летнего юбилея присоединения Сибири) · doi:10.32523/2616-7255-2024-148-3-75-90
+- 2024 ·  · Interethnic Relations in the Turukhansk Region in the 18th–19th centuries · doi:10.13187/bg.2024.3.1052
+- 2024 ·  · Gaps in Penitentiary Policy and Issues of Criminalization of the Asian part of Russia in the Political and Legal Ideology of Siberian Regionalists in the second half of the 19th century · doi:10.13187/bg.2024.3.1249
+- 2024 ·  · Vagrant Population and the Causes of Criminal Acts in Pre-Revolutionary Siberia in the Political and Legal Ideological Heritage of N.M. Yadrintseva · doi:10.13187/bg.2024.3.1356
+- 2024 ·  · Conditions and Prospects of Steamship Traffic on the Yenisei in the 19th century based on Materials from a Report by A.N. Gadalov · doi:10.13187/bg.2024.3.1373
+- 2024 · Piotr Głuszkowski · Polskie studia nad Syberią · doi:10.31261/pr.17670
+- 2024 · A. Sytin · Daniel Gottlieb Messerschmidt on cultivated plants in Russia in the first third of the XVIII century · doi:10.14258/turczaninowia.27.2.17
+- 2024 · Ч. Ван · The geographical image of Siberia in V.G. Sorokin’s work The Blizzard · doi:10.58224/2618-7175-2024-7-26-31
+- 2024 · Darina Evgenevna Gerasimenko · The ethno-mythological motif as a resource in the modern visual art of Siberia · doi:10.30853/pa20240026
+- 2024 · Л.В. Нечаева · СТАНОВЛЕНИЕ СВЕТСКОГО МУЗЫКАЛЬНО-ТЕАТРАЛЬНОГО ИСКУССТВА ГОРОДСКОГО НАСЕЛЕНИЯ ЗАПАДНОЙ СИБИРИ В XVIII СТОЛЕТИИ · doi:10.25713/hs.2024.3.2.004
+- 2024 · Eugeniusz Niebelski · Napady na duchownych i zabójstwa księży osiedlonych w Tunce na Syberii. Lata po 1866 r. · doi:10.18290/teka24.14
+- 2024 · В.А. ЯКОВЧУК · THE IMPORTANCE OF LEGAL REGULATION OF POLITICAL EXILE IN THE CONDITIONS OF THE NORTH OF TOBOLSK AT THE END OF THE XIX CENTURY · doi:10.69571/sspu.2024.90.3.027
+- 2024 · Mariusz Chrostek · Niebezpieczeństwa przymusowej podróży na Syberię w relacjach dziewiętnastowiecznych polskich zesłańców · doi:10.56583/fs.2622
+- 2024 · Л. Н. Суслова, Костецкая Екатерина Викторовна, Vera A. Aksenova · Government Policy towards Sectarians and Its Implementation in Tobolsk Province in 19th Century · doi:10.24224/2227-1295-2024-13-5-516-541
+- 2024 · Макурин Андрей Игоревич · WOMEN’S ADVENTUROUSE TRAVELOGUE: AMERICAN HELEN LEE’S JOURNEY THROUGH SIBERIA · doi:10.47475/2542-0275-2024-9-2-5-13
+- 2024 · Marina Trofimovna Gogoleva · ИНТЕРПРЕТАЦИЯ ДРЕВНЕГО ФОЛЬКЛОРНОГО ТЕКСТА ЯКУТОВ · doi:10.25587/2782-4861-2024-2-77-85
+- 2024 · А.Ю. Конев · Tobolsk' Kremlin: Debatable Issues Of The Stone City Building History In Siberia · doi:10.35549/hr.2024.2024.49.002
+- 2024 · Елена Сергеевна Сальникова · Life, Morals, Lifestyle of Penal Exiles in Eastern Siberia 80–90s of XIX Centuries · doi:10.24158/fik.2024.6.30
+- 2024 · Alexander V. Golovinov · Remembering a “Worthy Son of Siberia”: Representations of the Image of N.M. Yadrintsev as a Public Figure in the “Oriental Review” Newspaper (Based on the Material of Obituaries from 1894) · doi:10.46539/jfs.v9i2.548
+- 2024 · Нечипорук Дмитрий Михайлович · Urban Space Securitization: Foreign Visits to Soviet Omsk in the 1920s–1960s · doi:10.23859/2587-8344-2024-8-2-1
+- 2024 ·  · F. Nansen and S.V. Vostrotin as Ideologists of the Development of Arctic Transport Routes of the Yenisei Siberia. The Beginning of the 20th century · doi:10.13187/bg.2024.2.937
+- 2024 · Maddalena Napolitani · MINING PENCILS, SCULPTING GRAPHITE: THE SIBERIAN EXPEDITION OF J.-P. ALIBERT (1844–1857) AND THE EVOLVING 19TH CENTURY EUROPEAN VISUAL AND MATERIAL CULTURE RELATED TO EARTH SCIENCES · doi:10.17704/1944-6187-43.1.42
+- 2024 · Yusuf Akbaba · An Example of Turkish-Tatar Urbanism in Siberia: Kyzyl Tura · doi:10.21563/sutad.1360861
+- 2024 · Alain Guyot · La nuit, le froid, le brouillard : ce que l’Occident sait du Grand Nord sibérien à la fin du XVIIIe siècle · doi:10.66488/arpt3514
+- 2024 · Vitaliy Viсtorovich Tkachev · REFLECTION OF THE SIBERIAN OUTSKIRTS IN THE ARTISTS’ PAINTINGS AND ALBUMS IN THE SECOND HALF OF THE XIX CENTURY (BASED ON THE MATERIALS OF THE EXHIBITIONS IN THE IRKUTSK PROVINCE) · doi:10.31443/2541-8874-2024-1-29-10-19
+- 2024 · Мария Сергеевна Киселева, Алёна Владимировна Козачёк · Principles of creating the image of a fox in Russian fairy tales about animals recorded in Siberia and the Far East · doi:10.25587/2782-4861-2024-1-84-92
+- 2024 · Коршунков Владимир Анатольевич · D. Mamin — a Siberian or Ural native? Literary evidence of Siberia’s boundaries · doi:10.31425/0042-8795-2024-2-121-136
+- 2024 · Т.С. Шипулина · The history of creating the Altai Tractor Plant during the Great Patriotic War · doi:10.58224/2658-5685-2024-7-2-125-129
+- 2024 · Yuriy V. Ryabov, Andrey A. Gruzdev · Images of the Industrial Frontier in the Context of the Energetics’ Development in Eastern Siberia · doi:10.46539/jfs.v9i1.543
+- 2024 ·  · Special Aspects of Siberian Intelligentsia Development in the XIX – the early XX centuries · doi:10.13187/bg.2024.1.268
+- 2024 · Elena Kochetkova · The Industry Expands into Siberia and the Far East · doi:10.7551/mitpress/15148.003.0005
+- 2024 · Mingati, Adalgisa · “Lettere” da un itinerario siberiano: il ciclo di corrispondenze di viaggio Dalla Siberia (1890) di A.P. Čechov tra reportage e creazione letteraria · doi:10.13137/2283-5482/37234
+- 2024 · Елена Александровна Шершнева · The main directions of state-confessional policy towards the muslim communities of Eastern Siberia in the second half of the XIX — early XX century · doi:10.14258/nreur(2024)1-10
+- 2024 · Lev M. Dameshek, Дамешек Ирина Львовна, И. В. Орлова · Infectious diseases of indigenous peoples of Eastern Siberia in the 19th — early 20th centuries: sources of spread and main control measures · doi:10.14258/nreur(2024)3-06
+- 2024 · Болтунова Екатерина Михайловна, Е. I. Mitina · “EMINENT CITIZEN OF RYLSK”, GAVRILA DERZHAVIN AND THE “WOEFUL WIDOW” TOMBSTONE OF GRIGORY SHELIKHOV IN IRKUTSK AND MEMORIAL PRACTICES IN RUSSIA IN THE LATE 18TH – EARLY 19TH CENTURIES · doi:10.17072/2219-3111-2024-3-169-185
+- 2024 · Артём Витальевич Смольянинов · The image of Siberia in the multi-author poetry collection Siberian Motifs (1886) · doi:10.17223/15617793/503/11
+- 2024 · Кристина Антоновна Михайленко · The image of Siberia in the memoirs of the Decembrists · doi:10.17223/15617793/504/4
+- 2024 · Alexandr E. Mazurov, Nataliia V. Zhilyakova · Narodnichestvo and Siberian regionalism in Feliks Volkhovsky’s feuilletons in Sibirskaya Gazeta (1882–1888) · doi:10.17223/19986645/90/15
+- 2024 · Pavel V. Alekseev, Valeria S. Sharypova · Japan and Altai: Discourses of Orientalism in the illustrated supplement to the newspaper Sibirskaya Zhizn’ (1903–1904) · doi:10.17223/19986645/90/8
+- 2024 · Irina A. Ayzikova · Types of the socio-cultural landscape of Siberia in the mirror of the 19th-century travel prose · doi:10.17223/19986645/91/8
+- 2024 · Irina Anatolievna Poplavskaya · Grigory Potanin's eightieth anniversary: Based on materials from his archive in the Research Library of Tomsk State University (Article II) · doi:10.17223/19986645/92/11
+- 2024 · Vadim Vadimovich Yartsev, Anastasia E. Bastrikova, Куранова Валентина Николаевна · Herpetological collection of Mikhail Dmitrievich Ruzsky in the museum holdings of Tomsk State University · doi:10.17223/19988591/67/5
+- 2024 · Marina Aleksandrovna Deminova, Natalya  Vasilievna Khalina, Ksenia A. Yanchevskaya · The image of the Siberian city in a German travelogue of the 19 century (based on the pages of Otto Finsch’s “Travels to Western Siberia”) · doi:10.20339/phs.1-24.064
+- 2024 · Sergei A. Zhiliuk · LEXICO-STYLISTIC FEATURES OF SCIENTIFIC JOURNAL (analysis of journal of expedition of D. G. Messerschmidt) · doi:10.21638/spbu33.2024.108
+- 2024 · Mikhail K. Churkin · Discourse of “Russia's Own East” in the Diocesan Press of Western Siberia and the Steppe during the Russian-Japanese War (1904-1905) · doi:10.24147/2312-1300.2024.11(2).61-68
+- 2024 · В.А. ЯКОВЧУК · Healthcare and traditional medicine in the Tobolsk North: the view of political exiles of the late 19th century · doi:10.25206/2542-0488-2024-9-3-48-55
+- 2024 · I. A. Shipilov · The Works and Materials of G. I. Novitsky, J. B. Müller and V. F. Zuev in the History of the Study of the Peoples of Siberia: Problems, Discussions, New Data and Interpretations · doi:10.26516/2222-9124.2024.47.5
+- 2024 · V. N. Kazarin · Image of the Government in Siberia in Researches of the Irkutsk Historians. 1918–1920s · doi:10.26516/2222-9124.2024.49.101
+- 2024 · Чиканова Наталья Александровна · Representations of West Siberian cities in photographs of the Great Patriotic War in 1941–1945 · doi:10.35266/2949-3463-2024-4-8
+- 2024 · Роман Владимирович Белоусов · M. A. KRUKOVSKY - RESEARCHER-ETHNOGRAPHER OF WESTERN SIBERIA IN THE FRST QUARTER OF THE 20-TH CENTURY · doi:10.37386/2687-0592-2024-12-4-10
+- 2024 · E. M. Moiseeva, Sergey Kovalevsky · Siberia in the work of Pierre Leroy-Beaulier “Renewal of Asia: Siberia, China, Japan” · doi:10.37493/2409-1030.2024.2.11
+- 2024 · Pierre Gonneau · Marcello Garzaniti, Storia delle letterature slave. Libri, scrittori e idee dall’Adriatico alla Siberia (secoli IX-XXI) · doi:10.4000/120e4
+- 2024 · Sevil Abbasova · Matthias Alexander Castrén’s Siberia Trip, Notes and Letters · doi:10.59849/2313-5204.2024.2.128
+- 2024 · E. Dutchak, S. Voloshina · Things in oral narratives and social practices of rural Siberia · doi:10.17223/15617793/505/14
+- 2024 · М. А. Белокрыс · “Behold Kyakhta with a bowed neck...”: Siberian Fate of the Poet and Musician of the 18th Century A.F. Protopopov · doi:10.24147/2312-1300.2024.11(2).21-28
