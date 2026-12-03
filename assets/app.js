@@ -121,7 +121,7 @@ async function route(e) {
     else if (h === 'scope') await scope();
     else if (h === 'about' || h.startsWith('about?')) await about();
     else await home();
-    const hb = h.split('?')[0], tk = Object.keys(TITLES).find((k) => hb === k || hb.startsWith(k + '-')); document.title = tk ? TITLES[tk] + ' — Iter Sibiricum' : 'Iter Sibiricum — европейские травелоги о Сибири, 1800–1930';
+    const hb = h.split('?')[0], tk = Object.keys(TITLES).find((k) => hb === k || hb.startsWith(k + '-')); document.title = tk ? TITLES[tk] + ' — Iter Sibiricum' : (EN ? 'Iter Sibiricum — Siberia through the eyes of European travellers, 1800–1930' : 'Iter Sibiricum — Сибирь глазами европейских путешественников, 1800–1930');
     const h1 = V.querySelector('h1');
     if (h1 && /^(people|book)-/.test(h)) { document.title = h1.textContent.trim().slice(0, 90) + ' — Iter Sibiricum'; shareBtn(h1, h.startsWith('people-') ? 'p/' + h.slice(7) + '/' : 'b/' + h.slice(5).replace(/-(p\d+|read)$/, '') + '/'); }
     if (!/^book-.*-(p\d+|read)$/.test(h) && !h.startsWith('analytics-')) window.scrollTo(0, 0);
