@@ -223,7 +223,7 @@ dialog.st-dlg::backdrop{background:rgba(10,15,25,.45)}
     V.innerHTML = `<section class="band st-root"><div class="wrap">
       ${C.crumbs([[T('О ресурсе', 'About'), '#about'], [T('Исследования по теме', 'Research on the topic')]], 'studies')}
       <h1>${T('Исследования по теме', 'Research on the topic')}</h1>
-      <p class="lede">${T('Научные работы с 2021 г. о том, как путешественники, ссыльные, миссионеры и экспедиции видели Сибирь и её народы. Библиография пополняется автоматически раз в неделю и связана с книгами корпуса, народами и местами атласа.', 'Scholarship since 2021 on how travellers, exiles, missionaries and expeditions saw Siberia and its peoples. The bibliography is updated automatically every week and linked to the books of the corpus, peoples and atlas places.')}</p>
+      <p class="lede">${T('Научные работы с 2021 г. о том, как путешественники, ссыльные, миссионеры и экспедиции видели Сибирь и её народы. Библиография пополняется автоматически раз в неделю; работы можно отобрать по книгам корпуса, народам и местам.', 'Scholarship since 2021 on how travellers, exiles, missionaries and expeditions saw Siberia and its peoples. The bibliography is updated automatically every week; works can be filtered by books of the corpus, peoples and places.')}</p>
       <div class="st-meta">${M.updated ? `<span>${T('Обновлено', 'Updated')} ${esc(dfmt(M.updated))}</span>` : ''}<span>${fmt(items.length)} ${T('работ', 'works')}</span>
         <a href="#stCat" data-jump="1">${T('К каталогу ↓', 'To the catalogue ↓')}</a><a href="data/research/feed.xml">RSS</a><button type="button" data-act="rsshelp" aria-expanded="false">${T('Как подписаться', 'How to subscribe')}</button></div>
       <div data-rsshelp hidden class="small" style="margin-top:10px;max-width:72ch">${T('Скопируйте адрес ленты в программу для чтения RSS (Feedly, Inoreader, Thunderbird). Все новые работы:', 'Paste a feed address into any RSS reader (Feedly, Inoreader, Thunderbird). All new works:')} <code>${esc(C.SITE_URL)}data/research/feed.xml</code>. ${T('Для книги, народа, места или одной темы есть своя лента — ссылка «RSS по этому отбору» появляется над списком.', 'A book, people, place or single topic has its own feed: the “RSS for this selection” link appears above the list.')}</div>
@@ -243,7 +243,7 @@ dialog.st-dlg::backdrop{background:rgba(10,15,25,.45)}
           <label>${T('Порядок', 'Order')}<select data-sort>${Object.entries(SORTS).map(([k, v]) => `<option value="${k}"${k === st.sort ? ' selected' : ''}>${v[EN ? 1 : 0]}</option>`).join('')}</select></label></div>
         <div class="st-fx" data-fx></div><div class="st-act" data-active></div>
         <p class="small mute" data-count aria-live="polite"></p><div data-list></div></section>` : `<p class="mute" style="margin-top:24px">${T('Первый автоматический сбор ещё не завершён.', 'The first automatic harvest has not finished yet.')}</p>`}
-      <p class="small mute" style="margin-top:34px;max-width:80ch">${T('Как собирается раздел. Раз в неделю скрипт опрашивает OpenAlex, Semantic Scholar и Crossref и отбирает научные работы с 2021 г. по названию и аннотации; первичная база просмотрена вручную, новые работы проходят правила и фильтр, обученный на этом просмотре. Связи с книгами, народами и местами определяются автоматически. Аннотации и выходные данные — из указанных источников. Возможны пропуски и ошибки — сообщите о них, пожалуйста:', 'How it is compiled. Every week a script queries OpenAlex, Semantic Scholar and Crossref and selects scholarship since 2021 by title and abstract; the initial base was reviewed by hand, new works pass rules and a filter trained on that review. Links to books, peoples and places are detected automatically. Abstracts and publication data come from these sources. Omissions and errors are possible; please report them:')} ${C.reportLinks(T('Исследования по теме', 'Research on the topic'), [T('Раздел «Исследования по теме»', 'Research on the topic'), C.SITE_URL + '#studies'])}</p>
+      <p class="small mute" style="margin-top:34px;max-width:80ch">${T('Как собирается раздел. Раз в неделю скрипт опрашивает OpenAlex, Semantic Scholar и Crossref и отбирает научные работы с 2021 г. по названию и аннотации; первичная база просмотрена вручную, новые работы проходят правила и фильтр, обученный на этом просмотре. Связи с книгами, народами и местами определяются автоматически и используются только для отбора в этом разделе; на страницах книг, народов и в атласе показываются лишь статьи проекта. Аннотации и выходные данные — из указанных источников. Возможны пропуски и ошибки — сообщите о них, пожалуйста:', 'How it is compiled. Every week a script queries OpenAlex, Semantic Scholar and Crossref and selects scholarship since 2021 by title and abstract; the initial base was reviewed by hand, new works pass rules and a filter trained on that review. Links to books, peoples and places are detected automatically and used only for filtering here; book, people and atlas pages show project articles only. Abstracts and publication data come from these sources. Omissions and errors are possible; please report them:')} ${C.reportLinks(T('Исследования по теме', 'Research on the topic'), [T('Раздел «Исследования по теме»', 'Research on the topic'), C.SITE_URL + '#studies'])}</p>
     </div><div data-dockwrap></div>
     <dialog class="st-dlg" data-dlg aria-labelledby="stDlgH"></dialog></section>`;
     const R = V.querySelector('.st-root'), $ = (s) => R.querySelector(s);
@@ -408,7 +408,8 @@ dialog.st-dlg::backdrop{background:rgba(10,15,25,.45)}
     if (st.shared.length || byDoi[qDoi()]) toCat();
   }
 
-  // ================= блок на странице книги, народа или в панели места =================
+  // ================= блок на странице народа и в панели места: только статьи проекта =================
+  // Общая научная литература к страницам не привязывается (решение руководителя 03.12.2026): она живёт в разделе #studies.
   async function block(el, C, sel) {
     if (!el) return;
     addCss();
@@ -417,16 +418,14 @@ dialog.st-dlg::backdrop{background:rgba(10,15,25,.45)}
     const D = await load();
     if (!el.isConnected || (marker && !el.contains(marker))) return;
     el.querySelectorAll(':scope > .st-blk').forEach((x) => x.remove());
-    const rs = (D.items || []).filter((r) => (sel.work ? (r.works || []).includes(sel.work) : sel.place ? (r.places || []).includes(sel.place) : (r.groups || []).includes(sel.group)));
+    const rs = (D.items || []).filter((r) => r.project && (sel.work ? (r.works || []).includes(sel.work) : sel.place ? (r.places || []).includes(sel.place) : (r.groups || []).includes(sel.group)));
     if (!rs.length) return;
     rs.sort((a, b) => (b.year || 0) - (a.year || 0));
-    const q = sel.work ? 'w=' + encodeURIComponent(sel.work) : sel.place ? 'p=' + encodeURIComponent(sel.place) : 'g=' + encodeURIComponent(sel.group);
-    const feed = sel.work ? `feed-w-${sel.work}.xml` : sel.place ? `feed-p-${sel.place}.xml` : `feed-g-${sel.group}.xml`;
     const s = document.createElement(sel.place ? 'div' : 'section'); s.className = 'st-blk';
     const H = sel.place ? 'h4' : 'h2', n = sel.place ? 4 : 5;
-    s.innerHTML = `<${H}>${sel.work ? T('О ней написано', 'Research on this book') : sel.place ? T('Исследования об этом месте', 'Research on this place') : T('Исследования', 'Research')} <span class="mute small">${rs.length}</span></${H}>
-      <ul>${rs.slice(0, n).map((r) => `<li><a class="tt" href="#studies?q=${encodeURIComponent(r.doi)}" lang="${esc(r.lang || '')}" data-noi18n>${esc(mainTitle(r)[0])}</a>${r.project ? ` <span class="small mute">· ${T('статья проекта', 'project article')}</span>` : ''}<div class="small mute" data-noi18n>${esc(auth(r, T))} · ${esc(r.venue || r.book || '')}, ${esc(r.year || '')} · <a href="https://doi.org/${esc(r.doi)}" rel="noopener">DOI</a></div></li>`).join('')}</ul>
-      <p class="small"><a href="#studies?${q}">${T('Все исследования, аннотации, подборка', 'All research, abstracts, your list')}${rs.length > n ? ` (${rs.length})` : ''} →</a> · <a href="data/research/${esc(feed)}">RSS</a></p>`;
+    s.innerHTML = `<${H}>${T('Статьи проекта', 'Project articles')} <span class="mute small">${rs.length}</span></${H}>
+      <ul>${rs.slice(0, n).map((r) => `<li><a class="tt" href="https://doi.org/${esc(r.doi)}" rel="noopener" lang="${esc(r.lang || '')}" data-noi18n>${esc(mainTitle(r)[0])}</a><div class="small mute" data-noi18n>${esc(auth(r, T))} · ${esc(r.venue || r.book || '')}, ${esc(r.year || '')}</div></li>`).join('')}</ul>
+      <p class="small"><a href="#publications">${T('Все публикации проекта', 'All project publications')} →</a></p>`;
     el.insertBefore(s, el.querySelector(':scope > .bk-rep') || el.querySelector(':scope > p.small:last-of-type') || null);
   }
   return {page, block, STYLES, parseName, skel};
