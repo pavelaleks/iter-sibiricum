@@ -80,12 +80,12 @@ TOPIC_ORDER = ["travel", "image", "exp", "exile", "road", "steppe", "lang"]
 # Народы: слова в названии или аннотации (en, ru, de, fr, pl). Только конкретные группы:
 # «русские», «немцы», «поляки» и т. п. в научных текстах слишком часто означают другое.
 GROUPS = {
-    "khanty": [r"\bkhanty", r"\bostyak", r"\bostiak", r"\bханты", r"\bхант\w", r"\bостяк", r"\bostjak", r"\bostiac"],
+    "khanty": [r"\bkhanty", r"(?<!yenisei )(?<!yenisey )\bostyak", r"\bostiak", r"\bханты", r"\bхант\w", r"(?<!енисейских )(?<!енисейские )\bостяк", r"\bostjak", r"\bostiac"],
     "mansi": [r"\bmansi\b", r"\bvogul", r"\bманси\b", r"\bвогул", r"\bwogul"],
     "nenets": [r"\bnenets", r"\bненц", r"\bnieniec"],
     "samoyedic": [r"\bsamoyed", r"\bсамоед", r"\bсамодий", r"\bsamojed"],
     "kazakh_kirghiz": [r"\bkazakh", r"\bказах", r"\bkirghiz", r"\bkirgiz", r"\bкиргиз", r"\bkasach", r"\bkazach"],
-    "siberian_tatar": [r"\btatar", r"\bтатар"],
+    "siberian_tatar": [r"\btatars\b", r"\bsiberian tatar", r"\bтатар(ы|ов|ам|ами|ах)\b", r"\bсибирск\w+ татар"],
     "evenki_even": [r"\bevenk", r"\bэвенк", r"\btungus", r"\bтунгус", r"\bevens\b", r"\bэвен(ы|ов|ам)\b"],
     "sakha": [r"\byakut", r"\bякут", r"\bsakha\b", r"\bсаха\b", r"\bjakut"],
     "buryat": [r"\bburyat", r"\bбурят", r"\bburiat", r"\bburjat", r"\bbouriat"],
@@ -95,8 +95,8 @@ GROUPS = {
     "tuvan": [r"\btuvan", r"\bтувин", r"\bsoyot", r"\bсойот", r"\burianha"],
     "koryak": [r"\bkoryak", r"\bкоряк"],
     "itelmen_kamchadal": [r"\bitelmen", r"\bительмен", r"\bkamchadal", r"\bкамчадал"],
-    "nanai_amur": [r"\bnanai", r"\bнанай", r"\bgolds?\b(?! ?(mine|rush|field))", r"\bгольд"],
-    "ket": [r"\bkets?\b", r"\bкет(ы|ов)\b"],
+    "nanai_amur": [r"\bnanai", r"\bнанай", r"\bthe golds\b", r"\bгольд(ы|ов|ам)\b"],
+    "ket": [r"\bkets\b", r"\bкет(ы|ов)\b", r"yenise[iy] ostyak", r"енисейск\w+ остяк"],
     "ainu": [r"\bainu", r"\bайн(ы|ов|ам)\b"],
     "yukaghir": [r"\byukagh", r"\bюкагир"],
     "selkup": [r"\bselkup", r"\bселькуп"],
@@ -104,12 +104,13 @@ GROUPS = {
     "cossack": [r"\bcossack", r"\bказак(и|ов|ам|ами|ах)?\b", r"\bkosak", r"\bkozak"],
     "exiles": [r"\bexiles?\b", r"\bconvicts?\b", r"\bссыльн", r"\bкаторжн", r"\bzesłań", r"\bsybirak"],
     "political_exiles": [r"political exile", r"политическ\w+ ссыл", r"decembrist", r"декабрист"],
-    "natives_generic": [r"\bindigenous", r"\bnatives?\b", r"\bинородц", r"\bтуземц", r"\bкоренн\w+ (народ|насел|этнос)", r"\baborigin"],
-    "pereselentsy": [r"\bsettlers?\b", r"\bmigrants?\b", r"\bпереселен", r"\bколонист"],
+    "natives_generic": [r"\bindigenous (peoples?|population|inhabitants|tribes|communit)", r"\bnatives\b", r"\bинородц", r"\bтуземц", r"\bкоренн\w+ (народ|насел|этнос)", r"\baborigin"],
+    "pereselentsy": [r"\b(peasant|russian|new) settlers\b", r"\bresettle", r"\bmigrants\b", r"\bпереселен", r"\bколонист"],
     "sibiriak": [r"\bsiberians\b", r"\bсибиряк", r"\bстарожил"],
     "old_believer": [r"old believer", r"\bстарообряд", r"\bраскольник"],
-    "mongol": [r"\bmongol", r"\bмонгол"],
-    "manchu": [r"\bmanchu", r"\bманьчжур"],
+    "mongol": [r"\bmongols\b", r"\bмонгол(ы|ов|ам|ами|ах)\b"],
+    "manchu": [r"\bmanchus?\b", r"\bманьчжур(ы|ов|ам|ами|ах)\b"],
+    "pole": [r"\bpol(ish|es)\b(?! (language|literature|studies))", r"\bpolak", r"\bpolsk", r"\bполяк", r"\bпольск\w+ (ссыльн|повстан|каторж|переселен|колони)", r"\bzesła", r"\bsybira", r"\bpowstań"],
     "korean": [r"\bkorean", r"\bкорейц"],
 }
 GROUPS = {k: re.compile("|".join(v), re.I) for k, v in GROUPS.items()}

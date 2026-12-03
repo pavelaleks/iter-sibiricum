@@ -29,6 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import rules as R  # noqa: E402
 import classifier as C  # noqa: E402
+import normalize as N  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
@@ -41,7 +42,11 @@ MAILTO = "pavel.alekseev.gasu@gmail.com"
 UA = f"IterSibiricum-literature/1.0 (+{SITE}; mailto:{MAILTO})"
 OA_KEY = os.environ.get("OPENALEX_API_KEY") or os.environ.get("OPENALEX_KEY") or ""
 S2_KEY = os.environ.get("S2_API_KEY") or os.environ.get("SEMANTIC_SCHOLAR_API_KEY") or os.environ.get("SEMANTIC_SCHOLAR_KEY") or ""
-TODAY = dt.date.today().isoformat()
+try:
+    from zoneinfo import ZoneInfo
+    TODAY = dt.datetime.now(ZoneInfo("Asia/Barnaul")).date().isoformat()  # прогон в понедельник утром по Барнаулу
+except Exception:  # noqa: BLE001
+    TODAY = dt.date.today().isoformat()
 LOG = {"openalex": {"ok": 0, "fail": 0}, "s2": {"ok": 0, "fail": 0}, "crossref": {"ok": 0, "fail": 0}, "notes": []}
 
 # Поисковые запросы (OpenAlex ищет по названию, аннотации и полному тексту; отбор делают правила)
@@ -153,7 +158,7 @@ def inv_abstract(ix):
 
 
 def clean(t):
-    t = html.unescape(re.sub(r"<[^>]+>", " ", t or ""))
+    t = re.sub(r"<[^>]+>", " ", html.unescape(html.unescape(t or "")))  # сначала раскодировать, потом снять теги
     t = re.sub(r"^\s*(abstract|аннотация|резюме|summary)[.:]?\s+", "", t.strip(), flags=re.I)
     return re.sub(r"\s+", " ", t).strip()
 
@@ -167,11 +172,12 @@ def guess_lang(t):
     cyr = sum(1 for c in letters if "Ѐ" <= c <= "ӿ")
     if cyr / len(letters) > 0.3:
         return "kk" if re.search(r"[әғқңөұүһі]", t, re.I) else "ru"
-    if re.search(r"[가-힯]", t):
+    n = len(letters)
+    if len(re.findall(r"[가-힯]", t)) > 0.2 * n:
         return "ko"
-    if re.search(r"[぀-ヿ]", t):
+    if len(re.findall(r"[぀-ヿ]", t)) > 0.2 * n:
         return "ja"
-    if re.search(r"[一-鿿]", t):
+    if len(re.findall(r"[一-鿿]", t)) > 0.3 * n:
         return "zh"
     low = " " + t.lower() + " "
     score = {
@@ -180,8 +186,10 @@ def guess_lang(t):
         "fr": len(re.findall(r"[éèêàç]", low)) + 2 * len(re.findall(r" (les|des|une|est|dans|du|et) ", low)),
         "it": 2 * len(re.findall(r" (della|degli|nel|che|il|gli|una) ", low)),
         "en": 2 * len(re.findall(r" (the|and|of|in|is|to|with) ", low)),
+        "tr": len(re.findall(r"[ğış]", low)) + 2 * len(re.findall(r" (ve|bir|bu|ile|için|olarak) ", low)),
     }
-    return max(score, key=score.get)
+    best = max(score, key=score.get)
+    return best if score[best] > 0 else ""
 
 
 def surname(name):
@@ -309,12 +317,33 @@ def crossref(rec):
         t = clean(txt)
         if len(t) > 80:
             rec.setdefault("abstracts", []).append({"l": (lang or guess_lang(t))[:2], "t": t, "s": "Crossref"})
-    if m.get("container-title"):
-        rec["venue"] = rec.get("venue") or m["container-title"][0]
+    ct = [clean(x) for x in (m.get("container-title") or []) if x]
+    typ = m.get("type") or ""
+    if typ in ("book-chapter", "book-section", "book-part"):
+        rec["type"] = "book-chapter"
+        if ct:
+            rec["book"] = ct[0]  # заглавие книги-хозяина
+    elif typ in ("book", "monograph", "edited-book"):
+        rec["type"] = "book"
+    elif typ == "proceedings-article":
+        rec["type"] = "proceedings"
+        if ct:
+            rec["book"] = ct[0]
+    if ct and (not rec.get("venue") or N.JUNK_VENUE.search(rec["venue"]) or N.EBOOKS.search(rec["venue"])) and rec.get("type") not in ("book-chapter", "book"):
+        rec["venue"] = ct[0]
+    if m.get("publisher"):
+        rec["publisher"] = clean(m["publisher"])
+    if m.get("publisher-location"):
+        rec["pubplace"] = clean(m["publisher-location"])
+    eds = [" ".join(x for x in (e.get("given"), e.get("family")) if x) for e in (m.get("editor") or [])]
+    if eds:
+        rec["editors"] = eds[:6]
+    if m.get("ISSN"):
+        rec["issn"] = m["ISSN"][0]
     for k_out, k_in in (("vol", "volume"), ("issue", "issue"), ("pages", "page")):
         if not rec.get(k_out) and m.get(k_in):
             rec[k_out] = str(m[k_in]).replace("-", "–")
-    rec["cr"] = 1
+    rec["cr"] = 2
 
 
 # ---------------- корпус и правила ----------------
@@ -358,8 +387,21 @@ def _place_rx(p):
 PLACE_RX = {p["id"]: _place_rx(p) for p in PLACES if p["id"] not in PLACE_SKIP or p["id"] in PLACE_EXTRA}
 
 
+PLACE_STOP = re.compile(r"(?i)(\b[\w-]+ (state |national research |pedagogical |polytechnic )?university\b|\buniversity of [\w-]+|"
+                        r"\b[\w-]+ (государственн\w+|национальн\w+|педагогическ\w+) (\w+ )?университет\w*|университет\w* [\w-]+|"
+                        r"(state )?archives? of [\w-]+( oblast| region| krai)?|[\w-]+ (oblast|regional) (state )?archive|"
+                        r"государственн\w+ архив\w* [\w-]+ (области|края)|архив\w* [\w-]+ области|"
+                        r"[\w-]+ (scientific )?library|научн\w+ библиотек\w*( [\w-]+)*? (университет\w*)?|"
+                        r"[\w-]+ (collection|museum|музе\w*)|"
+                        r"(first|second|1st|2nd|great northern)? ?kamchatka expedition\w*|(первой|второй|перв\w+|втор\w+) камчатск\w+ экспедиц\w+|камчатск\w+ экспедиц\w+)")
+
+
+# Ручные поправки связей: {doi: {"works": [...], "groups": [...], "places": [...]}} — заменяют найденное автоматически
+OVERRIDE = {k: v for k, v in json.loads((HERE / "links_override.json").read_text("utf-8")).items() if not k.startswith("_")} if (HERE / "links_override.json").exists() else {}
+
+
 def link_places(text):
-    t = text.replace("ё", "е").replace("Ё", "Е")
+    t = PLACE_STOP.sub(" ", text.replace("ё", "е").replace("Ё", "Е"))
     return [pid for pid, x in PLACE_RX.items() if x and x.search(t)]
 
 
@@ -385,24 +427,32 @@ def link_works(text):
         persons = {}
         for w in ws:
             persons.setdefault(re.sub(r"\W", "", (w.get("bib") or {}).get("first", "")).lower(), []).append(w)
-        need_check = last in R.AMBIG or len(persons) > 1
+        need_check = last in R.AMBIG or len(persons) > 1 or len(ws) > 1
         for first, pw in persons.items():
             if not need_check:
                 found |= {w["id"] for w in pw}
                 continue
             fn = (pw[0].get("bib") or {}).get("first", "") or ""
             ini = fn[:1].upper()
+            several = len(pw) > 1  # несколько книг одного автора: нужна книга, а не только имя
             words = [x for x in re.findall(r"[A-Za-zÀ-ž]{5,}", pw[0].get("title_short") or "")[:4] if x.lower() not in ("siberia", "through", "across", "journey", "travels")]
             ok = False
             for mm in re.finditer(r"(?<![\w-])(" + "|".join(pats) + r")(?![\w-])", text, re.I):
                 before = text[max(0, mm.start() - 30):mm.start()]
                 if ini and (re.search(r"\b" + re.escape(fn.split()[0]) + r"\b", before) if fn else False):
                     ok = True
-                elif ini and re.search(r"(?:^|\s)[" + re.escape(ini + LAT2CYR.get(ini, "")) + r"]\.\s*(?:[A-ZА-Я][a-zа-я]*\.?\s*)?$", before, re.I):
-                    ok = True
+                else:
+                    seq = re.search(r"((?:[A-ZА-ЯЁ][a-zа-яё]{0,2}\.\s*){1,3})$", before)  # «G. F. » — первый инициал решает
+                    if ini and seq and seq.group(1).strip()[:1].upper() in (ini + LAT2CYR.get(ini, "")):
+                        ok = True
             if not ok and words and sum(1 for x in words if x.lower() in text.lower()) >= 2:
                 ok = True
-            if ok:
+            if ok and several:
+                # из нескольких книг — только те, чьё заглавие названо
+                hit = [w for w in pw if sum(1 for x in re.findall(r"[A-Za-zÀ-ž]{5,}", w.get("title_short") or "")[:5]
+                                            if x.lower() not in ("siberia", "through", "across", "journey", "travels", "russia") and x.lower() in text.lower()) >= 1]
+                found |= {w["id"] for w in hit}
+            elif ok:
                 found |= {w["id"] for w in pw}
     return sorted(found)
 
@@ -430,6 +480,8 @@ def judge(rec, project_dois, cites_project):
         return "раньше периода"
     if rec["doi"] in project_dois:
         return ""
+    if N.is_review(rec) or rec.get("type") == "review":
+        return "рецензия"
     if R.NEG.search(t):
         return "естественные науки, туризм и т. п."
     if R.OFFTOPIC.search(t):
@@ -494,11 +546,24 @@ def cluster(recs):
     for r in recs:
         nt = R.norm_title(r["title"])
         host = None
-        if len(nt.split()) >= 6:
-            for o in out:
-                if abs((o.get("year") or 0) - (r.get("year") or 0)) <= 2 and difflib.SequenceMatcher(None, nt, R.norm_title(o["title"])).ratio() >= 0.86:
-                    host = o
-                    break
+        for o in out:
+            # глава книги и сама книга: DOI главы = DOI книги + «-N»
+            if r["doi"].startswith(o["doi"] + "-") or o["doi"].startswith(r["doi"] + "-"):
+                host = o
+                break
+            if abs((o.get("year") or 0) - (r.get("year") or 0)) > 2:
+                continue
+            if len(nt.split()) >= 6 and difflib.SequenceMatcher(None, nt, R.norm_title(o["title"])).ratio() >= 0.86:
+                host = o
+                break
+            # тот же первый автор и большая часть значимых слов заглавия совпадает
+            a1 = {surname(x).lower() for x in (r.get("authors") or [])[:1]} | {surname(x).lower() for x in (r.get("authors") or [])[:1]}
+            a2 = {surname(x).lower() for x in (o.get("authors") or [])[:1]}
+            w1 = {x for x in nt.split() if len(x) > 4}
+            w2 = {x for x in R.norm_title(o["title"]).split() if len(x) > 4}
+            if a1 & a2 and w1 and w2 and len(w1 & w2) / min(len(w1), len(w2)) >= 0.6:
+                host = o
+                break
         if host:
             host.setdefault("versions", []).append({"doi": r["doi"], "venue": r.get("venue", ""), "year": r.get("year")})
             for k in ("works", "groups", "places", "topics"):
@@ -538,7 +603,9 @@ def main():
         if rec.get("doi") in excl:
             why["исключено вручную"] = why.get("исключено вручную", 0) + 1
             continue
-        reason = "" if rec.get("doi") in approved else judge(rec, project_dois, "cites" in rec.get("how", set()))
+        if "cites" in rec.get("how", set()):
+            rec["via"] = "cites"
+        reason = "" if rec.get("doi") in approved else judge(rec, project_dois, rec.get("via") == "cites")
         # новые работы (не просмотренные вручную и не из прежних прогонов) проходят ещё и обучаемый фильтр
         if not reason and rec["doi"] not in project_dois and rec["doi"] not in labelled and rec["doi"] not in old:
             ab = " ".join(a["t"] for a in rec.get("abstracts", []))
@@ -549,30 +616,49 @@ def main():
             continue
         keep.append(rec)
 
+    proper = N.proper_words([p["name"] for p in PLACES] + [m.group(1) for p in PLACES for m in [re.search(r'"' + re.escape(p["name"]) + r'"\s*:\s*"([^"]*)"', _EN)] if m],
+                            [], list(BY_LAST) + [x for v in R.NAMES_RU.values() for x in v])
+    PUBD = {p["doi"].lower(): p for p in project}
     for rec in keep:
-        if not rec.get("cr") and not old.get(rec["doi"], {}).get("cr"):
-            crossref(rec)
-        elif old.get(rec["doi"]):
-            o = old[rec["doi"]]
-            rec.setdefault("title_alt", o.get("title_alt"))
+        o = old.get(rec["doi"])
+        if o and o is not rec:
+            # уточнённое прежними прогонами (Crossref, нормализация) не затирается свежими данными OpenAlex
+            for k in ("title", "title_alt", "venue", "vol", "issue", "pages", "type", "book", "publisher", "pubplace", "editors", "issn", "cr", "via"):
+                if o.get(k) and (k not in ("title",) or not N.is_caps(o[k])):
+                    rec[k] = o[k]
             rec["abstracts"] = (rec.get("abstracts") or []) + (o.get("abstracts") or [])
-            rec["cr"] = 1
+        if (rec.get("cr") or 0) < 2:
+            crossref(rec)
+        N.normalize(rec, proper)
+        pp = PUBD.get(rec["doi"])
+        if pp:  # статьи проекта: выходные данные из data/publications.json
+            rec["title"], rec["title_alt"], rec["venue"], rec["lang"] = pp["title"], pp.get("title_en") or rec.get("title_alt"), pp.get("venue") or rec.get("venue"), "ru"
+            rec["authors"] = [N.fix_name(a.strip()) for a in re.split(r",\s*(?=[А-ЯЁA-Z][а-яёa-z]+ [А-ЯЁA-Z]\.)", pp.get("authors") or "") if a.strip()] or rec["authors"]
+            mv = re.search(r"Т\. (\d+)", pp.get("pages") or ""); mi = re.search(r"№ ([\w() -]+?)(?:\.|$)", pp.get("pages") or ""); mp = re.search(r"С\. ([\d–-]+)", pp.get("pages") or "")
+            rec["vol"], rec["issue"], rec["pages"] = (mv.group(1) if mv else rec.get("vol")), (mi.group(1).strip() if mi else rec.get("issue")), (mp.group(1).replace("-", "–") if mp else rec.get("pages"))
         text = " ".join([rec["title"], rec.get("title_alt") or ""] + [a["t"] for a in rec.get("abstracts", [])])
         rec["abstracts"] = pick_abstracts(rec.get("abstracts", []))
         rec["works"] = sorted(set(link_works(text)) | set(proj_works.get(rec["doi"], [])))
         rec["groups"] = [g for g, p in R.GROUPS.items() if p.search(text)]
         rec["places"] = link_places(text)
+        for k, v in OVERRIDE.get(rec["doi"], {}).items():
+            if k in ("works", "groups", "places", "topics"):
+                rec[k] = v
         rec["topics"] = [k for k in R.TOPIC_ORDER if R.TOPICS[k].search(rec["title"] + " " + (rec.get("title_alt") or "") + " " + " ".join(a["t"][:600] for a in rec["abstracts"]))] or ["travel"]
-        langs = [a["l"] for a in rec["abstracts"] if a["l"] != "en"] + [guess_lang(rec.get("title_alt") or "")] + [guess_lang(rec["title"])]
-        rec["lang"] = next((l for l in langs if l and l != "en"), "en") if any(l and l != "en" for l in langs) else "en"
+        if rec["doi"] not in PUBD:
+            if re.search(r"[а-яё]", (rec["title"] + (rec.get("title_alt") or "") + (rec.get("venue") or "")), re.I):
+                rec["lang"] = "kk" if re.search(r"[әғқңөұүһі]", rec["title"] + (rec.get("title_alt") or ""), re.I) else "ru"
+            else:
+                langs = [a["l"] for a in rec["abstracts"] if a["l"] and a["l"] != "en"] + [guess_lang(rec["title"])]
+                rec["lang"] = next((l for l in langs if l and l != "en"), "en")
         rec["project"] = rec["doi"] in project_dois
         rec["added"] = old.get(rec["doi"], {}).get("added") or TODAY
         if rec.get("title_alt") is None:
             rec.pop("title_alt", None)
 
     items = cluster(keep)
-    fields = ["doi", "oa", "s2", "title", "title_alt", "lang", "year", "date", "type", "authors", "venue", "vol", "issue", "pages",
-              "oa_url", "abstracts", "topics", "groups", "places", "works", "project", "versions", "added", "cr"]
+    fields = ["doi", "oa", "s2", "title", "title_alt", "lang", "year", "date", "type", "authors", "venue", "book", "editors", "publisher", "pubplace",
+              "issn", "vol", "issue", "pages", "oa_url", "abstracts", "topics", "groups", "places", "works", "project", "versions", "added", "via", "cr"]
     items = [{k: r[k] for k in fields if r.get(k) not in (None, "", [], False)} for r in items]
     items.sort(key=lambda r: (r["added"], r.get("date") or str(r.get("year"))), reverse=True)
     new = [r for r in items if r["added"] == TODAY]
@@ -611,6 +697,10 @@ def rss(title, desc, link, items, path):
     path.write_text(x, "utf-8")
 
 
+TOPIC_RU = {"travel": "путешественники и травелоги", "image": "образы Сибири и её народов", "exp": "экспедиции и наука", "exile": "ссылка и каторга",
+            "road": "дороги и Транссиб", "steppe": "Степной край", "lang": "язык и поэтика путевых текстов"}
+
+
 def write_feeds(items):
     FEEDS.mkdir(parents=True, exist_ok=True)
     for f in FEEDS.glob("feed*.xml"):
@@ -635,7 +725,7 @@ def write_feeds(items):
     for t in R.TOPIC_ORDER:
         rs = [r for r in items if t in r.get("topics", [])]
         if rs:
-            rss(f"Iter Sibiricum — исследования: {t}", "Новые работы по теме", SITE + f"#studies?t={t}", rs, FEEDS / f"feed-t-{t}.xml")
+            rss(f"Iter Sibiricum — исследования: {TOPIC_RU.get(t, t)}", "Новые работы по теме", SITE + f"#studies?t={t}", rs, FEEDS / f"feed-t-{t}.xml")
 
 
 if __name__ == "__main__":
