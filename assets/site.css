@@ -909,7 +909,7 @@ body:has(.rdx) .xc-fab{bottom:calc(76px + env(safe-area-inset-bottom))}
 .hm-lead h1{hyphens:manual;font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.3vw,46px);line-height:1.12;letter-spacing:-.015em;margin:0 0 18px;max-width:20ch;text-wrap:balance}
 .hm-lead .purpose{font-size:clamp(16.5px,1.3vw,18.5px);line-height:1.55;max-width:56ch;margin:0 0 24px}
 .hm-lead .facts{margin-bottom:22px;gap:14px clamp(16px,2.6vw,36px)}
-.hm-lead .name-note{font-size:13.5px;color:var(--mute);max-width:60ch;margin:0}
+.hm-lead .name-note{font-size:clamp(15px,1.15vw,16.5px);line-height:1.5;color:var(--mute);max-width:58ch;margin:4px 0 0}
 .hm-voice{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2vw,24px);box-shadow:0 24px 48px -32px rgba(19,38,58,.35)}
 .hm-voice header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
 .hm-voice h2{font:600 13px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0}
