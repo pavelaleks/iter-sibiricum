@@ -429,6 +429,7 @@ window.Atlas2 = (() => {
         <p class="small"><a href="#concordance?pl=${esc(p.id)}">${T('Контексты в конкордансе →', 'Contexts in the concordance →')}</a></p>
         <p class="small"><a href="#" data-back="1">${T('← назад', '← back')}</a></p>`;
       openPanel(); body.querySelector('h3').focus({preventScroll: true});
+      if (window.studiesBlock) window.studiesBlock(body, {place: p.id});
     }
     function corrPanel(pp) {
       const ws = pp.w.split(' ').filter((w) => W[w]).sort((a, b) => j0(W[a]) - j0(W[b]));
@@ -533,6 +534,7 @@ window.Atlas2 = (() => {
       addLayers(); vis(); refresh(); map.setPadding(pad());
       map.on('mousemove', onMove); map.on('mouseout', () => { cur = null; hide(); ['routes', 'places', 'stops'].forEach((s) => hl(s, null)); }); map.on('click', onClick);
       if (!v0) { if (st.work) fitWork(st.work); else if (st.group) fitGroup(st.group); else home(); }
+      const qpl = q.get('pl'); if (qpl && PL[qpl]) { placePanel(qpl); map.easeTo({center: [ulon(+PL[qpl].lon), +PL[qpl].lat], zoom: Math.max(map.getZoom(), 4.5), duration: 0}); }
     });
     map.on('move', place); map.on('moveend', url);
     map.on('error', (e) => console.warn('map', e && e.error && e.error.message));

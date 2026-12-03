@@ -28,6 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import rules as R  # noqa: E402
+import classifier as C  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
@@ -326,6 +327,42 @@ for w in WORKS:
         BY_LAST.setdefault(b["last"], []).append(w)
 
 
+# Места газеттира (только Сибирь и Степной край): русское и английское название, с падежными окончаниями
+PLACES = [x for x in json.loads((DATA / "places.json").read_text("utf-8")) if x.get("sib") is True]
+_EN = (ROOT / "assets" / "i18n-en.js").read_text("utf-8")
+PLACE_SKIP = {"tara", "kurgan", "ket", "ob", "lena", "vitim", "markovo", "ayan", "om_colonies", "listvyanka", "kachug", "tymskoye", "zhigalovo"}
+PLACE_EXTRA = {"baikal": ["Baikal", "Байкал"], "yenisei": ["Yenisei", "Yenisey", "Енисе"], "lena": ["Lena River", "р. Лен", "реки Лен"],
+               "ob": ["Ob River", "реки Оби", "р. Обь"], "kamchatka": ["Kamchat", "Камчат"], "yakutsk": ["Yakutsk", "Якутск"],
+               "kiakhta": ["Kiakhta", "Kyakhta", "Kjachta", "Кяхт"], "verkhneudinsk": ["Ulan-Ude", "Улан-Удэ"], "obdorsk": ["Salekhard", "Салехард"],
+               "berezov": ["Berezov", "Beryozov", "Березов"], "amur": ["Amur", "Амур"], "sakhalin": ["Sakhalin", "Сахалин"]}
+
+
+def _place_rx(p):
+    names = []
+    for n in [p["name"]] + [m.group(1) for m in [re.search(r'"' + re.escape(p["name"]) + r'"\s*:\s*"([^"]*)"', _EN)] if m]:
+        for part in re.split(r"[()/]", n):
+            part = re.sub(r"^(р\.|оз\.|о\.|мыс)\s+|\s+(River|Island|Sea|Lake)$|^Lake\s+", "", part.strip())
+            if len(part) >= 4 and not re.search(r"колони|colonies|Steppe region|Степной край", part):
+                names.append(part)
+    names += PLACE_EXTRA.get(p["id"], [])
+    pats = []
+    for n in dict.fromkeys(names):
+        n = n.replace("ё", "е")
+        if re.search(r"[а-я]", n, re.I) and len(n) > 5:
+            pats.append(re.escape(n[:-1] if n[-1] in "аеиоуыьяй" else n))  # Тюмень → Тюмен(и), Берёзово → Березов(а)
+        else:
+            pats.append(re.escape(n) + (r"(?:а|е|у|ом|ой|ы|ий|ая|ое|ого)?\b" if len(n) <= 5 else ""))
+    return re.compile(r"(?<![\w-])(?:" + "|".join(pats) + r")", re.I) if pats else None
+
+
+PLACE_RX = {p["id"]: _place_rx(p) for p in PLACES if p["id"] not in PLACE_SKIP or p["id"] in PLACE_EXTRA}
+
+
+def link_places(text):
+    t = text.replace("ё", "е").replace("Ё", "Е")
+    return [pid for pid, x in PLACE_RX.items() if x and x.search(t)]
+
+
 def corpus_surnames():
     return {s for s in BY_LAST if s not in R.AMBIG and len(s) > 3}
 
@@ -395,6 +432,8 @@ def judge(rec, project_dois, cites_project):
         return ""
     if R.NEG.search(t):
         return "естественные науки, туризм и т. п."
+    if R.OFFTOPIC.search(t):
+        return "вне темы (искусство, фольклор, советский период и т. п.)"
     if rec.get("type") in ("book-chapter", "book") and not rec.get("authors"):
         return "глава без авторов"
     if is_source_reprint(rec):
@@ -414,7 +453,7 @@ def judge(rec, project_dois, cites_project):
     # по аннотации — только явное «путешественник / травелог / путевые записки» + исторический маркер
     if R.TRAVELOGUE.search(t) or (R.TRAVEL.search(t) and hist) or (R.TRAVELOGUE.search(ab[:2000]) and hist):
         return ""
-    if R.IMAGE.search(t) and hist:
+    if R.IMAGE.search(t) and hist and (R.OUTSIDER.search(t) or R.OUTSIDER.search(ab[:2000])):
         return ""
     if link_works(t):
         return ""
@@ -462,7 +501,7 @@ def cluster(recs):
                     break
         if host:
             host.setdefault("versions", []).append({"doi": r["doi"], "venue": r.get("venue", ""), "year": r.get("year")})
-            for k in ("works", "groups", "topics"):
+            for k in ("works", "groups", "places", "topics"):
                 host[k] = sorted(set(host.get(k, [])) | set(r.get(k, [])))
         else:
             out.append(r)
@@ -492,12 +531,19 @@ def main():
         if d == r["doi"] and d not in pool:
             pool[d] = {**r, "how": {"prev"}}
 
+    nb, labelled = C.load(excl)
+    approved = {json.loads(ln)["doi"] for ln in C.LABELS.read_text("utf-8").splitlines() if ln.strip() and json.loads(ln)["y"] == 1} - excl
     keep, why = [], {}
     for rec in pool.values():
         if rec.get("doi") in excl:
             why["исключено вручную"] = why.get("исключено вручную", 0) + 1
             continue
-        reason = judge(rec, project_dois, "cites" in rec.get("how", set()))
+        reason = "" if rec.get("doi") in approved else judge(rec, project_dois, "cites" in rec.get("how", set()))
+        # новые работы (не просмотренные вручную и не из прежних прогонов) проходят ещё и обучаемый фильтр
+        if not reason and rec["doi"] not in project_dois and rec["doi"] not in labelled and rec["doi"] not in old:
+            ab = " ".join(a["t"] for a in rec.get("abstracts", []))
+            if nb.prob(C.features(rec["title"] + " " + (rec.get("title_alt") or ""), ab)) < 0.5:
+                reason = "фильтр релевантности (обучен на ручной разметке)"
         if reason:
             why[reason] = why.get(reason, 0) + 1
             continue
@@ -515,6 +561,7 @@ def main():
         rec["abstracts"] = pick_abstracts(rec.get("abstracts", []))
         rec["works"] = sorted(set(link_works(text)) | set(proj_works.get(rec["doi"], [])))
         rec["groups"] = [g for g, p in R.GROUPS.items() if p.search(text)]
+        rec["places"] = link_places(text)
         rec["topics"] = [k for k in R.TOPIC_ORDER if R.TOPICS[k].search(rec["title"] + " " + (rec.get("title_alt") or "") + " " + " ".join(a["t"][:600] for a in rec["abstracts"]))] or ["travel"]
         langs = [a["l"] for a in rec["abstracts"] if a["l"] != "en"] + [guess_lang(rec.get("title_alt") or "")] + [guess_lang(rec["title"])]
         rec["lang"] = next((l for l in langs if l and l != "en"), "en") if any(l and l != "en" for l in langs) else "en"
@@ -525,7 +572,7 @@ def main():
 
     items = cluster(keep)
     fields = ["doi", "oa", "s2", "title", "title_alt", "lang", "year", "date", "type", "authors", "venue", "vol", "issue", "pages",
-              "oa_url", "abstracts", "topics", "groups", "works", "project", "versions", "added", "cr"]
+              "oa_url", "abstracts", "topics", "groups", "places", "works", "project", "versions", "added", "cr"]
     items = [{k: r[k] for k in fields if r.get(k) not in (None, "", [], False)} for r in items]
     items.sort(key=lambda r: (r["added"], r.get("date") or str(r.get("year"))), reverse=True)
     new = [r for r in items if r["added"] == TODAY]
@@ -580,6 +627,11 @@ def write_feeds(items):
         rs = [r for r in items if gid in r.get("groups", [])]
         rss(f"Iter Sibiricum — исследования: {G.get(gid, {}).get('name', gid)}", "Новые работы, где упомянут этот народ или группа",
             SITE + f"#studies?g={gid}", rs, FEEDS / f"feed-g-{gid}.xml")
+    PN = {p["id"]: p for p in PLACES}
+    for pid in sorted({x for r in items for x in r.get("places", [])}):
+        rs = [r for r in items if pid in r.get("places", [])]
+        rss(f"Iter Sibiricum — исследования: {PN.get(pid, {}).get('name', pid)}", "Новые работы об этом месте",
+            SITE + f"#studies?p={pid}", rs, FEEDS / f"feed-p-{pid}.xml")
     for t in R.TOPIC_ORDER:
         rs = [r for r in items if t in r.get("topics", [])]
         if rs:

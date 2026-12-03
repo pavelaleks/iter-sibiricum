@@ -1,2 +1,136 @@
 # DOI работ, которые не должны появляться в разделе «Исследования по теме», по одному в строке.
-# Пример: 10.1234/abcd  # причина
+# Формат: DOI  # причина. Просмотр всех 270 работ 03.12.2026: вне темы восприятия Сибири и её народов
+# путешественниками, ссыльными и экспедициями XVIII – начала XX в. (современность, советский период,
+# внутренняя история региона, искусство и фольклор, естественные науки, переиздания источников).
+
+10.69571/pbsspu.2026.27.3.008  # 2026 · Новосибирск в произведениях писателей XX–XXI веков: репрезентация внешнего образа города
+10.25713/hs.2026.4.3.004  # 2026 · БЕЗ РОССИИ...: ОБРАЗ БУДУЩЕГО СИБИРИ В ДИСКУРСЕ ЛИДЕРОВ ОБЛАСТНИЧЕСКОГО ДВИЖЕНИЯ (ВТОРАЯ П
+10.34685/hi.2026.22.39.013  # 2026 · ГЕНЕЗИС И РАЗВИТИЕ ЭВЕНКИЙСКИХ КРУГОВЫХ ТАНЦЕВ КАК ФЕНОМЕНА КУЛЬТУРЫ ИСТОРИЧЕСКОЙ И СОВРЕМ
+10.47649/vau.26.v81.i2.04  # 2026 · THE SPREAD OF ISLAM IN THE KAZAKH STEPPE DESPITE RUSSIA’S COLONIAL POLICY
+10.58224/2658-5685-2026-9-6-259-265  # 2026 · Цель и содержание служения миссионеров Западной Сибири и Степного края в репрезентациях пе
+10.5281/zenodo.22932341  # 2026 · Akhmedshina D.R. Imaginary space as a reflection of the myth about Siberia in the stories 
+10.21603/sibscript-2026-28-4-792-803  # 2026 · Perceptual Image of Siberia in Boris Klimychev’s Poetry: Cultural and Linguistic Aspects
+10.36945/2658-3852-2026-2-76-91  # 2026 · PROFESSIONAL IDENTITY OF THE COMMUNITY OF MISSIONARY PRIESTS IN SELF-REPRESENTATIONS OF TH
+10.58224/2658-5685-2026-9-5-143-149  # 2026 · Ссылка в Сибирь как инструмент колонизации окраин в дискурсе лидеров сибирского областниче
+10.69571/sspu.2026.102.3.006  # 2026 · КАЗУС Д. ЛЕЙВИНА: ИДЕНТИЧНОСТЬ ПОЛИТИЧЕСКИХ ССЫЛЬНЫХ В ЗАПАДНОЙ СИБИРИ В 1870-Х‑1880-Х ГГ.
+10.30853/pa20260038  # 2026 · The image of nomadic culture in contemporary Siberian Art: artistic interpretation of trad
+10.25629/hc.2026.05.01  # 2026 · Формирование исторических представлений у детей в городах Сибири в 1802–1864 годах
+10.69571/pbsspu.2026.25.1.002  # 2026 · Звуковые образы Омска и России в языковом сознании зумеров: лингвокогнитивный анализ
+10.58224/2618-7175-2026-7-62-69  # 2026 · Роль имен собственных в текстах сибирской периодики рубежа XIX-XX вв. (переводных и оригин
+10.15826/qr.2026.1.1049  # 2026 · Siberian Eden: The Lifeworld of the Tyumen Merchant Estate
+10.15507/2413-1407.134.034.202601.159-180  # 2026 · Transbaikalian Identity: Stereotypes in the Structure of Regional Self-Consciousness
+10.46748/arteuras.2026.01.002  # 2026 · Путешествие из Урала в Сибирь: к датировке и атрибуции Скитской-Абалацкой иконы Божией Мат
+10.5735/085.063.0105  # 2026 · Typification of Six Names Published by Stéphen Sommier from Siberia
+10.48146/odusobiad.1730207  # 2026 · Russia-China relations on the Siberian axis: Expansion, diplomacy, and trade in the 17th c
+10.13187/bg.2026.1.277  # 2026 · On the Interaction of Official Medicine of the Russian Empire and Kazakh Steppe Healing in
+10.7256/2585-7797.2026.2.80706  # 2026 · Virtual reconstruction of a Class 3 railway station of the Trans-Siberian Railway from the
+10.17223/15617793/525/15  # 2026 · "But the doctor has a duty, that's all": The image of the physician in the periodical pres
+10.17223/19988613/102/21  # 2026 · Representations of the image of N. M. Yadrintsev as a symbol of the historical policy of t
+10.17223/24099554/25/12  # 2026 · Stepan Krasheninnikov’s “Description of the Land of Kamchatka” in Alexander Pushkin’s crea
+10.18324/2224-1833-2026-3-190-196  # 2026 · CHANGES IN FREIGHT TRANSPORTATION COSTS ALONG THE MOSCOW-SIBERIAN TRACT IN THE YENISEI PRO
+10.25205/2312-6337-2026-1-73-92  # 2026 · Linguistic landscape of Yakutia: a historical retrospective of transformation factors (17t
+10.32340/2949-2912-2026-2-36-49  # 2026 · REPRESENTING IMAGES OF THE TWENTIETH-CENTURY CITY’S HISTORICAL AND CULTURAL MEMORY ASSOCIA
+10.17223/19988613/99/5  # 2026 · Ataman Dmitry Kopylov’s and His Descendants’ Service in Siberia in the 17th Century: Touch
+10.36979/1694-500x-2026-26-2-32-40  # 2026 · HOW SIBERIAN ARTIST PAVEL KOSHAROV PRESERVED THE HISTORICAL IMAGE OF THE KYRGYZ PEOPLE
+10.37386/2305-4077-2026-2-92-107  # 2026 · Spatial images of Tomsk fantasy short prose of the second half of the XX century
+10.14258/izvasu(2025)5-03  # 2025 · Exiled Representatives of the Catholic Clergy in Western Siberia (1880s — Early 20th Centu
+10.17308/geo/1609-0683/2025/4/4-11  # 2025 · Пространственный анализ горимости ландшафтов севера Западной Сибири
+10.24224/2227-1295-2025-14-7-429-445  # 2025 · Exiled Settler P. O. Lehman: A Teacher of German and French at Tobolsk Classical Gymnasium
+10.22162/2619-0990-2025-77-1-169-190  # 2025 · Планы городов Туркестана и Бухары по материалам экспедиции Д. Г. Мессершмидта
+10.30853/phil20250364  # 2025 · Evaluative representations of human appearance in the Siberian Tatar milieu of the 18th – 
+10.69571/sspu.2025.3.96.019  # 2025 · РЕСУРСНОЕ ОСВОЕНИЕ СТЕПНОГО КРАЯ ВО ВТОРОЙ ПОЛОВИНЕ ХIХ — НАЧАЛЕ ХХ ВВ. В ДИСКУРСЕ ИМПЕРСК
+10.52967/3007-6528.2025.91.97  # 2025 · Алтай-Тарбағатай аймағының көне қатынас жолдары
+10.25178/nit.2025.2.15  # 2025 · Образ верховного бога якутского пантеона божеств в эпосе олонхо: семантические признаки ст
+10.31250/2618-8619-2025-1(27)-154-167  # 2025 · Altai Scientific Expedition of the Kamensky Museum of Local Lore in 1924
+10.46748/arteuras.2025.01.009  # 2025 · Образ мира в графике Алтая: этноархаика в современном искусстве
+10.46748/arteuras.2025.01.013  # 2025 · Мифологическое наполнение произведений «сибирской неоархаики»: к вопросу об изучении худож
+10.56654/ropi-2024-4(13)-26-41  # 2025 · To the History of the Discovery and Study of the New Siberian Islands: Expedition of M.M. 
+10.17223/15617793/511/16  # 2025 · The horse and the image of the horse in the culture of the Altaians
+10.17223/24099554/23/13  # 2025 · On the history of commemorative representations of the plot about the conquest of Siberia:
+10.58529/2782-6511-2025-4-3-52-61  # 2025 · Reconstructing the Soundscape of a Siberian City from the 17th to the Early 20th Century: 
+10.17072/2073-6681-2025-1-80-89  # 2025 · The Representation of Teachers and Students in Pre-Revolutionary Siberian Periodicals
+10.22364/lincs.2025.22  # 2025 · La Forêt en Images: Écocide et Art Autochtone dans les Nords Sibérien et Européen (Premier
+10.46748/arteuras.2024.04.005  # 2024 · Каминные часы из собрания Омского областного музея изобразительных искусств имени М.А. Вру
+10.4324/9780429355660-130  # 2024 · Georg Adolph Erman, ‘Journey to Obdorsk’, Travels in Siberia: Including Excursions Northwa
+10.15372/hss20240307  # 2024 · РЕПРЕЗЕНТАЦИИ «СОБСТВЕННОГО ВОСТОКА РОССИИ» В ЕПАРХИАЛЬНОЙ ПЕРИОДИЧЕСКОЙ ПЕЧАТИ ЗАПАДНОЙ С
+10.20874/2071-0437-2024-66-3-13  # 2024 · Food of the Siberian Tatars in the ethno-cultural processes of the 17th–18th centuries (by
+10.58224/2618-7175-2024-7-26-31  # 2024 · The geographical image of Siberia in V.G. Sorokin’s work The Blizzard
+10.69571/sspu.2024.90.3.027  # 2024 · THE IMPORTANCE OF LEGAL REGULATION OF POLITICAL EXILE IN THE CONDITIONS OF THE NORTH OF TO
+10.15372/hss20240205  # 2024 · THE IMAGE OF OIROT-KAAN IN THE CONTEXT OF THE ALTAI HISTORICAL LEGENDS
+10.35549/hr.2024.2024.49.002  # 2024 · Tobolsk' Kremlin: Debatable Issues Of The Stone City Building History In Siberia
+10.46539/jfs.v9i2.548  # 2024 · Remembering a “Worthy Son of Siberia”: Representations of the Image of N.M. Yadrintsev as 
+10.23859/2587-8344-2024-8-2-1  # 2024 · Urban Space Securitization: Foreign Visits to Soviet Omsk in the 1920s–1960s
+10.25587/2782-4861-2024-1-84-92  # 2024 · Principles of creating the image of a fox in Russian fairy tales about animals recorded in
+10.25281/2072-3156-2024-21-1-46-60  # 2024 · Images of Scythian-Siberian Animal Style in Siberian Neoarchaics
+10.25205/1818-7919-2024-23-1-143-159  # 2024 · Image of the Soviet Authorities in the Perception of the Siberian Peasants during the Russ
+10.17223/19986645/89/7  # 2024 · Discourses on China in Vostochnoe Obozrenie during the Yihetuan uprising: On the issue of 
+10.17223/19986645/90/8  # 2024 · Japan and Altai: Discourses of Orientalism in the illustrated supplement to the newspaper 
+10.17223/19988613/90/15  # 2024 · Formation and Transformation of the Penal Policy during the New Economic Policy (NEP) Peri
+10.17223/2312461x/44/2  # 2024 · “How Northern Peoples Live and What They Do”: Representation Strategies of Indigenous Peop
+10.21638/spbu13.2024.206  # 2024 · Estampages by Aleksander V. Adrianov Preserved in the Collection of Central Asia and Siber
+10.26516/2222-9124.2024.49.101  # 2024 · Image of the Government in Siberia in Researches of the Irkutsk Historians. 1918–1920s
+10.59849/2663-4406.2024.1.162  # 2024 · “Reasons” for exile to Siberia of Ganjali Sabahi reflected in NKVD documents
+10.18254/s207987840032029-0  # 2024 · The 18th Century Siberian Border Lines in the Context of New Cartographic Sources and the 
+10.31518/2618-9100-2023-6-5  # 2023 · Who Shipwrecked the SS Tsaritsa? M.K. Sidorov and the 1878 Polar Expedition to the Yenisey
+10.48371/ismo.2023.54.4.006  # 2023 · ПОЛИТИЧЕСКИЕ И ЭКОНОМИЧЕСКИЕ ПРЕОБРАЗОВАНИЯ В КАЗАХСКОЙ СТЕПИ НА ПРИМЕРЕ «УСТАВА СИБИРСКИХ
+10.25205/1818-7919-2023-22-8-100-111  # 2023 · Church Construction in Transbaikalia and the Chinese Eastern Railway: Kaydalovskaya Railwa
+10.18290/teka23.4  # 2023 · Z problematyki polskich pielgrzymek narodowych. Adres polskich zesłańców do Rosji i na Syb
+10.1558/imre.23253  # 2023 · What does Siberian Shamanism do for the Academic Study of Religion?
+10.17746/1563-0110.2023.51.2.120-128  # 2023 · “Mountains” on the Draft of the Land of Fort Narym by S.U. Remezov
+10.15393/j9.art.2023.12642  # 2023 · THE MYTHOLOGEME OF THTHE MOUNTAIN IN THE ALTAIC TEXTS OF RUSSIAN LITERATURE
+10.31630/2949-3609-2023-2-58-83  # 2023 · Development of town planning pattern of Beryozov according to cartographic and depictive s
+10.53598/2410-3489-2023-1-312-72-80  # 2023 · Songs about the Siberian exile in the folklore tradition of the Kalmyks (based on field re
+10.19170/eebs.2023.47.2.3  # 2023 · History of Russia’s Advance into Siberia: Focusing on the 1st Amur Expedition
+10.46539/jfs.v8i2.460  # 2023 · Roads and Ways of the South of Western Siberia on Russian Maps in the First Half and the M
+10.24224/2227-1295-2023-12-2-318-335  # 2023 · Siberian Exile and Its Reformation during Reign of Peter Great (XVII—XVIII)
+10.46748/arteuras.2023.01.003  # 2023 · The image of the Virgin of the Sign in the icon painting of the Yenisei Siberia in the 18t
+10.69567/3007-0236.2023.1.122.138  # 2023 · «Степь кочующих Киргиз-Кайсаков»: Казахская степь на российских картах XVIII – начала XIX 
+10.13187/bg.2023.1.199  # 2023 · Social and Lifestyle Aspects of the Construction of the Railway in Siberia in the late XIX
+10.23951/2307-6119-2022-4-134-142  # 2023 · THE IMAGE OF THE HISTORICAL MOTHERLAND IN THE HISTORICAL MEMORY OF MODERN SIBERIANS THROUG
+10.18503/1992-0431-2023-2-80-156-170  # 2023 · Images of the Modern Period on Rock Art Sites of the Middle Yenisei: Source Corpus Formati
+10.21684/2411-197x-2023-9-1-78-96  # 2023 · Healthcare of the Tobolsk North in the middle 19 th – early 20 th century
+10.28995/2073-0101-2023-4-1265-1271  # 2023 · Revisiting Historical Images of Interventionists in the White Siberia of 1918–19
+10.30759/1728-9718-2023-4(81)-96-105  # 2023 · THE 1930s SCIENTIFIC COMMUNITY IN THE FIELD OF HIGHER TECHNICAL EDUCATION (ON THE EXAMPLE 
+10.32340/2949-2912-2023-2-35-42  # 2023 · Chuisky Tract – the Road Through Time and Space (From the Working Experience of the Projec
+10.58529/2782-6511-2023-2-3-132-151  # 2023 · An Unsentimental Journey: The Letter from A. I. Tarasov-Rodionov to Petrograd Bureau of Ce
+10.26516/2541-9641.2023.3.105  # 2023 · Initial substantiation and subsequent perception of hypotheses on structure and developmen
+10.28995/2658-6541-2023-5-3-105-122  # 2023 · A CENTURY-LONG JOURNEY. FROM THE “SIBARCHIVE” BULLETIN OF THE 1920S TO THE SCIENTIFIC AND 
+10.31804/2542-1816-2022-6-4-12-18  # 2022 · «THE MOST PRESSING ISSUE OF SIBERIA»: EXILE AS AN INEFFECTIVE PUNISHMENT IN THE JOURNALISM
+10.19195/1429-4168.25.13  # 2022 · Antoni Twardochleb — zesłańcze losy polskiego listonosza ze Lwowa deportowanego na Syberię
+10.31518/2618-9100-2022-5-5  # 2022 · “…There is a Chronicle for Us before the Screening”: Representations of the Soviet Project
+10.25205/1818-7919-2022-21-8-119-131  # 2022 · Ways and Tools of Channeling the Official Image of Soviet Authorities to the Population of
+10.31806/2542-1158-2022-6-3-143-149  # 2022 · VILLAGE CHERVYANKA OF THE IRKUTSK REGION: THE FORGOTTEN HERITAGE OF SIBERIA (IN THE WAKE O
+10.31806/2542-1158-2022-6-3-40-48  # 2022 · THE MAIN STAGES IN THE DEVELOPMENT OF RAILWAY COMMUNICATION IN THE YENISEI REGION IN THE X
+10.13187/bg.2022.3.1348  # 2022 · Yenisei as a Part of the Northern Sea Route: the History of Discovery and Exploration
+10.13187/bg.2022.3.1385  # 2022 · The Image of the Siberian Territories of the Russian Empire in the Journal “Sibirskii Nabl
+10.26456/vtbio256  # 2022 · Dispersal of Acer negundo L. along the Trans-siberian railway
+10.31806/2542-1158-2022-6-2-161-169  # 2022 · CREATION OF SCIENTIFIC AND INDUSTRIAL EXHIBITIONS BASED ON THE RESULTS OF THE EXPEDITIONAR
+10.56871/3426.2022.87.50.007  # 2022 · SAINT-PETERSBURG DOCTORS’ EXPEDITION TO THE NORTHERN DISTRICTS OF EASTERN SIBERIA TO FIGHT
+10.7256/2585-7797.2022.4.39524  # 2022 · Virtual Reconstruction of Typical Railway Stations of the Great Siberian Railway of the la
+10.31806/2542-1158-2022-6-1-263-271  # 2022 · INCLUSION IN THE COMPOSITION OF SCIENTIFIC EXPEDITIONS OF THE ARTISTIC INTELLIGENTSIA OF T
+10.13187/bg.2022.1.338  # 2022 · Representations of Asian Russia as a Colony in the Epistolary Discourse of the Leaders of 
+10.13187/bg.2022.1.422  # 2022 · The Image of the Siberian Territories of the Russian Empire in Regional Periodicals at the
+10.17223/19988613/75/11  # 2022 · Alcohol issue in Siberia on the eve and during the First World War (1914-1918) and its per
+10.24224/2227-1295-2022-11-1-220-242  # 2022 · Image of Peter I in Newspaper Materials of “Tobolsk Gubernskiye Vedomosti” (1857—1909)
+10.15826/izv2.2022.24.4.075  # 2022 · Cedar as a Tree Image of Siberian Text
+10.26516/2227-2380.2022.39.56  # 2022 · Zoomorphic Images of Diseases Among the Turkic-Mongolian Peoples of Siberia
+10.21869/2223-1501-2022-12-2-206-218  # 2022 · The Artistic Intelligentsia of Baikal Siberia in the Process of Organizing Scientific Expe
+10.20874/2071-0437-2021-55-4-15  # 2021 · Women’s Hairstyles and Head Ornamentation of the Yakuts in the 18th century
+10.22363/2313-1438-2021-23-1-118-129  # 2021 · Perception of Patriotism by Schoolchildren of the Siberian Federal District
+10.24224/2227-1295-2021-7-428-448  # 2021 · History of Cities in Western Siberia in Representations of Journal “Siberian Lights”: Poli
+10.18503/1992-0431-2021-2-72-232-261  # 2021 · IS PREHISTORIC ART SOLELY ABOUT THE PAST? NEW LIVES OF ROCK ART IMAGES IN CONTEMPORARY ART
+10.31171/vlast.v29i3.8193  # 2021 · Католические священники – участники восстания 1863–1864 гг. в ссылке на территории Забайка
+10.22378/2313-6197.2021-9-2.374-394  # 2021 · The “Siberian Tsardom” as a Concept in Russian Chronicles and Ambassadorial Documents of t
+10.17223/19988613/71/21  # 2021 · The Siberian pilgrimage to Palestine and its representation in the turn of the century
+10.17223/19988613/71/23  # 2021 · Exiled jews in the political life of the Irkutsk province at the end of the XIX - beginnin
+10.17223/19988613/71/5  # 2021 · The nobles of Malorossia in the Siberian penal servitude at the beginning of XIX century: 
+10.29051/el.v7iesp.2.15152  # 2021 · Transforming the image of Yakutia in Russian lyric poetry
+10.1353/crc.2020.0041  # 2021 · Echoes of the Past and Siberian Nature’s “Radical Otherness”: An Ecocritical Reading of Co
+10.35634/2224-9443-2021-15-1-45-59  # 2021 · FROM “RUSSIA” TO SIBERIA...: MODERN EXPEDITIONARY NOTES ABOUT THE UDMURTS OF THE KRASNOYAR
+10.17223/15617793/463/15  # 2021 · Amur Region Is Not Siberia": Representation of Differences between Siberia and the Far Eas
+10.17223/19988613/69/25  # 2021 · The image of Japan in the anti-bolshevik government press of the West Siberia at the time 
+10.24224/2227-1295-2021-1-194-210  # 2021 · Imagination of the North in Context of Development of Natural Environment: Mammoth in Myth
+10.14258/nreur(2021)1-10  # 2021 · The exiled polish catholik spiritual persons in Western Siberia (60 — the end of the 70s. 
+10.17746/2658-6193.2021.27.0789-0794  # 2021 · Actualization of the Image of Кikimora in Beliefs and Masquerades of the Russians in Weste
+10.24866/1998-6785/2021-2/67-73  # 2021 · Детство в Сибири: восприятие пространства эстонцами, пережившими советскую депортацию
+10.17223/15617793/464/14  # 2021 · Representation of the “Women’s Question” in Official Siberian Periodicals of the Second Ha

@@ -86,7 +86,7 @@ GROUPS = {
     "samoyedic": [r"\bsamoyed", r"\bсамоед", r"\bсамодий", r"\bsamojed"],
     "kazakh_kirghiz": [r"\bkazakh", r"\bказах", r"\bkirghiz", r"\bkirgiz", r"\bкиргиз", r"\bkasach", r"\bkazach"],
     "siberian_tatar": [r"\btatar", r"\bтатар"],
-    "evenki_even": [r"\bevenk", r"\bэвенк", r"\btungus", r"\bтунгус", r"\beveny?\b", r"\bэвен(ы|ов|ам)\b"],
+    "evenki_even": [r"\bevenk", r"\bэвенк", r"\btungus", r"\bтунгус", r"\bevens\b", r"\bэвен(ы|ов|ам)\b"],
     "sakha": [r"\byakut", r"\bякут", r"\bsakha\b", r"\bсаха\b", r"\bjakut"],
     "buryat": [r"\bburyat", r"\bбурят", r"\bburiat", r"\bburjat", r"\bbouriat"],
     "nivkh": [r"\bnivkh", r"\bнивх", r"\bgilyak", r"\bгиляк"],
@@ -138,6 +138,16 @@ AMBIG = {"Hill", "Rose", "Norman", "Ward", "Fell", "Peel", "Johnson", "Simpson",
          "Swayne", "Pistor", "Legras", "Rabot", "Baye", "Heller", "Rosenberg", "Bergman", "Tilley", "Marsden", "Whyte",
          "Fell", "Wenyon", "Erman", "Hill", "Holman", "Cottrell", "Asselin", "Grondijs", "Joest", "Lasies", "Hooper",
          "Whittingham", "Norman", "Tytgat", "Guillemard", "Harrison", "Gerrare", "Boulangier", "Scarfoglio"}
+
+# «Внешний взгляд»: для темы образа нужен наблюдатель со стороны (путешественник, ссыльный, иностранец, экспедиция)
+OUTSIDER = rx(r"travel", r"путешеств", r"травелог", r"путев", r"\bexile", r"ссыл", r"zesła", r"foreign", r"иностран", r"europ", r"европ",
+              r"expedition", r"экспедиц", r"english|british|английск|британск", r"german|немецк", r"french|français|француз", r"polish|polsk|польск",
+              r"american|американ", r"italian|итальян", r"japanese|японск", r"chinese|китайск", r"colonial|колониал", r"orient", r"victorian", r"imagin",
+              r"reise", r"voyage", r"podróż", r"viaggi", r"ethnograph", r"этнограф", r"missionar", r"миссионер")
+# Темы вне рамок раздела, даже при совпадении остальных условий
+OFFTOPIC = rx(r"\bicon\b|icon painting|икон", r"folklore|фольклор|fairy tale|сказк", r"contemporary art|современн\w* (искусств|худож)|neoarchai|неоархаик",
+              r"rock art|петроглиф|наскальн", r"\bnkvd\b|нквд", r"deport|депортац", r"schoolchild|школьник", r"zoomer|зумер", r"xxi|21st",
+              r"shaman\w* .*academic study", r"town planning|градострои", r"\bkremlin|кремл", r"fireplace|каминн", r"museum of fine arts|изобразительных искусств")
 
 # Советский и постсоветский период — вне рамок корпуса (1800–1930)
 LATE = rx(r"great patriotic", r"велик\w* отечественн", r"world war ii", r"second world war", r"второй мировой", r"post-?soviet", r"постсоветск",
