@@ -76,7 +76,7 @@ document.getElementById('menu')?.addEventListener('click', (e) => { if (e.target
 // Откуда пришёл читатель: при переходе в книгу или к народу с карты, из иллюстраций, связей и т. п.
 // запоминается полный адрес исходного вида (с фильтрами и масштабом), чтобы вернуться туда одной кнопкой.
 let atlasDestroy = null;
-const ORIG = [['atlas', 'к карте', 'to the map'], ['concordance', 'к конкордансу', 'to the concordance'], ['evidence', 'к конкордансу', 'to the concordance'], ['people-', 'к народу', 'to the people'], ['peoples', 'к народам', 'to the peoples'], ['illustrations', 'к иллюстрациям', 'to the illustrations'], ['links', 'к связям', 'to the networks'], ['analytics', 'к аналитике', 'to the analytics'], ['publications', 'к публикациям', 'to the publications'], ['home', 'на главную', 'to the home page']];
+const ORIG = [['atlas', 'к карте', 'to the map'], ['concordance', 'к конкордансу', 'to the concordance'], ['evidence', 'к конкордансу', 'to the concordance'], ['people-', 'к народу', 'to the people'], ['peoples', 'к народам', 'to the peoples'], ['illustrations', 'к иллюстрациям', 'to the illustrations'], ['links', 'к связям', 'to the networks'], ['analytics', 'к аналитике', 'to the analytics'], ['publications', 'к публикациям', 'to the publications'], ['studies', 'к исследованиям', 'to the research'], ['home', 'на главную', 'to the home page']];
 function noteOrigin(e) {
   const h = location.hash.slice(1), old = e && e.oldURL ? (new URL(e.oldURL).hash || '#home').slice(1) : '';
   const key = h.startsWith('book-') ? 'book-' + h.slice(5).replace(/-(p\d+|read)$/, '') : h.startsWith('people-') ? h.split('?')[0] : '';
@@ -115,6 +115,7 @@ async function route(e) {
     else if (h === 'links' || h.startsWith('links?')) await links();
     else if (h.startsWith('analytics')) await analytics();
     else if (h === 'publications') await publications();
+    else if (h === 'studies' || h.startsWith('studies?')) await studies(h);
     else if (/^(concordance|evidence)(\?|$)/.test(h)) await concordance();
     else if (h === 'data') await research('data');
     else if (h === 'method') await method();
@@ -132,7 +133,7 @@ async function route(e) {
 window.addEventListener('hashchange', route);
 // ссылка на раздел, который уже открыт (например, в подвале): hashchange не срабатывает — возвращаемся к началу страницы
 document.addEventListener('click', (e) => { const l = e.target.closest('a[href^="#"]'); if (!l || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; if (l.getAttribute('href') === location.hash || (l.getAttribute('href') === '#home' && !location.hash)) { e.preventDefault(); window.scrollTo({top: 0, behavior: 'smooth'}); } });
-const TITLES = {about: EN ? 'About the project' : 'О проекте', concordance: 'Конкорданс', evidence: 'Конкорданс', data: 'Данные', atlas: 'Атлас', peoples: 'Народы', people: 'Народы', library: 'Библиотека', book: 'Библиотека', illustrations: 'Иллюстрации', links: 'Связи', analytics: 'Аналитика', publications: 'Публикации', scope: 'Границы и категории', method: 'Метод и данные'};
+const TITLES = {about: EN ? 'About the project' : 'О проекте', concordance: 'Конкорданс', evidence: 'Конкорданс', data: 'Данные', atlas: 'Атлас', peoples: 'Народы', people: 'Народы', library: 'Библиотека', book: 'Библиотека', illustrations: 'Иллюстрации', links: 'Связи', analytics: 'Аналитика', publications: 'Публикации', studies: EN ? 'Research on the topic' : 'Исследования по теме', scope: 'Границы и категории', method: 'Метод и данные'};
 
 function mapIn(el, opts) {
   const draw = () => SibMap.draw(el, opts());
@@ -311,6 +312,11 @@ async function illustrations() {
 }
 
 // ---------------- атлас ----------------
+// ---------- исследования по теме: assets/studies.js ----------
+const studiesLoad = async () => { if (!window.Studies) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/studies.js?v=100'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); };
+const studiesCtx = () => ({get, esc, toH, fmt, EN, crumbs, reportLinks, SITE_URL});
+async function studies(h) { await studiesLoad(); await window.Studies.page(V, studiesCtx(), new URLSearchParams(h.split('?')[1] || '')); }
+const studiesBlock = (el, sel) => { studiesLoad().then(() => window.Studies.block(el, studiesCtx(), sel)).catch(() => {}); };
 async function research(page) {
   if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=100'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Research[page](V, {get, esc, toH, fmt, PER, NAT, EN, cites, citeDialog, reportLinks, SITE_URL, pad5, project});
@@ -424,6 +430,7 @@ async function people(id) {
   const flat = (c) => (typeof c[0] === 'number' ? [c] : c.flatMap(flat));
   const ext = gf.length ? (() => { const P = gf.flatMap((f) => flat(f.geometry.coordinates)), lo = P.map((p) => p[0]), la = P.map((p) => p[1]); return {type: 'MultiPoint', coordinates: [[Math.min(...lo) - 6, Math.min(...la) - 4], [Math.max(...lo) + 6, Math.max(...la) + 4]]}; })()
     : g.areas.length ? {type: 'MultiPoint', coordinates: g.areas.flatMap((a) => [[a[0] - a[2] - 8, a[1] - a[3] - 5], [a[0] + a[2] + 8, a[1] + a[3] + 5]])} : null;
+  studiesBlock(V.querySelector('section.band .wrap'), {group: g.id});
   mapIn(document.getElementById('pMap'), () => ({geo, places, areas: [g], areaGeo: AGEO, focusGroup: g.id, placeValue: val, placeMax: 16, nLabels: 6, extent: ext, labels: true}));
   seriesChart(document.getElementById('pSeries'), g.series);
   const col = (l) => { const el = document.getElementById('pCol'); if (!el) return; const rows = g.collocations[l] || []; el.innerHTML = `<table><thead><tr><th>Слово</th><th class="n">Частота</th><th class="n">logDice</th><th>Пример</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(r[0])}</td><td class="n">${r[1]}</td><td class="n">${fmt(r[2], 2)}</td><td><a href="#book-${toH(r[3].split('_p')[0])}-p${esc(r[3].split('_p')[1])}">${esc(r[3].split('_p')[0])}</a></td></tr>`).join('')}</tbody></table>`; };
@@ -596,7 +603,7 @@ function reportLinks(title, lines) {
 
 window.__reportLinks = (...a) => reportLinks(...a);
 // #book-<id> — страница книги; #book-<id>-read — чтение с места, где читатель остановился; #book-<id>-p<NNNNN> — чтение с абзаца
-async function book(id, par) { await libLoad(); if (par === 'read') return window.Lib.reader(id, null, true); if (par) return window.Lib.reader(id, par.replace(/^p/, ''), false); return window.Lib.bookPage(id); }
+async function book(id, par) { await libLoad(); if (par === 'read') return window.Lib.reader(id, null, true); if (par) return window.Lib.reader(id, par.replace(/^p/, ''), false); await window.Lib.bookPage(id); studiesBlock(V.querySelector('section.bk .wrap'), {work: id}); }
 
 // ---------------- связи (assets/links.js) ----------------
 async function links() {

@@ -1,0 +1,37 @@
+# Раздел «Исследования по теме»: еженедельный автоматический сбор новых работ
+# (OpenAlex, Semantic Scholar, Crossref) по правилам pipeline/literature/rules.py.
+# Пишет data/research.json, RSS-ленты data/research/*.xml и отчёт pipeline/literature/LAST_RUN.md.
+name: literature
+on:
+  schedule:
+    - cron: '23 22 * * 0'   # понедельник 05:23 по Барнаулу
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['pipeline/literature/**', '.github/workflows/literature.yml']
+permissions:
+  contents: write
+concurrency: literature
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: harvest
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY || secrets.OPENALEX_KEY || secrets.OPEN_ALEX_API_KEY || secrets.OPENALEX }}
+          S2_API_KEY: ${{ secrets.S2_API_KEY || secrets.SEMANTIC_SCHOLAR_API_KEY || secrets.SEMANTIC_SCHOLAR_KEY || secrets.S2_KEY || secrets.SEMANTICSCHOLAR_API_KEY }}
+        run: python3 pipeline/literature/harvest.py
+      - name: commit
+        run: |
+          git add -A data/research.json data/research pipeline/literature/LAST_RUN.md
+          if ! git diff --cached --quiet; then
+            git config user.name "iter-sibiricum-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git commit -m "Исследования по теме: автоматическое обновление $(date +%F)"
+            git pull --rebase origin main
+            git push
+          fi

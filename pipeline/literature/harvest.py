@@ -1,0 +1,558 @@
+#!/usr/bin/env python3
+"""Сбор новых исследований по теме проекта: OpenAlex + Semantic Scholar + Crossref.
+
+Запуск: python3 pipeline/literature/harvest.py   (из корня репозитория)
+Ключи берутся из переменных окружения (секреты GitHub):
+  OPENALEX_API_KEY (или OPENALEX_KEY), S2_API_KEY (или SEMANTIC_SCHOLAR_API_KEY, SEMANTIC_SCHOLAR_KEY).
+Без ключей скрипт тоже работает, но с меньшим дневным лимитом OpenAlex.
+
+Пишет:
+  data/research.json            — записи, прошедшие правила (rules.py), с датой добавления
+  data/research/feed*.xml       — RSS: общая лента, по книгам корпуса, по народам, по темам
+  pipeline/literature/LAST_RUN.md — отчёт о прогоне (сколько найдено, какие источники ответили)
+Исключения вручную: pipeline/literature/exclude.txt (DOI по одному в строке).
+"""
+import datetime as dt
+import difflib
+import html
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from email.utils import format_datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import rules as R  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "data"
+OUT = DATA / "research.json"
+FEEDS = DATA / "research"
+HERE = Path(__file__).parent
+SINCE = os.environ.get("RESEARCH_SINCE", "2021-01-01")
+SITE = "https://iter-sibiricum.ru/"
+MAILTO = "pavel.alekseev.gasu@gmail.com"
+UA = f"IterSibiricum-literature/1.0 (+{SITE}; mailto:{MAILTO})"
+OA_KEY = os.environ.get("OPENALEX_API_KEY") or os.environ.get("OPENALEX_KEY") or ""
+S2_KEY = os.environ.get("S2_API_KEY") or os.environ.get("SEMANTIC_SCHOLAR_API_KEY") or os.environ.get("SEMANTIC_SCHOLAR_KEY") or ""
+TODAY = dt.date.today().isoformat()
+LOG = {"openalex": {"ok": 0, "fail": 0}, "s2": {"ok": 0, "fail": 0}, "crossref": {"ok": 0, "fail": 0}, "notes": []}
+
+# Поисковые запросы (OpenAlex ищет по названию, аннотации и полному тексту; отбор делают правила)
+QUERIES = [
+    "siberia travelogue", "siberia travelers", "siberia travellers", "siberia travel writing", "siberia journey 19th century",
+    "siberia foreign travelers", "siberia expedition 18th century", "image of siberia", "representations of siberia",
+    "siberia exile 19th century", "trans-siberian railway travel", "great siberian way", "kazakh steppe travelogue",
+    "altai travelers", "siberian indigenous peoples travel accounts", "asiatic russia travel",
+    "травелог сибирь", "сибирь иностранные путешественники", "образ сибири", "путешественники сибирь xix",
+    "Sibirien Reisebericht", "Sibirien Reise 19. Jahrhundert", "Sibérie récit de voyage", "voyageurs en Sibérie",
+    "Syberia podróż", "relacje z podróży Syberia", "zesłańcy Syberia", "Siberia viaggio",
+]
+# Журналы (OpenAlex Source ID, проверены 03.12.2026): все статьи с 2021 г., затем те же правила
+JOURNALS = ["S2764794316", "S109620622", "S4210173922", "S33952821", "S4210172608", "S3127539", "S117819788", "S101084935",
+            "S31796329", "S4210235700", "S4210187906", "S4210171104", "S4210182473", "S4210208048"]
+S2_QUERIES = ['siberia + (travelogue | "travel writing" | travelers | travellers)', 'siberia + (journey | expedition) + century',
+              '(siberia | siberian) + (image | representation | perception)', '"trans-siberian" + travel', '"kazakh steppe" + (travel | travelogue)']
+
+
+# ---------------- сеть ----------------
+def fetch(url, headers=None, tries=4, src="openalex"):
+    h = {"User-Agent": UA, "Accept": "application/json"}
+    h.update(headers or {})
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=60) as r:
+                LOG[src]["ok"] += 1
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8", "replace")[:300]
+            if e.code == 404:
+                return None
+            if e.code == 429 and ("budget" in body.lower() or "upgrade" in body.lower()):
+                LOG["notes"].append(f"{src}: дневной лимит исчерпан ({body[:120]})")
+                LOG[src]["fail"] += 1
+                raise QuotaError(src)
+            wait = float(e.headers.get("Retry-After") or e.headers.get("Backoff") or 2 ** i * 3)
+            time.sleep(min(wait, 60))
+        except Exception:  # noqa: BLE001 — сеть: повторяем
+            time.sleep(2 ** i * 2)
+    LOG[src]["fail"] += 1
+    return None
+
+
+class QuotaError(Exception):
+    pass
+
+
+def oa_url(path, **p):
+    if OA_KEY:
+        p["api_key"] = OA_KEY
+    return "https://api.openalex.org/" + path + "?" + urllib.parse.urlencode(p, safe=":|,*")
+
+
+OA_SELECT = "id,doi,title,publication_year,publication_date,language,type,authorships,primary_location,abstract_inverted_index,open_access,biblio"
+OA_TYPES = "article|book|book-chapter|review"
+
+
+def oa_list(max_pages=2, **params):
+    out, cursor = [], "*"
+    for _ in range(max_pages):
+        d = fetch(oa_url("works", per_page=200, cursor=cursor, select=OA_SELECT, **params))
+        if not d:
+            break
+        out += d.get("results", [])
+        cursor = (d.get("meta") or {}).get("next_cursor")
+        if not cursor:
+            break
+        time.sleep(0.15)
+    return out
+
+
+# ---------------- нормализация ----------------
+def inv_abstract(ix):
+    if not ix:
+        return ""
+    pos = {}
+    for w, ps in ix.items():
+        for p in ps:
+            pos[p] = w
+    return " ".join(pos[k] for k in sorted(pos))
+
+
+def clean(t):
+    t = html.unescape(re.sub(r"<[^>]+>", " ", t or ""))
+    t = re.sub(r"^\s*(abstract|аннотация|резюме|summary)[.:]?\s+", "", t.strip(), flags=re.I)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def guess_lang(t):
+    if not t:
+        return ""
+    letters = re.findall(r"[^\W\d_]", t)
+    if not letters:
+        return ""
+    cyr = sum(1 for c in letters if "Ѐ" <= c <= "ӿ")
+    if cyr / len(letters) > 0.3:
+        return "kk" if re.search(r"[әғқңөұүһі]", t, re.I) else "ru"
+    if re.search(r"[가-힯]", t):
+        return "ko"
+    if re.search(r"[぀-ヿ]", t):
+        return "ja"
+    if re.search(r"[一-鿿]", t):
+        return "zh"
+    low = " " + t.lower() + " "
+    score = {
+        "pl": len(re.findall(r"[ąęłńśźż]", low)) + 2 * len(re.findall(r" (się|oraz|jest|które|przez|na|w|z) ", low)),
+        "de": len(re.findall(r"[äöüß]", low)) + 2 * len(re.findall(r" (der|die|und|das|mit|von|im|ist) ", low)),
+        "fr": len(re.findall(r"[éèêàç]", low)) + 2 * len(re.findall(r" (les|des|une|est|dans|du|et) ", low)),
+        "it": 2 * len(re.findall(r" (della|degli|nel|che|il|gli|una) ", low)),
+        "en": 2 * len(re.findall(r" (the|and|of|in|is|to|with) ", low)),
+    }
+    return max(score, key=score.get)
+
+
+def surname(name):
+    name = re.sub(r"\s+", " ", name or "").strip()
+    if "," in name:
+        return name.split(",")[0].strip()
+    parts = name.split(" ")
+    return parts[-1] if parts else ""
+
+
+def from_openalex(w):
+    doi = (w.get("doi") or "").lower().replace("https://doi.org/", "")
+    loc = w.get("primary_location") or {}
+    src = loc.get("source") or {}
+    b = w.get("biblio") or {}
+    authors = [a.get("author", {}).get("display_name", "") for a in (w.get("authorships") or [])]
+    authors = [a for a in authors if a and not re.search(r"independent researcher|editors?$|^jras", a, re.I)]
+    ab = clean(inv_abstract(w.get("abstract_inverted_index")))
+    pages = "–".join(x for x in [b.get("first_page"), b.get("last_page")] if x)
+    return {
+        "doi": doi, "oa": (w.get("id") or "").replace("https://openalex.org/", ""), "title": clean(w.get("title") or ""),
+        "year": w.get("publication_year"), "date": w.get("publication_date") or "", "type": w.get("type") or "",
+        "lang_oa": w.get("language") or "", "authors": authors, "venue": src.get("display_name") or "",
+        "vol": b.get("volume") or "", "issue": b.get("issue") or "", "pages": pages,
+        "oa_url": (w.get("open_access") or {}).get("oa_url") or "", "abstracts": [{"l": guess_lang(ab), "t": ab, "s": "OpenAlex"}] if len(ab) > 80 else [],
+    }
+
+
+def from_s2(p):
+    ext = p.get("externalIds") or {}
+    doi = (ext.get("DOI") or "").lower()
+    ab = clean(p.get("abstract") or "")
+    j = p.get("journal") or {}
+    return {
+        "doi": doi, "s2": p.get("paperId") or "", "title": clean(p.get("title") or ""), "year": p.get("year"),
+        "date": p.get("publicationDate") or "", "type": "article" if "JournalArticle" in (p.get("publicationTypes") or []) else "",
+        "authors": [a.get("name", "") for a in (p.get("authors") or []) if a.get("name")], "venue": j.get("name") or p.get("venue") or "",
+        "vol": j.get("volume") or "", "pages": (j.get("pages") or "").replace("-", "–"),
+        "abstracts": [{"l": guess_lang(ab), "t": ab, "s": "Semantic Scholar"}] if len(ab) > 80 else [],
+    }
+
+
+def merge(a, b):
+    for k, v in b.items():
+        if k == "abstracts":
+            a.setdefault("abstracts", [])
+            a["abstracts"] += v
+        elif v and not a.get(k):
+            a[k] = v
+    return a
+
+
+# ---------------- источники ----------------
+def harvest_openalex(pool, project):
+    flt = f"from_publication_date:{SINCE},type:{OA_TYPES}"
+    try:
+        for q in QUERIES:
+            for w in oa_list(max_pages=2, search=q, filter=flt):
+                add(pool, from_openalex(w), "q")
+        for i in range(0, len(JOURNALS), 5):
+            src = "|".join(JOURNALS[i:i + 5])
+            for w in oa_list(max_pages=8, filter=f"primary_location.source.id:{src},{flt}"):
+                add(pool, from_openalex(w), "journal")
+        # кто цитирует статьи проекта
+        ids = []
+        for p in project:
+            if p.get("doi") and not p["doi"].startswith("10.5281/"):
+                d = fetch(oa_url("works/doi:" + p["doi"], select="id"))
+                if d and d.get("id"):
+                    ids.append(d["id"].replace("https://openalex.org/", ""))
+        if ids:
+            for w in oa_list(max_pages=3, filter=f"cites:{'|'.join(ids)},from_publication_date:{SINCE}"):
+                add(pool, from_openalex(w), "cites")
+        # имена авторов корпуса (без фамилий-омонимов)
+        for name in sorted(corpus_surnames()):
+            for q in [f'"{name}" Siberia'] + [f'"{ru}" Сибирь' for ru in R.NAMES_RU.get(name, [])]:
+                for w in oa_list(max_pages=1, search=q, filter=flt):
+                    add(pool, from_openalex(w), "author")
+    except QuotaError:
+        pass
+
+
+def harvest_s2(pool):
+    h = {"x-api-key": S2_KEY} if S2_KEY else {}
+    fields = "title,year,externalIds,abstract,authors,venue,journal,publicationTypes,publicationDate"
+    try:
+        for q in S2_QUERIES:
+            token = None
+            for _ in range(2):
+                p = {"query": q, "publicationDateOrYear": SINCE[:4] + ":", "fields": fields}
+                if token:
+                    p["token"] = token
+                d = fetch("https://api.semanticscholar.org/graph/v1/paper/search/bulk?" + urllib.parse.urlencode(p), h, src="s2")
+                time.sleep(1.1)
+                if not d:
+                    break
+                for x in d.get("data") or []:
+                    add(pool, from_s2(x), "s2")
+                token = d.get("token")
+                if not token:
+                    break
+    except QuotaError:
+        pass
+
+
+def crossref(rec):
+    d = fetch(f"https://api.crossref.org/works/{urllib.parse.quote(rec['doi'])}?mailto={MAILTO}", src="crossref")
+    time.sleep(0.12)
+    if not d:
+        return
+    m = d.get("message") or {}
+    titles = [clean(t) for t in (m.get("title") or []) + (m.get("original-title") or []) if t]
+    caps = lambda x: sum(c.isupper() for c in x) > 0.6 * max(1, sum(c.isalpha() for c in x))
+    for t in titles:
+        if caps(rec["title"]) and not caps(t) and R.norm_title(t) == R.norm_title(rec["title"]):
+            rec["title"] = t  # в OpenAlex заглавие прописными, в Crossref — обычным регистром
+    for t in titles:
+        if R.norm_title(t) != R.norm_title(rec["title"]) and guess_lang(t) != guess_lang(rec["title"]):
+            rec.setdefault("title_alt", t)
+    raw = m.get("abstract") or ""
+    parts = re.findall(r"<jats:abstract([^>]*)>(.*?)</jats:abstract>", raw, re.S) or ([("", raw)] if raw else [])
+    for attrs, txt in parts:
+        lm = re.search(r'xml:lang="([A-Za-z]+)', attrs)
+        lang = lm.group(1).lower() if lm else ""
+        t = clean(txt)
+        if len(t) > 80:
+            rec.setdefault("abstracts", []).append({"l": (lang or guess_lang(t))[:2], "t": t, "s": "Crossref"})
+    if m.get("container-title"):
+        rec["venue"] = rec.get("venue") or m["container-title"][0]
+    for k_out, k_in in (("vol", "volume"), ("issue", "issue"), ("pages", "page")):
+        if not rec.get(k_out) and m.get(k_in):
+            rec[k_out] = str(m[k_in]).replace("-", "–")
+    rec["cr"] = 1
+
+
+# ---------------- корпус и правила ----------------
+WORKS = json.loads((DATA / "works.json").read_text("utf-8"))
+PUBS = json.loads((DATA / "publications.json").read_text("utf-8"))
+BY_LAST = {}
+for w in WORKS:
+    b = w.get("bib") or {}
+    if b.get("last"):
+        BY_LAST.setdefault(b["last"], []).append(w)
+
+
+def corpus_surnames():
+    return {s for s in BY_LAST if s not in R.AMBIG and len(s) > 3}
+
+
+LAT2CYR = {"A": "А", "B": "Б", "C": "КЧ", "D": "Д", "E": "ЭЕ", "F": "Ф", "G": "ГД", "H": "ХГ", "I": "И", "J": "ДЮЖ", "K": "К", "L": "Л",
+           "M": "М", "N": "Н", "O": "О", "P": "П", "R": "Р", "S": "СШ", "T": "Т", "U": "У", "V": "В", "W": "УВ", "Y": "Й"}
+
+
+def link_works(text):
+    found = set()
+    for last, ws in BY_LAST.items():
+        pats = [re.escape(last)] + [re.escape(x) for x in R.NAMES_RU.get(last, [])]
+        if last not in R.AMBIG and len(last) >= 8:
+            pats.append(re.escape(last[:-2]))  # опечатки в окончании: Leroy-Beaulier
+        if last.replace("é", "e") != last:
+            pats.append(re.escape(last.replace("é", "e")))
+        m = re.search(r"(?<![\w-])(" + "|".join(pats) + r")(?![\w-])" if last in R.AMBIG else r"(?<![\w-])(" + "|".join(pats) + r")", text, re.I)
+        if not m:
+            continue
+        persons = {}
+        for w in ws:
+            persons.setdefault(re.sub(r"\W", "", (w.get("bib") or {}).get("first", "")).lower(), []).append(w)
+        need_check = last in R.AMBIG or len(persons) > 1
+        for first, pw in persons.items():
+            if not need_check:
+                found |= {w["id"] for w in pw}
+                continue
+            fn = (pw[0].get("bib") or {}).get("first", "") or ""
+            ini = fn[:1].upper()
+            words = [x for x in re.findall(r"[A-Za-zÀ-ž]{5,}", pw[0].get("title_short") or "")[:4] if x.lower() not in ("siberia", "through", "across", "journey", "travels")]
+            ok = False
+            for mm in re.finditer(r"(?<![\w-])(" + "|".join(pats) + r")(?![\w-])", text, re.I):
+                before = text[max(0, mm.start() - 30):mm.start()]
+                if ini and (re.search(r"\b" + re.escape(fn.split()[0]) + r"\b", before) if fn else False):
+                    ok = True
+                elif ini and re.search(r"(?:^|\s)[" + re.escape(ini + LAT2CYR.get(ini, "")) + r"]\.\s*(?:[A-ZА-Я][a-zа-я]*\.?\s*)?$", before, re.I):
+                    ok = True
+            if not ok and words and sum(1 for x in words if x.lower() in text.lower()) >= 2:
+                ok = True
+            if ok:
+                found |= {w["id"] for w in pw}
+    return sorted(found)
+
+
+def is_source_reprint(rec):
+    if rec.get("type") not in ("book", "book-chapter") and "ebooks" not in (rec.get("venue") or "").lower():
+        return False
+    names = " ".join(rec.get("authors") or [])
+    if R.HISTORICAL_AUTHORS.search(names):
+        return True
+    for a in rec.get("authors") or []:
+        s = surname(a)
+        for w in BY_LAST.get(s, []):
+            fn = ((w.get("bib") or {}).get("first") or "").split()
+            if fn and re.search(r"\b" + re.escape(fn[0][:1]), a):
+                return True
+    return False
+
+
+def judge(rec, project_dois, cites_project):
+    t, ab = rec["title"] + " " + rec.get("title_alt", ""), " ".join(a["t"] for a in rec.get("abstracts", []))
+    if not rec.get("doi"):
+        return "нет DOI"
+    if rec.get("year") and int(rec["year"]) < int(SINCE[:4]):
+        return "раньше периода"
+    if rec["doi"] in project_dois:
+        return ""
+    if R.NEG.search(t):
+        return "естественные науки, туризм и т. п."
+    if rec.get("type") in ("book-chapter", "book") and not rec.get("authors"):
+        return "глава без авторов"
+    if is_source_reprint(rec):
+        return "переиздание первоисточника"
+    geo_t = R.GEO.search(t)
+    if cites_project and (geo_t or R.GEO.search(ab)):
+        return ""
+    if not geo_t:
+        return "нет Сибири в названии"
+    if re.search(r"\b20[0-2]\d\b", t):
+        return "о современности"
+    hist = R.HIST.search(t) or R.HIST.search(ab[:2000])
+    if R.TRAVELOGUE.search(t) or ((R.TRAVEL.search(t) or R.TRAVEL.search(ab[:1500])) and hist):
+        return ""
+    if R.IMAGE.search(t) and hist:
+        return ""
+    if link_works(t):
+        return ""
+    return "нет темы путешествия или образа"
+
+
+# ---------------- пул и сборка ----------------
+def key_of(rec):
+    return rec.get("doi") or ("t:" + R.norm_title(rec.get("title", ""))[:120])
+
+
+def add(pool, rec, how):
+    if not rec.get("title"):
+        return
+    k = key_of(rec)
+    if k in pool:
+        merge(pool[k], rec)
+    else:
+        pool[k] = rec
+    pool[k].setdefault("how", set()).add(how)
+
+
+def pick_abstracts(abs_):
+    best = {}
+    for a in abs_:
+        if not a.get("t"):
+            continue
+        l = a.get("l") or guess_lang(a["t"])
+        if l not in best or len(a["t"]) > len(best[l]["t"]):
+            best[l] = {"l": l, "t": a["t"][:4000], "s": a.get("s", "")}
+    return sorted(best.values(), key=lambda a: (a["l"] == "en", a["l"]))
+
+
+def cluster(recs):
+    """Одна работа в двух журналах или на двух языках → одна запись с versions."""
+    recs = sorted(recs, key=lambda r: (-(r.get("year") or 0), r["doi"]))
+    out = []
+    for r in recs:
+        nt = R.norm_title(r["title"])
+        host = None
+        if len(nt.split()) >= 6:
+            for o in out:
+                if abs((o.get("year") or 0) - (r.get("year") or 0)) <= 2 and difflib.SequenceMatcher(None, nt, R.norm_title(o["title"])).ratio() >= 0.86:
+                    host = o
+                    break
+        if host:
+            host.setdefault("versions", []).append({"doi": r["doi"], "venue": r.get("venue", ""), "year": r.get("year")})
+            for k in ("works", "groups", "topics"):
+                host[k] = sorted(set(host.get(k, [])) | set(r.get(k, [])))
+        else:
+            out.append(r)
+    return out
+
+
+def main():
+    old = {}
+    if OUT.exists():
+        for r in json.loads(OUT.read_text("utf-8")).get("items", []):
+            old[r["doi"]] = r
+            for v in r.get("versions", []):
+                old.setdefault(v["doi"], r)
+    excl = set()
+    ex = HERE / "exclude.txt"
+    if ex.exists():
+        excl = {ln.split("#")[0].strip().lower().replace("https://doi.org/", "") for ln in ex.read_text("utf-8").splitlines()} - {""}
+    project = [p for p in PUBS if p.get("doi")]
+    project_dois = {p["doi"].lower() for p in project}
+    proj_works = {p["doi"].lower(): (p.get("works") or []) for p in project}
+
+    pool = {}
+    harvest_openalex(pool, project)
+    harvest_s2(pool)
+    # прежние записи остаются, даже если в этот раз источник их не вернул
+    for d, r in old.items():
+        if d == r["doi"] and d not in pool:
+            pool[d] = {**r, "how": {"prev"}}
+
+    keep, why = [], {}
+    for rec in pool.values():
+        if rec.get("doi") in excl:
+            why["исключено вручную"] = why.get("исключено вручную", 0) + 1
+            continue
+        reason = judge(rec, project_dois, "cites" in rec.get("how", set()))
+        if reason:
+            why[reason] = why.get(reason, 0) + 1
+            continue
+        keep.append(rec)
+
+    for rec in keep:
+        if not rec.get("cr") and not old.get(rec["doi"], {}).get("cr"):
+            crossref(rec)
+        elif old.get(rec["doi"]):
+            o = old[rec["doi"]]
+            rec.setdefault("title_alt", o.get("title_alt"))
+            rec["abstracts"] = (rec.get("abstracts") or []) + (o.get("abstracts") or [])
+            rec["cr"] = 1
+        text = " ".join([rec["title"], rec.get("title_alt") or ""] + [a["t"] for a in rec.get("abstracts", [])])
+        rec["abstracts"] = pick_abstracts(rec.get("abstracts", []))
+        rec["works"] = sorted(set(link_works(text)) | set(proj_works.get(rec["doi"], [])))
+        rec["groups"] = [g for g, p in R.GROUPS.items() if p.search(text)]
+        rec["topics"] = [k for k in R.TOPIC_ORDER if R.TOPICS[k].search(rec["title"] + " " + (rec.get("title_alt") or "") + " " + " ".join(a["t"][:600] for a in rec["abstracts"]))] or ["travel"]
+        langs = [a["l"] for a in rec["abstracts"] if a["l"] != "en"] + [guess_lang(rec.get("title_alt") or "")] + [guess_lang(rec["title"])]
+        rec["lang"] = next((l for l in langs if l and l != "en"), "en") if any(l and l != "en" for l in langs) else "en"
+        rec["project"] = rec["doi"] in project_dois
+        rec["added"] = old.get(rec["doi"], {}).get("added") or TODAY
+        if rec.get("title_alt") is None:
+            rec.pop("title_alt", None)
+
+    items = cluster(keep)
+    fields = ["doi", "oa", "s2", "title", "title_alt", "lang", "year", "date", "type", "authors", "venue", "vol", "issue", "pages",
+              "oa_url", "abstracts", "topics", "groups", "works", "project", "versions", "added", "cr"]
+    items = [{k: r[k] for k in fields if r.get(k) not in (None, "", [], False)} for r in items]
+    items.sort(key=lambda r: (r["added"], r.get("date") or str(r.get("year"))), reverse=True)
+    new = [r for r in items if r["added"] == TODAY]
+    meta = {"updated": TODAY, "since": SINCE, "n": len(items), "new": len(new), "sources": ["OpenAlex", "Semantic Scholar", "Crossref"]}
+    OUT.write_text(json.dumps({"meta": meta, "items": items}, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    write_feeds(items)
+    report = [f"# Прогон {TODAY}", "", f"- Записей в разделе: {len(items)}, новых: {len(new)}", f"- Кандидатов рассмотрено: {len(pool)}",
+              f"- Ключ OpenAlex: {'есть' if OA_KEY else 'нет'}; ключ Semantic Scholar: {'есть' if S2_KEY else 'нет'}",
+              f"- Запросы: OpenAlex {LOG['openalex']}, Semantic Scholar {LOG['s2']}, Crossref {LOG['crossref']}", "", "## Отсеяно", ""]
+    report += [f"- {k}: {v}" for k, v in sorted(why.items(), key=lambda x: -x[1])]
+    if LOG["notes"]:
+        report += ["", "## Замечания", ""] + [f"- {n}" for n in dict.fromkeys(LOG["notes"])]
+    report += ["", "## Новые записи", ""] + [f"- {r.get('year')} · {', '.join(r.get('authors', [])[:3])} · {r['title']} · doi:{r['doi']}" for r in new[:200]]
+    (HERE / "LAST_RUN.md").write_text("\n".join(report) + "\n", "utf-8")
+    print("\n".join(report[:8]))
+    if LOG["openalex"]["ok"] == 0 and LOG["s2"]["ok"] == 0 and not old:
+        sys.exit("Ни один источник не ответил")
+
+
+# ---------------- RSS ----------------
+def rss(title, desc, link, items, path):
+    def item(r):
+        when = dt.datetime.fromisoformat(r["added"]).replace(hour=9, tzinfo=dt.timezone(dt.timedelta(hours=7)))
+        au = ", ".join(r.get("authors", [])[:4])
+        abst = (r.get("abstracts") or [{}])[0].get("t", "")
+        d = f"{au}. {r.get('venue', '')}, {r.get('year', '')}." + (f"\n\n{abst[:700]}{'…' if len(abst) > 700 else ''}" if abst else "")
+        cats = "".join(f"<category>{html.escape(c)}</category>" for c in r.get("works", []))
+        return (f"<item><title>{html.escape(r['title'])}</title><link>https://doi.org/{html.escape(r['doi'])}</link>"
+                f"<guid isPermaLink=\"false\">doi:{html.escape(r['doi'])}</guid><pubDate>{format_datetime(when)}</pubDate>{cats}"
+                f"<description>{html.escape(d)}</description></item>")
+    body = "".join(item(r) for r in items[:60])
+    x = (f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+         f"<title>{html.escape(title)}</title><link>{link}</link><description>{html.escape(desc)}</description><language>ru</language>"
+         f'<atom:link href="{SITE}data/research/{path.name}" rel="self" type="application/rss+xml"/>'
+         f"<lastBuildDate>{format_datetime(dt.datetime.now(dt.timezone.utc))}</lastBuildDate>{body}</channel></rss>\n")
+    path.write_text(x, "utf-8")
+
+
+def write_feeds(items):
+    FEEDS.mkdir(parents=True, exist_ok=True)
+    for f in FEEDS.glob("feed*.xml"):
+        f.unlink()
+    rss("Iter Sibiricum — исследования по теме", "Новые научные работы о европейских путешественниках в Сибири, образах Сибири и её народов",
+        SITE + "#studies", items, FEEDS / "feed.xml")
+    W = {w["id"]: w for w in WORKS}
+    for wid in sorted({x for r in items for x in r.get("works", [])}):
+        rs = [r for r in items if wid in r.get("works", [])]
+        rss(f"Iter Sibiricum — исследования о книге {W.get(wid, {}).get('label', wid)}", "Новые работы об этой книге корпуса",
+            SITE + f"#studies?w={wid}", rs, FEEDS / f"feed-w-{wid}.xml")
+    G = {g["id"]: g for g in json.loads((DATA / "groups.json").read_text("utf-8"))}
+    for gid in sorted({x for r in items for x in r.get("groups", [])}):
+        rs = [r for r in items if gid in r.get("groups", [])]
+        rss(f"Iter Sibiricum — исследования: {G.get(gid, {}).get('name', gid)}", "Новые работы, где упомянут этот народ или группа",
+            SITE + f"#studies?g={gid}", rs, FEEDS / f"feed-g-{gid}.xml")
+    for t in R.TOPIC_ORDER:
+        rs = [r for r in items if t in r.get("topics", [])]
+        if rs:
+            rss(f"Iter Sibiricum — исследования: {t}", "Новые работы по теме", SITE + f"#studies?t={t}", rs, FEEDS / f"feed-t-{t}.xml")
+
+
+if __name__ == "__main__":
+    main()
