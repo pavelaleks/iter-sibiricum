@@ -11,11 +11,13 @@ on:
     paths: ['pipeline/literature/**', '.github/workflows/literature.yml']
 permissions:
   contents: write
-concurrency: literature
+concurrency:
+  group: literature
+  cancel-in-progress: true
 jobs:
   harvest:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

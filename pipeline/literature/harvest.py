@@ -61,27 +61,50 @@ S2_QUERIES = ['siberia + (travelogue | "travel writing" | travelers | travellers
 
 
 # ---------------- сеть ----------------
-def fetch(url, headers=None, tries=4, src="openalex"):
+START = time.time()
+BUDGET = float(os.environ.get("RESEARCH_BUDGET_MIN", "30")) * 60  # общий лимит на опрос источников
+DEAD = {}  # источник → число неудач подряд; после 6 подряд источник пропускается до конца прогона
+
+
+def fetch(url, headers=None, tries=3, src="openalex"):
+    global OA_KEY
+    if DEAD.get(src, 0) >= 6:
+        return None
+    if time.time() - START > BUDGET and src != "crossref":
+        raise QuotaError(src)
     h = {"User-Agent": UA, "Accept": "application/json"}
     h.update(headers or {})
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=40) as r:
                 LOG[src]["ok"] += 1
+                DEAD[src] = 0
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8", "replace")[:300]
             if e.code == 404:
                 return None
+            if src == "openalex" and e.code in (401, 403) and OA_KEY:
+                LOG["notes"].append(f"OpenAlex не принял ключ (HTTP {e.code}): дальше без ключа")
+                OA_KEY = ""
+                url = re.sub(r"([?&])api_key=[^&]*&?", r"\1", url)
+                continue
             if e.code == 429 and ("budget" in body.lower() or "upgrade" in body.lower()):
                 LOG["notes"].append(f"{src}: дневной лимит исчерпан ({body[:120]})")
                 LOG[src]["fail"] += 1
                 raise QuotaError(src)
-            wait = float(e.headers.get("Retry-After") or e.headers.get("Backoff") or 2 ** i * 3)
-            time.sleep(min(wait, 60))
-        except Exception:  # noqa: BLE001 — сеть: повторяем
-            time.sleep(2 ** i * 2)
+            if e.code in (400, 401, 403):
+                LOG["notes"].append(f"{src}: HTTP {e.code} {body[:120]}")
+                break
+            wait = float(e.headers.get("Retry-After") or 2 ** i * 2)
+            time.sleep(min(wait, 15))
+        except Exception as e:  # noqa: BLE001 — сеть: повторяем
+            LOG["notes"].append(f"{src}: {type(e).__name__}")
+            time.sleep(2 ** i)
     LOG[src]["fail"] += 1
+    DEAD[src] = DEAD.get(src, 0) + 1
+    if DEAD[src] == 6:
+        LOG["notes"].append(f"{src}: 6 неудач подряд, источник пропущен до конца прогона")
     return None
 
 
@@ -505,7 +528,7 @@ def main():
               f"- Запросы: OpenAlex {LOG['openalex']}, Semantic Scholar {LOG['s2']}, Crossref {LOG['crossref']}", "", "## Отсеяно", ""]
     report += [f"- {k}: {v}" for k, v in sorted(why.items(), key=lambda x: -x[1])]
     if LOG["notes"]:
-        report += ["", "## Замечания", ""] + [f"- {n}" for n in dict.fromkeys(LOG["notes"])]
+        report += ["", "## Замечания", ""] + [f"- {n}" for n in list(dict.fromkeys(LOG["notes"]))[:40]]
     report += ["", "## Новые записи", ""] + [f"- {r.get('year')} · {', '.join(r.get('authors', [])[:3])} · {r['title']} · doi:{r['doi']}" for r in new[:200]]
     (HERE / "LAST_RUN.md").write_text("\n".join(report) + "\n", "utf-8")
     print("\n".join(report[:8]))
