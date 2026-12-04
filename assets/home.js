@@ -348,7 +348,7 @@ window.HomeInit = (X) => {
       <h2>${T('Руководитель', 'Project leader')}</h2>
       ${lead ? `<div class="ab-lead">
         <div><p class="ab-nm">${esc(EN ? lead.full_en || lead.name_en : lead.full || lead.name)}</p><p class="ab-deg">${esc(EN ? lead.degree_en : lead.degree)}<br>${esc(EN ? lead.position_en : lead.position)}, ${esc(EN ? lead.org_en : lead.org)}</p>${orcid(lead)}
-          <p class="ab-mail"><a class="btn primary" href="${subj(T('вопрос', 'question'))}">${T('Написать руководителю', 'Write to the project leader')}</a><br><span class="small mute">${esc(MAIL)}</span></p></div>
+          <p class="ab-mail"><a href="${subj(T('вопрос', 'question'))}">${esc(MAIL)}</a></p></div>
         <div><p>${esc(EN ? lead.bio_en : lead.bio)}</p>${lead.activity ? `<p>${esc(EN ? lead.activity_en : lead.activity)}</p>` : ''}
           ${(lead.works || []).length ? `<p class="small mute">${T('Избранные труды', 'Selected works')}:</p><ul class="ab-works">${lead.works.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}</div>
       </div>` : ''}
