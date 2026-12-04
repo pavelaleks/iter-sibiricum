@@ -109,13 +109,15 @@ async function route(e) {
     else if (h === 'atlas-classic' || h.startsWith('atlas-classic?')) await atlas();
     else if (h === 'peoples') await peoples();
     else if (h.startsWith('people-')) await people(fromH(h.slice(7)));
+    else if (h === 'publications') { history.replaceState(null, '', '#library/project'); await publications('library/project'); }
+    else if (h === 'studies' || h.startsWith('studies?')) { const nh = 'library/studies' + h.slice(7); history.replaceState(null, '', '#' + nh); await studies(nh); }
+    else if (h === 'library/project' || h.startsWith('library/project?')) await publications(h);
+    else if (h === 'library/studies' || h.startsWith('library/studies?')) await studies(h);
     else if (h === 'library' || h.startsWith('library?')) await library();
     else if (h.startsWith('book-')) { const m = h.slice(5).match(/^(.*?)(?:-(p\d+|read))?$/); await book(fromH(m[1]), m[2]); }
     else if (h === 'illustrations' || h.startsWith('illustrations?')) await illustrations();
     else if (h === 'links' || h.startsWith('links?')) await links();
     else if (h.startsWith('analytics')) await analytics();
-    else if (h === 'publications') await publications();
-    else if (h === 'studies' || h.startsWith('studies?')) await studies(h);
     else if (/^(concordance|evidence)(\?|$)/.test(h)) await concordance();
     else if (h === 'data') await research('data');
     else if (h === 'method') await method();
@@ -133,7 +135,7 @@ async function route(e) {
 window.addEventListener('hashchange', route);
 // ссылка на раздел, который уже открыт (например, в подвале): hashchange не срабатывает — возвращаемся к началу страницы
 document.addEventListener('click', (e) => { const l = e.target.closest('a[href^="#"]'); if (!l || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; if (l.getAttribute('href') === location.hash || (l.getAttribute('href') === '#home' && !location.hash)) { e.preventDefault(); window.scrollTo({top: 0, behavior: 'smooth'}); } });
-const TITLES = {about: EN ? 'About the project' : 'О проекте', concordance: 'Конкорданс', evidence: 'Конкорданс', data: 'Данные', atlas: 'Атлас', peoples: 'Народы', people: 'Народы', library: 'Библиотека', book: 'Библиотека', illustrations: 'Иллюстрации', links: 'Связи', analytics: 'Аналитика', publications: 'Публикации', studies: EN ? 'Research on the topic' : 'Исследования по теме', scope: 'Границы и категории', method: 'Метод и данные'};
+const TITLES = {'library/project': EN ? 'Project publications' : 'Статьи проекта', 'library/studies': EN ? 'Research on the topic' : 'Исследования по теме', about: EN ? 'About the project' : 'О проекте', concordance: 'Конкорданс', evidence: 'Конкорданс', data: 'Данные', atlas: 'Атлас', peoples: 'Народы', people: 'Народы', library: 'Библиотека', book: 'Библиотека', illustrations: 'Иллюстрации', links: 'Связи', analytics: 'Аналитика', publications: 'Публикации', studies: EN ? 'Research on the topic' : 'Исследования по теме', scope: 'Границы и категории', method: 'Метод и данные'};
 
 function mapIn(el, opts) {
   const draw = () => SibMap.draw(el, opts());
@@ -312,9 +314,46 @@ async function illustrations() {
 }
 
 // ---------------- атлас ----------------
+// ---------- Библиотека: вкладки «Травелоги · Статьи проекта · Исследования по теме» ----------
+// Три собрания в одном разделе (решение 04.12.2026): у каждой вкладки свои фильтры и адрес; запрос в поиске переносится между вкладками,
+// а у названий вкладок показано, сколько найдено в каждой.
+const SK_TR = {а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'e', ж: 'zh', з: 'z', и: 'i', й: 'i', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f',
+  х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'iu', я: 'ia', ә: 'a', ғ: 'g', қ: 'q', ң: 'n', ө: 'o', ұ: 'u', ү: 'u', һ: 'h', і: 'i'};
+// «скелет» строки для поиска: регистр, диакритика, кириллица↔латиница («Соммье» = «Sommier»)
+const SK = (s) => String(s || '').toLowerCase().replace(/ь(?=[еёюяио])/g, 'i').replace(/[а-яёәғқңөұүһі]/g, (c) => SK_TR[c] ?? c).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l')
+  .replace(/shch|sch/g, 's').replace(/kh|ch|sh|zh|ts|tz/g, (m) => ({kh: 'h', ch: 'c', sh: 's', zh: 'z', ts: 'c', tz: 'c'}[m])).replace(/[yj]/g, 'i').replace(/w/g, 'v')
+  .replace(/(.)\1+/g, '$1').replace(/[^a-z0-9]+/g, ' ').trim();
+window.SK = SK;
+const skHas = (hay, q) => { const h = ' ' + SK(hay); return SK(q).split(' ').filter(Boolean).every((w) => h.includes(' ' + w) || (w.length > 3 && h.includes(w))); };
+const LIBT = [['src', 'library', 'Травелоги', 'Travelogues'], ['proj', 'library/project', 'Статьи проекта', 'Project publications'], ['studies', 'library/studies', 'Исследования по теме', 'Research on the topic']];
+let LIBD = null;
+const libData = () => (LIBD ||= Promise.all([get('works.json'), get('publications.json').catch(() => []), get('research.json').catch(() => ({items: []}))]));
+const LIBM = {
+  src: (w, q) => { const b = w.bib || {}; return skHas([w.label, w.author, w.role, w.nationality, w.title, w.place, w.publisher, b.journal, b.contrib, b.series].filter(Boolean).join(' '), q); },
+  proj: (p, q) => skHas([p.authors, p.title, p.title_en, p.venue, p.cite, p.doi].filter(Boolean).join(' '), q),
+  studies: (r, q) => skHas([r.title, r.title_alt, (r.authors || []).join(' '), r.venue, r.book, r.doi, (r.abstracts || []).map((a) => a.t).join(' ')].filter(Boolean).join(' '), q),
+};
+function libTabs(active, q) {
+  return `<nav class="lib-tabs" aria-label="${EN ? 'Parts of the library' : 'Разделы библиотеки'}">${LIBT.map(([k, h, ru, en]) => `<a href="#${h}${q ? '?q=' + encodeURIComponent(q) : ''}" data-lt="${k}"${k === active ? ' class="on" aria-current="page"' : ''}>${EN ? en : ru}<small data-ltc="${k}"></small></a>`).join('')}</nav>`;
+}
+let libTabsT;
+function libTabsUpdate(q) {
+  clearTimeout(libTabsT);
+  libTabsT = setTimeout(async () => {
+    const [W, P, R] = await libData(); q = String(q || '').trim();
+    const all = {src: W, proj: P, studies: R.items || []};
+    for (const [k, h] of LIBT) {
+      const n = q ? all[k].filter((x) => LIBM[k](x, q)).length : all[k].length;
+      document.querySelectorAll(`[data-ltc="${k}"]`).forEach((el) => { el.textContent = q ? (EN ? `found ${n}` : `найдено ${n}`) : String(n); el.classList.toggle('zero', !!q && !n); });
+      document.querySelectorAll(`[data-lt="${k}"]`).forEach((a) => { a.href = '#' + h + (q ? '?q=' + encodeURIComponent(q) : ''); });
+    }
+  }, 120);
+}
+window.LibTabs = {html: libTabs, update: libTabsUpdate};
+
 // ---------- исследования по теме: assets/studies.js ----------
-const studiesLoad = async () => { if (!window.Studies) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/studies.js?v=101'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); };
-const studiesCtx = () => ({get, esc, toH, fmt, EN, crumbs, reportLinks, SITE_URL, nm: (x) => (EN && window.I18N && I18N.tr ? (I18N.tr(String(x ?? '')) || x) : x)});
+const studiesLoad = async () => { if (!window.Studies) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/studies.js?v=102'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); };
+const studiesCtx = () => ({get, esc, toH, fmt, EN, crumbs, reportLinks, SITE_URL, tabs: libTabs, tabsUpdate: libTabsUpdate, nm: (x) => (EN && window.I18N && I18N.tr ? (I18N.tr(String(x ?? '')) || x) : x)});
 async function studies(h) { await studiesLoad(); await window.Studies.page(V, studiesCtx(), new URLSearchParams(h.split('?')[1] || '')); }
 const studiesBlock = (el, sel) => { studiesLoad().then(() => window.Studies.block(el, studiesCtx(), sel)).catch(() => {}); };
 window.studiesBlock = studiesBlock;  // статьи проекта в панели места атласа (atlas2.js)
@@ -454,7 +493,7 @@ function seriesChart(el, s) {
 // ---------- библиотека, страница книги, читалка: assets/library.js ----------
 const libLoad = async () => {
   if (window.Lib) return;
-  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=100'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=102'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   window.Lib = window.LibInit({V, get, esc, toH, fmt, yr, PER, NAT, EN, C, getRoutes, inBox, ruOf, NAT_RU, ROLE_RU, crumbs, citeDialog, reportLinks, SITE_URL, pad5, setDestroy: (f) => { atlasDestroy = f; }});
 };
 async function library() { await libLoad(); return window.Lib.library(); }
@@ -644,7 +683,8 @@ async function analytics() {
 }
 
 // ---------------- публикации ----------------
-async function publications() {
+async function publications(h) {
+  const q0 = new URLSearchParams(String(h || '').split('?')[1] || '').get('q') || '';
   let P = [], fail = false; try { P = await get('publications.json'); } catch (e) { P = []; fail = true; }
   let WL = {}; try { WL = Object.fromEntries((await get('works.json')).map((w) => [w.id, w.label])); } catch (e) { /* без подписей книг */ }
   const ds = P.filter((p) => p.type === 'dataset'), rest = P.filter((p) => p.type !== 'dataset');
@@ -655,10 +695,23 @@ async function publications() {
   const link = (t) => esc(t).replace(/(https?:\/\/[^\s<]+[^\s<.,;)])/g, '<a href="$1">$1</a>');
   const item = (p) => `<li>${p.cite ? `<span class="ref">${link(p.cite)}</span>` : `<span class="ref"><b>${esc(p.authors)}</b> ${esc(p.title)}${EN && p.title_en ? ` <span lang="en">[${esc(p.title_en).replace(/\*([^*]+)\*/g, '<i>$1</i>')}]</span>` : ''} // ${esc(p.venue)}${/ : [^:]+$/.test(p.venue || '') ? ',' : '.'} ${esc(p.year || '')}${p.pages ? '. ' + (EN ? esc(p.pages).replace(/Т\./g, 'Vol.').replace(/№\s*/g, 'no. ').replace(/С\./g, 'pp.') : esc(p.pages)) : ''}${p.doi ? `. <a href="https://doi.org/${esc(p.doi)}">https://doi.org/${esc(p.doi)}</a>` : ''}${EN && p.title_en ? ' <span lang="en">(In Russian)</span>' : ''}</span>`}${p.url ? ` <a href="${esc(p.url)}">${EN ? 'full text' : 'текст'}</a>` : ''}${p.pdf ? ` <a href="${esc(p.pdf)}">PDF</a>` : ''}${p.abstract ? `<p class="small">${esc(p.abstract)}</p>` : ''}${(p.groups || []).length || (p.works || []).length ? `<p class="small">${(p.groups || []).map((g) => `<a href="#people-${toH(g)}">${esc(g)}</a>`).concat((p.works || []).map((w) => `<a href="#book-${toH(w)}">${esc((WL || {})[w] || w)}</a>`)).join(', ')}</p>` : ''}${p.note ? `<p class="small mute">${esc(p.note)}</p>` : ''}${note(p)}</li>`;
   const sec = (h, L) => L.length ? `<h2>${h}</h2><ol class="refs" data-noi18n lang="ru">${L.map(item).join('')}</ol>` : '';
-  V.innerHTML = `<section class="band"><div class="wrap"><h1>Публикации проекта</h1>
+  V.innerHTML = `<section class="band"><div class="wrap"><h1>${EN ? 'Library' : 'Библиотека'}</h1>${libTabs('proj', q0)}
+    <p class="lede">${EN ? 'Articles and datasets prepared by the project team: published, accepted for publication and under review.' : 'Статьи и наборы данных, подготовленные коллективом проекта: опубликованные, принятые к печати и на рецензировании.'}</p>
+    <div class="lib-search"><input type="search" id="pq" value="${esc(q0)}" placeholder="${EN ? 'Author, title, journal…' : 'Автор, заглавие, журнал…'}" aria-label="${EN ? 'Search project publications' : 'Поиск по статьям проекта'}"></div>
+    <p class="small mute" id="pqn" aria-live="polite" hidden></p>
     ${P.length ? sec('Опубликовано', pub) + sec('Принято к печати', acc) + sec('На рецензировании', rev) + sec('Наборы данных', ds) :
     `<div class="empty"><p>${fail ? (EN ? 'The list could not be loaded. Please reload the page.' : 'Не удалось загрузить список. Обновите страницу.') : 'Список публикаций готовится.'}</p></div>`}
   </div></section>`;
+  const pq = document.getElementById('pq'), pqn = document.getElementById('pqn');
+  const pfilter = () => {
+    const q = pq.value.trim(); let n = 0;
+    V.querySelectorAll('ol.refs').forEach((ol) => { let k = 0; ol.querySelectorAll(':scope > li').forEach((li) => { const ok = !q || skHas(li.textContent, q); li.hidden = !ok; if (ok) k++; }); ol.hidden = !k; const h2 = ol.previousElementSibling; if (h2 && h2.tagName === 'H2') h2.hidden = !k; n += k; });
+    pqn.hidden = !q; pqn.textContent = q ? (EN ? `Found: ${n}` : `Найдено: ${n}`) : '';
+    const nh = '#library/project' + (q ? '?q=' + encodeURIComponent(q) : ''); if (location.hash !== nh) history.replaceState(history.state, '', nh);
+    libTabsUpdate(q);
+  };
+  let pt; pq.addEventListener('input', () => { clearTimeout(pt); pt = setTimeout(pfilter, 150); });
+  pfilter();
 }
 
 // ---------------- границы и категории ----------------

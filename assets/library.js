@@ -94,7 +94,7 @@ window.LibInit = (X) => {
     const nIA = works.filter((w) => (w.sources || []).some((u) => /archive\.org/.test(u))).length;
     const y0 = Math.min(...works.map((w) => w.year)), y1 = Math.max(...works.map((w) => w.year));
     V.innerHTML = `<section class="band lib"><div class="wrap">
-      <h1>${T('Библиотека', 'Library')}</h1>
+      <h1>${T('Библиотека', 'Library')}</h1>${window.LibTabs ? window.LibTabs.html('src', st.q) : ''}
       <p class="lede">${T(`${nPub(works.length)} ${y0}–${y1} гг.: путевые записки, воспоминания ссыльных и военнопленных, отчёты учёных о Сибири. Тексты можно читать с подсветкой народов и мест, рядом со сканом страницы или с картой маршрута. Сканы ${nIA} изданий — в Internet Archive, тексты остальных ${works.length - nIA} взяты из Project Gutenberg (сканов у них нет).`, `${nPub(works.length)} of ${y0}–${y1}: travel accounts, memoirs of exiles and prisoners of war, scholars’ reports on Siberia. Read the texts with peoples and places highlighted, beside the scanned page or with the route map. Scans of ${nIA} editions are in the Internet Archive; the texts of the other ${works.length - nIA} come from Project Gutenberg (without scans).`)}</p>
       ${reading.length ? `<div class="lib-cont"><h2 class="lib-h">${T('Продолжить чтение', 'Continue reading')}</h2><div class="lib-cont-row">${reading.map((w) => `<a class="lib-cont-i" href="#book-${toH(w.id)}-read">${coverHTML(w, B, 'sm')}<span><b>${esc(w.label)}</b><span class="mute small">${pct(w.id)} %</span><i class="lib-pr"><i style="width:${pct(w.id)}%"></i></i></span></a>`).join('')}</div></div>` : ''}
       <div class="lib-search"><input type="search" id="lq" value="${esc(st.q)}" placeholder="${T('Автор, название, журнал, место издания…', 'Author, title, journal, place of publication…')}" aria-label="${T('Поиск по каталогу', 'Search the catalogue')}">
@@ -139,7 +139,9 @@ window.LibInit = (X) => {
     };
     const qOK = (w) => { const q = st.q.toLowerCase(); if (!q) return true; const b = w.bib || {};
       const s = [w.label, w.author, w.role, w.nationality, w.title, w.place, w.publisher, b.journal, b.contrib, b.series].filter(Boolean).join(' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-      return q.normalize('NFD').replace(/[̀-ͯ]/g, '').split(/\s+/).every((t) => s.includes(t)); };
+      if (q.normalize('NFD').replace(/[̀-ͯ]/g, '').split(/\s+/).every((t) => s.includes(t))) return true;
+      if (!window.SK) return false; const h = ' ' + window.SK(s);  // кириллица↔латиница: «Соммье» найдёт Sommier
+      return window.SK(q).split(' ').filter(Boolean).every((t) => h.includes(' ' + t) || (t.length > 3 && h.includes(t))); };
     const decOf = (w) => String(Math.floor((w.j0 || w.year) / 10) * 10);
     // базовый отбор (поиск, подборка, десятилетие) и фасеты; skip — фасет, который не учитывается (для его собственных чисел)
     const pass = (w, skip) => FAC.every((f) => f.k === skip || !st.sel[f.k].size || f.val(w).some((v) => st.sel[f.k].has(v)));
@@ -204,7 +206,8 @@ window.LibInit = (X) => {
       $('lPg').innerHTML = st.v === 'time' || pages < 2 ? '' : pg(st.p - 1, '‹') + near.map((n, i) => (i && n - near[i - 1] > 1 ? '<span>…</span>' : '') + pg(n, n, n === st.p)).join('') + pg(st.p + 1, '›');
       save();
     };
-    let tm; $('lq').addEventListener('input', (e) => { clearTimeout(tm); tm = setTimeout(() => { st.q = e.target.value.trim(); render(); }, 200); });
+    let tm; $('lq').addEventListener('input', (e) => { clearTimeout(tm); tm = setTimeout(() => { st.q = e.target.value.trim(); render(); if (window.LibTabs) window.LibTabs.update(st.q); }, 200); });
+    if (window.LibTabs) window.LibTabs.update(st.q);
     $('lSort').addEventListener('change', (e) => { st.sort = e.target.value; render(); });
     $('lGrp').addEventListener('change', (e) => { st.grp = e.target.value; render(); });
     document.querySelectorAll('.lib-view button').forEach((b) => b.addEventListener('click', () => { st.v = b.dataset.v; render(); }));

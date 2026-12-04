@@ -20,7 +20,7 @@ window.Studies = (() => {
     х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'iu', я: 'ia', ә: 'a', ғ: 'g', қ: 'q', ң: 'n', ө: 'o', ұ: 'u', ү: 'u', һ: 'h', і: 'i'};
   const translit = (s) => String(s || '').replace(/[а-яёәғқңөұүһі]/gi, (c) => { const t = TR[c.toLowerCase()] ?? c; return c === c.toLowerCase() ? t : t.charAt(0).toUpperCase() + t.slice(1); });
   // «скелет» для поиска: регистр, диакритика, кириллица↔латиница, разные системы транслитерации
-  const skel = (s) => translit(String(s || '').toLowerCase()).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l')
+  const skel = (s) => translit(String(s || '').toLowerCase().replace(/ь(?=[еёюяио])/g, 'i')).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l')
     .replace(/shch|sch/g, 's').replace(/kh|ch|sh|zh|ts|tz/g, (m) => ({kh: 'h', ch: 'c', sh: 's', zh: 'z', ts: 'c', tz: 'c'}[m])).replace(/[yj]/g, 'i').replace(/w/g, 'v')
     .replace(/(.)\1+/g, '$1').replace(/[^a-z0-9]+/g, ' ').trim();
   const bare = (s) => String(s || '').replace(/<[^>]+>/g, '');
@@ -201,7 +201,7 @@ window.Studies = (() => {
     const my = ++TOK;
     const {esc, EN, get, fmt, nm} = C, T = (ru, en) => (EN ? en : ru);
     const [D, works, groups, places] = await Promise.all([load(), get('works.json'), get('groups.json'), get('places.json')]);
-    if (my !== TOK || !/^#studies(\?|$)/.test(location.hash || '')) return;  // пользователь уже ушёл в другой раздел
+    if (my !== TOK || !/^#(library\/)?studies(\?|$)/.test(location.hash || '')) return;  // пользователь уже ушёл в другой раздел
     const W = Object.fromEntries(works.map((w) => [w.id, w])), G = Object.fromEntries(groups.map((g) => [g.id, g])), P = Object.fromEntries(places.map((x) => [x.id, x]));
     const wl = (id) => { const w = W[id]; if (!w) return id; const dup = works.filter((x) => x.label === w.label).length > 1; return w.label + (dup && w.lang ? ` (${w.lang})` : ''); };
     const gl = (id) => (G[id] ? (EN ? G[id].name_en : G[id].name) : id), pl = (id) => (P[id] ? nm(P[id].name) : id);
@@ -226,8 +226,7 @@ window.Studies = (() => {
     const nNew = items.filter(isNew).length;
 
     V.innerHTML = `<section class="band st-root"><div class="wrap">
-      ${C.crumbs([[T('О ресурсе', 'About'), '#about'], [T('Исследования по теме', 'Research on the topic')]], 'studies')}
-      <h1>${T('Исследования по теме', 'Research on the topic')}</h1>
+      <h1>${T('Библиотека', 'Library')}</h1>${C.tabs('studies', st.q)}
       <p class="lede">${T('Научные работы с 2021 г. о том, как путешественники, ссыльные, миссионеры и экспедиции видели Сибирь и её народы. Найдите нужное, отметьте флажками и скачайте список в ГОСТ, APA или Chicago.', 'Scholarship since 2021 on how travellers, exiles, missionaries and expeditions saw Siberia and its peoples. Find what you need, tick it and download the list in GOST, APA or Chicago style.')}</p>
       <div class="st-meta"><span>${fmt(items.length)} ${T('работ', 'works')}</span>${M.updated ? `<span>${T('обновлено', 'updated')} ${esc(dfmt(M.updated))}</span>` : ''}${nNew ? `<button type="button" data-act="new" style="min-height:30px;padding:0 10px;font-size:13px">${T('Новое', 'New')}: ${nNew}</button>` : ''}
         <a href="data/research/feed.xml" title="${T('Адрес ленты для программы чтения RSS', 'Feed address for an RSS reader')}">RSS</a></div>
@@ -245,7 +244,7 @@ window.Studies = (() => {
           <ul class="st-list" data-list></ul>
         </div>
       </div>` : `<p class="mute" style="margin-top:24px">${T('Первый автоматический сбор ещё не завершён.', 'The first automatic harvest has not finished yet.')}</p>`}
-      <p class="small mute st-note">${T('Как собирается раздел. Раз в неделю скрипт опрашивает OpenAlex, Semantic Scholar и Crossref и отбирает научные работы с 2021 г.; первичная база просмотрена вручную, новые работы проходят правила и фильтр, обученный на этом просмотре. Народы, места и книги корпуса определяются по заглавиям и аннотациям автоматически. Аннотации и выходные данные — из указанных источников. Возможны пропуски и ошибки — сообщите о них, пожалуйста:', 'How it is compiled. Every week a script queries OpenAlex, Semantic Scholar and Crossref and selects scholarship since 2021; the initial base was reviewed by hand, new works pass rules and a filter trained on that review. Peoples, places and books of the corpus are detected automatically in titles and abstracts. Abstracts and publication data come from these sources. Omissions and errors are possible; please report them:')} ${C.reportLinks(T('Исследования по теме', 'Research on the topic'), [T('Раздел «Исследования по теме»', 'Research on the topic'), C.SITE_URL + '#studies'])}</p>
+      <p class="small mute st-note">${T('Как собирается раздел. Раз в неделю скрипт опрашивает OpenAlex, Semantic Scholar и Crossref и отбирает научные работы с 2021 г.; первичная база просмотрена вручную, новые работы проходят правила и фильтр, обученный на этом просмотре. Народы, места и книги корпуса определяются по заглавиям и аннотациям автоматически. Аннотации и выходные данные — из указанных источников. Возможны пропуски и ошибки — сообщите о них, пожалуйста:', 'How it is compiled. Every week a script queries OpenAlex, Semantic Scholar and Crossref and selects scholarship since 2021; the initial base was reviewed by hand, new works pass rules and a filter trained on that review. Peoples, places and books of the corpus are detected automatically in titles and abstracts. Abstracts and publication data come from these sources. Omissions and errors are possible; please report them:')} ${C.reportLinks(T('Исследования по теме', 'Research on the topic'), [T('Раздел «Исследования по теме»', 'Research on the topic'), C.SITE_URL + '#library/studies'])}</p>
     </div></section>`;
     const R = V.querySelector('.st-root'), $ = (s) => R.querySelector(s);
     if (!items.length) return;
@@ -282,8 +281,9 @@ window.Studies = (() => {
       if (st.q) p.set('q', st.q);
       for (const k of ['t', 'g', 'p', 'w', 'l', 'ty']) if (st[k].size) p.set(k, [...st[k]].join(','));
       if (st.y0) p.set('y0', st.y0); if (st.y1) p.set('y1', st.y1); if (st.sort !== 'year') p.set('sort', st.sort); if (st.shared.length) p.set('sel', st.shared.join(','));
-      const h = '#studies' + (p.toString() ? '?' + p.toString().replace(/%2C/g, ',') : '');
+      const h = '#library/studies' + (p.toString() ? '?' + p.toString().replace(/%2C/g, ',') : '');
       if (location.hash !== h) history.replaceState(history.state, '', h);
+      C.tabsUpdate(st.q);
     };
     const sorter = {year: (a, b) => (b.year || 0) - (a.year || 0) || (b.date || '').localeCompare(a.date || ''), added: (a, b) => (b.added || '').localeCompare(a.added || '') || (b.year || 0) - (a.year || 0),
       author: (a, b) => sortKey(a).localeCompare(sortKey(b))};
@@ -306,7 +306,7 @@ window.Studies = (() => {
     const selItems = () => SEL.map((d) => byDoi[d]).filter(Boolean).sort((a, b) => sortKey(a).localeCompare(sortKey(b), EN ? 'en' : 'ru'));
     const selText = () => selItems().map((r, i) => `${i + 1}. ${bare(STYLES[sty](r))}`).join('\n\n');
     const head = () => T('Подборка исследований — Iter Sibiricum', 'Research list — Iter Sibiricum');
-    const selLink = () => `${C.SITE_URL}#studies?sel=${SEL.join(',')}`;
+    const selLink = () => `${C.SITE_URL}#library/studies?sel=${SEL.join(',')}`;
     const saveSel = () => ls(SEL_KEY, JSON.stringify(SEL));
     let msgText = '';
     function selbar() {
@@ -346,7 +346,7 @@ window.Studies = (() => {
 
     function printSel() {
       let pr = document.getElementById('stPrint'); if (!pr) { pr = document.createElement('section'); pr.id = 'stPrint'; document.body.appendChild(pr); }
-      pr.innerHTML = `<h1>${esc(head())}</h1><p>${esc(STYLE_NAMES[sty])} · ${esc(new Date().toLocaleDateString(EN ? 'en-GB' : 'ru-RU'))} · ${esc(C.SITE_URL)}#studies</p><ol>${selItems().map((r) => `<li>${STYLES[sty](r)}</li>`).join('')}</ol>`;
+      pr.innerHTML = `<h1>${esc(head())}</h1><p>${esc(STYLE_NAMES[sty])} · ${esc(new Date().toLocaleDateString(EN ? 'en-GB' : 'ru-RU'))} · ${esc(C.SITE_URL)}#library/studies</p><ol>${selItems().map((r) => `<li>${STYLES[sty](r)}</li>`).join('')}</ol>`;
       const root = document.documentElement; root.classList.add('st-printing');
       const done = () => { root.classList.remove('st-printing'); window.removeEventListener('afterprint', done); };
       window.addEventListener('afterprint', done); window.print();

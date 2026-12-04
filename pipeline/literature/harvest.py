@@ -706,26 +706,26 @@ def write_feeds(items):
     for f in FEEDS.glob("feed*.xml"):
         f.unlink()
     rss("Iter Sibiricum — исследования по теме", "Новые научные работы о европейских путешественниках в Сибири, образах Сибири и её народов",
-        SITE + "#studies", items, FEEDS / "feed.xml")
+        SITE + "#library/studies", items, FEEDS / "feed.xml")
     W = {w["id"]: w for w in WORKS}
     for wid in sorted({x for r in items for x in r.get("works", [])}):
         rs = [r for r in items if wid in r.get("works", [])]
         rss(f"Iter Sibiricum — исследования о книге {W.get(wid, {}).get('label', wid)}", "Новые работы об этой книге корпуса",
-            SITE + f"#studies?w={wid}", rs, FEEDS / f"feed-w-{wid}.xml")
+            SITE + f"#library/studies?w={wid}", rs, FEEDS / f"feed-w-{wid}.xml")
     G = {g["id"]: g for g in json.loads((DATA / "groups.json").read_text("utf-8"))}
     for gid in sorted({x for r in items for x in r.get("groups", [])}):
         rs = [r for r in items if gid in r.get("groups", [])]
         rss(f"Iter Sibiricum — исследования: {G.get(gid, {}).get('name', gid)}", "Новые работы, где упомянут этот народ или группа",
-            SITE + f"#studies?g={gid}", rs, FEEDS / f"feed-g-{gid}.xml")
+            SITE + f"#library/studies?g={gid}", rs, FEEDS / f"feed-g-{gid}.xml")
     PN = {p["id"]: p for p in PLACES}
     for pid in sorted({x for r in items for x in r.get("places", [])}):
         rs = [r for r in items if pid in r.get("places", [])]
         rss(f"Iter Sibiricum — исследования: {PN.get(pid, {}).get('name', pid)}", "Новые работы об этом месте",
-            SITE + f"#studies?p={pid}", rs, FEEDS / f"feed-p-{pid}.xml")
+            SITE + f"#library/studies?p={pid}", rs, FEEDS / f"feed-p-{pid}.xml")
     for t in R.TOPIC_ORDER:
         rs = [r for r in items if t in r.get("topics", [])]
         if rs:
-            rss(f"Iter Sibiricum — исследования: {TOPIC_RU.get(t, t)}", "Новые работы по теме", SITE + f"#studies?t={t}", rs, FEEDS / f"feed-t-{t}.xml")
+            rss(f"Iter Sibiricum — исследования: {TOPIC_RU.get(t, t)}", "Новые работы по теме", SITE + f"#library/studies?t={t}", rs, FEEDS / f"feed-t-{t}.xml")
 
 
 if __name__ == "__main__":
