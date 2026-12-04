@@ -130,64 +130,72 @@ window.Studies = (() => {
   const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
 
   const css = `
-.st-root .lede{max-width:72ch}
-.st-meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14.5px;color:var(--mute)}
-.st-ov{margin-top:20px}.st-ov>summary{cursor:pointer;font-size:15px;color:var(--acc2);min-height:42px;display:flex;align-items:center}
-.st-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:8px}
-.st-box{border-top:2px solid var(--ink);padding-top:12px}.st-box h2{font-size:clamp(21px,2.1vw,27px)}
-.st-new{list-style:none;padding:0;margin:0}.st-new li{margin:0 0 12px}.st-new a{color:var(--ink);text-decoration:none;font-family:var(--serif);font-size:17px;line-height:1.35}.st-new a:hover{color:var(--acc)}
-.st-rows{display:grid;gap:3px}.st-row{display:grid;grid-template-columns:3.3em minmax(0,1fr) 2.4em;gap:10px;align-items:center;font-size:14px;min-height:30px;padding:0 6px;border-radius:6px;border:0;background:none;color:var(--ink);cursor:pointer;text-align:left;width:100%}
-.st-row:hover,.st-row.on{background:var(--bg2)}.st-row.on b{color:var(--acc)}
-.st-tr{height:14px;background:var(--bg2);border-radius:3px;overflow:hidden}.st-fl{display:block;height:100%;background:var(--acc2)}.st-fl.part{background:repeating-linear-gradient(45deg,var(--acc2) 0 6px,color-mix(in srgb,var(--acc2) 55%,transparent) 6px 12px)}
-.st-row b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
-.st-root .chips button small{opacity:.65;margin-left:5px}
-.st-bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:end;margin:16px 0 6px}
-.st-bar input[type=search]{min-height:46px;font:16px var(--sans);padding:0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--ink);width:100%}
-.st-bar label{display:grid;gap:3px;font-size:13px;color:var(--mute)}.st-bar select{min-height:46px;font:15px var(--sans)}
-.st-fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 26px;margin:8px 0}
-.st-f p{margin:0 0 5px;font-size:13.5px;color:var(--mute)}.st-f .chips button{min-height:34px;padding:4px 12px;font-size:13.5px}
-.st-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}.st-act .tag{display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 12px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13.5px}
-.st-act .tag button{min-height:30px;min-width:30px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--bg);font-size:17px;line-height:1}
-.st-it{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
-.st-it.hl{background:color-mix(in srgb,var(--acc2) 8%,transparent);padding-inline:10px;border-radius:8px}
-.st-y{font-family:var(--serif);font-size:20px;color:var(--mute)}
-.st-t{font-family:var(--serif);font-size:18.5px;line-height:1.32;margin:0 0 4px;font-weight:450}.st-t a{color:var(--ink);text-decoration:none}.st-t a:hover{color:var(--acc);text-decoration:underline}
-.st-t2{font-size:14.5px;color:var(--mute);margin:0 0 6px}
-.st-au{font-size:15px}.st-so{font-size:14px;color:var(--mute)}
-.st-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.st-tags a,.st-tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--bg2);text-decoration:none;min-height:28px;display:inline-flex;align-items:center}
-.st-tags .w{background:transparent;border:1px solid var(--acc);color:var(--acc)}.st-tags .pr{background:var(--ink);color:var(--bg)}
-.st-ab{margin-top:8px}.st-ab summary{cursor:pointer;font-size:14px;color:var(--acc2);min-height:36px;display:flex;align-items:center}
-.st-ab p{font-size:15px;line-height:1.55;margin:6px 0 10px;max-width:80ch}.st-ab .l{font-size:12.5px;color:var(--mute);display:block}
-.st-ln{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:14px;align-items:center}.st-ln a{min-height:34px;display:inline-flex;align-items:center}
-.st-ln button{min-height:36px;padding:2px 14px;font-size:13.5px;border-radius:999px}
-.st-ln button.st-pick{border:1px solid var(--acc2);color:var(--acc2);background:transparent;font-weight:500}.st-ln button.st-pick[aria-pressed=true],.st-ln button.st-pick[aria-pressed=true]:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.st-ver{font-size:13.5px;color:var(--mute);margin-top:6px}
-.st-more{margin:18px 0}
-.st-dock{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:40;display:flex;gap:12px;align-items:center;padding:7px 7px 7px 18px;border-radius:999px;background:var(--ink);color:var(--bg);box-shadow:0 8px 28px rgba(0,0,0,.25);max-width:calc(100vw - 24px)}
-.st-dock button{min-height:42px;border-radius:999px;background:var(--bg);color:var(--ink);border:0;padding:0 18px;font-weight:500}
-.st-root.has-dock{padding-bottom:90px}
-dialog.st-dlg{width:min(900px,96vw);max-height:90vh;border:1px solid var(--line);border-radius:12px;padding:0;background:var(--paper,var(--bg));color:var(--ink)}
-dialog.st-dlg::backdrop{background:rgba(10,15,25,.45)}
-.st-dlg .hd{position:sticky;top:0;background:var(--paper,var(--bg));display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line);z-index:1}
-.st-dlg .hd h2{margin:0;font-size:22px}.st-dlg .hd button{min-width:44px;min-height:44px}.st-dlg .bd{padding:6px 18px 18px}
-.st-dlg ol{padding-left:1.5em;margin:8px 0 14px}.st-dlg li{margin:0 0 9px;font-size:15px;line-height:1.5}
-.st-dlg li button{min-height:28px;padding:0 9px;font-size:12.5px;margin-left:6px}
-.st-dlg .grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.st-dlg .grp b{font-size:14px;min-width:7.5em}
-.st-dlg input[type=email]{min-height:44px;font:16px var(--sans);padding:0 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink);flex:1 1 220px}
-.st-dlg select{min-height:44px;font:15px var(--sans)}
-.st-dlg .sty{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin:4px 0}.st-dlg .sty label{font-size:15px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.st-root .lede{max-width:70ch;margin-bottom:.5em}
+.st-meta{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;color:var(--mute)}
+.st-search{display:flex;gap:8px;margin:22px 0 10px}
+.st-search input{flex:1;min-width:0;min-height:52px;font:17px var(--sans);padding:0 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--ink)}
+.st-search input:focus{outline:2px solid var(--acc2);outline-offset:1px}
+.st-hint{font-size:13px;color:var(--mute);margin:0 0 10px}
+.st-topics{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.st-topics button{min-height:38px;padding:4px 14px;border-radius:999px;font-size:14px}
+.st-topics button small{opacity:.6;margin-left:6px}
+.st-topics button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.st-cols{display:grid;grid-template-columns:250px minmax(0,1fr);gap:34px;align-items:start}
+.st-side{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;padding-right:4px;font-size:14.5px}
+.st-side fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0 10px}
+.st-side legend{font-weight:600;font-size:13.5px;padding:0;margin-bottom:6px;color:var(--ink)}
+.st-side label.ck{display:flex;align-items:center;gap:8px;min-height:32px;cursor:pointer;line-height:1.25}
+.st-side label.ck input{width:17px;height:17px;flex:none;margin:0}
+.st-side label.ck span{flex:1}.st-side label.ck small{color:var(--mute);font-variant-numeric:tabular-nums}
+.st-side .more{border:0;background:none;padding:4px 0;color:var(--acc2);font-size:13.5px;min-height:30px;cursor:pointer}
+.st-side .yrs{display:flex;gap:6px;align-items:center}.st-side select{min-height:38px;font:14px var(--sans);flex:1}
+.st-side .reset{width:100%;margin-top:10px}
+.st-ftoggle{display:none}
+.st-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.st-head .cnt{font-size:15px}.st-head .cnt b{font-size:17px}
+.st-head select{min-height:38px;font:14px var(--sans)}
+.st-act{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.st-act .tag{display:inline-flex;align-items:center;gap:2px;padding:2px 2px 2px 10px;border-radius:999px;background:var(--bg2);font-size:13px}
+.st-act .tag button{min-height:28px;min-width:28px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--ink);font-size:16px;line-height:1}
+.st-selwrap{position:sticky;top:66px;z-index:20}
+.st-selbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0;padding:8px 10px;border-radius:var(--r);background:var(--ink);color:var(--bg)}
+.st-selbar b{margin-right:4px}.st-selbar select,.st-selbar button{min-height:36px;font:14px var(--sans)}
+.st-selbar button{background:var(--bg);color:var(--ink);border:0;border-radius:var(--r);padding:0 12px}
+.st-selbar button.ghost{background:transparent;color:var(--bg);text-decoration:underline;text-underline-offset:.2em}
+.st-selbar .msg{flex-basis:100%;font-size:13px;opacity:.85}
+.st-list{list-style:none;margin:0;padding:0}
+.st-it{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.st-it>input{width:18px;height:18px;margin:4px 0 0;cursor:pointer}
+.st-it .t{font-family:var(--serif);font-size:17px;line-height:1.35;color:var(--ink);background:none;border:0;padding:0;text-align:left;cursor:pointer;font-weight:430;min-height:0}
+.st-it .t:hover{color:var(--acc)}
+.st-it .m{grid-column:2;font-size:14px;color:var(--mute);line-height:1.45}
+.st-it .y{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.st-it .b{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:4px;margin-left:6px;vertical-align:2px;font-family:var(--sans)}
+.st-it .b.pr{background:var(--ink);color:var(--bg)}.st-it .b.nw{background:var(--acc);color:#fff}
+.st-it.on{background:color-mix(in srgb,var(--acc2) 7%,transparent)}
+.st-det{grid-column:2/4;margin-top:8px;padding:10px 0 4px 14px;border-left:2px solid var(--line)}
+.st-det .t2{font-size:14.5px;color:var(--mute);margin:0 0 6px}
+.st-det p.ab{font-size:15px;line-height:1.6;margin:4px 0 10px;max-width:78ch}.st-det .l{display:block;font-size:12px;color:var(--mute)}
+.st-det .tags{font-size:13.5px;margin:6px 0;line-height:1.7}
+.st-det .tags span{color:var(--mute)}
+.st-det .ln{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;margin-top:6px}
+.st-det .ln button{min-height:32px;padding:0 12px;font-size:13.5px}
+.st-more{margin:18px 0;text-align:center}
+.st-empty{padding:30px 0;color:var(--mute)}
+.st-note{margin-top:34px;max-width:80ch}
 .st-blk{margin-top:30px}.st-blk ul{list-style:none;padding:0;margin:0}.st-blk li{padding:10px 0;border-top:1px solid var(--line)}.st-blk li a.tt{font-family:var(--serif);font-size:16.5px;color:var(--ink);text-decoration:none}.st-blk li a.tt:hover{color:var(--acc)}
 #stPrint{display:none}
 @media print{html.st-printing body>*:not(#stPrint){display:none!important}html.st-printing #stPrint{display:block;font:12pt/1.5 'Times New Roman',Georgia,serif;color:#000}#stPrint h1{font-size:15pt;margin:0 0 4pt}#stPrint ol{padding-left:1.6em}#stPrint li{margin:0 0 6pt}}
-@media(max-width:820px){.st-top{grid-template-columns:minmax(0,1fr)}.st-bar{grid-template-columns:1fr 1fr}.st-bar label.q{grid-column:1/-1}}
-@media(max-width:600px){.st-it{grid-template-columns:minmax(0,1fr);gap:2px}.st-y{font-size:16px}.st-dock{left:12px;right:12px;transform:none;justify-content:space-between}}`;
+@media(max-width:900px){.st-topics{flex-wrap:nowrap;overflow-x:auto;margin-inline:-4px;padding:0 4px 6px;scrollbar-width:thin}.st-topics button{flex:none}.st-hint{display:none}.st-cols{grid-template-columns:minmax(0,1fr);gap:0}.st-side{position:static;max-height:none;overflow:visible;padding:0 0 10px}.st-side[data-closed]{display:none}
+  .st-ftoggle{display:inline-flex;align-items:center;min-height:40px}.st-it{grid-template-columns:26px minmax(0,1fr)}.st-it .y{grid-column:2;order:3}.st-det{grid-column:1/-1}}`;
   const addCss = () => { if (!document.getElementById('st-css')) { const s = document.createElement('style'); s.id = 'st-css'; s.textContent = css; document.head.appendChild(s); } };
-  const auth = (r, T) => (r.authors && r.authors.length ? r.authors.slice(0, 6).join(', ') + (r.authors.length > 6 ? T(' и др.', ' et al.') : '') : T('Авторы не указаны в источнике', 'Authors not given in the source'));
+  const auth = (r, T) => (r.authors && r.authors.length ? r.authors.slice(0, 4).join(', ') + (r.authors.length > 4 ? T(' и др.', ' et al.') : '') : '');
   const venue = (r, EN) => [r.type === 'book-chapter' || r.type === 'proceedings' ? (r.book ? (EN ? 'in: ' : 'в кн.: ') + r.book : r.venue) : r.type === 'book' ? [r.pubplace, r.publisher].filter(Boolean).join(': ') || r.venue : r.venue,
     r.vol ? (EN ? 'vol. ' : 'т. ') + r.vol : '', r.issue ? '№ ' + r.issue : '', r.pages ? (EN ? 'pp. ' : 'с. ') + r.pages : ''].filter(Boolean).join(', ');
 
   // ================= страница раздела =================
+  // Устройство (решение 04.12.2026): поиск и темы наверху; слева — фильтры-флажки (народ, место, книга корпуса, годы, язык, вид);
+  // справа — компактный список: строка заглавия + строка выходных данных; щелчок раскрывает аннотацию и ссылки;
+  // флажки отмечают работы, а полоса над списком — стиль и действия (скачать, почта, печать, ссылка).
   async function page(V, C, params) {
     addCss();
     const my = ++TOK;
@@ -202,210 +210,201 @@ dialog.st-dlg::backdrop{background:rgba(10,15,25,.45)}
     let sty = ls(STY_KEY) || (EN ? 'apa' : 'gost'); if (!STYLES[sty]) sty = 'gost';
     const csv = (k, ok) => (params.get(k) || '').split(',').map((x) => x.trim()).filter((x) => x && ok(x));
     const thisYear = new Date().getFullYear(), y0d = +(String(M.since || '2021').slice(0, 4));
+    const yrs = []; for (let y = y0d; y <= thisYear; y++) yrs.push(y);
     const st = {q: params.get('q') || '', t: new Set(csv('t', (x) => TOP[x])), ty: new Set(csv('ty', (x) => TYP[x])), l: new Set(csv('l', (x) => /^[a-z]{2}$/.test(x))),
-      w: W[params.get('w')] ? params.get('w') : '', g: G[params.get('g')] ? params.get('g') : '', p: P[params.get('p')] ? params.get('p') : '',
+      g: new Set(csv('g', (x) => G[x])), p: new Set(csv('p', (x) => P[x])), w: new Set(csv('w', (x) => W[x])),
       y0: +params.get('y0') || 0, y1: +params.get('y1') || 0, sort: SORTS[params.get('sort')] ? params.get('sort') : 'year', shared: csv('sel', (d) => byDoi[d]), n: PAGE};
+    const open = new Set(), more = new Set();
+    const qd0 = (params.get('q') || '').replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').replace(/^doi:\s*/i, '').toLowerCase(); if (byDoi[qd0]) open.add(qd0);
     // поисковый «скелет» работы: заглавия, авторы, журнал, книга, DOI, аннотации, народы, места, книги корпуса, темы — в любой письменности
     const hay = new Map(items.map((r) => [r.doi, ' ' + skel([r.title, r.title_alt, (r.authors || []).join(' '), r.venue, r.book, r.publisher, r.doi, (r.abstracts || []).map((a) => a.t).join(' '),
       (r.groups || []).map((g) => (G[g] ? `${G[g].name} ${G[g].name_en}` : g)).join(' '), (r.places || []).map((p) => (P[p] ? `${P[p].name} ${nm(P[p].name)}` : p)).join(' '),
       (r.works || []).map((w) => (W[w] ? `${W[w].label} ${W[w].author || ''} ${W[w].title || ''}` : w)).join(' '), (r.topics || []).map((t) => (TOP[t] ? TOP[t].join(' ') : t)).join(' ')].join(' '))]));
-    const cnt = (arr) => arr.reduce((m, x) => (m[x] = (m[x] || 0) + 1, m), {});
-    const yrs = []; for (let y = y0d; y <= thisYear; y++) yrs.push(y);
-    const ymax = Math.max(1, ...yrs.map((y) => items.filter((r) => r.year === y).length));
     const addedDates = [...new Set(items.map((r) => r.added))].sort(), lastAdded = addedDates[addedDates.length - 1] || '';
-    const freshOk = addedDates.length > 1 && lastAdded && (Date.now() - new Date(lastAdded + 'T12:00:00')) / 864e5 < 60;
-    const fresh = freshOk ? items.filter((r) => r.added === lastAdded).slice(0, 8) : [];
-    const latest = (fresh.length ? fresh : [...items].sort((a, b) => (b.date || String(b.year)).localeCompare(a.date || String(a.year)))).slice(0, 6);
+    const isNew = (r) => addedDates.length > 1 && r.added === lastAdded;  // при первом сборе «нового» нет
     const dfmt = (d) => new Date(d + 'T12:00:00').toLocaleDateString(EN ? 'en-GB' : 'ru-RU', {day: 'numeric', month: 'long', year: 'numeric'});
-    const chipList = (counts, label, attr, n) => Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, n)
-      .map(([x, c]) => `<button type="button" ${attr}="${esc(x)}">${esc(label(x))}<small>${c}</small></button>`).join('') || `<span class="small mute">${T('Пока нет', 'None yet')}</span>`;
+    const nNew = items.filter(isNew).length;
 
     V.innerHTML = `<section class="band st-root"><div class="wrap">
       ${C.crumbs([[T('О ресурсе', 'About'), '#about'], [T('Исследования по теме', 'Research on the topic')]], 'studies')}
       <h1>${T('Исследования по теме', 'Research on the topic')}</h1>
-      <p class="lede">${T('Научные работы с 2021 г. о том, как путешественники, ссыльные, миссионеры и экспедиции видели Сибирь и её народы. Библиография пополняется автоматически раз в неделю; работы можно отобрать по книгам корпуса, народам и местам.', 'Scholarship since 2021 on how travellers, exiles, missionaries and expeditions saw Siberia and its peoples. The bibliography is updated automatically every week; works can be filtered by books of the corpus, peoples and places.')}</p>
-      <div class="st-meta">${M.updated ? `<span>${T('Обновлено', 'Updated')} ${esc(dfmt(M.updated))}</span>` : ''}<span>${fmt(items.length)} ${T('работ', 'works')}</span>
-        <a href="#stCat" data-jump="1">${T('К каталогу ↓', 'To the catalogue ↓')}</a><a href="data/research/feed.xml">RSS</a><button type="button" data-act="rsshelp" aria-expanded="false">${T('Как подписаться', 'How to subscribe')}</button></div>
-      <div data-rsshelp hidden class="small" style="margin-top:10px;max-width:72ch">${T('Скопируйте адрес ленты в программу для чтения RSS (Feedly, Inoreader, Thunderbird). Все новые работы:', 'Paste a feed address into any RSS reader (Feedly, Inoreader, Thunderbird). All new works:')} <code>${esc(C.SITE_URL)}data/research/feed.xml</code>. ${T('Для книги, народа, места или одной темы есть своя лента — ссылка «RSS по этому отбору» появляется над списком.', 'A book, people, place or single topic has its own feed: the “RSS for this selection” link appears above the list.')}</div>
-      ${items.length ? `<details class="st-ov" data-ov><summary>${T('Обзор: новое, годы, народы, места, книги корпуса', 'Overview: new, years, peoples, places, books of the corpus')}</summary><div class="st-top">
-        <section class="st-box"><h2>${fresh.length ? T('Новое', 'New') + ` <span class="mute small">${esc(dfmt(lastAdded))}</span>` : T('Последние публикации', 'Latest publications')}</h2>
-          <ul class="st-new">${latest.map((r) => `<li><a href="#studies?q=${encodeURIComponent(r.doi)}" lang="${esc(r.lang || '')}" data-noi18n>${esc(mainTitle(r)[0])}</a><div class="small mute" data-noi18n>${esc(auth(r, T))} · ${esc(r.venue || r.book || '')}, ${esc(r.year)}</div></li>`).join('')}</ul></section>
-        <div style="display:grid;gap:24px;align-content:start">
-          <section class="st-box"><h2>${T('Работы по годам', 'Works by year')}</h2><div class="st-rows">${yrs.map((y) => { const n = items.filter((r) => r.year === y).length; return `<button type="button" class="st-row" data-year="${y}" aria-pressed="false"><span>${y}</span><span class="st-tr"><span class="st-fl${y === thisYear ? ' part' : ''}" style="width:${(n / ymax) * 100}%"></span></span><b>${n}</b></button>`; }).join('')}</div>
-            <p class="small mute" style="margin-top:6px">${T('Нажмите на год, чтобы отобрать работы. Текущий год не завершён.', 'Click a year to filter. The current year is incomplete.')}</p></section>
-          <section class="st-box"><h2>${T('Народы', 'Peoples')}</h2><div class="chips">${chipList(cnt(items.flatMap((r) => (r.groups || []).filter((g) => G[g]))), gl, 'data-g', 16)}</div></section>
-          <section class="st-box"><h2>${T('Места', 'Places')}</h2><div class="chips">${chipList(cnt(items.flatMap((r) => (r.places || []).filter((p) => P[p]))), pl, 'data-p', 16)}</div></section>
-          <section class="st-box"><h2>${T('О книгах корпуса', 'Books of the corpus')}</h2><div class="chips">${chipList(cnt(items.flatMap((r) => (r.works || []).filter((w) => W[w]))), wl, 'data-w', 30)}</div></section>
-        </div></div></details>
-      <section style="margin-top:clamp(26px,3.5vw,46px)"><h2 id="stCat" tabindex="-1">${T('Каталог исследований', 'Catalogue of research')}</h2>
-        <div class="st-bar"><label class="q">${T('Поиск: автор, заглавие, журнал, DOI, народ, место — на любом языке', 'Search: author, title, journal, DOI, people, place — any language')}<input type="search" data-q value="${esc(st.q)}" autocomplete="off"></label>
-          <label>${T('Годы', 'Years')}<span style="display:flex;gap:6px"><select data-y0 aria-label="${T('с года', 'from year')}"><option value="0">${T('с', 'from')}</option>${yrs.map((y) => `<option value="${y}">${y}</option>`).join('')}</select><select data-y1 aria-label="${T('по год', 'to year')}"><option value="0">${T('по', 'to')}</option>${yrs.map((y) => `<option value="${y}">${y}</option>`).join('')}</select></span></label>
-          <label>${T('Порядок', 'Order')}<select data-sort>${Object.entries(SORTS).map(([k, v]) => `<option value="${k}"${k === st.sort ? ' selected' : ''}>${v[EN ? 1 : 0]}</option>`).join('')}</select></label></div>
-        <div class="st-fx" data-fx></div><div class="st-act" data-active></div>
-        <p class="small mute" data-count aria-live="polite"></p><div data-list></div></section>` : `<p class="mute" style="margin-top:24px">${T('Первый автоматический сбор ещё не завершён.', 'The first automatic harvest has not finished yet.')}</p>`}
-      <p class="small mute" style="margin-top:34px;max-width:80ch">${T('Как собирается раздел. Раз в неделю скрипт опрашивает OpenAlex, Semantic Scholar и Crossref и отбирает научные работы с 2021 г. по названию и аннотации; первичная база просмотрена вручную, новые работы проходят правила и фильтр, обученный на этом просмотре. Связи с книгами, народами и местами определяются автоматически и используются только для отбора в этом разделе; на страницах книг, народов и в атласе показываются лишь статьи проекта. Аннотации и выходные данные — из указанных источников. Возможны пропуски и ошибки — сообщите о них, пожалуйста:', 'How it is compiled. Every week a script queries OpenAlex, Semantic Scholar and Crossref and selects scholarship since 2021 by title and abstract; the initial base was reviewed by hand, new works pass rules and a filter trained on that review. Links to books, peoples and places are detected automatically and used only for filtering here; book, people and atlas pages show project articles only. Abstracts and publication data come from these sources. Omissions and errors are possible; please report them:')} ${C.reportLinks(T('Исследования по теме', 'Research on the topic'), [T('Раздел «Исследования по теме»', 'Research on the topic'), C.SITE_URL + '#studies'])}</p>
-    </div><div data-dockwrap></div>
-    <dialog class="st-dlg" data-dlg aria-labelledby="stDlgH"></dialog></section>`;
+      <p class="lede">${T('Научные работы с 2021 г. о том, как путешественники, ссыльные, миссионеры и экспедиции видели Сибирь и её народы. Найдите нужное, отметьте флажками и скачайте список в ГОСТ, APA или Chicago.', 'Scholarship since 2021 on how travellers, exiles, missionaries and expeditions saw Siberia and its peoples. Find what you need, tick it and download the list in GOST, APA or Chicago style.')}</p>
+      <div class="st-meta"><span>${fmt(items.length)} ${T('работ', 'works')}</span>${M.updated ? `<span>${T('обновлено', 'updated')} ${esc(dfmt(M.updated))}</span>` : ''}${nNew ? `<button type="button" data-act="new" style="min-height:30px;padding:0 10px;font-size:13px">${T('Новое', 'New')}: ${nNew}</button>` : ''}
+        <a href="data/research/feed.xml" title="${T('Адрес ленты для программы чтения RSS', 'Feed address for an RSS reader')}">RSS</a></div>
+      ${items.length ? `<div class="st-search"><input type="search" data-q value="${esc(st.q)}" autocomplete="off" aria-label="${T('Поиск по исследованиям', 'Search research')}" placeholder="${T('Автор, заглавие, журнал, народ, место, DOI…', 'Author, title, journal, people, place, DOI…')}"></div>
+      <p class="st-hint">${T('Ищет и по аннотациям, на любом языке: «буряты» найдёт и Buryats.', 'Searches abstracts too, in any language: “Buryats” also finds «буряты».')}</p>
+      <div class="st-topics" data-topics role="group" aria-label="${T('Темы', 'Topics')}"></div>
+      <div class="st-cols">
+        <aside class="st-side" data-side aria-label="${T('Фильтры', 'Filters')}"></aside>
+        <div>
+          <div class="st-head"><span class="cnt" data-count aria-live="polite"></span>
+            <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" class="st-ftoggle" data-act="filters" aria-expanded="false">${T('Фильтры', 'Filters')}</button>
+            <label class="small mute">${T('Порядок', 'Order')} <select data-sort>${Object.entries(SORTS).map(([k, v]) => `<option value="${k}"${k === st.sort ? ' selected' : ''}>${v[EN ? 1 : 0]}</option>`).join('')}</select></label></span></div>
+          <div class="st-act" data-active style="margin-top:8px"></div>
+          <div class="st-selwrap" data-selbar></div>
+          <ul class="st-list" data-list></ul>
+        </div>
+      </div>` : `<p class="mute" style="margin-top:24px">${T('Первый автоматический сбор ещё не завершён.', 'The first automatic harvest has not finished yet.')}</p>`}
+      <p class="small mute st-note">${T('Как собирается раздел. Раз в неделю скрипт опрашивает OpenAlex, Semantic Scholar и Crossref и отбирает научные работы с 2021 г.; первичная база просмотрена вручную, новые работы проходят правила и фильтр, обученный на этом просмотре. Народы, места и книги корпуса определяются по заглавиям и аннотациям автоматически. Аннотации и выходные данные — из указанных источников. Возможны пропуски и ошибки — сообщите о них, пожалуйста:', 'How it is compiled. Every week a script queries OpenAlex, Semantic Scholar and Crossref and selects scholarship since 2021; the initial base was reviewed by hand, new works pass rules and a filter trained on that review. Peoples, places and books of the corpus are detected automatically in titles and abstracts. Abstracts and publication data come from these sources. Omissions and errors are possible; please report them:')} ${C.reportLinks(T('Исследования по теме', 'Research on the topic'), [T('Раздел «Исследования по теме»', 'Research on the topic'), C.SITE_URL + '#studies'])}</p>
+    </div></section>`;
     const R = V.querySelector('.st-root'), $ = (s) => R.querySelector(s);
-    const ov = $('[data-ov]'); if (ov) ov.open = matchMedia('(min-width: 821px)').matches && !st.q && !st.shared.length;
     if (!items.length) return;
+    if (matchMedia('(max-width: 900px)').matches) $('[data-side]').setAttribute('data-closed', '');
 
     const qDoi = () => st.q.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').replace(/^doi:\s*/i, '').toLowerCase();
+    const has = (r, field, set) => !set.size || (Array.isArray(r[field]) ? r[field].some((x) => set.has(x)) : set.has(r[field]));
     const match = (r, skip) => {
       if (st.shared.length && !st.shared.includes(r.doi)) return false;
       if (st.q.trim()) { const qd = qDoi(); if (!(r.doi === qd || skel(st.q).split(' ').every((w) => hay.get(r.doi).includes(' ' + w) || (w.length > 3 && hay.get(r.doi).includes(w))))) return false; }
-      if (skip !== 't' && st.t.size && !(r.topics || []).some((t) => st.t.has(t))) return false;
-      if (skip !== 'ty' && st.ty.size && !st.ty.has(r.type)) return false;
-      if (skip !== 'l' && st.l.size && !st.l.has(r.lang)) return false;
-      if (st.w && !(r.works || []).includes(st.w)) return false;
-      if (st.g && !(r.groups || []).includes(st.g)) return false;
-      if (st.p && !(r.places || []).includes(st.p)) return false;
+      if (skip !== 't' && !has(r, 'topics', st.t)) return false;
+      if (skip !== 'g' && !has(r, 'groups', st.g)) return false;
+      if (skip !== 'p' && !has(r, 'places', st.p)) return false;
+      if (skip !== 'w' && !has(r, 'works', st.w)) return false;
+      if (skip !== 'l' && !has(r, 'lang', st.l)) return false;
+      if (skip !== 'ty' && !has(r, 'type', st.ty)) return false;
       if (st.y0 && r.year < st.y0) return false;
       if (st.y1 && r.year > st.y1) return false;
       return true;
     };
-    const facet = (key, dict, field, labelOf) => {
-      const base = items.filter((r) => match(r, key)), keys = dict ? Object.keys(dict) : Object.keys(cnt(items.map((r) => r[field]).filter(Boolean))).sort();
-      return keys.map((k) => { const n = base.filter((r) => (Array.isArray(r[field]) ? r[field].includes(k) : r[field] === k)).length, on = st[key].has(k);
-        return n || on ? `<button type="button" aria-pressed="${on}" class="${on ? 'on' : ''}" data-f="${key}" data-k="${esc(k)}">${esc(labelOf(k))}<small>${n}</small></button>` : ''; }).join('');
+    const counts = (key, field) => { const m = {}; items.filter((r) => match(r, key)).forEach((r) => [].concat(r[field] || []).forEach((x) => { m[x] = (m[x] || 0) + 1; })); return m; };
+    // группа флажков: сначала выбранные, затем по числу работ; длинные списки свёрнуты до 6
+    const group = (key, field, legend, label, valid) => {
+      const c = counts(key, field), sel = st[key];
+      const keys = Object.keys(c).filter(valid).sort((a, b) => (sel.has(b) - sel.has(a)) || c[b] - c[a] || String(label(a)).localeCompare(label(b)));
+      sel.forEach((k) => { if (!keys.includes(k)) keys.unshift(k); });
+      if (!keys.length) return '';
+      const lim = more.has(key) ? keys.length : 6;
+      return `<fieldset><legend>${legend}</legend>${keys.slice(0, lim).map((k) => `<label class="ck"><input type="checkbox" data-f="${key}" value="${esc(k)}"${sel.has(k) ? ' checked' : ''}><span>${esc(label(k))}</span><small>${c[k] || 0}</small></label>`).join('')}
+        ${keys.length > lim ? `<button type="button" class="more" data-more="${key}">${T('ещё', 'more')} ${keys.length - lim}</button>` : more.has(key) && keys.length > 6 ? `<button type="button" class="more" data-more="${key}">${T('свернуть', 'less')}</button>` : ''}</fieldset>`;
     };
     const url = () => {
       const p = new URLSearchParams();
-      if (st.q) p.set('q', st.q); if (st.t.size) p.set('t', [...st.t].join(',')); if (st.ty.size) p.set('ty', [...st.ty].join(',')); if (st.l.size) p.set('l', [...st.l].join(','));
-      if (st.w) p.set('w', st.w); if (st.g) p.set('g', st.g); if (st.p) p.set('p', st.p); if (st.y0) p.set('y0', st.y0); if (st.y1) p.set('y1', st.y1);
-      if (st.sort !== 'year') p.set('sort', st.sort); if (st.shared.length) p.set('sel', st.shared.join(','));
+      if (st.q) p.set('q', st.q);
+      for (const k of ['t', 'g', 'p', 'w', 'l', 'ty']) if (st[k].size) p.set(k, [...st[k]].join(','));
+      if (st.y0) p.set('y0', st.y0); if (st.y1) p.set('y1', st.y1); if (st.sort !== 'year') p.set('sort', st.sort); if (st.shared.length) p.set('sel', st.shared.join(','));
       const h = '#studies' + (p.toString() ? '?' + p.toString().replace(/%2C/g, ',') : '');
       if (location.hash !== h) history.replaceState(history.state, '', h);
     };
     const sorter = {year: (a, b) => (b.year || 0) - (a.year || 0) || (b.date || '').localeCompare(a.date || ''), added: (a, b) => (b.added || '').localeCompare(a.added || '') || (b.year || 0) - (a.year || 0),
       author: (a, b) => sortKey(a).localeCompare(sortKey(b))};
 
-    const card = (r) => { const [t1, t2] = mainTitle(r), abs = r.abstracts || [], on = SEL.includes(r.doi), oa = safeUrl(r.oa_url);
-      return `<article class="st-it${qDoi() === r.doi ? ' hl' : ''}"><div class="st-y">${esc(r.year || '')}</div><div>
-      <h3 class="st-t" lang="${esc(r.lang || '')}" data-noi18n><a href="https://doi.org/${esc(r.doi)}" rel="noopener">${esc(t1)}</a></h3>${t2 ? `<p class="st-t2" data-noi18n>${esc(t2)}</p>` : ''}
-      <div class="st-au" data-noi18n>${esc(auth(r, T))}</div>
-      <div class="st-so" data-noi18n>${esc((TYP[r.type] || ['', ''])[EN ? 1 : 0])}${TYP[r.type] ? ' · ' : ''}${esc(venue(r, EN))}${r.lang ? ' · ' + esc((LNG[r.lang] || [r.lang, r.lang])[EN ? 1 : 0]) : ''}</div>
-      <div class="st-tags">${r.project ? `<span class="pr">${T('Статья проекта', 'Project article')}</span>` : ''}${(r.works || []).filter((w) => W[w]).map((w) => `<a class="w" href="#book-${C.toH(w)}">${T('В корпусе', 'In the corpus')}: ${esc(wl(w))}</a>`).join('')}${(r.groups || []).filter((g) => G[g]).map((g) => `<a href="#people-${C.toH(g)}">${esc(gl(g))}</a>`).join('')}${(r.places || []).filter((p) => P[p]).map((p) => `<a href="#atlas?pl=${esc(p)}">${esc(pl(p))}</a>`).join('')}${(r.topics || []).map((t) => `<span>${esc((TOP[t] || [t, t])[EN ? 1 : 0])}</span>`).join('')}</div>
-      ${abs.length ? `<details class="st-ab"${qDoi() === r.doi ? ' open' : ''}><summary>${T('Аннотация', 'Abstract')}${abs.length > 1 ? ` (${abs.map((a) => esc(a.l)).join(', ')})` : ''}</summary>${abs.map((a) => `<p lang="${esc(a.l)}" data-noi18n><span class="l">${esc((LNG[a.l] || [a.l, a.l])[EN ? 1 : 0])} · ${T('источник', 'source')}: ${esc(a.s || '')}</span>${esc(a.t)}</p>`).join('')}</details>` : ''}
-      ${(r.versions || []).length ? `<div class="st-ver">${T('Другая публикация той же работы', 'Another publication of the same work')}: ${r.versions.map((v) => `${esc(v.venue || '')}${v.year ? ', ' + esc(v.year) : ''}, <a href="https://doi.org/${esc(v.doi)}" rel="noopener">doi:${esc(v.doi)}</a>`).join('; ')}</div>` : ''}
-      <div class="st-ln"><button type="button" class="st-pick" data-pick="${esc(r.doi)}" aria-pressed="${on}">${on ? T('В подборке ✓', 'In your list ✓') : T('+ В подборку', '+ Add to list')}</button><button type="button" data-cite="${esc(r.doi)}">${T('Цитировать', 'Cite')}</button><a href="https://doi.org/${esc(r.doi)}" rel="noopener" data-noi18n>doi:${esc(r.doi)}</a>${oa ? `<a href="${esc(oa)}" rel="noopener">${T('Открытый доступ', 'Open access')}</a>` : ''}</div>
-    </div></article>`; };
+    const row = (r) => { const [t1, t2] = mainTitle(r), on = SEL.includes(r.doi), op = open.has(r.doi), abs = r.abstracts || [], oa = safeUrl(r.oa_url), au = auth(r, T);
+      const lang = r.lang ? (LNG[r.lang] || [r.lang, r.lang])[EN ? 1 : 0] : '';
+      return `<li class="st-it${on ? ' on' : ''}"><input type="checkbox" data-pick="${esc(r.doi)}"${on ? ' checked' : ''} aria-label="${T('Отметить', 'Select')}: ${esc(t1)}">
+      <button type="button" class="t" data-open="${esc(r.doi)}" aria-expanded="${op}" lang="${esc(r.lang || '')}" data-noi18n>${esc(t1)}${r.project ? `<span class="b pr">${T('статья проекта', 'project article')}</span>` : ''}${isNew(r) ? `<span class="b nw">${T('новое', 'new')}</span>` : ''}</button>
+      <span class="y">${esc(r.year || '')}</span>
+      <div class="m" data-noi18n>${esc([au, venue(r, EN), lang].filter(Boolean).join(' · '))}</div>
+      ${op ? `<div class="st-det">${t2 ? `<p class="t2" data-noi18n>${esc(t2)}</p>` : ''}
+        ${abs.length ? abs.map((a) => `<p class="ab" lang="${esc(a.l)}" data-noi18n><span class="l">${T('Аннотация', 'Abstract')} · ${esc((LNG[a.l] || [a.l, a.l])[EN ? 1 : 0])} · ${esc(a.s || '')}</span>${esc(a.t)}</p>`).join('') : `<p class="small mute">${T('Аннотации в источниках нет.', 'No abstract in the sources.')}</p>`}
+        <div class="tags">${(r.groups || []).filter((g) => G[g]).length ? `<div><span>${T('Народы', 'Peoples')}:</span> ${(r.groups || []).filter((g) => G[g]).map((g) => `<a href="#people-${C.toH(g)}">${esc(gl(g))}</a>`).join(', ')}</div>` : ''}
+          ${(r.places || []).filter((p) => P[p]).length ? `<div><span>${T('Места', 'Places')}:</span> ${(r.places || []).filter((p) => P[p]).map((p) => `<a href="#atlas?pl=${esc(p)}">${esc(pl(p))}</a>`).join(', ')}</div>` : ''}
+          ${(r.works || []).filter((w) => W[w]).length ? `<div><span>${T('Книги корпуса', 'Corpus books')}:</span> ${(r.works || []).filter((w) => W[w]).map((w) => `<a href="#book-${C.toH(w)}">${esc(wl(w))}</a>`).join(', ')}</div>` : ''}</div>
+        ${(r.versions || []).length ? `<p class="small mute">${T('Другая публикация той же работы', 'Another publication of the same work')}: ${r.versions.map((v) => `${esc(v.venue || '')}${v.year ? ', ' + esc(v.year) : ''}, <a href="https://doi.org/${esc(v.doi)}" rel="noopener">doi:${esc(v.doi)}</a>`).join('; ')}</p>` : ''}
+        <div class="ln"><a href="https://doi.org/${esc(r.doi)}" rel="noopener">${T('Открыть публикацию', 'Open the publication')} (DOI)</a>${oa ? `<a href="${esc(oa)}" rel="noopener">${T('Полный текст в открытом доступе', 'Open-access full text')}</a>` : ''}<button type="button" data-cite="${esc(r.doi)}">${T('Копировать ссылку', 'Copy citation')} (${esc(STYLE_NAMES[sty].split(' ')[0])})</button></div>
+      </div>` : ''}</li>`; };
 
-    const draw = (keepPage) => {
-      if (!keepPage) st.n = PAGE;
-      const res = items.filter((r) => match(r)).sort(sorter[st.sort]);
-      $('[data-fx]').innerHTML = `<div class="st-f"><p>${T('Тема', 'Topic')}</p><div class="chips">${facet('t', TOP, 'topics', (k) => TOP[k][EN ? 1 : 0])}</div></div>
-        <div class="st-f"><p>${T('Вид публикации', 'Type')}</p><div class="chips">${facet('ty', TYP, 'type', (k) => TYP[k][EN ? 1 : 0])}</div></div>
-        <div class="st-f"><p>${T('Язык публикации', 'Language')}</p><div class="chips">${facet('l', null, 'lang', (k) => (LNG[k] || [k, k])[EN ? 1 : 0])}</div></div>`;
-      const tags = [st.shared.length && ['shared', T(`Подборка по ссылке: ${st.shared.length}`, `Shared list: ${st.shared.length}`)], st.w && ['w', T('Книга', 'Book') + ': ' + wl(st.w)], st.g && ['g', T('Народ', 'People') + ': ' + gl(st.g)],
-        st.p && ['p', T('Место', 'Place') + ': ' + pl(st.p)], (st.y0 || st.y1) && ['y', T('Годы', 'Years') + ': ' + (st.y0 || y0d) + '–' + (st.y1 || thisYear)], st.q && ['q', T('Поиск', 'Search') + ': «' + st.q + '»']].filter(Boolean);
-      const any = tags.length || st.t.size || st.ty.size || st.l.size;
-      $('[data-active]').innerHTML = tags.map(([k, t]) => `<span class="tag">${esc(t)}<button type="button" data-clr="${k}" aria-label="${T('Снять', 'Remove')}">×</button></span>`).join('')
-        + (st.shared.length ? `<button type="button" data-act="adopt">${T('Добавить эти работы в мою подборку', 'Add these to my list')}</button>` : '') + (any ? `<button type="button" data-act="reset">${T('Сбросить всё', 'Reset all')}</button>` : '');
-      const feed = st.w && !st.g && !st.p ? `feed-w-${st.w}.xml` : st.g && !st.w && !st.p ? `feed-g-${st.g}.xml` : st.p && !st.w && !st.g ? `feed-p-${st.p}.xml` : !st.w && !st.g && !st.p && st.t.size === 1 ? `feed-t-${[...st.t][0]}.xml` : '';
-      $('[data-count]').innerHTML = `${T('Найдено', 'Found')}: <b>${res.length}</b>${feed && res.length ? ` · <a href="data/research/${esc(feed)}">${T('RSS по этому отбору', 'RSS for this selection')}</a>` : ''}${res.length && res.length <= 60 ? ` · <button type="button" data-act="pickall" style="min-height:32px;padding:0 12px;font-size:13px">${T('Все найденные — в подборку', 'Add all found to my list')}</button>` : ''}`;
-      $('[data-list]').innerHTML = res.length ? res.slice(0, st.n).map(card).join('') + (res.length > st.n ? `<p class="st-more"><button type="button" data-act="more">${T('Показать ещё', 'Show more')} (${res.length - st.n})</button></p>` : '')
-        : `<p class="mute" style="padding:24px 0">${T('Ничего не найдено. Измените запрос или снимите фильтры.', 'Nothing found. Change the query or clear the filters.')}</p>`;
-      R.querySelectorAll('[data-year]').forEach((b) => { const y = +b.dataset.year, on = st.y0 === y && st.y1 === y; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-      $('[data-y0]').value = String(st.y0 || 0); $('[data-y1]').value = String(st.y1 || 0);
-      url(); dock();
-    };
-
-    // ---------- подборка: плашка и окно ----------
     const selItems = () => SEL.map((d) => byDoi[d]).filter(Boolean).sort((a, b) => sortKey(a).localeCompare(sortKey(b), EN ? 'en' : 'ru'));
     const selText = () => selItems().map((r, i) => `${i + 1}. ${bare(STYLES[sty](r))}`).join('\n\n');
     const head = () => T('Подборка исследований — Iter Sibiricum', 'Research list — Iter Sibiricum');
     const selLink = () => `${C.SITE_URL}#studies?sel=${SEL.join(',')}`;
     const saveSel = () => ls(SEL_KEY, JSON.stringify(SEL));
-    function dock() {
-      const n = SEL.length; R.classList.toggle('has-dock', n > 0);
-      $('[data-dockwrap]').innerHTML = n ? `<div class="st-dock" role="region" aria-label="${T('Подборка', 'Your list')}"><b>${T('Подборка', 'Your list')}: ${n}</b><button type="button" data-act="open">${T('Скачать · отправить · печать', 'Download · send · print')}</button></div>` : '';
+    let msgText = '';
+    function selbar() {
+      const n = SEL.length;
+      $('[data-selbar]').innerHTML = n ? `<div class="st-selbar" role="region" aria-label="${T('Отмеченные работы', 'Selected works')}"><b>${T('Отмечено', 'Selected')}: ${n}</b>
+        <select data-sty aria-label="${T('Стиль оформления', 'Citation style')}">${Object.keys(STYLES).map((k) => `<option value="${k}"${k === sty ? ' selected' : ''}>${k === 'gost' ? T('ГОСТ', 'GOST') : k === 'apa' ? 'APA' : 'Chicago'}</option>`).join('')}</select>
+        <select data-fmt aria-label="${T('Формат файла', 'File format')}"><option value="doc">Word</option><option value="txt">${T('текст', 'text')}</option><option value="ris">RIS (Zotero)</option><option value="bib">BibTeX</option></select>
+        <button type="button" data-act="dl">${T('Скачать', 'Download')}</button><button type="button" data-act="mail">${T('На почту', 'E-mail')}</button><button type="button" data-act="print">${T('Печать', 'Print')}</button>
+        <button type="button" class="ghost" data-act="link">${T('Ссылка на список', 'Link to the list')}</button><button type="button" class="ghost" data-act="showsel">${T('Показать отмеченные', 'Show selected')}</button><button type="button" class="ghost" data-act="clear">${T('Снять отметки', 'Clear')}</button>
+        ${msgText ? `<span class="msg" aria-live="polite">${esc(msgText)}</span>` : ''}</div>` : '';
     }
-    const dlg = $('[data-dlg]');
-    function drawDlg() {
-      const rs = selItems();
-      dlg.innerHTML = `<div class="hd"><h2 id="stDlgH">${T('Ваша подборка', 'Your list')} <span class="mute small">${rs.length}</span></h2><button type="button" data-act="close" aria-label="${T('Закрыть', 'Close')}">✕</button></div><div class="bd">
-        <p class="small mute">${T('Подборка хранится только в этом браузере; регистрация не нужна. Список упорядочен по алфавиту.', 'The list is kept in this browser only; no registration needed. Sorted alphabetically.')}</p>
-        <div class="sty" role="radiogroup" aria-label="${T('Стиль оформления', 'Citation style')}">${Object.keys(STYLES).map((k) => `<label><input type="radio" name="stSty" value="${k}"${sty === k ? ' checked' : ''}> ${k === 'gost' ? T('ГОСТ', 'GOST (Russian)') : k === 'apa' ? 'APA' : 'Chicago'}</label>`).join('')}<span class="small mute">${esc(STYLE_NAMES[sty])}</span></div>
-        ${rs.length ? `<ol>${rs.map((r) => `<li data-noi18n>${STYLES[sty](r)} <button type="button" data-unpick="${esc(r.doi)}" aria-label="${T('Убрать из подборки', 'Remove from the list')}">${T('убрать', 'remove')}</button></li>`).join('')}</ol>` : `<p class="mute">${T('Подборка пуста.', 'The list is empty.')}</p>`}
-        <div class="grp"><b>${T('Скачать', 'Download')}</b><select data-fmt aria-label="${T('Формат файла', 'File format')}"><option value="doc">Word (.doc)</option><option value="txt">${T('Текст (.txt)', 'Text (.txt)')}</option><option value="ris">RIS — Zotero, EndNote, Mendeley</option><option value="bib">BibTeX (.bib)</option></select><button type="button" data-act="dl">${T('Скачать', 'Download')}</button></div>
-        <div class="grp"><b>${T('На почту', 'By e-mail')}</b><input type="email" data-mail autocomplete="email" placeholder="${T('ваш@адрес (необязательно)', 'your@address (optional)')}" aria-label="${T('Адрес', 'Address')}"><button type="button" data-act="mail">${T('Отправить', 'Send')}</button></div>
-        <div class="grp"><b>${T('Ещё', 'More')}</b><button type="button" data-act="print">${T('Распечатать', 'Print')}</button><button type="button" data-act="copy">${T('Копировать список', 'Copy the list')}</button><button type="button" data-act="link">${T('Ссылка на подборку', 'Link to the list')}</button><button type="button" data-act="clear">${T('Очистить', 'Clear')}</button></div>
-        <p class="small mute" data-msg aria-live="polite"></p></div>`;
-    }
-    const msg = (t) => { const m = dlg.querySelector('[data-msg]'); if (m) m.textContent = t; };
-    const openDlg = () => { drawDlg(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); };
+    const msg = (t) => { msgText = t; selbar(); setTimeout(() => { if (msgText === t) { msgText = ''; selbar(); } }, 6000); };
+
+    const draw = (keepPage) => {
+      if (!keepPage) st.n = PAGE;
+      const res = items.filter((r) => match(r)).sort(sorter[st.sort]);
+      const tc = counts('t', 'topics');
+      $('[data-topics]').innerHTML = Object.keys(TOP).map((k) => `<button type="button" data-topic="${k}" aria-pressed="${st.t.has(k)}">${esc(TOP[k][EN ? 1 : 0])}<small>${tc[k] || 0}</small></button>`).join('');
+      const nf = st.g.size + st.p.size + st.w.size + st.l.size + st.ty.size + (st.y0 || st.y1 ? 1 : 0);
+      $('[data-side]').innerHTML = group('g', 'groups', T('Народ', 'People'), gl, (k) => G[k]) + group('p', 'places', T('Место', 'Place'), pl, (k) => P[k])
+        + `<fieldset><legend>${T('Годы публикации', 'Years')}</legend><div class="yrs"><select data-y0 aria-label="${T('с года', 'from year')}"><option value="0">${T('с', 'from')}</option>${yrs.map((y) => `<option value="${y}"${y === st.y0 ? ' selected' : ''}>${y}</option>`).join('')}</select>–<select data-y1 aria-label="${T('по год', 'to year')}"><option value="0">${T('по', 'to')}</option>${yrs.map((y) => `<option value="${y}"${y === st.y1 ? ' selected' : ''}>${y}</option>`).join('')}</select></div></fieldset>`
+        + group('w', 'works', T('О книге корпуса', 'On a corpus book'), wl, (k) => W[k]) + group('l', 'lang', T('Язык публикации', 'Language'), (k) => (LNG[k] || [k, k])[EN ? 1 : 0], () => true)
+        + group('ty', 'type', T('Вид публикации', 'Type'), (k) => (TYP[k] || [k, k])[EN ? 1 : 0], (k) => TYP[k])
+        + (nf || st.t.size || st.q ? `<button type="button" class="reset" data-act="reset">${T('Сбросить все фильтры', 'Reset all filters')}</button>` : '');
+      const ft = $('[data-act="filters"]'); if (ft) ft.textContent = T('Фильтры', 'Filters') + (nf ? ` (${nf})` : '');
+      const lab = (k, v) => ({t: TOP[v] ? TOP[v][EN ? 1 : 0] : v, g: gl(v), p: pl(v), w: wl(v), l: (LNG[v] || [v, v])[EN ? 1 : 0], ty: (TYP[v] || [v, v])[EN ? 1 : 0]}[k]);
+      const tags = [...(st.shared.length ? [['shared', '', T(`Только список: ${st.shared.length}`, `List only: ${st.shared.length}`)]] : []), ...(st.q ? [['q', '', `«${st.q}»`]] : []),
+        ...['t', 'g', 'p', 'w', 'l', 'ty'].flatMap((k) => [...st[k]].map((v) => [k, v, lab(k, v)])), ...(st.y0 || st.y1 ? [['y', '', `${st.y0 || y0d}–${st.y1 || thisYear}`]] : [])];
+      $('[data-active]').innerHTML = tags.map(([k, v, t]) => `<span class="tag">${esc(t)}<button type="button" data-clr="${k}" data-v="${esc(v)}" aria-label="${T('Снять', 'Remove')}">×</button></span>`).join('')
+        + (st.shared.length ? `<button type="button" data-act="adopt" style="min-height:30px;font-size:13px">${T('Отметить все из этого списка', 'Select all from this list')}</button>` : '');
+      const feed = st.w.size === 1 && !st.g.size && !st.p.size ? `feed-w-${[...st.w][0]}.xml` : st.g.size === 1 && !st.w.size && !st.p.size ? `feed-g-${[...st.g][0]}.xml` : st.p.size === 1 && !st.w.size && !st.g.size ? `feed-p-${[...st.p][0]}.xml` : !st.w.size && !st.g.size && !st.p.size && st.t.size === 1 ? `feed-t-${[...st.t][0]}.xml` : '';
+      $('[data-count]').innerHTML = `${T('Найдено', 'Found')} <b>${res.length}</b>${res.length && res.length <= 80 ? ` · <button type="button" data-act="pickall" style="min-height:30px;padding:0 10px;font-size:13px">${T('отметить все', 'select all')}</button>` : ''}${feed && res.length ? ` · <a href="data/research/${esc(feed)}" class="small">${T('RSS по этому отбору', 'RSS for this selection')}</a>` : ''}`;
+      $('[data-list]').innerHTML = res.length ? res.slice(0, st.n).map(row).join('') + (res.length > st.n ? `<li class="st-more"><button type="button" data-act="more">${T('Показать ещё', 'Show more')} (${res.length - st.n})</button></li>` : '')
+        : `<li class="st-empty">${T('Ничего не найдено. Измените запрос или снимите фильтры.', 'Nothing found. Change the query or clear the filters.')}</li>`;
+      url(); selbar();
+    };
+
     function printSel() {
       let pr = document.getElementById('stPrint'); if (!pr) { pr = document.createElement('section'); pr.id = 'stPrint'; document.body.appendChild(pr); }
       pr.innerHTML = `<h1>${esc(head())}</h1><p>${esc(STYLE_NAMES[sty])} · ${esc(new Date().toLocaleDateString(EN ? 'en-GB' : 'ru-RU'))} · ${esc(C.SITE_URL)}#studies</p><ol>${selItems().map((r) => `<li>${STYLES[sty](r)}</li>`).join('')}</ol>`;
-      if (dlg.open) dlg.close();
       const root = document.documentElement; root.classList.add('st-printing');
       const done = () => { root.classList.remove('st-printing'); window.removeEventListener('afterprint', done); };
       window.addEventListener('afterprint', done); window.print();
     }
     function mailSel() {
-      const to = (dlg.querySelector('[data-mail]').value || '').trim(), rs = selItems();
-      let body = `${head()}\n${STYLE_NAMES[sty]}\n${T('Ссылка на подборку', 'Link to the list')}: ${selLink()}\n\n`, k = 0;
-      // ограничение по закодированной длине ссылки: почтовые программы обрезают mailto длиннее ~2000 знаков
+      const rs = selItems();
+      let body = `${head()}\n${STYLE_NAMES[sty]}\n${T('Ссылка на список', 'Link to the list')}: ${selLink()}\n\n`, k = 0;
+      // почтовые программы обрезают mailto длиннее ~2000 знаков: считаем по закодированной длине
       for (const r of rs) { const line = `${k + 1}. ${bare(STYLES[sty](r))}\n\n`; if (encodeURIComponent(body + line).length > 1700) break; body += line; k++; }
       if (k < rs.length) body += T(`…и ещё ${rs.length - k}: полный список — по ссылке выше или в скачанном файле.`, `…and ${rs.length - k} more: the full list is at the link above or in a downloaded file.`);
-      location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(head())}&body=${encodeURIComponent(body)}`;
-      msg(T('Должна открыться ваша почтовая программа с готовым письмом. Если не открылась — скачайте файл или скопируйте список.', 'Your e-mail program should open with the message ready. If not, download the file or copy the list.'));
+      location.href = `mailto:?subject=${encodeURIComponent(head())}&body=${encodeURIComponent(body)}`;
+      msg(T('Открывается почтовая программа с готовым письмом — впишите адрес. Если не открылась, скачайте файл.', 'Your e-mail program opens with the message ready: add the address. If it does not open, download the file.'));
     }
-    const setPick = (d, on) => { SEL = on ? [...new Set([...SEL, d])] : SEL.filter((x) => x !== d); saveSel();
-      R.querySelectorAll('[data-pick]').forEach((b) => { if (b.dataset.pick !== d) return; b.setAttribute('aria-pressed', on); b.textContent = on ? T('В подборке ✓', 'In your list ✓') : T('+ В подборку', '+ Add to list'); }); dock(); };
 
     // ---------- события: только внутри корня раздела ----------
     let qT;
     R.addEventListener('input', (e) => { if (e.target.matches('[data-q]')) { clearTimeout(qT); qT = setTimeout(() => { st.q = e.target.value; draw(); }, 160); } });
     R.addEventListener('change', (e) => {
       const t = e.target;
+      if (t.matches('[data-f]')) { const s = st[t.dataset.f]; if (t.checked) s.add(t.value); else s.delete(t.value); draw(); return; }
+      if (t.matches('[data-pick]')) { const d = t.dataset.pick; SEL = t.checked ? [...new Set([...SEL, d])] : SEL.filter((x) => x !== d); saveSel(); t.closest('.st-it').classList.toggle('on', t.checked); selbar(); return; }
       if (t.matches('[data-y0]')) { st.y0 = +t.value; draw(); } else if (t.matches('[data-y1]')) { st.y1 = +t.value; draw(); } else if (t.matches('[data-sort]')) { st.sort = t.value; draw(); }
-      else if (t.name === 'stSty') { sty = t.value; ls(STY_KEY, sty); drawDlg(); const f = dlg.querySelector(`input[value="${sty}"]`); if (f) f.focus(); }
+      else if (t.matches('[data-sty]')) { sty = t.value; ls(STY_KEY, sty); draw(true); }
     });
-    const toCat = () => $('#stCat').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
     R.addEventListener('click', (e) => {
       const b = e.target.closest('button, a'); if (!b || !R.contains(b)) return;
       const d = b.dataset;
-      if (d.jump) { e.preventDefault(); toCat(); $('#stCat').focus({preventScroll: true}); return; }
-      if (d.f) { const s = st[d.f]; if (s.has(d.k)) s.delete(d.k); else s.add(d.k); draw(); return; }
-      if (d.year) { const y = +d.year, on = st.y0 === y && st.y1 === y; st.y0 = on ? 0 : y; st.y1 = on ? 0 : y; draw(); toCat(); return; }
-      if (d.g !== undefined) { st.g = st.g === d.g ? '' : d.g; draw(); toCat(); return; }
-      if (d.p !== undefined) { st.p = st.p === d.p ? '' : d.p; draw(); toCat(); return; }
-      if (d.w !== undefined) { st.w = st.w === d.w ? '' : d.w; draw(); toCat(); return; }
-      if (d.clr) { const k = d.clr; if (k === 'y') { st.y0 = 0; st.y1 = 0; } else if (k === 'shared') st.shared = []; else if (k === 'q') { st.q = ''; $('[data-q]').value = ''; } else st[k] = ''; draw(); return; }
-      if (d.pick) { setPick(d.pick, !SEL.includes(d.pick)); return; }
-      if (d.unpick) { setPick(d.unpick, false); drawDlg(); return; }
-      if (d.cite) { const r = byDoi[d.cite]; copyText(bare(STYLES[sty](r))).then(() => { b.textContent = T(`Скопировано: ${STYLE_NAMES[sty].split(' ')[0]}`, `Copied: ${STYLE_NAMES[sty].split(' ')[0]}`); }, () => { b.textContent = T('Не удалось', 'Failed'); }); setTimeout(() => { b.textContent = T('Цитировать', 'Cite'); }, 2200); return; }
+      if (d.topic) { if (st.t.has(d.topic)) st.t.delete(d.topic); else st.t.add(d.topic); draw(); return; }
+      if (d.open) { if (open.has(d.open)) open.delete(d.open); else open.add(d.open); draw(true); const el = R.querySelector(`[data-open="${CSS.escape(d.open)}"]`); if (el) el.focus(); return; }
+      if (d.more) { if (more.has(d.more)) more.delete(d.more); else more.add(d.more); draw(true); return; }
+      if (d.clr) { const k = d.clr; if (k === 'y') { st.y0 = 0; st.y1 = 0; } else if (k === 'shared') st.shared = []; else if (k === 'q') { st.q = ''; $('[data-q]').value = ''; } else st[k].delete(d.v); draw(); return; }
+      if (d.cite) { const r = byDoi[d.cite], old = b.textContent; copyText(bare(STYLES[sty](r))).then(() => { b.textContent = T('Скопировано', 'Copied'); }, () => { b.textContent = T('Не удалось', 'Failed'); }); setTimeout(() => { b.textContent = old; }, 2000); return; }
       switch (d.act) {
-        case 'rsshelp': { const h = $('[data-rsshelp]'); h.hidden = !h.hidden; b.setAttribute('aria-expanded', String(!h.hidden)); return; }
+        case 'filters': { const s = $('[data-side]'), c = s.hasAttribute('data-closed'); if (c) s.removeAttribute('data-closed'); else s.setAttribute('data-closed', ''); b.setAttribute('aria-expanded', String(c)); return; }
+        case 'new': Object.assign(st, {sort: 'added'}); $('[data-sort]').value = 'added'; draw(); return;
         case 'more': st.n += PAGE; draw(true); return;
-        case 'reset': Object.assign(st, {q: '', w: '', g: '', p: '', y0: 0, y1: 0, shared: []}); st.t.clear(); st.ty.clear(); st.l.clear(); $('[data-q]').value = ''; draw(); return;
-        case 'adopt': SEL = [...new Set([...SEL, ...st.shared])]; saveSel(); st.shared = []; draw(); return;
+        case 'reset': Object.assign(st, {q: '', y0: 0, y1: 0, shared: []}); ['t', 'g', 'p', 'w', 'l', 'ty'].forEach((k) => st[k].clear()); $('[data-q]').value = ''; draw(); return;
+        case 'adopt': SEL = [...new Set([...SEL, ...st.shared])]; saveSel(); draw(true); return;
         case 'pickall': items.filter((r) => match(r)).forEach((r) => { if (!SEL.includes(r.doi)) SEL.push(r.doi); }); saveSel(); draw(true); return;
-        case 'open': openDlg(); return;
-        case 'close': dlg.close(); return;
+        case 'showsel': st.shared = [...SEL]; draw(); return;
         case 'print': printSel(); return;
         case 'mail': mailSel(); return;
-        case 'copy': copyText(`${head()}\n${STYLE_NAMES[sty]}\n\n${selText()}`).then(() => msg(T('Список скопирован.', 'The list has been copied.')), () => msg(T('Не удалось скопировать: выделите список и скопируйте вручную.', 'Could not copy: select the list and copy it manually.'))); return;
-        case 'link': copyText(selLink()).then(() => msg(T('Ссылка скопирована: по ней коллега увидит эту подборку.', 'Link copied: a colleague will see this list.')), () => msg(selLink())); return;
-        case 'clear': SEL = []; saveSel(); drawDlg(); draw(true); return;
+        case 'link': copyText(selLink()).then(() => msg(T('Ссылка скопирована: по ней коллега откроет этот список.', 'Link copied: a colleague can open this list.')), () => msg(selLink())); return;
+        case 'clear': SEL = []; saveSel(); draw(true); return;
         case 'dl': {
-          const f = dlg.querySelector('[data-fmt]').value, rs = selItems(), base = `iter-sibiricum-${sty}`;
-          if (!rs.length) return;
+          const f = $('[data-fmt]').value, rs = selItems(), base = `iter-sibiricum-${sty}`;
           if (f === 'txt') download(base + '.txt', `${head()}\n${STYLE_NAMES[sty]}\n\n${selText()}\n`, 'text/plain;charset=utf-8');
           else if (f === 'doc') download(base + '.doc', `<html><head><meta charset="utf-8"><title>${esc(head())}</title></head><body style="font-family:'Times New Roman',serif;font-size:14pt;line-height:1.5"><p><b>${esc(head())}</b><br>${esc(STYLE_NAMES[sty])}</p><ol>${rs.map((r) => `<li>${STYLES[sty](r)}</li>`).join('')}</ol></body></html>`, 'application/msword');
           else if (f === 'ris') download('iter-sibiricum.ris', rs.map(ris).join('\r\n\r\n') + '\r\n', 'application/x-research-info-systems');
           else download('iter-sibiricum.bib', bibAll(rs) + '\n', 'application/x-bibtex');
-          msg(T('Файл сохранён в папку загрузок.', 'The file has been saved to your downloads.'));
+          msg(T('Файл сохранён в папку загрузок.', 'Saved to your downloads.'));
           break;
         }
         default:
       }
     });
-    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
     draw(true);
-    if (st.shared.length || byDoi[qDoi()]) toCat();
+    if (byDoi[qd0]) { const el = R.querySelector('.st-it'); if (el) el.scrollIntoView({block: 'center'}); }
   }
 
   // ================= блок на странице народа и в панели места: только статьи проекта =================
