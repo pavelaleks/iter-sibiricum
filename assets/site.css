@@ -627,7 +627,10 @@ html:not([lang=en]) .en-only,html[lang=en] .ru-only{display:none}
 .lib .lede{max-width:72ch}
 .lib-h{font-size:19px;margin:28px 0 10px}
 .lib-cont-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px}
-.lib-cont-i{display:flex;gap:10px;align-items:center;min-width:220px;max-width:280px;padding:8px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--ink);text-decoration:none}
+.lib-cont-w{position:relative;flex:none}
+.lib-cont-x{position:absolute;top:4px;right:4px;width:26px;height:26px;border:0;border-radius:50%;background:transparent;color:var(--mute);font-size:18px;line-height:1;cursor:pointer}
+.lib-cont-x:hover,.lib-cont-x:focus-visible{background:var(--line);color:var(--ink)}
+.lib-cont-i{display:flex;gap:10px;align-items:center;min-width:220px;max-width:280px;padding:8px 30px 8px 8px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--ink);text-decoration:none}
 .lib-cont-i:hover{border-color:var(--ink)}.lib-cont-i>span{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
 .lib-cols{display:flex;flex-wrap:wrap;gap:8px}
 .lib-col{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border-radius:var(--r);padding:9px 14px;text-align:left;min-height:0}

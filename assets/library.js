@@ -90,13 +90,14 @@ window.LibInit = (X) => {
     const save = () => { const o = [['q', st.q], ...FAC.map((f) => [f.k, [...st.sel[f.k]].join(',')]), ['dec', st.dec], ['col', st.col], ['sort', st.sort === 'year' ? '' : st.sort],
       ['grp', st.grp], ['v', st.v === 'list' ? '' : st.v], ['p', st.p > 1 ? st.p : '']].filter(([, v]) => v);
       history.replaceState(null, '', '#library' + (o.length ? '?' + new URLSearchParams(o) : '')); };
-    const reading = works.filter((w) => pct(w.id) > 0).sort((a, b) => (POS()[b.id].t || 0) - (POS()[a.id].t || 0)).slice(0, 4);
+    const HID = LS.get('is:contHide') || {};
+    const reading = works.filter((w) => pct(w.id) > 0 && (POS()[w.id].t || 0) > (HID[w.id] ?? -1)).sort((a, b) => (POS()[b.id].t || 0) - (POS()[a.id].t || 0)).slice(0, 4);
     const nIA = works.filter((w) => (w.sources || []).some((u) => /archive\.org/.test(u))).length;
     const y0 = Math.min(...works.map((w) => w.year)), y1 = Math.max(...works.map((w) => w.year));
     V.innerHTML = `<section class="band lib"><div class="wrap">
       <h1>${T('Библиотека', 'Library')}</h1>${window.LibTabs ? window.LibTabs.html('src', st.q) : ''}
       <p class="lede">${T(`${nPub(works.length)} ${y0}–${y1} гг.: путевые записки, воспоминания ссыльных и военнопленных, отчёты учёных о Сибири. Тексты можно читать с подсветкой народов и мест, рядом со сканом страницы или с картой маршрута. Сканы ${nIA} изданий — в Internet Archive, тексты остальных ${works.length - nIA} взяты из Project Gutenberg (сканов у них нет).`, `${nPub(works.length)} of ${y0}–${y1}: travel accounts, memoirs of exiles and prisoners of war, scholars’ reports on Siberia. Read the texts with peoples and places highlighted, beside the scanned page or with the route map. Scans of ${nIA} editions are in the Internet Archive; the texts of the other ${works.length - nIA} come from Project Gutenberg (without scans).`)}</p>
-      ${reading.length ? `<div class="lib-cont"><h2 class="lib-h">${T('Продолжить чтение', 'Continue reading')}</h2><div class="lib-cont-row">${reading.map((w) => `<a class="lib-cont-i" href="#book-${toH(w.id)}-read">${coverHTML(w, B, 'sm')}<span><b>${esc(w.label)}</b><span class="mute small">${pct(w.id)} %</span><i class="lib-pr"><i style="width:${pct(w.id)}%"></i></i></span></a>`).join('')}</div></div>` : ''}
+      ${reading.length ? `<div class="lib-cont"><h2 class="lib-h">${T('Продолжить чтение', 'Continue reading')}</h2><div class="lib-cont-row">${reading.map((w) => `<div class="lib-cont-w"><a class="lib-cont-i" href="#book-${toH(w.id)}-read">${coverHTML(w, B, 'sm')}<span><b>${esc(w.label)}</b><span class="mute small">${pct(w.id)} %</span><i class="lib-pr"><i style="width:${pct(w.id)}%"></i></i></span></a><button type="button" class="lib-cont-x" data-hide="${esc(w.id)}" aria-label="${T('Убрать из списка', 'Remove from the list')}" title="${T('Убрать из списка', 'Remove from the list')}">×</button></div>`).join('')}</div></div>` : ''}
       <div class="lib-search"><input type="search" id="lq" value="${esc(st.q)}" placeholder="${T('Автор, название, журнал, место издания…', 'Author, title, journal, place of publication…')}" aria-label="${T('Поиск по каталогу', 'Search the catalogue')}">
         <a class="small" href="#concordance">${T('Искать в текстах книг →', 'Search inside the texts →')}</a></div>
       <div class="lib-cols" role="list" aria-label="${T('Подборки', 'Collections')}"><span class="lib-cols-h">${T('Подборки', 'Collections')}</span>${COLS.map((c) => { const n = works.filter((w) => c.f(w, B)).length; return n ? `<button role="listitem" class="lib-col" data-col="${c.id}" aria-pressed="false">${esc(T(c.ru, c.en))} <span>${n}</span></button>` : ''; }).join('')}</div>
@@ -212,6 +213,7 @@ window.LibInit = (X) => {
     $('lGrp').addEventListener('change', (e) => { st.grp = e.target.value; render(); });
     document.querySelectorAll('.lib-view button').forEach((b) => b.addEventListener('click', () => { st.v = b.dataset.v; render(); }));
     document.querySelectorAll('.lib-col').forEach((b) => b.addEventListener('click', () => { st.col = st.col === b.dataset.col ? '' : b.dataset.col; render(); }));
+    V.querySelectorAll('.lib-cont-x').forEach((b) => b.addEventListener('click', () => { const H = LS.get('is:contHide') || {}, p = POS()[b.dataset.hide] || {}; H[b.dataset.hide] = p.t || 0; LS.set('is:contHide', H); const w = b.closest('.lib-cont-w'), box = b.closest('.lib-cont'); w.remove(); if (box && !box.querySelector('.lib-cont-w')) box.remove(); }));
     $('lFbtn').addEventListener('click', () => { const o = !$('lFac').classList.contains('open'); $('lFac').classList.toggle('open', o); $('lFbtn').setAttribute('aria-expanded', o); });
     $('lFac').addEventListener('change', (e) => { const x = e.target; if (!x.dataset.f) return; st.sel[x.dataset.f][x.checked ? 'add' : 'delete'](x.value); render(); });
     $('lFac').addEventListener('click', (e) => { const m = e.target.dataset.more, c = e.target.dataset.clr;
