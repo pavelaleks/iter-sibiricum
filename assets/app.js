@@ -313,7 +313,7 @@ async function illustrations() {
 
 // ---------------- атлас ----------------
 // ---------- исследования по теме: assets/studies.js ----------
-const studiesLoad = async () => { if (!window.Studies) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/studies.js?v=100'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); };
+const studiesLoad = async () => { if (!window.Studies) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/studies.js?v=101'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); };
 const studiesCtx = () => ({get, esc, toH, fmt, EN, crumbs, reportLinks, SITE_URL, nm: (x) => (EN && window.I18N && I18N.tr ? (I18N.tr(String(x ?? '')) || x) : x)});
 async function studies(h) { await studiesLoad(); await window.Studies.page(V, studiesCtx(), new URLSearchParams(h.split('?')[1] || '')); }
 const studiesBlock = (el, sel) => { studiesLoad().then(() => window.Studies.block(el, studiesCtx(), sel)).catch(() => {}); };

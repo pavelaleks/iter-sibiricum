@@ -870,11 +870,11 @@ body:has(.rdx) .xc-fab{bottom:calc(76px + env(safe-area-inset-bottom))}
 .lib-cols .lib-col{flex-direction:row;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:13.5px;font-weight:500;min-height:34px}
 .lib-cols .lib-col span{font-size:12px;color:var(--mute)}.lib-cols .lib-col.on span{color:inherit}
 .lib-main{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}
-.lib-fac{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;padding-right:6px}
+.lib-fac{padding-right:6px}
 .lib-f{border:0;margin:0 0 16px;padding:0}.lib-f legend{font-size:13px;font-weight:600;color:var(--ink);padding:0;margin-bottom:6px;display:flex;gap:8px;align-items:baseline;width:100%}
 .lib-f legend .lnk{font-size:12px;font-weight:400}
 .lib-f label{display:flex;align-items:center;gap:7px;font-size:13.5px;line-height:1.25;padding:3px 0;cursor:pointer}
-.lib-f label span{flex:1;min-width:0}.lib-f label i{font-style:normal;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.lib-f label span{flex:1;min-width:0}.lib-f label i{flex:none;min-width:2.2em;text-align:right;font-style:normal;font-size:12px;color:var(--mute)}
 .lib-f label.z{opacity:.45}.lib-f input{margin:0;flex:none}.lib-f p{margin:4px 0 0}.lib-more{font-size:12.5px;margin-top:2px}
 .lib-tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .lib-count{font-size:14px;color:var(--mute);margin-right:auto}.lib-sel{font-size:13px;color:var(--mute);display:inline-flex;gap:6px;align-items:center}.lib-sel select{min-height:34px;font-size:13.5px}
