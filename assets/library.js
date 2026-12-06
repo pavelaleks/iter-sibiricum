@@ -100,7 +100,7 @@ window.LibInit = (X) => {
       ${reading.length ? `<div class="lib-cont"><h2 class="lib-h">${T('Продолжить чтение', 'Continue reading')}</h2><div class="lib-cont-row">${reading.map((w) => `<div class="lib-cont-w"><a class="lib-cont-i" href="#book-${toH(w.id)}-read">${coverHTML(w, B, 'sm')}<span><b>${esc(w.label)}</b><span class="mute small">${pct(w.id)} %</span><i class="lib-pr"><i style="width:${pct(w.id)}%"></i></i></span></a><button type="button" class="lib-cont-x" data-hide="${esc(w.id)}" aria-label="${T('Убрать из списка', 'Remove from the list')}" title="${T('Убрать из списка', 'Remove from the list')}">×</button></div>`).join('')}</div></div>` : ''}
       <div class="lib-search"><input type="search" id="lq" value="${esc(st.q)}" placeholder="${T('Автор, название, журнал, место издания…', 'Author, title, journal, place of publication…')}" aria-label="${T('Поиск по каталогу', 'Search the catalogue')}">
         <a class="small" href="#concordance">${T('Искать в текстах книг →', 'Search inside the texts →')}</a></div>
-      <div class="lib-cols" role="list" aria-label="${T('Подборки', 'Collections')}"><span class="lib-cols-h">${T('Подборки', 'Collections')}</span>${COLS.map((c) => { const n = works.filter((w) => c.f(w, B)).length; return n ? `<button role="listitem" class="lib-col" data-col="${c.id}" aria-pressed="false">${esc(T(c.ru, c.en))} <span>${n}</span></button>` : ''; }).join('')}</div>
+      <div class="lib-cols" role="group" aria-label="${T('Подборки', 'Collections')}"><span class="lib-cols-h">${T('Подборки', 'Collections')}</span>${COLS.map((c) => { const n = works.filter((w) => c.f(w, B)).length; return n ? `<button type="button" class="lib-col" data-col="${c.id}" aria-pressed="false">${esc(T(c.ru, c.en))} <span>${n}</span></button>` : ''; }).join('')}</div>
       <div class="lib-colnote" id="colNote" hidden></div>
       <div class="lib-main">
         <aside class="lib-fac" id="lFac" aria-label="${T('Фильтры', 'Filters')}"></aside>
@@ -179,8 +179,8 @@ window.LibInit = (X) => {
       const D = {}; R.forEach((w) => { const d = decOf(w); D[d] = D[d] || PERK().map(() => 0); D[d][Math.max(0, perIdx(w))]++; });
       const decs = []; for (let d = 1790; d <= 1930; d += 10) decs.push(String(d));
       const mx = Math.max(1, ...Object.values(D).map((a) => a.reduce((x, y) => x + y, 0)));
-      return `<div class="lib-hist" role="list">${decs.map((d) => { const a = D[d] || [], n = a.reduce((x, y) => x + y, 0); let acc = 0;
-        return `<button role="listitem" class="lib-hb${st.dec === d ? ' on' : ''}" data-dec="${d}" ${n ? '' : 'disabled'} title="${T(`поездки ${d}-х: ${n}`, `journeys of the ${d}s: ${n}`)}"><span class="lib-hc">${a.map((x, i) => { const h = (x / mx) * 100; acc += h; return x ? `<i style="height:${h}%;background:var(--p${i + 1})"></i>` : ''; }).join('')}</span><b>${n || ''}</b><small>${d}</small></button>`; }).join('')}</div>
+      return `<div class="lib-hist" role="group" aria-label="${T(`Поездки по десятилетиям`, `Journeys by decade`)}">${decs.map((d) => { const a = D[d] || [], n = a.reduce((x, y) => x + y, 0); let acc = 0;
+        return `<button type="button" class="lib-hb${st.dec === d ? ' on' : ''}" data-dec="${d}" ${n ? '' : 'disabled'} title="${T(`поездки ${d}-х: ${n}`, `journeys of the ${d}s: ${n}`)}"><span class="lib-hc">${a.map((x, i) => { const h = (x / mx) * 100; acc += h; return x ? `<i style="height:${h}%;background:var(--p${i + 1})"></i>` : ''; }).join('')}</span><b>${n || ''}</b><small>${d}</small></button>`; }).join('')}</div>
         <p class="small mute">${T('Число публикаций по десятилетию начала поездки; цвет — период. Щёлкните по столбцу, чтобы отобрать десятилетие.', 'Publications by the decade in which the journey began; colour is the period. Click a bar to select that decade.')}</p>`;
     };
     const render = (keepPage) => {
@@ -303,7 +303,7 @@ window.LibInit = (X) => {
       const pad = (a, b, k) => [Math.min(...a) - k, Math.max(...a) + k];
       const [lx0, lx1] = pad(xs, xs, 4), [ly0, ly1] = pad(ys, ys, 3);
       try {
-        if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=100'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+        if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=105'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
         if (!el.isConnected) return;
         const pv = await window.Atlas2.preview(el, {routes: [r0], works, ind: [], areaGeo: null, bounds: [[lx0, ly0], [lx1, ly1]], onWork: () => { location.hash = 'atlas?work=' + id; }});
         setDestroy(() => pv.destroy());
@@ -332,6 +332,7 @@ window.LibInit = (X) => {
       map: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5l5-2 6 2 5-2v12l-5 2-6-2-5 2zM7 3v12M13 5v12"/></svg>', cite: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 11c0-4 2-6 5-7M4 11h4v5H4zM11 11c0-4 2-6 5-7M11 11h4v5h-4z"/></svg>'};
     V.innerHTML = `<section class="rdx" id="rdx">
       <div class="rd-top"><div class="wrap rd-top-in">
+        <h1 class="sr-only rd-h1" data-noi18n>${esc(w.label)}. <span lang="${esc(w.lang)}">${esc(w.title_short || w.title || '')}</span> — ${T('чтение', 'reading')}</h1>
         <a class="rd-back" href="#book-${toH(id)}" title="${T('К странице книги', 'To the book page')}">← <span>${esc(w.label)}</span></a>
         <span class="rd-ttl" lang="${esc(w.lang)}" data-noi18n>${esc(w.title_short || '')}</span>
         <div class="rd-tools" role="toolbar" aria-label="${T('Инструменты чтения', 'Reading tools')}">
@@ -420,7 +421,11 @@ window.LibInit = (X) => {
 
     // ---------- позиция чтения ----------
     const anchorP = () => { const ps = [...txtEl.querySelectorAll('p[id]')]; const y = innerHeight * 0.3; return ps.find((el) => el.getBoundingClientRect().bottom > y) || ps[0]; };
-    const curPara = () => { const a = curP || anchorP(); return a ? +a.id.slice(1) : 0; };
+    // абзац, к которому пришёл читатель (по ссылке -pNNNNN или переходом внутри книги): пока он на экране,
+    // «Цитировать» и «Сообщить об ошибке» относятся к нему, а не к верхнему абзацу экрана
+    let pinP = null;
+    const onScreen = (el) => { if (!el || !el.isConnected) return false; const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+    const curPara = () => { const a = onScreen(pinP) ? pinP : (curP || anchorP()); return a ? +a.id.slice(1) : 0; };
     let posT = 0;
     const onScroll = () => {
       if (!txtEl.isConnected) return; const a = anchorP(); if (!a) return;
@@ -431,7 +436,7 @@ window.LibInit = (X) => {
     addEventListener('scroll', onScroll, {passive: true});
     const goPara = (n, pl, smooth = true) => { const el = document.getElementById('p' + String(n).padStart(5, '0')); if (!el) return false; const fd = el.closest('details'); if (fd) fd.open = true;
       el.scrollIntoView({block: 'start', behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto'});
-      el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 1800);
+      el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 1800); pinP = el;
       if (pl) el.querySelectorAll(`.plm[data-pl="${CSS.escape(pl)}"]`).forEach((m) => { m.classList.add('flash'); setTimeout(() => m.classList.remove('flash'), 1600); }); return true; };
     const toast = (h, ms = 5000) => { const t = $('rdToast'); t.innerHTML = h; t.hidden = false; clearTimeout(t._t); t._t = setTimeout(() => (t.hidden = true), ms); };
 
@@ -482,7 +487,7 @@ window.LibInit = (X) => {
       if (a) a.scrollIntoView({block: 'center'});
       if (!on) { if (RD) { RD.destroy(); RD = null; } if (curP) { curP.classList.remove('cur'); curP = null; } watchMap(); return; }
       if (scanOn) toggleScan(false);
-      if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=100'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+      if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=105'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
       if (!mapOn) return;
       RD = await window.Atlas2.reader(mapEl, {work: id, route: r0, PL: Object.fromEntries((await get('places.json')).map((p) => [p.id, p])), bookgeo: (await get('bookgeo.json'))[id], period: w.period,
         onClose: () => toggleMap(false),
@@ -574,7 +579,7 @@ window.LibInit = (X) => {
     if (!target && resume) { const p = POS()[id]; if (p && p.p && IDX[p.p] != null && IDX[p.p] > 0) { target = p.p; setTimeout(() => toast(`${T('Продолжаем с абзаца', 'Continuing from paragraph')} ${+p.p}. <button class="lnk" id="fromStart">${T('Читать с начала', 'Read from the start')}</button>`, 7000), 300);
       setTimeout(() => { const f = $('fromStart'); if (f) f.onclick = () => { scrollTo(0, 0); $('rdToast').hidden = true; }; }, 350); } }
     if (target && SKIP.has(target)) target = null;
-    if (target) { const el = document.getElementById('p' + target); if (el && el.closest('details')) el.closest('details').open = true; if (el) { el.scrollIntoView({block: 'center'}); if (par) el.classList.add('hit-on'); } else if (S.only) { S.only = false; render(); const e2 = document.getElementById('p' + target); if (e2) e2.scrollIntoView({block: 'center'}); } }
+    if (target) { const el = document.getElementById('p' + target); if (el && el.closest('details')) el.closest('details').open = true; if (el) { el.scrollIntoView({block: 'center'}); if (par) el.classList.add('hit-on'); pinP = el; } else if (S.only) { S.only = false; render(); const e2 = document.getElementById('p' + target); if (e2) { e2.scrollIntoView({block: 'center'}); pinP = e2; } } }
     onScroll(); setTimeout(repUpd, 600);
     let fromMap = null; try { fromMap = sessionStorage.getItem('from:book-' + toH(id)); } catch (e) {}
     const wantMap = (fromMap && /^#atlas(\?|$)/.test(fromMap)) || (() => { try { return localStorage.getItem('bookmap') === '1'; } catch (e) { return false; } })();

@@ -54,14 +54,16 @@ window.Links = (() => {
       </div>
       <div class="lk-ctl" id="lkc"></div>
       <div class="lk-grid">
-        <div class="lk-graph" id="lkg"><div class="lk-tip" id="lktip" hidden></div><div class="lk-tools"><button id="lkFit" title="${T('Показать всю сеть', 'Fit the whole network')}">⤢</button><button id="lkV">${st.v === '3d' ? T('плоский вид', 'flat view') : T('объёмный вид', '3D view')}</button></div></div>
+        <div class="lk-graph" id="lkg"><div class="lk-tip" id="lktip" hidden></div><div class="lk-tools"><button id="lkFit" title="${T('Показать всю сеть', 'Fit the whole network')}" aria-label="${T('Показать всю сеть', 'Fit the whole network')}">⤢</button><button id="lkV">${st.v === '3d' ? T('плоский вид', 'flat view') : T('объёмный вид', '3D view')}</button></div></div>
         <aside class="lk-panel" id="lkp" aria-live="polite"></aside>
       </div>
       <div class="lk-legend" id="lkl"></div>
+      <details class="lk-tbl" id="lkT"><summary>${T('Таблица связей (то же, что на графе; доступно с клавиатуры и для экранного диктора)', 'Table of links (same as the graph; keyboard and screen-reader accessible)')}</summary><div id="lkTb"></div></details>
       <div class="lk-foot small mute"><button class="lnk" id="lkLink">${T('Скопировать ссылку на этот вид', 'Copy a link to this view')}</button> · <button class="lnk" id="lkCsv">${T('Скачать сеть (CSV для Gephi, R, Python)', 'Download the network (CSV for Gephi, R, Python)')}</button></div>
     </div></section>`;
     const $ = (id) => document.getElementById(id);
     const box = $('lkg'), tip = $('lktip'), panel = $('lkp');
+    $('lkT').addEventListener('toggle', (e) => { if (e.currentTarget.open) linkTable(); });
 
     // ================= расчёт сетей =================
     const inWorks = () => Object.keys(WK).filter((w) => st.w ? w === st.w : (!st.per || WK[w].period === st.per) && (!st.nat || WK[w].nat === st.nat));
@@ -175,7 +177,7 @@ window.Links = (() => {
     const nbr = () => { const A = {}; NET.links.forEach((l) => { const s = l.source.id || l.source, t = l.target.id || l.target; (A[s] ||= new Set()).add(t); (A[t] ||= new Set()).add(s); }); return A; };
     function flat() {
       const d3 = window.d3; const W = () => box.clientWidth, H = () => box.clientHeight;
-      const svg = d3.select(box).insert('svg', ':first-child').attr('class', 'lk-svg').attr('role', 'img');
+      const svg = d3.select(box).insert('svg', ':first-child').attr('class', 'lk-svg').attr('role', 'group').attr('aria-label', T('Граф связей; те же данные — в таблице «Таблица связей» под графом', 'Network graph; the same data is in the “Table of links” below the graph'));
       const defs = svg.append('defs');
       const root = svg.append('g'), gAxis = root.append('g').attr('class', 'lk-axis'), gL = root.append('g'), gN = root.append('g');
       const zoom = d3.zoom().scaleExtent([0.25, 8]).on('zoom', (e) => { root.attr('transform', e.transform); labelVis(e.transform.k); });
@@ -204,9 +206,9 @@ window.Links = (() => {
         hitSel = gL.selectAll('line.hit').data(NET.links, (d) => d.key).join('line').attr('class', 'hit')
           .on('mousemove', (e, d) => showTip(e, linkTip(d))).on('mouseleave', hideTip).on('click', (e, d) => { e.stopPropagation(); select('e:' + d.key); });
         const ng = gN.selectAll('g.n').data(NET.nodes, (d) => d.id).join((en) => { const g = en.append('g').attr('class', 'n'); g.append('circle'); g.append('text'); return g; });
-        nodeSel = ng.attr('class', (d) => 'n k-' + (d.kind || 'g')).attr('tabindex', 0).attr('aria-label', (d) => d.label)
+        nodeSel = ng.attr('class', (d) => 'n k-' + (d.kind || 'g')).attr('tabindex', 0).attr('role', 'button').attr('aria-label', (d) => d.label)
           .on('mousemove', (e, d) => { showTip(e, nodeTip(d)); hover(d.id); }).on('mouseleave', () => { hideTip(); hover(null); })
-          .on('click', (e, d) => { e.stopPropagation(); select('n:' + d.id); }).on('keydown', (e, d) => { if (e.key === 'Enter') select('n:' + d.id); })
+          .on('click', (e, d) => { e.stopPropagation(); select('n:' + d.id); }).on('keydown', (e, d) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); } if (e.key === 'Enter' || e.key === ' ') select('n:' + d.id); })
           .call(d3.drag().on('start', (e, d) => { if (!e.active) sim.alphaTarget(0.2).restart(); d.fx = d.x; d.fy = d.y; }).on('drag', (e, d) => { d.fx = d._fx ?? e.x; d.fy = e.y; }).on('end', (e, d) => { if (!e.active) sim.alphaTarget(0); d.fx = d._fx ?? null; d.fy = null; }));
         ng.select('circle').attr('r', (d) => d.r).attr('fill', (d) => d.color);
         labSel = ng.select('text').text((d) => d.label);
@@ -479,7 +481,16 @@ window.Links = (() => {
     }
 
     // ================= сборка =================
-    function refresh(full) { build(); save(); controls(); legend(); if (view()) full ? view().draw() : view().redraw(); renderPanel(); }
+    // текстовый эквивалент графа (WCAG 1.1.1): строится из текущей сети с учётом всех фильтров
+    function linkTable() {
+      const el = $('lkTb'); if (!el || !NET) return; const NM = Object.fromEntries(NET.nodes.map((n) => [n.id, n.label]));
+      const id = (x) => x.id || x, wt = (l) => NET.kind === 'g' ? (l.A ? l.A.n : 0) + (l.B ? l.B.n : 0) : l.n;
+      const rows = NET.links.slice().sort((a, b) => wt(b) - wt(a)), MAXR = 400;
+      el.innerHTML = `<p class="small mute">${T(`Связей: ${rows.length}`, `Links: ${rows.length}`)}${rows.length > MAXR ? T(` (показаны ${MAXR} самых сильных; полностью — в CSV ниже)`, ` (the ${MAXR} strongest are shown; all in the CSV below)`) : ''}</p>
+        <table class="stack small"><caption class="sr-only">${T('Связи в текущей сети', 'Links in the current network')}</caption><thead><tr><th scope="col">${NET.kind === 'g' ? T('Народ', 'People') : T('Кто', 'Source')}</th><th scope="col">${NET.kind === 'g' ? T('Народ', 'People') : T('Кого', 'Target')}</th>${NET.kind === 'i' ? `<th scope="col">${T('Тип', 'Type')}</th>` : ''}<th scope="col">${NET.kind === 'g' ? T('Предложений вместе', 'Sentences together') : T('Число', 'Count')}</th></tr></thead>
+        <tbody>${rows.slice(0, MAXR).map((l) => `<tr><td>${esc(NM[id(l.source)] || id(l.source))}</td><td>${esc(NM[id(l.target)] || id(l.target))}</td>${NET.kind === 'i' ? `<td>${l.type === 'reuse' ? T('общий отрывок', 'shared passage') : T('ссылка', 'citation')}</td>` : ''}<td>${fmt(wt(l))}</td></tr>`).join('')}</tbody></table>`;
+    }
+    function refresh(full) { build(); save(); controls(); legend(); if (view()) full ? view().draw() : view().redraw(); renderPanel(); if ($('lkT').open) linkTable(); }
     document.querySelectorAll('[data-m]').forEach((b) => b.addEventListener('click', () => { if (st.m === b.dataset.m) return; st.m = b.dataset.m; st.sel = ''; st.min = st.m === 'i' ? 1 : 2; build(); save(); controls(); legend(); view().draw(); renderPanel(); }));
     $('lkV').addEventListener('click', async () => { st.v = st.v === '3d' ? '2d' : '3d'; save(); await mountView(); view().paint(); });
     $('lkFit').addEventListener('click', () => view() && view().fit());
