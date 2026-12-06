@@ -19,6 +19,12 @@ const fmt = (n, d = 0) => n == null || isNaN(n) ? '—' : Number(n).toLocaleStri
 const pl = (n, f) => { const a = Math.abs(n) % 100, b = a % 10; return fmt(n) + ' ' + (a > 10 && a < 20 ? f[2] : b === 1 ? f[0] : b > 1 && b < 5 ? f[1] : f[2]); };
 const C = {};
 const get = (n) => (C[n] ||= fetch('data/' + n, {cache: 'no-cache'}).then((r) => { if (!r.ok) throw new Error(n); return r.json(); }));
+// d3 (92 КБ) главной не нужен: грузится по первому требованию (любой раздел, кроме главной) или в паузе после показа главной
+let D3P = null;
+const needD3 = () => (D3P ||= window.d3 ? Promise.resolve() : new Promise((res) => { const s = document.createElement('script'); s.src = 'assets/vendor/d3.min.js?v=7'; s.onload = res; s.onerror = res; document.head.appendChild(s); }));
+// главная: её данные и модуль запрашиваются сразу, параллельно с остальным кодом
+if (!location.hash || /^#home(\?|$)/.test(location.hash)) { ['home_demo.json', 'works.json', 'project.json', 'changelog.json'].forEach((n) => get(n).catch(() => {}));
+  const sc = document.createElement('link'); sc.rel = 'preload'; sc.as = 'script'; sc.href = 'assets/home.js?v=106'; document.head.appendChild(sc); }
 // Решения проверки маршрутов (админка) накладываются на маршруты конвейера: проверенное по тексту и подтверждённое экспертом рисуется линией.
 let AGEO = null; // ареалы 1914 г. грузятся только для страниц, где они нужны (народ, классический атлас)
 // Белый список проверки (pipeline/validation/verify_all.py): показывается только то, что сверено с текстами книг.
@@ -111,7 +117,8 @@ async function route(e) {
   setMenu(h.startsWith('analytics') ? 'analytics' : h.split('?')[0]); if (mapRO) { mapRO.disconnect(); mapRO = null; }
   V.innerHTML = '<div class="wrap loading">Загрузка…</div>';
   try {
-    if (h === 'home') await home();
+    if (h !== 'home' && h.split('?')[0] !== 'about') await needD3();
+    if (h === 'home') { await home(); (window.requestIdleCallback || ((f) => setTimeout(f, 2000)))(() => needD3()); }
     else if (h === 'atlas2' || h.startsWith('atlas2?')) { history.replaceState(null, '', '#atlas' + h.slice(6)); await atlas2(); }
     else if (h === 'atlas' || h.startsWith('atlas?')) await atlas2();
     else if (h === 'atlas-classic' || h.startsWith('atlas-classic?')) await atlas();
@@ -203,7 +210,7 @@ function citation(P, extra = '') {
 const profiles = () => '';
 // Главная и «О проекте»: assets/home.js
 async function homeLoad() {
-  if (!window.HomeInit) await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/home.js?v=101'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+  if (!window.HomeInit) await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/home.js?v=106'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
   window.Home ||= window.HomeInit({V, get, esc, toH, fmt, pl, EN, getRoutes, getV, project, citation, REPO, pad5, PER, getIll, illBy});
   return window.Home;
 }
