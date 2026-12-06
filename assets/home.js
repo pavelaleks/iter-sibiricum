@@ -154,11 +154,13 @@ window.HomeInit = (X) => {
   }
 
   async function home() {
-    const [D, A, works, groups, places, reuse, P, CL, VF, routes] = await Promise.all([get('home_demo.json'), get('analytics.json'), get('works.json'), get('groups.json'), get('places.json'), get('reuse.json'), project(), get('changelog.json').catch(() => []), getV(), getRoutes()]);
-    const S = A.summary, langs = new Set(works.map((w) => w.lang)).size;
-    const ext = A.discourse.filter((r) => r.discourse === 'extinction' && r.dimension === 'period'), eK = (k) => ext.find((r) => r.key.startsWith(k));
-    const e0 = eK('до 1855'), e3 = eK('1881'), e4 = eK('1905'), e5 = eK('1918');
+    // 06.12.2026: главная показывается после четырёх небольших файлов (~60 КБ в gzip): пример из источника, книги, проект, обновления.
+    // Остальное (аналитика, маршруты, народы и места для поиска, иллюстрации) догружается в фоне и дорисовывает свои блоки;
+    // иллюстрации — только когда их полоса подходит к экрану. Раньше первый показ ждал 10 файлов (~680 КБ).
+    const [D, works, P, CL] = await Promise.all([get('home_demo.json'), get('works.json'), project(), get('changelog.json').catch(() => [])]);
+    const langs = new Set(works.map((w) => w.lang)).size, wordsSib = works.reduce((a, w) => a + (w.words_sib || 0), 0);
     const pc = (v) => fmt(100 * v, 1);
+    const rN = (n) => `<span class="hm-n" data-n="${n}">…</span>`;   // число, которое появится после фоновой загрузки
     const EX = D.examples;
     // пример выбирается случайно, но не повторяет предыдущее посещение
     let cur = Math.floor(Math.random() * EX.length); const last = +LS.get('is:hm');
@@ -174,27 +176,32 @@ window.HomeInit = (X) => {
       [T('Поиск и сравнение', 'Search and comparison'), [
         [T('Поиск слова, имени или названия по всем текстам', 'Search for a word, name or place in all texts'), '#concordance?m=w', T('Конкорданс', 'Concordance')],
         [T('Якуты и русские в одном абзаце', 'The Sakha and the Russians in the same paragraph'), '#concordance?g=sakha&g2=russian', T('Пример сравнения в конкордансе', 'An example comparison in the concordance')],
-        [T('Маршруты путешествий', 'Travel routes'), '#atlas', T(`Маршруты ${fmt(routes.length)} книг; каждая остановка автоматически сверена с абзацем источника`, `Routes from ${fmt(routes.length)} books; every stop automatically checked against a paragraph of the source`)],
+        [T('Маршруты путешествий', 'Travel routes'), '#atlas', T(`Маршруты ${rN('routes')} книг; каждая остановка автоматически сверена с абзацем источника`, `Routes from ${rN('routes')} books; every stop automatically checked against a paragraph of the source`)],
         [T('Буряты и соседние народы: совместные упоминания', 'The Buryats and neighbouring peoples: co-mentions'), '#links?sel=n:buryat', T('Сеть совместных упоминаний', 'Co-mention network')],
         [T('Заимствования и общие отрывки', 'Borrowings and shared passages'), '#links?m=i', T('Ссылки на предшественников', 'References to predecessors')]]],
       [T('Данные и метод', 'Data and method'), [
         [T('Метод и его ограничения', 'Method and its limitations'), '#method', T('Этапы работы и проверки', 'Workflow and checks')],
         [T('Скачать данные', 'Download the data'), '#data', T('Тексты, таблицы и маршруты; DOI', 'Texts, tables and routes; DOIs')],
         [T('Исходный код и история изменений', 'Source code and change history'), REPO, 'GitHub'],
-        [T('Публикации по проекту', 'Publications of the project'), '#publications', T('Статьи коллектива', 'Articles by the team')]]]];
+        [T('Публикации по проекту', 'Publications of the project'), '#library/project', T('Статьи коллектива', 'Articles by the team')]]]];
     V.innerHTML = `<div data-noi18n>
     <section class="wrap hm-hero">
       <div class="hm-lead">
         <p class="hm-kick">${T('Проект Российского научного фонда <a href="https://rscf.ru/project/25-28-20397/">№ 25-28-20397</a> · Горно-Алтайский государственный университет', 'Russian Science Foundation <a href="https://rscf.ru/project/25-28-20397/">project No. 25-28-20397</a> · Gorno-Altaisk State University')}</p>
         <h1>${T('Сибирь глазами европейских путешественников, 1800–1930', 'Siberia through the eyes of European travellers, 1800–1930')}</h1>
-        <p class="purpose">${T(`Народы и межнациональные отношения в ${fmt(works.length)} травелогах на ${langs} языках: полные тексты (${fmt(S.words_siberia / 1e6, 1)} млн слов в абзацах о Сибири), маршруты путешествий, сведения о народах и социальных группах, открытые наборы данных. Каждая цитата, место и остановка маршрута снабжены ссылкой на абзац источника.`, `Peoples and interethnic relations in ${fmt(works.length)} travelogues in ${langs} languages: full texts (${fmt(S.words_siberia / 1e6, 1)} million words in paragraphs on Siberia), travel routes, information on peoples and social groups, and open datasets. Every quotation, place and route stop carries a link to a paragraph of the source.`)}</p>
+        <p class="purpose">${T(`Народы и межнациональные отношения в ${fmt(works.length)} травелогах на ${langs} языках: полные тексты (${fmt(wordsSib / 1e6, 1)} млн слов в абзацах о Сибири), маршруты путешествий, сведения о народах и социальных группах, открытые наборы данных. Каждая цитата, место и остановка маршрута снабжены ссылкой на абзац источника.`, `Peoples and interethnic relations in ${fmt(works.length)} travelogues in ${langs} languages: full texts (${fmt(wordsSib / 1e6, 1)} million words in paragraphs on Siberia), travel routes, information on peoples and social groups, and open datasets. Every quotation, place and route stop carries a link to a paragraph of the source.`)}</p>
         <div class="finder">
           <label for="q" class="sr">${T('Поиск по ресурсу', 'Search the resource')}</label>
           <input id="q" type="search" placeholder="${esc(T('Автор, книга, народ или место', 'Author, book, people or place'))}" autocomplete="off" aria-describedby="qhint">
           <span class="hm-qex mute small">${T('Например: Lansdell, буряты, Иркутск', 'For example: Lansdell, Buryats, Irkutsk')}</span><span id="qhint" class="sr">${T('Результаты появятся ниже; стрелка вниз переходит к ним.', 'Results appear below; press the down arrow to move to them.')}</span>
           <ul id="qres" class="qres" hidden></ul><p id="qlive" class="sr" aria-live="polite"></p>
         </div>
-        <p class="name-note">${T('Название <i class="nm">Iter Sibiricum</i> означает «сибирское путешествие»: латинским словом <i>iter</i> называли и путешествие, и его описание (ср. <i>Iter Lapponicum</i> К. Линнея: путешествие 1732 г., впервые издано в английском переводе в 1811 г.).', 'The name <i class="nm">Iter Sibiricum</i> means “Siberian journey”: the Latin word <i>iter</i> was used both for a journey and for its written account (cf. Linnaeus’s <i>Iter Lapponicum</i>: journey of 1732, first published in English translation in 1811).')}</p>
+        <nav class="hm-entry" aria-label="${T('Основные разделы', 'Main sections')}">
+          <a href="#atlas"><b>${T('Атлас путешествий', 'Atlas of journeys')}</b><span>${T(`Маршруты ${rN('routes')} книг на карте, по годам и периодам`, `Routes from ${rN('routes')} books on the map, by year and period`)}</span></a>
+          <a href="#peoples"><b>${T('Народы', 'Peoples')}</b><span>${T(`Народов и групп в корпусе: ${rN('groups')}. Цитаты, частоты, ареалы`, `${rN('groups')} peoples and groups: quotations, frequencies, areas`)}</span></a>
+          <a href="#library"><b>${T('Библиотека', 'Library')}</b><span>${T(`${booksN(works.length)} на ${langs} языках: читать с картой и сканом`, `${booksN(works.length)} in ${langs} languages: read with the map and the scan`)}</span></a>
+          <a href="#data"><b>${T('Данные', 'Data')}</b><span>${T('Открытые наборы с DOI, код, как цитировать', 'Open datasets with DOIs, code, how to cite')}</span></a>
+        </nav>
       </div>
       <article class="hm-voice" id="voice" aria-labelledby="voiceH"></article>
     </section>
@@ -217,18 +224,20 @@ window.HomeInit = (X) => {
     <section class="band alt"><div class="wrap">
       <div class="sechead"><h2>${T('Что видно в корпусе', 'What the corpus shows')}</h2><a href="#analytics">${T('Аналитика', 'Analytics')}</a></div>
       <p class="mute hm-sub">${T('Предварительные наблюдения по данным корпуса; каждое можно проверить по абзацам, на которых оно основано.', 'Preliminary observations from the corpus data; each can be checked against the paragraphs on which it rests.')}</p>
-      <div class="hm-find">${findingsHTML(D.findings, {e0, e3, e4, e5, pc, ext}, D, routes.length)}</div>
+      <div class="hm-find" id="hmFind" aria-busy="true"><p class="mute">${T('Загрузка…', 'Loading…')}</p></div>
     </div></section>
     <section class="band hm-proj"><div class="wrap">
         <h2>${T('Работа продолжается', 'Work in progress')}</h2>
         <p>${T('В библиотеку добавляются новые книги и журнальные публикации, эксперты проверяют разметку народов, мест и маршрутов. Наборы данных хранятся в открытом архиве <a href="https://zenodo.org/communities/iter-sibiricum">Zenodo</a>: каждое обновление выходит там отдельной версией со своим DOI, а прежние версии не меняются и остаются доступны. Поэтому числа, на которые сослалась статья, всегда можно проверить по той версии, с которой она работала. Об ошибках, недостающих источниках и предложениях о совместной работе просим писать руководителю проекта (см. <a href="#about?s=join">«О проекте»</a>).', 'New books and periodical pieces are being added to the library, and experts are reviewing the annotation of peoples, places and routes. The datasets are kept in the open archive <a href="https://zenodo.org/communities/iter-sibiricum">Zenodo</a>: each update is released there as a separate version with its own DOI, while earlier versions stay unchanged and available. Figures cited in a publication can therefore always be checked against the version it used. Please write to the project leader about errors, missing sources or proposals for joint work (see <a href="#about?s=join">About the project</a>).')}</p>
+        <p class="name-note hm-name">${T('Название <i class="nm">Iter Sibiricum</i> означает «сибирское путешествие»: латинским словом <i>iter</i> называли и путешествие, и его описание (ср. <i>Iter Lapponicum</i> К. Линнея: путешествие 1732 г., впервые издано в английском переводе в 1811 г.).', 'The name <i class="nm">Iter Sibiricum</i> means “Siberian journey”: the Latin word <i>iter</i> was used both for a journey and for its written account (cf. Linnaeus’s <i>Iter Lapponicum</i>: journey of 1732, first published in English translation in 1811).')}</p>
         <p class="hm-ver">${ds ? `${T('Данные', 'Data')} v${esc(P.version || '1.0')} · <a href="https://doi.org/${esc(ds.doi)}">DOI ${esc(ds.doi)}</a>` : ''}${upd ? ` · ${T('сайт обновлён', 'site updated')} ${dd(upd)}` : ''} · <a href="#about?s=news">${T('Обновления', 'Updates')}</a></p>
     </div></section></div>`;
 
     // ---------- поиск ----------
-    const IDX = [...works.map((w) => ({t: w.author + ' — ' + w.label, k: (w.author + ' ' + w.label + ' ' + (w.nat_ru || '') + ' ' + (w.title || '')).toLowerCase(), h: '#book-' + toH(w.id), c: T('книга', 'book')})),
-      ...groups.map((g) => ({t: EN ? g.name_en : g.name, k: (g.name + ' ' + g.name_en + ' ' + (g.forms || []).map((f) => f[0] || f).join(' ')).toLowerCase(), h: '#people-' + toH(g.id), c: T('народ', 'people')})),
-      ...places.map((p) => ({t: EN ? enName(p.name) : p.name, k: (p.name + ' ' + enName(p.name)).toLowerCase(), h: '#concordance?pl=' + p.id, c: T('место', 'place')}))];
+    // указатель поиска: книги сразу, народы и места — по мере загрузки (см. фоновую загрузку ниже)
+    const IDX = works.map((w) => ({t: w.author + ' — ' + w.label, k: (w.author + ' ' + w.label + ' ' + (w.nat_ru || '') + ' ' + (w.title || '')).toLowerCase(), h: '#book-' + toH(w.id), c: T('книга', 'book')}));
+    const addIdx = (groups, places) => { IDX.push(...groups.map((g) => ({t: EN ? g.name_en : g.name, k: (g.name + ' ' + g.name_en + ' ' + (g.forms || []).map((f) => f[0] || f).join(' ')).toLowerCase(), h: '#people-' + toH(g.id), c: T('народ', 'people')})),
+      ...places.map((p) => ({t: EN ? enName(p.name) : p.name, k: (p.name + ' ' + enName(p.name)).toLowerCase(), h: '#concordance?pl=' + p.id, c: T('место', 'place')}))); };
     const qi = document.getElementById('q'), qr = document.getElementById('qres');
     const showQ = (on) => { qr.hidden = !on; };
     qi.addEventListener('input', () => { const v = qi.value.trim().toLowerCase(); if (v.length < 2) { showQ(false); return; }
@@ -294,7 +303,22 @@ window.HomeInit = (X) => {
     });
     panel.addEventListener('focusin', stop);
     drawVoice(); drawStep();
-    illStrip(works);
+
+    // ---------- фоновая загрузка: числа, указатель поиска, наблюдения, иллюстрации ----------
+    const setN = (k, v) => document.querySelectorAll(`.hm-n[data-n="${k}"]`).forEach((e) => { e.textContent = fmt(v); });
+    Promise.all([get('groups.json'), get('places.json')]).then(([groups, places]) => {
+      setN('groups', groups.length); addIdx(groups, places);
+      if (qi.isConnected && qi.value.trim().length >= 2) qi.dispatchEvent(new Event('input'));   // запрос, набранный до загрузки
+    }).catch(() => {});
+    Promise.all([get('analytics.json'), getRoutes()]).then(([A, routes]) => {
+      setN('routes', routes.length);
+      const box = document.getElementById('hmFind'); if (!box) return;
+      const ext = A.discourse.filter((r) => r.discourse === 'extinction' && r.dimension === 'period'), eK = (k) => ext.find((r) => r.key.startsWith(k));
+      box.innerHTML = findingsHTML(D.findings, {e0: eK('до 1855'), e3: eK('1881'), e4: eK('1905'), e5: eK('1918'), pc, ext}, D, routes.length); box.removeAttribute('aria-busy');
+    }).catch(() => { const box = document.getElementById('hmFind'); if (box) box.closest('section').hidden = true; });
+    const ill = document.getElementById('hmIll');
+    if (ill && 'IntersectionObserver' in window) { const io = new IntersectionObserver((en) => { if (en.some((e) => e.isIntersecting)) { io.disconnect(); illStrip(works); } }, {rootMargin: '600px 0px'}); io.observe(ill); }
+    else illStrip(works);
   }
 
   // ---------- полоса иллюстраций: шесть случайных из отобранных (hero); без автосмены ----------

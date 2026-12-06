@@ -2,7 +2,7 @@
    Цвет: снег и прусская лазурь старых гравированных карт; кармин — только для маршрутов и того, что к ним ведёт.
    Шрифт: Literata — голос источников (название, заголовки, тексты, цитаты); Onest — инструмент (интерфейс, данные).
    Одно движение: на главной маршруты прочерчиваются по карте при загрузке. */
-@import url(fonts.css?v=13);
+@import url(fonts.css?v=13); /* для статических страниц /b/ /p/ /pl/ и admin; index.html подключает fonts.css ещё и ссылкой, без цепочки */
 :root{color-scheme:light dark;
   --bg:light-dark(#f4f7f9,#0e1a26);--paper:light-dark(#ffffff,#132233);--bg2:light-dark(#e9eef2,#172a3d);
   --ink:light-dark(#13263a,#e4ecf2);--mute:light-dark(#5a6b7c,#93a7b8);--line:light-dark(#d7e0e7,#24394d);
@@ -1210,3 +1210,13 @@ code a{color:light-dark(#2f5f80,#8fbbdb)}
 .an-hm .inv{color:light-dark(#fff,var(--ink))}
 .an-hm a.few{outline:1px dashed var(--mute);outline-offset:-3px;font-style:italic}
 .lib-f input[type=checkbox]{width:18px;height:18px;margin:3px}
+/* 06.12.2026: главная — ряд входов в основные разделы сразу под первым экраном */
+.hm-entry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0 0}
+.hm-entry a{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);text-decoration:none;min-height:96px;transition:border-color .15s}
+.hm-entry a:hover,.hm-entry a:focus-visible{border-color:var(--acc2)}
+.hm-entry b{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.2}.hm-entry b::after{content:" →";color:var(--acc2)}
+.hm-entry span{font-size:14px;line-height:1.45;color:var(--mute)}
+.hm-n{font-variant-numeric:tabular-nums}
+.hm-name{font-size:14.5px;max-width:70ch;margin:14px 0 0}
+@media(max-width:420px){.hm-entry{gap:8px}.hm-entry a{padding:12px 14px;min-height:0}.hm-entry b{font-size:17px}.hm-entry span{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.hm-entry a{transition:none}}
