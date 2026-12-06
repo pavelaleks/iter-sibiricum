@@ -283,7 +283,7 @@ window.Concordance = (() => {
       const bookC = {}; select({}).forEach((r) => (bookC[r.w] = (bookC[r.w] || 0) + 1));
       $('ccG').classList.remove('nof'); $('ccF').innerHTML = FACETS.map((f) => { const C = cnt(f); const vals = DIM[f][1].filter((k) => C[k] || st[f] === k); if (f !== 'per') vals.sort((a, b) => (C[b] || 0) - (C[a] || 0));   // периоды — по хронологии
           return vals.length ? `<div class="cc-fc"><h3>${esc(DIM[f][0])}</h3><ul>${vals.map((k) => `<li><button data-f="${f}" data-v="${esc(k)}" class="${st[f] === k ? 'on' : ''}"><span>${esc(DIM[f][2](k))}</span><b>${fmt(C[k] || 0)}</b></button></li>`).join('')}</ul></div>` : ''; }).join('')
-        + `<div class="cc-fc"><h3>${T('Книга', 'Book')}</h3><select id="fW"><option value="">${T('все книги', 'all books')}</option>${opt(Object.entries(bookC).sort((a, b) => W[a[0]].year - W[b[0]].year).map(([w, n]) => [w, `${W[w].label} (${n})`]).concat(st.w && !bookC[st.w] ? [[st.w, W[st.w].label]] : []), st.w)}</select></div>
+        + `<div class="cc-fc"><h3>${T('Книга', 'Book')}</h3><select id="fW" aria-label="${T('Книга', 'Book')}"><option value="">${T('все книги', 'all books')}</option>${opt(Object.entries(bookC).sort((a, b) => W[a[0]].year - W[b[0]].year).map(([w, n]) => [w, `${W[w].label} (${n})`]).concat(st.w && !bookC[st.w] ? [[st.w, W[st.w].label]] : []), st.w)}</select></div>
         <label class="chk cc-sib"><input type="checkbox" id="fSib"${st.sib ? ' checked' : ''}> ${T('только абзацы о Сибири', 'only paragraphs about Siberia')}</label>
         ${FACETS.some((f) => st[f]) || st.w || st.sib ? `<button class="lnk" id="fClr">${T('сбросить фильтры', 'clear filters')}</button>` : ''}`;
       $('ccF').querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => { const f = b.dataset.f; st[f] = st[f] === b.dataset.v ? '' : b.dataset.v; draw(true); }));
@@ -351,7 +351,7 @@ window.Concordance = (() => {
           ${forms || wforms ? `<p class="small mute cc-fl">${forms}${wforms}</p>` : ''}${hint}
           ${links.length ? `<p class="small cc-links">${links.join(' · ')}</p>` : ''}</div>
         <div class="cc-tools"><button id="cCsv"${rows.length ? '' : ' disabled'}>CSV</button><button id="cLink">${T('ссылка на выборку', 'link to the selection')}</button></div></div>
-        <div class="cc-tabs" role="tablist"><button data-v="k">${T('Контексты', 'Contexts')}</button><button data-v="d">${T('Распределение', 'Distribution')}</button><button data-v="c">${T('Сравнение', 'Comparison')}</button></div>
+        <div class="cc-tabs" role="tablist"><button role="tab" data-v="k">${T('Контексты', 'Contexts')}</button><button role="tab" data-v="d">${T('Распределение', 'Distribution')}</button><button role="tab" data-v="c">${T('Сравнение', 'Comparison')}</button></div>
         <div id="ccV"></div>`;
       out.querySelectorAll('[data-v]').forEach((b) => { b.classList.toggle('on', b.dataset.v === st.v); b.setAttribute('aria-selected', b.dataset.v === st.v); b.onclick = () => { st.v = b.dataset.v; draw(); }; });
       const hc = $('hClr'); if (hc) hc.onclick = () => { FACETS.forEach((f) => (st[f] = '')); st.w = ''; st.sib = false; draw(true); };

@@ -6,11 +6,12 @@
 :root{color-scheme:light dark;
   --bg:light-dark(#f4f7f9,#0e1a26);--paper:light-dark(#ffffff,#132233);--bg2:light-dark(#e9eef2,#172a3d);
   --ink:light-dark(#13263a,#e4ecf2);--mute:light-dark(#5a6b7c,#93a7b8);--line:light-dark(#d7e0e7,#24394d);
-  --river:light-dark(#3f7296,#79a9cc);--land:light-dark(#ffffff,#18293a);--land2:light-dark(#c9d5de,#2d445a);--sea:light-dark(#e6edf2,#0b1621);
+  --river:light-dark(#3f7296,#79a9cc);--land:light-dark(#fbf8f1,#1b2c3d);--land2:light-dark(#9fb2c1,#3a536a);--sea:light-dark(#d6e2ea,#0a1520);
   --acc:light-dark(#a3173a,#f0607a);--acc2:light-dark(#3f7296,#79a9cc);--ok:light-dark(#2f6f4e,#6cc495);--bad:light-dark(#a3173a,#f0607a);
   --area:light-dark(rgba(63,114,150,.12),rgba(121,169,204,.16));
   --serif:"Literata Variable",Georgia,serif;--sans:"Onest Variable",system-ui,sans-serif;
-  --p1:light-dark(#c47a00,#f2b84b);--p2:light-dark(#c04a2a,#f58a52);--p3:light-dark(#a3175a,#f06ea8);--p4:light-dark(#5b3a9e,#b59af0);--p5:light-dark(#1d6a7a,#6ec3d6);
+  --p1:light-dark(#b07a12,#e6b450);--p2:light-dark(#b5532c,#f08a5d);--p3:light-dark(#7a3e8f,#c49be0);--p4:light-dark(#2f5d9a,#86aee6);--p5:light-dark(#1f7a6d,#6cc9b6);
+  /* 06.12.2026: периоды не пересекаются с кармином (--acc — только маршрут, текущее, меню); суша теплее и контрастнее моря */
   --r:6px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -1191,3 +1192,21 @@ h1[tabindex="-1"]:focus,h1[tabindex="-1"]:focus-visible{outline:none;box-shadow:
 .lib-tabs a:hover{color:var(--ink)}.lib-tabs a.on{color:var(--ink);border-bottom-color:var(--acc)}
 .lib-tabs small{font-weight:400;font-size:13px;color:var(--mute)}.lib-tabs small.zero{opacity:.55}
 @media(max-width:600px){.lib-tabs a{padding:10px 10px 8px;font-size:15px}}
+/* 06.12.2026: вкладки Библиотеки не сжимаются — на телефоне прокручиваются, справа намёк на продолжение */
+.lib-tabs a{flex:none}
+@media(max-width:600px){.lib-tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}}
+/* 06.12.2026: в атласе пояснение свёрнуто — карта поднимается на первый экран */
+.a2 h1{margin-bottom:.25em}
+.a2-about{margin:0 0 12px}.a2-about>summary{cursor:pointer;color:var(--acc2);font-size:15px;list-style:none}.a2-about>summary::-webkit-details-marker{display:none}
+.a2-about>summary::after{content:" ▸"}.a2-about[open]>summary::after{content:" ▾"}.a2-about .lede{margin-top:8px}
+.band.a2{padding-top:clamp(18px,2.6vw,34px)}
+/* 06.12.2026: контраст (WCAG 1.4.3) */
+.site-foot .fsz{opacity:1;color:var(--mute)}
+.an-hm thead th.thin{opacity:1;color:var(--mute)}
+.an-hm a:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+code a{color:light-dark(#2f5f80,#8fbbdb)}
+.lk-tbl{margin:14px 0}.lk-tbl>summary{cursor:pointer;color:var(--acc2)}.lk-tbl table{width:100%;max-width:760px;margin-top:8px}.lk-tbl td:last-child,.lk-tbl th:last-child{text-align:right}
+:root{--seq:light-dark(#1f4f73,#2f6690)}
+.an-hm .inv{color:light-dark(#fff,var(--ink))}
+.an-hm a.few{outline:1px dashed var(--mute);outline-offset:-3px;font-style:italic}
+.lib-f input[type=checkbox]{width:18px;height:18px;margin:3px}

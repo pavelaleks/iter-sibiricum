@@ -20,7 +20,7 @@ const pl = (n, f) => { const a = Math.abs(n) % 100, b = a % 10; return fmt(n) + 
 const C = {};
 const get = (n) => (C[n] ||= fetch('data/' + n, {cache: 'no-cache'}).then((r) => { if (!r.ok) throw new Error(n); return r.json(); }));
 // Решения проверки маршрутов (админка) накладываются на маршруты конвейера: проверенное по тексту и подтверждённое экспертом рисуется линией.
-let AGEO = null; get('areas1914.geojson').then((x) => { AGEO = x; }).catch(() => {});
+let AGEO = null; // ареалы 1914 г. грузятся только для страниц, где они нужны (народ, классический атлас)
 // Белый список проверки (pipeline/validation/verify_all.py): показывается только то, что сверено с текстами книг.
 const getV = () => (C['verif'] ||= get('verification.json').catch(() => ({})));
 const getRoutes = () => (C['routes+review'] ||= Promise.all([get('routes.json'), fetch('data/review/journeys_review.json', {cache: 'no-cache'}).then((r) => r.ok ? r.json() : {}).catch(() => ({})), getV()]).then(([R, REV, VF]) => {
@@ -56,10 +56,10 @@ const PER = {'P1 до 1855': 'до 1855', 'P2 1856–1880': '1856–1880', 'P3 1
 const CAT_RU = {indigenous: 'коренные народы Сибири и Степного края', generic: 'обобщённые названия коренного населения', settler: 'русские и другие переселенцы', social: 'социально-правовые группы', neighbour: 'соседние народы', foreign: 'иностранцы'};
 const CAT_EN = {indigenous: 'Indigenous peoples of Siberia and the Steppe', generic: 'Generic terms for the indigenous population', settler: 'Russians and other settlers', social: 'Social and legal groups', neighbour: 'Neighbouring peoples', foreign: 'Foreigners'};
 const CAT = CAT_RU; window.CATS = {ru: CAT_RU, en: CAT_EN, order: Object.keys(CAT_RU)};
-const CATC = {indigenous: '#3f7296', settler: '#a3173a', social: '#9a6b1f', neighbour: '#6a5a9e', foreign: '#6b7785', generic: '#3c7a5a', work: '#a3173a', authority: '#8e9aa6'};
+const CATC = {indigenous: '#3f7296', settler: '#8a5a44', social: '#9a6b1f', neighbour: '#6a5a9e', foreign: '#6b7785', generic: '#3c7a5a', work: '#a3173a', authority: '#8e9aa6'};
 let mapRO = null;
 
-function setMenu(r) { document.querySelectorAll('#menu a').forEach((a) => a.classList.toggle('on', r.startsWith(a.dataset.r) || (a.dataset.r === 'peoples' && r.startsWith('people')) || (a.dataset.r === 'library' && r.startsWith('book'))));
+function setMenu(r) { document.querySelectorAll('#menu a').forEach((a) => { const on = a.dataset.r === 'library' ? (r === 'library' || r.startsWith('library?') || r.startsWith('library/studies') || r.startsWith('book')) : (r.startsWith(a.dataset.r) || (a.dataset.r === 'peoples' && r.startsWith('people'))); a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const mb = document.querySelector('.more-btn'); if (mb) mb.classList.toggle('on', !!document.querySelector('.more-list a.on'));
   closeMenus(); }
 // меню: на узких экранах — кнопка-бургер, «О ресурсе» — выпадающий список
@@ -71,7 +71,12 @@ function closeMenus() {
 burger?.addEventListener('click', () => { const o = !hdr.classList.contains('open'); hdr.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); });
 more?.querySelector('.more-btn').addEventListener('click', (e) => { e.stopPropagation(); const o = !more.classList.contains('open'); more.classList.toggle('open', o); e.currentTarget.setAttribute('aria-expanded', o); });
 document.addEventListener('click', (e) => { if (more && !more.contains(e.target)) { more.classList.remove('open'); more.querySelector('.more-btn').setAttribute('aria-expanded', 'false'); } });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenus(); });
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return;
+  // фокус возвращается на кнопку, открывшую меню (WCAG 2.4.3)
+  const inMore = more?.classList.contains('open') && more.contains(document.activeElement), inMenu = hdr?.classList.contains('open');
+  closeMenus(); if (inMore) more.querySelector('.more-btn')?.focus(); else if (inMenu) burger?.focus(); });
+// «Перейти к содержанию»: переводит фокус к заголовку страницы, не меняя адрес (раньше #view открывал главную)
+document.querySelector('a.skip')?.addEventListener('click', (e) => { e.preventDefault(); const t = V.querySelector('h1') || V; t.setAttribute('tabindex', '-1'); t.focus({preventScroll: true}); t.scrollIntoView({block: 'start'}); });
 document.getElementById('menu')?.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) closeMenus(); });
 // Откуда пришёл читатель: при переходе в книгу или к народу с карты, из иллюстраций, связей и т. п.
 // запоминается полный адрес исходного вида (с фильтрами и масштабом), чтобы вернуться туда одной кнопкой.
@@ -96,8 +101,11 @@ function crumbs(trail, key) {
   return `<nav class="crumbs" aria-label="${EN ? 'Breadcrumbs' : 'Навигационная цепочка'}">${back}<ol>${trail.map(([t, href], i) => `<li>${href && i < trail.length - 1 ? `<a href="${href}">${esc(t)}</a>` : `<span aria-current="page">${esc(t)}</span>`}</li>`).join('')}</ol></nav>`;
 }
 async function route(e) {
+  if (location.hash === '#view') { // старая закладка или ссылка пропуска без JS-обработчика — вернуть прежний адрес
+    history.replaceState(null, '', e && e.oldURL ? (new URL(e.oldURL).hash || '#home') : '#home');
+    const t = V.querySelector('h1') || V; t.setAttribute('tabindex', '-1'); t.focus(); return; }
   noteOrigin(e);
-  if (!AGEO) { try { AGEO = await get('areas1914.geojson'); } catch (x) {} }
+  if (!AGEO && /^#(people-|atlas-classic)/.test(location.hash)) { try { AGEO = await get('areas1914.geojson'); } catch (x) {} }
   if (atlasDestroy) { try { atlasDestroy(); } catch (x) {} atlasDestroy = null; }
   const h = (location.hash || '#home').slice(1) || 'home';
   setMenu(h.startsWith('analytics') ? 'analytics' : h.split('?')[0]); if (mapRO) { mapRO.disconnect(); mapRO = null; }
@@ -126,7 +134,7 @@ async function route(e) {
     else await home();
     const hb = h.split('?')[0], tk = Object.keys(TITLES).find((k) => hb === k || hb.startsWith(k + '-')); document.title = tk ? TITLES[tk] + ' — Iter Sibiricum' : (EN ? 'Iter Sibiricum — Siberia through the eyes of European travellers, 1800–1930' : 'Iter Sibiricum — Сибирь глазами европейских путешественников, 1800–1930');
     const h1 = V.querySelector('h1');
-    if (h1 && /^(people|book)-/.test(h)) { document.title = h1.textContent.trim().slice(0, 90) + ' — Iter Sibiricum'; shareBtn(h1, h.startsWith('people-') ? 'p/' + h.slice(7) + '/' : 'b/' + h.slice(5).replace(/-(p\d+|read)$/, '') + '/'); }
+    if (h1 && /^(people|book)-/.test(h)) { document.title = h1.textContent.trim().slice(0, 90) + ' — Iter Sibiricum'; if (!h1.classList.contains('rd-h1')) shareBtn(h1, h.startsWith('people-') ? 'p/' + h.slice(7) + '/' : 'b/' + h.slice(5).replace(/-(p\d+|read)$/, '') + '/'); }
     if (!/^book-.*-(p\d+|read)$/.test(h) && !h.startsWith('analytics-')) window.scrollTo(0, 0);
     // при переходе между разделами фокус — на заголовке новой страницы (для клавиатуры и экранного диктора)
     if (e && h1 && !/^book-.*-(p\d+|read)$/.test(h)) { h1.setAttribute('tabindex', '-1'); h1.focus({preventScroll: true}); }
@@ -358,15 +366,15 @@ async function studies(h) { await studiesLoad(); await window.Studies.page(V, st
 const studiesBlock = (el, sel) => { studiesLoad().then(() => window.Studies.block(el, studiesCtx(), sel)).catch(() => {}); };
 window.studiesBlock = studiesBlock;  // статьи проекта в панели места атласа (atlas2.js)
 async function research(page) {
-  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=100'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=105'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Research[page](V, {get, esc, toH, fmt, PER, NAT, EN, cites, citeDialog, reportLinks, SITE_URL, pad5, project});
 }
 async function concordance() {
-  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=100'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=105'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Concordance.render(V, {get, esc, toH, fmt, PER, NAT, EN, citeDialog, pageRef, SITE_URL, pad5});
 }
 async function atlas2() {
-  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=100'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=105'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   const d = await window.Atlas2.render(V, {get, getRoutes, esc, toH, PER, NAT});
   if (/^#atlas(\?|$)/.test(location.hash)) atlasDestroy = d; else d();
 }
@@ -456,7 +464,7 @@ async function people(id) {
     <div class="chips">${g.forms.map((f) => `<span class="chip">${esc(f)}</span>`).join('')}</div>
     <div class="side" style="margin-top:20px">
       <div><p><a class="btnlike" href="#concordance?g=${esc(g.id)}">${EN ? 'All contexts in the concordance' : 'Все контексты в конкордансе'} (${fmt(g.mentions)}) →</a></p><div class="mapbox" id="pMap"></div><p class="small mute" data-noi18n>${(() => { const f = ((AGEO && AGEO.features) || []).find((x) => x.properties.groups.includes(g.id)); return EN ? (f ? `Hatching shows the area as drawn on the Ethnographic Map of Asiatic Russia (1914), where this people is named “${esc(f.properties.term)}”` : 'The area of this people on the Ethnographic Map of Asiatic Russia (1914) has not yet been digitised') + '; circles mark places named in the same paragraphs as this people.' : (f ? `Штриховкой показан ареал по «Этнографической карте Азиатской России» (1914), где народ назван «${esc(f.properties.term)}»` : 'Ареал этого народа с «Этнографической карты Азиатской России» (1914) пока не оцифрован') + '; кругами отмечены места, упомянутые в одних абзацах с этим народом.'; })()}</p></div>
-      <div><h3>Упоминания во времени</h3><div class="chart" id="pSeries"></div><p class="small mute">Частота на миллион слов о Сибири по десятилетиям поездок; над столбцами указано число упоминаний.</p></div>
+      <div><h3>Упоминания во времени</h3><div class="chart" id="pSeries"></div><p class="small mute">Частота на миллион слов о Сибири по десятилетиям поездок; над столбцами — та же частота, число упоминаний — во всплывающей подсказке.</p></div>
     </div>
     <div class="cols" style="margin-top:20px">
       <div><h3>Кто описывал чаще всего</h3><p class="small mute">Упоминаний на 10 тыс. слов о Сибири в книге (книги, где о Сибири больше 5 тыс. слов).</p>${bars(g.authors.map(([w, n, p]) => [W[w] ? W[w].label : w, p, '#book-' + toH(w)]), {d: 1})}</div>
@@ -481,9 +489,9 @@ function seriesChart(el, s) {
     const w = el.clientWidth || 500, h = 240, m = {l: 40, r: 8, t: 18, b: 26};
     const x = d3.scaleBand().domain(s.map((d) => d[0])).range([m.l, w - m.r]).padding(.18);
     const y = d3.scaleLinear().domain([0, d3.max(s, (d) => d[2]) || 1]).nice().range([h - m.b, m.t]);
-    el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" height="${h}" role="img" aria-label="Упоминания по десятилетиям">
+    el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" height="${h}" role="img" aria-label="Упоминания по десятилетиям, на 1 млн слов: ${s.filter((d) => d[1]).map((d) => `${d[0]}-е — ${fmt(d[2], 0)} (${d[1]} упом.)`).join('; ')}"><text x="${m.l - 6}" y="10" text-anchor="end" font-size="11" fill="var(--mute)">на 1 млн</text>
       ${y.ticks(4).map((t) => `<line x1="${m.l}" x2="${w - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${y(t) + 4}" text-anchor="end" class="axis" font-size="12" fill="var(--mute)">${fmt(t)}</text>`).join('')}
-      ${s.map((d) => `<rect x="${x(d[0])}" y="${y(d[2])}" width="${x.bandwidth()}" height="${y(0) - y(d[2])}" fill="var(--acc2)" rx="2"><title>${d[0]}-е: ${fmt(d[2], 1)} на млн слов (${d[1]} упоминаний)</title></rect>${w > 420 && d[1] ? `<text x="${x(d[0]) + x.bandwidth() / 2}" y="${y(d[2]) - 4}" text-anchor="middle" font-size="11" fill="var(--mute)">${d[1]}</text>` : ''}`).join('')}
+      ${s.map((d) => `<rect x="${x(d[0])}" y="${y(d[2])}" width="${x.bandwidth()}" height="${y(0) - y(d[2])}" fill="var(--acc2)" rx="2"><title>${d[0]}-е: ${fmt(d[2], 1)} на млн слов (${d[1]} упоминаний)</title></rect>${w > 420 && d[1] ? `<text x="${x(d[0]) + x.bandwidth() / 2}" y="${y(d[2]) - 4}" text-anchor="middle" font-size="11" fill="var(--mute)">${fmt(d[2], 0)}</text>` : ''}`).join('')}
       ${s.map((d, i) => (w > 420 || i % 2 === 0) ? `<text x="${x(d[0]) + x.bandwidth() / 2}" y="${h - 8}" text-anchor="middle" font-size="12" fill="var(--mute)">${w > 420 ? d[0] : String(d[0]).slice(2)}</text>` : '').join('')}</svg>`;
   };
   draw(); const ro = new ResizeObserver(draw); ro.observe(el);
@@ -493,7 +501,7 @@ function seriesChart(el, s) {
 // ---------- библиотека, страница книги, читалка: assets/library.js ----------
 const libLoad = async () => {
   if (window.Lib) return;
-  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=103'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=105'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   window.Lib = window.LibInit({V, get, esc, toH, fmt, yr, PER, NAT, EN, C, getRoutes, inBox, ruOf, NAT_RU, ROLE_RU, crumbs, citeDialog, reportLinks, SITE_URL, pad5, setDestroy: (f) => { atlasDestroy = f; }});
 };
 async function library() { await libLoad(); return window.Lib.library(); }
@@ -647,14 +655,14 @@ async function book(id, par) { await libLoad(); if (par === 'read') return windo
 
 // ---------------- связи (assets/links.js) ----------------
 async function links() {
-  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=100'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=105'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Links.render(V, {get, esc, toH, fmt, PER, NAT, EN, CATC});
 }
 function loadScript(src) { return new Promise((res, rej) => { if (window.ForceGraph3D) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
 
 // ---------------- аналитика (assets/analytics.js) ----------------
 async function analytics() {
-  if (!window.Analytics) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/analytics.js?v=100'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Analytics) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/analytics.js?v=105'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   const [A, VF] = await Promise.all([get('analytics.json'), getV()]);
   const SA = !!(VF.sample_annotation && VF.sample_annotation.verified);  // оценки и отношения — только после проверки разметки
   const ex = (dim) => A.expert.filter((r) => r.dimension === dim);
