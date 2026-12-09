@@ -48,11 +48,11 @@
     if (getC() || document.getElementById('ck-note')) return;
     var en = document.documentElement.lang === 'en' || /(^|[?&])lang=en(&|$)/.test(location.search);
     var T = en ? {
-      text: 'This site uses Yandex.Metrica cookies to count visits and see which sections are read. We do not collect names or contacts, and the data are used only to report on the project. A separate counter, GoatCounter, uses no cookies.',
+      text: 'This site uses Yandex.Metrica cookies to count visits and see which sections are read. We do not collect names or contacts, and the data are used only to report on the project.',
       ok: 'OK', off: 'Decline', more: 'Details', label: 'Cookie notice',
       info: 'https://yandex.com/legal/confidential/'
     } : {
-      text: 'Сайт использует cookies Яндекс.Метрики, чтобы считать посещения и понимать, какие разделы читают. Мы не собираем имена и контакты; данные нужны только для отчётности проекта. Второй счётчик, GoatCounter, cookies не использует.',
+      text: 'Сайт использует cookies Яндекс.Метрики, чтобы считать посещения и понимать, какие разделы читают. Мы не собираем имена и контакты; данные нужны только для отчётности проекта.',
       ok: 'Понятно', off: 'Отказаться', more: 'Подробнее', label: 'Уведомление о cookies',
       info: 'https://yandex.ru/legal/confidential/'
     };
