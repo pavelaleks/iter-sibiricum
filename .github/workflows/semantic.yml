@@ -72,7 +72,7 @@ jobs:
         with: {python-version: '3.12', cache: pip, cache-dependency-path: pipeline/semantic/requirements.txt}
       - uses: actions/cache@v4
         if: steps.vc.outputs.cache-hit != 'true'
-        with: {path: ~/.cache/huggingface, key: hf-${{ matrix.model }}-v1}
+        with: {path: ~/.cache/huggingface, key: 'hf-${{ matrix.model }}-v1'}
       - name: install
         if: steps.vc.outputs.cache-hit != 'true'
         run: |
