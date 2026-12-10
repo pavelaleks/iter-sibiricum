@@ -81,6 +81,12 @@ def main():
         i = gi2i[g]
         text[i] = (text[i] + ' ' + t) if text[i] else t
     toks = [[x.lower() for x in TOK.findall(t)] for t in text]
+    # служебные слова: 250 слов с наибольшей документной частотой в каждом языке (артикли, предлоги, местоимения…)
+    stop = set()
+    for l in set(P['lang']):
+        df = collections.Counter(w for i in range(n) if P['lang'][i] == l for w in set(toks[i]))
+        stop.update(w for w, _ in df.most_common(250))
+    toks = [[w for w in T_ if w not in stop] for T_ in toks]
     kw_all = ctfidf([(lab[i], toks[i]) for i in range(n)], C['k'])
     kw_lang = {l: ctfidf([(lab[i], toks[i]) for i in range(n) if P['lang'][i] == l], C['k'], min_df=3, top=8) for l in LANGS_KW}
     # примеры: ближайшие к центру абзацы, по возможности на разных языках

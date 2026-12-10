@@ -46,3 +46,7 @@ fieldset.mem{border:1px solid var(--line);border-radius:var(--r);padding:16px;ma
 .gaps .gap{margin-top:12px}
 .gaps ul{margin:6px 0 0;padding-left:18px}
 .gaps li{margin:6px 0}
+/* смысловой слой: оценки поиска и пары-кандидаты */
+.acard .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.acard .cols blockquote{font-size:14.5px;max-height:340px;overflow:auto}
+.acard .seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.acard .seg button.on{background:#13263a;color:#fff;border-color:#13263a}
+@media (max-width:800px){.acard .cols{grid-template-columns:1fr}}

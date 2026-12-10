@@ -172,6 +172,12 @@ def main():
            'cos_to_fp32_orig_int8': {'mean': round(float(c0.mean()), 4), 'min': round(float(c0.min()), 4)},
            'diff_tokenization_examples': [texts[i] for i, s in enumerate(same_tok) if not s][:10]}
     json.dump(rep, open(WORK / 'model_report.json', 'w'), ensure_ascii=False, indent=1)
+    # размер модели и словаря — в метаданные индекса (сайт показывает его перед загрузкой)
+    im = OUT / 'ix/meta.json'
+    if im.exists():
+        M = json.load(open(im))
+        M['model_mb'] = round((qpath.stat().st_size + (md / 'tokenizer.json').stat().st_size) / 1e6, 1)
+        json.dump(M, open(im, 'w'), separators=(',', ':'))
     shutil.rmtree(tmp)
     print('модель для браузера:', json.dumps(rep, ensure_ascii=False))
     if c1.min() < 0.95:

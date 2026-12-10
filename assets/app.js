@@ -132,7 +132,9 @@ async function route(e) {
     else if (h.startsWith('book-')) { const m = h.slice(5).match(/^(.*?)(?:-(p\d+|read))?$/); await book(fromH(m[1]), m[2]); }
     else if (h === 'illustrations' || h.startsWith('illustrations?')) await illustrations();
     else if (h === 'links' || h.startsWith('links?')) await links();
+    else if (h === 'analytics/motifs' || h.startsWith('analytics/motifs?')) await semantic('motifs', h);
     else if (h.startsWith('analytics')) await analytics();
+    else if (h === 'concordance/meaning' || h.startsWith('concordance/meaning?')) await semantic('page', h);
     else if (/^(concordance|evidence)(\?|$)/.test(h)) await concordance();
     else if (h === 'data') await research('data');
     else if (h === 'method') await method();
@@ -150,7 +152,7 @@ async function route(e) {
 window.addEventListener('hashchange', route);
 // ссылка на раздел, который уже открыт (например, в подвале): hashchange не срабатывает — возвращаемся к началу страницы
 document.addEventListener('click', (e) => { const l = e.target.closest('a[href^="#"]'); if (!l || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; if (l.getAttribute('href') === location.hash || (l.getAttribute('href') === '#home' && !location.hash)) { e.preventDefault(); window.scrollTo({top: 0, behavior: 'smooth'}); } });
-const TITLES = {'library/project': EN ? 'Project publications' : 'Статьи проекта', 'library/studies': EN ? 'Research on the topic' : 'Исследования по теме', about: EN ? 'About the project' : 'О проекте', concordance: 'Конкорданс', evidence: 'Конкорданс', data: 'Данные', atlas: 'Атлас', peoples: 'Народы', people: 'Народы', library: 'Библиотека', book: 'Библиотека', illustrations: 'Иллюстрации', links: 'Связи', analytics: 'Аналитика', publications: 'Публикации', studies: EN ? 'Research on the topic' : 'Исследования по теме', scope: 'Границы и категории', method: 'Метод и данные'};
+const TITLES = {'library/project': EN ? 'Project publications' : 'Статьи проекта', 'library/studies': EN ? 'Research on the topic' : 'Исследования по теме', about: EN ? 'About the project' : 'О проекте', 'concordance/meaning': EN ? 'Search by meaning' : 'Поиск по смыслу', 'analytics/motifs': EN ? 'Map of motifs' : 'Карта мотивов', concordance: 'Конкорданс', evidence: 'Конкорданс', data: 'Данные', atlas: 'Атлас', peoples: 'Народы', people: 'Народы', library: 'Библиотека', book: 'Библиотека', illustrations: 'Иллюстрации', links: 'Связи', analytics: 'Аналитика', publications: 'Публикации', studies: EN ? 'Research on the topic' : 'Исследования по теме', scope: 'Границы и категории', method: 'Метод и данные'};
 
 function mapIn(el, opts) {
   const draw = () => SibMap.draw(el, opts());
@@ -376,8 +378,14 @@ async function research(page) {
   if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=105'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Research[page](V, {get, esc, toH, fmt, PER, NAT, EN, cites, citeDialog, reportLinks, SITE_URL, pad5, project});
 }
+// смысловой слой: поиск по смыслу, похожие фрагменты, карта мотивов (assets/semantic.js, data/semantic/)
+const semLoad = async () => { if (!window.Semantic) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/semantic.js?v=1'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); };
+window.semLoad = semLoad;
+const semCtx = () => ({get, esc, toH, fmt, PER, NAT, EN, citeDialog, crumbs, pad5, SITE_URL});
+window.semCtx = semCtx;
+async function semantic(kind, h) { await semLoad(); if (kind === 'motifs') await window.Semantic.motifs(V, semCtx()); else await window.Semantic.page(V, semCtx(), h); }
 async function concordance() {
-  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=105'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=106'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Concordance.render(V, {get, esc, toH, fmt, PER, NAT, EN, citeDialog, pageRef, SITE_URL, pad5});
 }
 async function atlas2() {
@@ -508,7 +516,7 @@ function seriesChart(el, s) {
 // ---------- библиотека, страница книги, читалка: assets/library.js ----------
 const libLoad = async () => {
   if (window.Lib) return;
-  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=105'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=106'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   window.Lib = window.LibInit({V, get, esc, toH, fmt, yr, PER, NAT, EN, C, getRoutes, inBox, ruOf, NAT_RU, ROLE_RU, crumbs, citeDialog, reportLinks, SITE_URL, pad5, setDestroy: (f) => { atlasDestroy = f; }});
 };
 async function library() { await libLoad(); return window.Lib.library(); }
@@ -669,7 +677,7 @@ function loadScript(src) { return new Promise((res, rej) => { if (window.ForceGr
 
 // ---------------- аналитика (assets/analytics.js) ----------------
 async function analytics() {
-  if (!window.Analytics) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/analytics.js?v=105'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Analytics) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/analytics.js?v=106'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   const [A, VF] = await Promise.all([get('analytics.json'), getV()]);
   const SA = !!(VF.sample_annotation && VF.sample_annotation.verified);  // оценки и отношения — только после проверки разметки
   const ex = (dim) => A.expert.filter((r) => r.dimension === dim);
@@ -789,6 +797,7 @@ async function method() {
     ['Иллюстрации', 'цифровая обработка с проверкой', 'Страницы с графикой отбираются в сканах Internet Archive автоматически: вклейки и пробелы в наборе определяются по разметке распознанного текста, графическая область — по изображению страницы. Альбомные вклейки поворачиваются так, чтобы подпись распознавалась наиболее надёжно. Подписью считаются строки под изображением; иллюстрация привязывается к абзацу библиотеки по совпадению текста соседних страниц. Для книг из Project Gutenberg изображения и набранные подписи берутся прямо из HTML-издания, а сканы целых вклеек делятся на отдельные снимки. Подписи переведены на русский язык. Народы и места указываются, только если они названы в подписи источника; регион определяется по местам из подписи, а если их нет — по соседнему абзацу.'],
     ...(SA ? [['Разметка выборки', 'экспертная разметка', 'Выборка стратифицирована по стране автора и периоду: 250 описаний коренных народов и 100 фрагментов об отношениях между группами. При разметке 20 описаний признаны не относящимися к народам Сибири (топоним, другой регион или ошибочно опознанная группа) и исключены из расчётов, поэтому оценки строятся по 230 описаниям из 61 книги; в 16 фрагментах отношения между группами не выражены, и анализ отношений опирается на остальные 84. Для каждого фрагмента определены оценка, рамка описания (иерархия «цивилизованности», хозяйство, контакт и т. д.), источник знания (личное наблюдение или пересказ) и тип отношения. Разметка выполнена по протоколу проекта и проверена экспертами; на ней построены все выводы об оценках и отношениях.']] : []),
     ['Корпусный анализ', 'цифровая обработка', 'Частоты по десятилетиям, коллокации, дискурсы, тематическое моделирование, сети совместных упоминаний и цитирования, поиск текстовых заимствований, статистические модели с учётом того, что фрагменты одной книги не независимы.'],
+    ['Смысловой слой', 'цифровая обработка с экспертной проверкой', 'Каждый абзац текста длиной от 20 слов (длинный — частями до 200 слов) представлен вектором многоязычной языковой модели: близкие по смыслу абзацы получают близкие векторы на любом из языков корпуса. Модель BAAI/bge-m3 даёт готовые «похожие фрагменты» к каждому абзацу, карту мотивов из 40 тематических групп и кандидатов в заимствования через пересказ и перевод; модель multilingual-e5-small работает в браузере читателя и обеспечивает поиск по смыслу. Это эвристические инструменты поиска материала: на них не строятся подсчёты, а кандидаты в заимствования и выдача поиска проверяются экспертами (слепая оценка выдачи по 48 запросам проекта). Расчёт, параметры и отчёт о проверке — в каталоге pipeline/semantic репозитория.'],
     ['Интерпретация', 'экспертная работа', 'Закономерности интерпретируются по исходным фрагментам: от частот, подборок цитат и маршрутов можно перейти к абзацам, на которых они основаны; для статистических показателей указаны выборка и способ расчёта.']];
   const VS = VF.summary || [];
   V.innerHTML = `<section class="band"><div class="wrap">

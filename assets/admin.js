@@ -8,6 +8,8 @@
      data/review/books_queue.json     — предложенные новые книги (обрабатывает конвейер при сборке)
      data/review/illustrations_review.json — проверка иллюстраций (подпись, перевод, тип, поворот, отбор)
      data/review/annotation_review.json — экспертная проверка разметки выборки (оценка, источник знания, рамка)
+     data/review/semantic_eval_review.json — слепая оценка выдачи поиска по смыслу (pipeline/semantic/evaluate.py)
+     data/review/semantic_reuse_review.json — проверка кандидатов в заимствования по смыслу (pipeline/semantic/reuse.py)
      data/publications.json, data/project.json — публикации и сведения о проекте */
 const REPO = 'pavelaleks/iter-sibiricum', BRANCH = 'main';
 const A = document.getElementById('A');
@@ -86,7 +88,7 @@ async function start() {
 function route() {
   const t = (location.hash.slice(1) || 'routes').split('/');
   document.querySelectorAll('#atabs a').forEach((a) => a.classList.toggle('on', a.dataset.t === t[0]));
-  ({routes, books, ills, ann, pubs, team, log}[t[0]] || routes)(t[1]);
+  ({routes, books, ills, ann, sem, reuse, pubs, team, log}[t[0]] || routes)(t[1]);
 }
 
 // ---------- маршруты ----------
@@ -320,6 +322,101 @@ async function ann() {
       await commitJSON('data/review/annotation_review.json', (Q) => { for (const [id, x] of Object.entries(ch)) { const u = U.find((y) => y.id === id);
         Q[id] = {pol: x.pol ?? Q[id]?.pol ?? u.pol, obs: x.obs ?? Q[id]?.obs ?? u.obs, frame: x.frame ?? Q[id]?.frame ?? u.frame, note: x.note ?? Q[id]?.note ?? '', by: WHO, date: today()}; } return Q; }, `Разметка: проверено ${n}`);
       toast(`Сохранено: ${n}.`); ann(); } catch (err) { toast(err.message, true); e.target.disabled = false; } };
+  draw();
+}
+
+// ---------- смысловой слой: тексты абзацев по сквозному номеру (как в конкордансе) ----------
+let SMETA = null;
+async function smeta() {
+  if (SMETA) return SMETA;
+  const m = await site('data/search/meta.json'); m.offs = m.books.map((b) => b.o); m.byId = Object.fromEntries(m.books.map((b) => [b.id, b])); m.blocks = {};
+  return (SMETA = m);
+}
+function sloc(m, gi) { let lo = 0, hi = m.offs.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (m.offs[mid] <= gi) lo = mid; else hi = mid - 1; }
+  const b = m.books[lo]; let k = gi - b.o, kk = k, pid = 0; for (const [s, n] of b.r) { if (kk < n) { pid = s + kk; break; } kk -= n; } return {w: b.id, k, p: String(pid).padStart(5, '0')}; }
+function sgi(m, w, pid) { const b = m.byId[w]; if (!b) return null; let k = 0; for (const [s, n] of b.r) { if (+pid >= s && +pid < s + n) return b.o + k + +pid - s; k += n; } return null; }
+async function stext(gi) { const m = await smeta(), L = sloc(m, gi), j = Math.floor(L.k / m.block); const B = await (m.blocks[L.w + j] ||= site(`data/search/t/${L.w}-${j}.json`)); return {...L, t: B[L.k % m.block][2]}; }
+const wlab = (w) => (D.W[w] ? `${D.W[w].label} · ${D.W[w].lang}` : w);
+
+// ---------- проверка поиска по смыслу (слепая оценка) ----------
+// Пул: data/review/semantic_eval.json (по запросу — объединение первых 10 абзацев трёх режимов, порядок случайный).
+// Оценки: data/review/semantic_eval_review.json = {запрос: {gi: {r: 0|1|2, by, date}}}.
+async function sem(qid) {
+  A.innerHTML = '<div class="wrap loading">Загрузка…</div>';
+  const [pool, rev] = await Promise.all([site('data/review/semantic_eval.json'), readJSON('data/review/semantic_eval_review.json', {})]);
+  const R = rev.data, Q = pool.queries, ch = {};
+  const nDone = (q) => q.items.filter((g) => R[q.id] && R[q.id][g] != null).length;
+  const rel = (q, g) => (R[q.id] && R[q.id][g] ? R[q.id][g].r : null);
+  // показатели по оценённым запросам (все абзацы пула оценены)
+  const RUNS = {lex: 'точный поиск (BM25)', site_ru: 'по смыслу на сайте (e5)', bge_ru: 'bge-m3 (без браузера)'};
+  const metrics = () => { const full = Q.filter((q) => nDone(q) === q.items.length); if (!full.length) return '<p class="mute">Показатели появятся, когда будет полностью оценён хотя бы один запрос.</p>';
+    const dcg = (L) => L.reduce((a, r, i) => a + (2 ** r - 1) / Math.log2(i + 2), 0);
+    const row = (k) => { let p = 0, nd = 0, m = 0; for (const q of full) { const L = q.runs[k].map((g) => rel(q, g) || 0); p += L.filter((r) => r >= 1).length / 10; m += L.reduce((a, b) => a + b, 0) / 10;
+      const ideal = q.items.map((g) => rel(q, g) || 0).sort((a, b) => b - a).slice(0, 10); nd += dcg(ideal) ? dcg(L) / dcg(ideal) : 0; }
+      return `<tr><td>${RUNS[k]}</td><td class="n">${(p / full.length).toFixed(2)}</td><td class="n">${(m / full.length).toFixed(2)}</td><td class="n">${(nd / full.length).toFixed(2)}</td></tr>`; };
+    return `<table><thead><tr><th>Режим</th><th class="n">P@10 (≥ 1)</th><th class="n">ср. оценка</th><th class="n">nDCG@10</th></tr></thead><tbody>${Object.keys(RUNS).map(row).join('')}</tbody></table><p class="small mute">По ${full.length} полностью оценённым запросам из ${Q.length}. nDCG@10 считается относительно лучшего порядка абзацев пула.</p>`; };
+  if (!qid || !Q.find((q) => q.id === qid)) {
+    A.innerHTML = `<section class="wrap band"><h1>Проверка поиска по смыслу</h1>
+      <p class="lede">Для каждого проверочного запроса собраны абзацы, найденные тремя способами: точным поиском по словам, поиском по смыслу на сайте и более сильной моделью bge-m3. Способ не указан, порядок случайный. Оцените, насколько абзац отвечает запросу: <b>2</b> — о том, <b>1</b> — отчасти, <b>0</b> — не о том. По оценкам считаются показатели качества; поиск по смыслу открывается читателям как основной режим, только если он не уступает точному.</p>
+      <h2>Показатели</h2>${metrics()}
+      <h2>Запросы</h2><div class="scroll"><table><thead><tr><th>Запрос</th><th class="n">Абзацев</th><th class="n">Оценено</th></tr></thead><tbody>${Q.map((q) => `<tr class="click"><td><a href="#sem/${q.id}">${esc(q.ru)}</a></td><td class="n">${q.items.length}</td><td class="n">${nDone(q)}</td></tr>`).join('')}</tbody></table></div></section>`;
+    return;
+  }
+  const q = Q.find((x) => x.id === qid), idx = Q.indexOf(q);
+  A.innerHTML = `<section class="wrap band"><p><a href="#sem">← все запросы</a></p><h1>«${esc(q.ru)}»</h1><p class="mute">${esc(q.en)} · запрос ${idx + 1} из ${Q.length}</p>
+    <div id="slist"><p class="mute">Загрузка абзацев…</p></div>
+    <p class="savebar"><button id="ssave" class="primary" disabled>Сохранить оценки</button> <span id="scnt" class="mute"></span> ${idx + 1 < Q.length ? `<a href="#sem/${Q[idx + 1].id}">следующий запрос →</a>` : ''}</p></section>`;
+  const T = await Promise.all(q.items.map(stext));
+  document.getElementById('slist').innerHTML = T.map((x, i) => { const g = q.items[i], r = rel(q, g);
+    return `<div class="acard${r != null ? ' ok' : ''}" data-g="${g}"><div class="small mute">${i + 1}. ${esc(wlab(x.w))} · <a href="./#book-${x.w}-p${x.p}" target="_blank" rel="noopener">абз. ${+x.p}</a>${r != null ? ` · оценил(а) ${esc(R[q.id][g].by)}` : ''}</div>
+      <blockquote lang="${esc(D.W[x.w] ? D.W[x.w].lang : '')}">${esc(x.t)}</blockquote>
+      <div class="row seg">${[2, 1, 0].map((v) => `<button type="button" data-r="${v}" class="${r === v ? 'on' : ''}">${v} — ${pool.scale[v]}</button>`).join('')}</div></div>`; }).join('');
+  const upd = () => { const n = Object.keys(ch).length; document.getElementById('ssave').disabled = !n; document.getElementById('scnt').textContent = n ? `к сохранению: ${n}` : ''; };
+  document.getElementById('slist').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (!b) return; const c = b.closest('.acard'); ch[c.dataset.g] = +b.dataset.r; c.querySelectorAll('[data-r]').forEach((x) => x.classList.toggle('on', x === b)); upd(); });
+  document.getElementById('ssave').onclick = async (e) => { e.target.disabled = true;
+    try { const n = Object.keys(ch).length; await commitJSON('data/review/semantic_eval_review.json', (X) => { X[q.id] ||= {}; for (const [g, r] of Object.entries(ch)) X[q.id][g] = {r, by: WHO, date: today()}; return X; }, `Поиск по смыслу: оценки «${q.ru}» (${n})`);
+      toast(`Сохранено: ${n}.`); sem(qid); } catch (err) { toast(err.message, true); e.target.disabled = false; } };
+}
+
+// ---------- кандидаты в заимствования по смыслу ----------
+// data/semantic/reuse_candidates.json (pipeline/semantic/reuse.py); решения — data/review/semantic_reuse_review.json = {ключ: {v, note, by, date}}.
+const RV = {borrow: 'заимствование (пересказ, перевод, цитата)', source: 'общий источник', theme: 'только сходная тема', error: 'ошибка (служебный текст, распознавание)'};
+async function reuse() {
+  A.innerHTML = '<div class="wrap loading">Загрузка…</div>';
+  const [C, rev] = await Promise.all([site('data/semantic/reuse_candidates.json'), readJSON('data/review/semantic_reuse_review.json', {})]);
+  const R = rev.data, ch = {}, st = {f: 'xl', todo: true, page: 0}, PER = 10;
+  const key = (r) => `${r.b}_${r.bp}|${r.s}_${r.sp}`;
+  A.innerHTML = `<section class="wrap band"><h1>Заимствования: кандидаты по смыслу</h1>
+    <p class="lede">Пары абзацев из разных книг, очень близкие по смыслу (модель bge-m3), которых нет среди дословных совпадений 8-грамм. Так находятся пересказы, переводы и сокращённые цитаты — в том числе между книгами на разных языках. Прочитайте оба абзаца и отметьте, что это. Подтверждённые пары войдут в раздел «Общие отрывки».</p>
+    <p class="mute">Кандидатов: ${C.length}; межъязыковых — ${C.filter((r) => r.xl).length}; проверено — <b>${C.filter((r) => R[key(r)]).length}</b>.</p>
+    <div class="row"><label>Показать <select id="rf"><option value="xl">на разных языках</option><option value="same">на одном языке, не дословно</option><option value="verb">на одном языке, близко к дословному</option><option value="sa">у одного автора</option><option value="all">все</option></select></label>
+      <label class="ck"><input type="checkbox" id="rt" checked> только непроверенные</label></div>
+    <div id="rlist"></div><div class="row" id="rpg"></div>
+    <p class="savebar"><button id="rsave" class="primary" disabled>Сохранить</button> <span id="rcnt" class="mute"></span></p></section>`;
+  const flt = (r) => (st.f === 'xl' ? r.xl : st.f === 'same' ? !r.xl && r.ov < 0.2 && !r.sa : st.f === 'verb' ? !r.xl && r.ov >= 0.2 : st.f === 'sa' ? r.sa : true) && (!st.todo || !R[key(r)]);
+  const draw = async () => {
+    const L = C.filter(flt), pages = Math.ceil(L.length / PER); st.page = Math.min(st.page, Math.max(0, pages - 1));
+    const P = L.slice(st.page * PER, st.page * PER + PER), m = await smeta();
+    const T = await Promise.all(P.map(async (r) => [await stext(sgi(m, r.b, r.bp)), await stext(sgi(m, r.s, r.sp))]));
+    document.getElementById('rlist').innerHTML = P.map((r, i) => { const k = key(r), v = (ch[k] || R[k] || {}).v;
+      return `<div class="acard${R[k] ? ' ok' : ''}" data-k="${esc(k)}"><div class="small mute">близость ${(r.c / 1000).toFixed(3)} · общих 5-грамм ${Math.round(r.ov * 100)} %${r.sa ? ' · тот же автор' : ''}${R[k] ? ` · проверил(а) ${esc(R[k].by)}, ${esc(R[k].date)}` : ''}</div>
+        <div class="cols"><div><p class="small"><b>${esc(wlab(r.b))}</b>, <a href="./#book-${r.b}-p${r.bp}" target="_blank" rel="noopener">абз. ${+r.bp}</a> (позднее)</p><blockquote>${esc(T[i][0].t)}</blockquote></div>
+          <div><p class="small"><b>${esc(wlab(r.s))}</b>, <a href="./#book-${r.s}-p${r.sp}" target="_blank" rel="noopener">абз. ${+r.sp}</a> (ранее)</p><blockquote>${esc(T[i][1].t)}</blockquote></div></div>
+        <div class="row seg">${Object.entries(RV).map(([a, t]) => `<button type="button" data-v="${a}" class="${v === a ? 'on' : ''}">${t}</button>`).join('')}</div>
+        <label>Комментарий<input data-n value="${esc((ch[k] || R[k] || {}).note || '')}" placeholder="например: перевод с указанием источника на с. 42"></label></div>`; }).join('') || '<p class="mute">Здесь пусто.</p>';
+    document.getElementById('rpg').innerHTML = pages > 1 ? Array.from({length: pages}, (_, i) => `<button type="button" data-p="${i}" ${i === st.page ? 'class="on"' : ''}>${i + 1}</button>`).join('') : '';
+  };
+  const upd = () => { const n = Object.keys(ch).length; document.getElementById('rsave').disabled = !n; document.getElementById('rcnt').textContent = n ? `к сохранению: ${n}` : ''; };
+  const list = document.getElementById('rlist');
+  list.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b) return; const c = b.closest('.acard'), k = c.dataset.k; ch[k] = {...(ch[k] || {}), v: b.dataset.v}; c.querySelectorAll('[data-v]').forEach((x) => x.classList.toggle('on', x === b)); upd(); });
+  list.addEventListener('input', (e) => { if (!e.target.hasAttribute('data-n')) return; const k = e.target.closest('.acard').dataset.k; ch[k] = {...(ch[k] || {}), note: e.target.value}; upd(); });
+  document.getElementById('rpg').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) { st.page = +b.dataset.p; draw(); scrollTo(0, 0); } });
+  document.getElementById('rf').onchange = (e) => { st.f = e.target.value; st.page = 0; draw(); };
+  document.getElementById('rt').onchange = (e) => { st.todo = e.target.checked; st.page = 0; draw(); };
+  document.getElementById('rsave').onclick = async (e) => { e.target.disabled = true;
+    try { const bad = Object.entries(ch).filter(([, x]) => !x.v); if (bad.length) throw new Error('Выберите решение для каждой изменённой пары.');
+      const n = Object.keys(ch).length; await commitJSON('data/review/semantic_reuse_review.json', (X) => { for (const [k, x] of Object.entries(ch)) X[k] = {v: x.v, note: x.note ?? X[k]?.note ?? '', by: WHO, date: today()}; return X; }, `Заимствования по смыслу: проверено ${n}`);
+      toast(`Сохранено: ${n}.`); reuse(); } catch (err) { toast(err.message, true); e.target.disabled = false; } };
   draw();
 }
 

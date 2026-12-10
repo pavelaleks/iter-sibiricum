@@ -510,11 +510,12 @@ window.LibInit = (X) => {
       const n = JOIN[pb.dataset.p] || pb.dataset.p, url = `${SITE_URL}#book-${toH(id)}-p${n}`, pg = pageOf(n), r = pb.getBoundingClientRect();
       pop.innerHTML = `<p class="small mute">${T('Абзац', 'Paragraph')} ${+n}${pg ? ` · ${T('с.', 'p.')} ${pg[2] + 1}${(() => { const c = CONTS[n]; const q = c && pageOf(c[c.length - 1]); return q && q[1] === pg[1] && q[2] > pg[2] ? '–' + (q[2] + 1) : ''; })()} ${T('скана', 'of the scan')}` : ''}</p>
         <button role="menuitem" data-a="link">${T('Скопировать ссылку на абзац', 'Copy a link to the paragraph')}</button><button role="menuitem" data-a="cite">${T('Цитировать абзац', 'Cite the paragraph')}</button>${window.Excerpts ? `<button role="menuitem" data-a="xc">${Excerpts.has(id, n) ? T('★ Убрать из выписок', '★ Remove from excerpts') : T('☆ В выписки', '☆ Add to excerpts')}</button>` : ''}
-        ${pg ? `<button role="menuitem" data-a="scan">${T('Показать скан страницы', 'Show the scanned page')}</button>` : ''}<a role="menuitem" class="btn" href="${esc(reportHref(n))}" target="_blank" rel="noopener">${T('Сообщить об ошибке в тексте', 'Report an error in the text')}</a>`;
+        <button role="menuitem" data-a="sim">${T('≈ Похожие у других авторов', '≈ Similar passages by other authors')}</button>${pg ? `<button role="menuitem" data-a="scan">${T('Показать скан страницы', 'Show the scanned page')}</button>` : ''}<a role="menuitem" class="btn" href="${esc(reportHref(n))}" target="_blank" rel="noopener">${T('Сообщить об ошибке в тексте', 'Report an error in the text')}</a>`;
       pop.hidden = false; pop.style.top = (scrollY + r.bottom + 6) + 'px'; pop.style.left = Math.max(8, Math.min(innerWidth - 300, r.left)) + 'px';
       pop.querySelector('[data-a="link"]').onclick = async (ev) => { try { await navigator.clipboard.writeText(url); ev.target.textContent = T('Ссылка скопирована', 'Link copied'); } catch (x) { ev.target.textContent = url; } setTimeout(closePop, 900); };
       pop.querySelector('[data-a="cite"]').onclick = () => { closePop(); citeDialog(w, +n); };
       const xb = pop.querySelector('[data-a="xc"]'); if (xb) xb.onclick = () => { const on = Excerpts.toggle({w: id, p: n, txt: joinedText(n), q: T('читалка', 'reader')}); xb.textContent = on ? T('★ Добавлено в выписки', '★ Added to excerpts') : T('☆ Убрано из выписок', '☆ Removed from excerpts'); setTimeout(closePop, 700); };
+      pop.querySelector('[data-a="sim"]').onclick = () => { closePop(); simP = n; drwMode = ''; openD('sim'); };
       const sb = pop.querySelector('[data-a="scan"]'); if (sb) sb.onclick = () => { closePop(); if (!scanOn) toggleScan(true); showScan(pg[1], pg[2]); };
       pop.querySelector('button').focus();
     });
@@ -523,7 +524,7 @@ window.LibInit = (X) => {
     document.addEventListener('click', docClick);
 
     // ---------- панель: оглавление, поиск, вид ----------
-    const drw = $('drw'); let drwMode = '';
+    const drw = $('drw'); let drwMode = '', simP = null;
     const tocCur = () => { if (drwMode !== 'toc' || !BK.toc.length) return; const c = curPara(); let k = -1; BK.toc.forEach((e, i) => { if (+e.p <= c) k = i; }); drw.querySelectorAll('.rd-toc a').forEach((a, i) => a.classList.toggle('cur', i === k)); };
     const openD = (m) => {
       if (drwMode === m && !drw.hidden) return closeD();
@@ -547,6 +548,11 @@ window.LibInit = (X) => {
           $('fqh').innerHTML = hits.map(([n, a, m, z]) => `<li><a href="#" data-p="${n}"><span class="mute small">${T('абз.', 'para.')} ${+n}</span> …${esc(a)}<mark>${esc(m)}</mark>${esc(z)}…</a></li>`).join('');
           $('fqh').querySelectorAll('[data-p]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); if (S.only) { S.only = false; saveS(); render(); } goPara(a.dataset.p, null); if (innerWidth <= 960) closeD(); })); };
         let tm; $('fq').addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(run, 250); }); $('fq').focus(); if (q) run();
+      } else if (m === 'sim') {
+        $('drwT').textContent = T('Похожие у других авторов', 'Similar passages by other authors');
+        tb.innerHTML = `<p class="small mute">${T('Загрузка…', 'Loading…')}</p>`;
+        const n0 = simP || curPara();
+        (async () => { await window.semLoad(); if (drwMode === 'sim') await window.Semantic.similarPanel(tb, window.semCtx(), id, n0); })().catch(() => { tb.innerHTML = `<p class="small">${T('Не удалось загрузить данные.', 'Could not load the data.')}</p>`; });
       } else if (m === 'aa') {
         $('drwT').textContent = T('Вид текста', 'Text display');
         const seg = (k, arr) => `<div class="seg rd-seg" data-k="${k}">${arr.map(([v, t]) => `<button data-v="${v}" class="${String(S[k]) === String(v) ? 'on' : ''}">${t}</button>`).join('')}</div>`;
