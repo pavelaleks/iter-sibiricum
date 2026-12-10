@@ -1266,6 +1266,7 @@ code a{color:light-dark(#2f5f80,#8fbbdb)}
 .mf-zoom button{width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--paper);font-size:18px;line-height:1}
 .mf-side{max-height:calc(100vh - 110px);overflow-y:auto;position:sticky;top:80px;padding-right:6px;scrollbar-width:thin}
 .mf-side h2{font-size:22px;margin:0 0 6px}.mf-side h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:16px 0 6px;font-family:var(--sans)}
+.mf-h3n{text-transform:none;letter-spacing:0;font-weight:400}.mf-side .cc-bars em{font-style:normal;font-size:12px}
 .mf-kw{margin:0;font-family:var(--serif);font-size:15.5px;line-height:1.5}
 .mf-list{list-style:none;margin:8px 0 0;padding:0}
 .mf-list button{display:grid;grid-template-columns:minmax(0,1fr) 70px auto;gap:8px;align-items:center;width:100%;border:0;background:none;padding:4px 6px;border-radius:6px;text-align:left;font-size:14px;min-height:32px}

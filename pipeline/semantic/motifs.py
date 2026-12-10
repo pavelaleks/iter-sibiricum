@@ -18,7 +18,7 @@ import collections, json, re
 
 import numpy as np
 
-from common import OUT, SITE, WORK, center_by, conf, dump, load, paras, units, works
+from common import OUT, SITE, WORK, center_by, conf, dump, load, match_labels, paras, subset, units, works
 
 TOK = re.compile(r"[^\W\d_]{3,}", re.U)
 LANGS_KW = ('en', 'fr', 'de')
@@ -48,11 +48,13 @@ def ctfidf(docs_by_c, k, min_df=5, top=14):
 
 def main():
     C = conf()['motifs']
-    P = paras()
+    P0 = paras()
+    keep = ~np.load(WORK / 'junk.npy')          # без указателей, таблиц и мусора распознавания
+    P = subset(P0, keep)
     W = {w['id']: w for w in works()}
     order = [w['id'] for w in works()]
     n = len(P['gi'])
-    X = load(f'para_{C["model"]}').astype(np.float32)
+    X = load(f'para_{C["model"]}').astype(np.float32)[keep]
     Xc = center_by(X, P['lang']) if C['center_lang'] else X
     from sklearn.cluster import KMeans
     from sklearn.decomposition import PCA
@@ -78,8 +80,9 @@ def main():
     gi2i = {g: i for i, g in enumerate(P['gi'])}
     text = [''] * n
     for g, t in zip(G, T):
-        i = gi2i[g]
-        text[i] = (text[i] + ' ' + t) if text[i] else t
+        i = gi2i.get(g)
+        if i is not None:
+            text[i] = (text[i] + ' ' + t) if text[i] else t
     toks = [[x.lower() for x in TOK.findall(t)] for t in text]
     # служебные слова: 250 слов с наибольшей документной частотой в каждом языке (артикли, предлоги, местоимения…)
     stop = set()
@@ -135,19 +138,14 @@ def main():
             tot[lab[i]] += 1
             byp[W[P['w'][i]]['period']][lab[i]] += 1
         peoples[g['id']] = {'n': len(idx), 'c': tot, 'per': dict(byp)}
-    # названия групп
+    # названия групп: по совпадению ключевых слов с теми, что были при названии (номера групп при пересчёте меняются)
     lf = SITE / 'pipeline/semantic/motif_labels.json'
     L = json.load(open(lf, encoding='utf-8')) if lf.exists() else {}
-    clusters, need = [], []
+    LB = match_labels([kw_all[c] for c in range(C['k'])], L)
+    clusters, need = [], [c for c in range(C['k']) if LB[c] is None]
     for c in range(C['k']):
-        lb = L.get(str(c))
-        if lb and lb.get('kw'):
-            j = len(set(lb['kw'][:10]) & set(kw_all[c][:10])) / 10
-            if j < 0.3:
-                need.append(c); lb = None
-        elif not lb:
-            need.append(c)
-        clusters.append({'id': c, 'n': int(sizes[rank[c]]), 'ru': lb['ru'] if lb else '', 'en': lb['en'] if lb else '', 'note': (lb or {}).get('note', ''), 'note_en': (lb or {}).get('note_en', ''),
+        lb = LB[c] or {}
+        clusters.append({'id': c, 'n': int(sizes[rank[c]]), 'ru': lb.get('ru', ''), 'en': lb.get('en', ''), 'note': lb.get('note', ''), 'note_en': lb.get('note_en', ''),
                          'kw': kw_all[c], 'kwl': {l: kw_lang[l][c] for l in LANGS_KW}, 'ex': ex[c],
                          'per': dict(per[c]), 'nat': dict(nat[c]), 'lang': dict(lng[c]), 'sib': sib[c],
                          'books': dict(bk[c].most_common()), 'xy': [int(v) for v in np.median(q[lab == c], axis=0)]})
@@ -158,7 +156,6 @@ def main():
     rec.tofile(OUT / 'map.bin')
     dump(OUT / 'motifs.json', {'v': 1, 'model': 'BAAI/bge-m3', 'k': C['k'], 'n': n, 'books': order, 'clusters': clusters,
                                'totals': {k: dict(v) if isinstance(v, collections.Counter) else v for k, v in totals.items()}, 'peoples': peoples})
-    np.save(WORK / 'motif_labels_assigned.npy', lab)
     rep = {'k': C['k'], 'sizes': sizes[rank].tolist(), 'need_labels': need, 'peoples': len(peoples),
            'lang_purity_mean': round(float(np.mean([max(c['lang'].values()) / c['n'] for c in clusters])), 3)}
     json.dump(rep, open(WORK / 'motifs_report.json', 'w'))

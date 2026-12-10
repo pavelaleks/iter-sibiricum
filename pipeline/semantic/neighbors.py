@@ -27,6 +27,7 @@ def main():
     for b, (s, e) in enumerate(R.values()):
         book_of[s:e] = b
     gi = np.array(P['gi'])
+    junk = np.load(OUT.parent.parent / 'pipeline/semantic/work/junk.npy')
     k = C['k']
     nb_idx = np.zeros((len(gi), k), dtype=np.int32)
     nb_raw = np.zeros((len(gi), k), dtype=np.float32)
@@ -37,6 +38,7 @@ def main():
         for i in range(s, e):           # абзацы той же книги исключаются
             a, z = R[names[book_of[i]]]
             S[i - s, a:z] = -9
+        S[:, junk] = -9                 # и указатели, таблицы, мусор распознавания
         I = np.argpartition(-S, k, axis=1)[:, :k]
         o = np.argsort(-np.take_along_axis(S, I, 1), axis=1)
         I = np.take_along_axis(I, o, 1)
@@ -52,6 +54,9 @@ def main():
         D = {}
         for i in range(a, z):
             L = []
+            if junk[i]:
+                D[P['pid'][i]] = L
+                continue
             for j, c in zip(nb_idx[i], nb_raw[i]):
                 if c >= C['min_score']:
                     L += [int(gi[j]), int(round(float(c) * 1000))]
@@ -60,7 +65,7 @@ def main():
         tot += (d / f'{w}.json').stat().st_size
     # доля межъязыковых соседей и соседей того же автора (для отчёта)
     lang = np.array(P['lang'])
-    x_lang = float((lang[nb_idx] != lang[:, None]).mean())
+    x_lang = float((lang[nb_idx] != lang[:, None])[~junk].mean())
     top1 = float(np.median(nb_raw[:, 0]))
     rep = {'paragraphs': len(gi), 'k': k, 'center_lang': C['center_lang'], 'share_cross_lingual': round(x_lang, 3), 'median_top1': round(top1, 3), 'size_mb': round(tot / 1e6, 2)}
     json.dump(rep, open(OUT.parent.parent / 'pipeline/semantic/work/nn_report.json', 'w'))

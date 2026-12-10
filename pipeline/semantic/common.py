@@ -1,5 +1,5 @@
 """Общие функции смыслового слоя: загрузка окон, абзацев, векторов и метаданных книг."""
-import gzip, json, pathlib
+import gzip, json, pathlib, re
 
 import numpy as np
 
@@ -80,3 +80,56 @@ def book_ranges(P):
     if w0 is not None:
         R[w0] = (s, len(P['w']))
     return R
+
+
+WORDLIKE = re.compile(r"^[(\[«\"“'‘]*[^\W\d_]{2,}(?:[-'’][^\W\d_]+)*[.,;:!?)\]»\"”'’]*$")
+JUNK_SHARE = 0.6
+
+
+def junk_mask(P, G, T):
+    """Абзацы, где меньше JUNK_SHARE «слов» (буквенных токенов от 2 знаков): предметные указатели, таблицы, мусор
+    распознавания. Они не входят в соседей, карту мотивов, кандидаты в заимствования и индекс поиска."""
+    import collections
+    tok = collections.Counter(); good = collections.Counter()
+    for g, t in zip(G, T):
+        for x in t.split():
+            tok[int(g)] += 1
+            if WORDLIKE.match(x):
+                good[int(g)] += 1
+    return np.array([good[g] / max(1, tok[g]) < JUNK_SHARE for g in P['gi']])
+
+
+def subset(P, mask):
+    return {k: [v for v, m in zip(L, mask) if m] for k, L in P.items()}
+
+
+def match_labels(kws, L, need=3):
+    """Названия мотивов по ключевым словам: каждой группе — запись motif_labels.json с наибольшим числом общих слов
+    среди 10 первых (не меньше need); одна запись — не больше чем одной группе."""
+    pairs = sorted(((len(set(k[:10]) & set(lb.get('kw', [])[:10])), c, key) for c, k in enumerate(kws) for key, lb in L.items()), reverse=True)
+    out, used = [None] * len(kws), set()
+    for ov, c, key in pairs:
+        if ov < need or out[c] is not None or key in used:
+            continue
+        out[c] = L[key]; used.add(key)
+    return out
+
+
+def query_sentences():
+    """Фразы на русском и английском для среднего вектора запроса этого языка (поиск с вычитанием языкового среднего):
+    русские предложения из документации репозитория (*.md) и английские строки перевода сайта (assets/i18n-en.js)."""
+    import glob
+    ru = set()
+    for f in sorted(glob.glob(str(SITE / '**/*.md'), recursive=True)):
+        if '/semantic/eval/' in f:
+            continue
+        t = open(f, encoding='utf-8', errors='ignore').read()
+        t = re.sub(r'`[^`]*`|\[[^\]]*\]\([^)]*\)|https?://\S+', '', t)
+        for x in re.split(r'(?<=[.!?])\s+|\n+', t):
+            x = x.strip(' -*#|>')
+            if 40 <= len(x) <= 300 and len(re.findall('[а-яёА-ЯЁ]', x)) > 0.6 * len(re.findall(r'[^\W\d_]', x)):
+                ru.add(x)
+    js = open(SITE / 'assets/i18n-en.js', encoding='utf-8').read()
+    D = json.loads(js[js.index('{'):js.rindex('}') + 1])
+    en = {v for v in D.values() if isinstance(v, str) and 40 <= len(v) <= 300 and not re.search('[а-яё]', v)}
+    return {'ru': sorted(ru), 'en': sorted(en)}

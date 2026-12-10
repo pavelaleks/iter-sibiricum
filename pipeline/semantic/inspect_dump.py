@@ -28,7 +28,7 @@ def main():
         L += ['## Поиск: первые 5 абзацев', '']
         for qid, r in R.items():
             L += [f'### {Q[qid]["ru"]}', '']
-            for key in ('site_ru', 'bge_ru', 'lex'):
+            for key in ('site_ru', 'e5_ru', 'bge_ru', 'lex'):
                 L.append(f'**{key}**')
                 for g, s in r[key][:5]:
                     L.append(f'- {s:.3f} {lab(g)}: {snip(g, 200)}')
@@ -45,9 +45,9 @@ def main():
             L.append(f'- {lab(g)}: {snip(g, 220)}')
         L.append('')
     # соседи: примеры для случайных абзацев о Сибири
-    idx = np.load(WORK / 'nn_idx.npy'); raw = np.load(WORK / 'nn_raw.npy')
+    idx = np.load(WORK / 'nn_idx.npy'); raw = np.load(WORK / 'nn_raw.npy'); junk = np.load(WORK / 'junk.npy')
     rnd = np.random.default_rng(3)
-    cand = [i for i in range(len(P['gi'])) if P['sib'][i] and P['words'][i] >= 60]
+    cand = [i for i in range(len(P['gi'])) if P['sib'][i] and P['words'][i] >= 60 and not junk[i]]
     L += ['## Соседи (12 случайных абзацев о Сибири)', '']
     for i in rnd.choice(cand, 12, replace=False):
         g = P['gi'][i]

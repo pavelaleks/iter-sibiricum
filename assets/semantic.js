@@ -106,6 +106,13 @@ window.Semantic = (() => {
     return v;
   }
   const ix0 = () => ENG.ix || {query_prefix: 'query: '};
+  // вычитание среднего вектора запросов этого языка (индекс построен по векторам без языкового среднего)
+  function center(v, q) {
+    if (!ENG.ix.center) return v;
+    const mu = ENG.ix.mu['q_' + (/[а-яё]/i.test(q) ? 'ru' : 'en')]; if (!mu) return v;
+    let s = 0; for (let j = 0; j < v.length; j++) { v[j] -= mu[j]; s += v[j] * v[j]; } s = Math.sqrt(s) || 1;
+    for (let j = 0; j < v.length; j++) v[j] /= s; return v;
+  }
   const list = (k) => (ENG.lists[k] ||= BIN(`data/semantic/ix/l${k}.bin`).then((b) => { const n = new Uint32Array(b, 0, 1)[0]; return {n, gi: new Uint32Array(b, 4, n), sc: new Float32Array(b, 4 + 4 * n, n), code: new Int8Array(b, 4 + 8 * n, n * ENG.ix.dim)}; }));
   // лучшие абзацы: nprobe ближайших групп, точная близость окон, по абзацу — лучшее окно
   async function search(v, nprobe, keep, limit) {
@@ -210,7 +217,7 @@ window.Semantic = (() => {
         }
         S.innerHTML = `<p class="sm-load mute">${T('Поиск…', 'Searching…')}</p>`;
         const m = await meta();
-        const v = await embed(st.q);
+        const v = center(await embed(st.q), st.q);
         const filt = st.per || st.nat || st.lang || st.sib;
         const keep = filt ? (g) => { const L = locate(m, g), w = W[L.w]; return !!w && (!st.per || w.period === st.per) && (!st.nat || w.nat === st.nat) && (!st.lang || w.lang === st.lang) && (!st.sib || L.sib); } : null;
         ALL = await search(v, filt ? Math.min(ENG.ix.nlist, ENG.ix.nprobe * 3) : ENG.ix.nprobe, keep, 300);
@@ -296,7 +303,7 @@ window.Semantic = (() => {
     const W = Object.fromEntries(works.map((w) => [w.id, w])), G = Object.fromEntries(groups.map((g) => [g.id, g]));
     const n = M.n, dv = new DataView(buf), PX = new Float32Array(n), PY = new Float32Array(n), PC = new Uint8Array(n), PB = new Uint8Array(n), PG = new Uint32Array(n);
     for (let i = 0; i < n; i++) { const o = i * 10; PG[i] = dv.getUint32(o, true); PX[i] = dv.getUint16(o + 4, true) / 65535; PY[i] = dv.getUint16(o + 6, true) / 65535; PC[i] = dv.getUint8(o + 8); PB[i] = dv.getUint8(o + 9); }
-    const BK = M.books.map((id) => W[id]);
+    const BK = M.books.map((id) => W[id]), NB = works.reduce((a, w) => ((a[w.nat] = (a[w.nat] || 0) + 1), a), {});
     const K = M.clusters, name = (c) => (EN ? c.en : c.ru) || c.kw.slice(0, 3).join(', ');
     const q0 = new URLSearchParams(location.hash.split('?')[1] || '');
     const st = {c: q0.has('c') ? +q0.get('c') : -1, g: G[q0.get('g')] && M.peoples[q0.get('g')] ? q0.get('g') : '', col: ['per', 'lang', 'nat'].includes(q0.get('col')) ? q0.get('col') : 'm'};
@@ -355,12 +362,12 @@ window.Semantic = (() => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, Wd, Ht);
       const base = cv('--land2'), acc = cv('--acc'), sel = st.c, hiG = !!GSET, rad = Math.max(1, Math.min(2.6, 0.9 * Math.sqrt(vw.k)));
       // фон: все точки бледно; затем выделенные
-      ctx.globalAlpha = st.col === 'm' ? (sel >= 0 || hiG ? 0.16 : 0.32) : (sel >= 0 || hiG ? 0.12 : 0.5);
+      ctx.globalAlpha = st.col === 'm' ? (sel >= 0 || hiG ? 0.22 : 0.36) : (sel >= 0 || hiG ? 0.14 : 0.5);
       const byCol = new Map();
       for (let i = 0; i < n; i++) { const c = st.col === 'm' ? base : colorOf(i); let L = byCol.get(c); if (!L) byCol.set(c, (L = [])); L.push(i); }
       for (const [c, L] of byCol) { ctx.fillStyle = c; for (const i of L) ctx.fillRect(sx(PX[i]) - rad / 2, sy(PY[i]) - rad / 2, rad, rad); }
       if (sel >= 0 || hiG) {
-        ctx.globalAlpha = 0.85; const r2 = rad + 0.6;
+        ctx.globalAlpha = 0.85; const r2 = rad + (hiG ? 1.6 : 0.6);
         for (let i = 0; i < n; i++) { if ((sel >= 0 && PC[i] !== sel) || (hiG && !GSET[i])) continue; ctx.fillStyle = st.col === 'm' ? (hiG && sel < 0 ? cv('--acc2') : acc) : colorOf(i); ctx.fillRect(sx(PX[i]) - r2 / 2, sy(PY[i]) - r2 / 2, r2, r2); }
       }
       ctx.globalAlpha = 1;
@@ -369,11 +376,11 @@ window.Semantic = (() => {
       const placed = [];
       for (const c of [...K].sort((a, b) => (b.id === sel) - (a.id === sel) || b.n - a.n)) {
         const x = sx(c.xy[0] / 65535), y = sy(c.xy[1] / 65535); if (x < 0 || y < 0 || x > Wd || y > Ht) continue;
-        const t = name(c), tw = ctx.measureText(t).width + 10, bx = [x - tw / 2, y - 9, x + tw / 2, y + 9];
+        const t = name(c), tw = ctx.measureText(t).width + 10, xx = Math.max(tw / 2 + 2, Math.min(Wd - tw / 2 - 2, x)), bx = [xx - tw / 2, y - 9, xx + tw / 2, y + 9];
         if (c.id !== sel && placed.some((p) => !(bx[2] < p[0] || bx[0] > p[2] || bx[3] < p[1] || bx[1] > p[3]))) continue;
         placed.push(bx);
         ctx.fillStyle = cv('--paper'); ctx.globalAlpha = c.id === sel ? 0.95 : 0.78; ctx.fillRect(bx[0], bx[1], tw, 18); ctx.globalAlpha = 1;
-        ctx.fillStyle = c.id === sel ? acc : cv('--ink'); ctx.fillText(t, x, y + 0.5);
+        ctx.fillStyle = c.id === sel ? acc : cv('--ink'); ctx.fillText(t, xx, y + 0.5);
       }
       legend();
     }
@@ -448,7 +455,7 @@ window.Semantic = (() => {
         <h3>${T('Ключевые слова', 'Key words')}</h3><p class="mf-kw">${c.kw.map(esc).join(', ')}</p>
         <p class="small mute">${Object.entries(c.kwl).filter(([, v]) => v.length).map(([l, v]) => `<b>${esc(T(...LANGN[l]))}</b> ${v.slice(0, 6).map(esc).join(', ')}`).join(' · ')}</p>
         <h3>${T('Доля в абзацах периода', 'Share of the period’s paragraphs')}</h3>${perBars(ps, Math.max(...ps))}
-        <h3>${T('Страны авторов', 'Authors’ countries')} <span class="small mute">${T('доля абзацев страны', 'share of the country’s paragraphs')}</span></h3><ul class="cc-bars">${nats.map(([k, v]) => `<li><span>${esc(nm(NAT[k] || k))}</span><i style="width:${v / nats[0][1] * 100}%"></i><b>${fmt(v, 1)} %</b><span></span></li>`).join('')}</ul>
+        <h3>${T('Страны авторов', 'Authors’ countries')} <span class="mf-h3n">${T('доля абзацев страны', 'share of the country’s paragraphs')}</span></h3><ul class="cc-bars">${nats.map(([k, v]) => `<li><span>${esc(nm(NAT[k] || k))} <em class="mute">${T(`${NB[k]} кн.`, `${NB[k]} bk`)}</em></span><i style="width:${v / nats[0][1] * 100}%"></i><b>${fmt(v, 1)} %</b><span></span></li>`).join('')}</ul>${nats.some(([k]) => NB[k] < 3) ? `<p class="small mute">${T('Страны, где меньше трёх книг, отражают манеру отдельных авторов.', 'Countries with fewer than three books reflect individual authors.')}</p>` : ''}
         ${lifts.length ? `<h3>${T('Народы, о которых здесь пишут чаще обычного', 'Peoples written about here more often than usual')}</h3><p class="small">${lifts.map(([g, l, k]) => `<a href="#analytics/motifs?c=${c.id}&g=${esc(g)}">${esc(EN ? G[g].name_en : G[g].name)}</a> ×${fmt(l, 1)} <span class="mute">(${k})</span>`).join(' · ')}</p>` : ''}
         <h3>${T('Книги', 'Books')}</h3><p class="small">${books.map(([w, k]) => W[w] ? `<a href="#book-${toH(w)}">${esc(W[w].label)}</a> <span class="mute">${k}</span>` : '').join(' · ')}</p>
         <h3>${T('Примеры', 'Examples')}</h3><ol class="sm-list sm-mini" id="mfEx"><li class="mute small">${T('Загрузка…', 'Loading…')}</li></ol>

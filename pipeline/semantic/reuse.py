@@ -46,7 +46,7 @@ def main():
         kc.append(float(X[i] @ X[j]))
     kc = np.array(kc)
     thr = max(C['floor'], float(np.quantile(kc, C['quantile_of_known']))) if len(kc) else C['floor']
-    ok = words >= C['min_words']
+    ok = (words >= C['min_words']) & ~np.load(WORK / 'junk.npy')
     lang = np.array(P['lang'])
     thr_x = C['floor_xl']
     cand = {}

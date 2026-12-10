@@ -27,7 +27,8 @@
   "model": "e5",
   "nlist": 256,
   "nprobe": 16,
-  "seed": 7
+  "seed": 7,
+  "center_lang": true
  },
  "browser_model": {
   "repo": "Xenova/multilingual-e5-small",

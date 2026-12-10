@@ -7,15 +7,18 @@ import json, sys
 
 import numpy as np
 
-from common import WORK, norm_rows, paras, save, units
+from common import WORK, junk_mask, norm_rows, paras, save, units
 
 
 def main():
-    G, _ = units()
+    G, T = units()
     P = paras()
     n = len(G)
     pos = {gi: i for i, gi in enumerate(P['gi'])}
     idx = np.array([pos[g] for g in G])
+    J = junk_mask(P, G, T)
+    np.save(WORK / 'junk.npy', J)
+    print(f'служебных и испорченных абзацев (указатели, таблицы, мусор распознавания): {int(J.sum())}')
     for key in ('e5', 'bge'):
         parts = sorted(WORK.glob(f'vec/{key}-*.json'), key=lambda f: json.load(open(f))['lo'])
         parts = [f for f in parts if not f.stem.endswith('bench')]

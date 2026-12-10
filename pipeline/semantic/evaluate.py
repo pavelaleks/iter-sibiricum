@@ -20,7 +20,7 @@ import collections, json, math, random, re, unicodedata
 import numpy as np
 
 from common import SITE, WORK, load, paras, units
-from search_ix import search as ivf_search
+from search_ix import center_query, search as ivf_search
 
 TOK = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*", re.U)
 FOLD = str.maketrans({'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'ø': 'o', 'ł': 'l', 'đ': 'd', 'ı': 'i', '’': "'"})
@@ -95,7 +95,7 @@ def main():
     n = len(Q)
     meta = json.load(open(SITE / 'data/semantic/ix/meta.json'))
     res = {}
-    rec = {8: [], 16: [], 32: []}
+    rec = {8: [], 16: [], 24: [], 32: [], 48: []}
     for qi, q in enumerate(Q):
         r = {'lex': [(P['gi'][i], s) for i, s in bm.search(q['lex'])]}
         for L, off in (('ru', 0), ('en', n)):
@@ -103,11 +103,12 @@ def main():
             vb = bge.encode([q[L]], normalize_embeddings=True)[0]
             r[f'e5_{L}'] = para_top(U5, G, v5)
             r[f'bge_{L}'] = para_top(Ub, G, vb)
-            r[f'site_{L}'] = ivf_search(qb[qi + off], meta['nprobe'])
+            qc = center_query(qb[qi + off], L, meta)
+            r[f'site_{L}'] = ivf_search(qc, meta['nprobe'])
             if L == 'ru':
-                ref = {g for g, _ in para_top(U5, G, qb[qi])}
+                ref = {g for g, _ in ivf_search(qc, meta['nlist'])}          # все группы — точный поиск по индексу
                 for npb in rec:
-                    got = {g for g, _ in ivf_search(qb[qi], npb)}
+                    got = {g for g, _ in ivf_search(qc, npb)}
                     rec[npb].append(len(ref & got) / len(ref))
         res[q['id']] = {k: [[int(g), round(float(s), 4)] for g, s in v] for k, v in r.items()}
     json.dump(res, open(WORK / 'eval_results.json', 'w'))
@@ -121,9 +122,9 @@ def main():
     corpus_lang = collections.Counter(P['lang'])
     tot = sum(corpus_lang.values())
     rep = {'queries': n, 'ivf_recall@20': {k: round(float(np.mean(v)), 3) for k, v in rec.items()}, 'nprobe_default': meta['nprobe'],
-           'langs': {k: langs(k) for k in ('lex', 'site_ru', 'bge_ru', 'site_en', 'bge_en')},
+           'langs': {k: langs(k) for k in ('lex', 'site_ru', 'e5_ru', 'bge_ru', 'site_en', 'e5_en', 'bge_en')},
            'corpus_langs': {l: round(v / tot, 3) for l, v in corpus_lang.most_common()},
-           'overlap@10': {'site_ru~bge_ru': overlap('site_ru', 'bge_ru'), 'site_ru~lex': overlap('site_ru', 'lex'), 'bge_ru~lex': overlap('bge_ru', 'lex'),
+           'overlap@10': {'site_ru~bge_ru': overlap('site_ru', 'bge_ru'), 'e5_ru~bge_ru': overlap('e5_ru', 'bge_ru'), 'site_ru~lex': overlap('site_ru', 'lex'), 'bge_ru~lex': overlap('bge_ru', 'lex'),
                           'site_ru~site_en': overlap('site_ru', 'site_en'), 'bge_ru~bge_en': overlap('bge_ru', 'bge_en')}}
     json.dump(rep, open(WORK / 'eval_report.json', 'w'), indent=1)
     # пул для слепой экспертной оценки
