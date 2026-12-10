@@ -46,7 +46,9 @@ window.Semantic = (() => {
   function script(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error(src)); document.head.appendChild(s); }); }
   async function tokenizer() {
     if (ENG.tok) return ENG.tok;
-    const j = await J('data/semantic/model/tokenizer.json');
+    return (ENG.tok = buildTok(await J('data/semantic/model/tokenizer.json')));
+  }
+  function buildTok(j) {
     const V = j.model.vocab, map = new Map(); let maxLen = 1, minScore = 0;
     V.forEach(([p, s], i) => { map.set(p, i); const l = [...p].length; if (l > maxLen) maxLen = l; if (s < minScore) minScore = s; });
     const unk = j.model.unk_id, unkScore = minScore - 10, bos = map.get('<s>') ?? 0, eos = map.get('</s>') ?? 2;
@@ -71,7 +73,7 @@ window.Semantic = (() => {
       return out.filter((t, k) => !(t === unk && out[k - 1] === unk));   // подряд идущие неизвестные знаки — одна часть
     }
     function encode(t) { const ids = [bos]; for (const w of normalize(t).split(' ')) if (w) ids.push(...word('▁' + w)); ids.splice(511); ids.push(eos); return ids; }
-    return (ENG.tok = {encode});
+    return {encode, normalize};
   }
   async function fetchProgress(url, onp) {
     const r = await fetch(url); if (!r.ok) throw new Error(url);
@@ -461,5 +463,5 @@ window.Semantic = (() => {
     draw(); st.c >= 0 ? motifPanel() : listPanel();
   }
 
-  return {page, motifs, similarPanel, neighbors};
+  return {page, motifs, similarPanel, neighbors, _buildTok: buildTok};
 })();

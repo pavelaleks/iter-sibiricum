@@ -61,7 +61,14 @@ def main():
     C = conf()['browser_model']
     from huggingface_hub import hf_hub_download
     from tokenizers import Tokenizer
-    src = {f: hf_hub_download(C['repo'], f) for f in FILES}
+    src = {}
+    for f in FILES:
+        try:
+            src[f] = hf_hub_download(C['repo'], f)
+        except Exception as e:   # special_tokens_map.json есть не во всех репозиториях
+            if f in ('config.json', 'tokenizer.json'):
+                raise
+            print(f'нет файла {f}: {e.__class__.__name__}')
     src_onnx = hf_hub_download(C['repo'], 'onnx/model.onnx')
     src_q = hf_hub_download(C['repo'], 'onnx/model_quantized.onnx')
     tj = json.load(open(src['tokenizer.json'], encoding='utf-8'))
@@ -123,7 +130,8 @@ def main():
     cfg['vocab_size'] = len(keep)
     json.dump(cfg, open(md / 'config.json', 'w'), indent=1)
     for f in ('tokenizer_config.json', 'special_tokens_map.json'):
-        shutil.copy(src[f], md / f)
+        if f in src:
+            shutil.copy(src[f], md / f)
     # 3. ONNX: строки матрицы векторов частей слов, затем квантование
     import onnx
     from onnx import numpy_helper
