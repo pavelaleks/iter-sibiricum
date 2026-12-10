@@ -349,7 +349,9 @@ window.Semantic = (() => {
     }
     // вид: масштаб и сдвиг
     let vw = {k: 1, x: 0, y: 0}, Wd = 0, Ht = 0, dpr = 1;
-    const sx = (x) => ((x - 0.5) * vw.k + 0.5 + vw.x) * (Wd - 40) + 20, sy = (y) => ((0.5 - y) * vw.k + 0.5 + vw.y) * (Ht - 40) + 20;
+    // одинаковый масштаб по осям: карта вписывается в квадрат по меньшей стороне холста
+    const sd = () => Math.min(Wd, Ht) - 40;
+    const sx = (x) => ((x - 0.5) * vw.k + vw.x) * sd() + Wd / 2, sy = (y) => ((0.5 - y) * vw.k + vw.y) * sd() + Ht / 2;
     function colorOf(i) {
       if (st.col === 'per') return PCOL[PERK.indexOf(BK[PB[i]].period)] || OTH;
       if (st.col === 'lang') return LCOL[BK[PB[i]].lang] || OTH;
@@ -403,7 +405,7 @@ window.Semantic = (() => {
     cvs.addEventListener('pointerdown', (e) => { drag = {x: e.clientX, y: e.clientY, vx: vw.x, vy: vw.y}; moved = false; cvs.setPointerCapture(e.pointerId); });
     cvs.addEventListener('pointermove', (e) => {
       const r = cvs.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
-      if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; if (moved) { vw.x = drag.vx + dx / (Wd - 40); vw.y = drag.vy + dy / (Ht - 40); tip.hidden = true; requestAnimationFrame(draw); return; } }
+      if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; if (moved) { vw.x = drag.vx + dx / sd(); vw.y = drag.vy + dy / sd(); tip.hidden = true; requestAnimationFrame(draw); return; } }
       const i = pick(mx, my); if (i < 0) { tip.hidden = true; return; }
       const b = BK[PB[i]], c = K[PC[i]];
       tip.innerHTML = `<b>${esc(b.label)}</b> · ${esc(T(...(LANGN[b.lang] || [b.lang, b.lang])))}<br><span>${esc(name(c))}</span>`; tip.hidden = false;
@@ -420,7 +422,7 @@ window.Semantic = (() => {
     });
     cvs.addEventListener('pointerleave', () => { tip.hidden = true; });
     const zoom = (f, cx = Wd / 2, cy = Ht / 2) => { const k2 = Math.max(1, Math.min(14, vw.k * f)); const f2 = k2 / vw.k;
-      const ux = (cx - 20) / (Wd - 40) - 0.5, uy = (cy - 20) / (Ht - 40) - 0.5; vw.x = ux - (ux - vw.x) * f2; vw.y = uy - (uy - vw.y) * f2; vw.k = k2; if (k2 === 1) vw.x = vw.y = 0; draw(); };
+      const ux = (cx - Wd / 2) / sd(), uy = (cy - Ht / 2) / sd(); vw.x = ux - (ux - vw.x) * f2; vw.y = uy - (uy - vw.y) * f2; vw.k = k2; if (k2 === 1) vw.x = vw.y = 0; draw(); };
     cvs.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey && !e.altKey && Math.abs(e.deltaY) < 2) return; e.preventDefault(); const r = cvs.getBoundingClientRect(); zoom(e.deltaY < 0 ? 1.25 : 0.8, e.clientX - r.left, e.clientY - r.top); }, {passive: false});
     $('mfZi').onclick = () => zoom(1.5); $('mfZo').onclick = () => zoom(1 / 1.5); $('mfZr').onclick = () => { vw = {k: 1, x: 0, y: 0}; draw(); };
     $('mfCol').onchange = (e) => { st.col = e.target.value; url(); draw(); };

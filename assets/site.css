@@ -1280,4 +1280,4 @@ code a{color:light-dark(#2f5f80,#8fbbdb)}
 .mf-tbl{margin-top:22px}.mf-tbl summary{cursor:pointer;font-weight:600;color:var(--acc2)}
 .mf-tbl table{font-size:13.5px}.mf-tbl td.small{max-width:420px}
 .an-nav a.an-ext{color:var(--acc2);font-weight:600}
-@media (max-width:1000px){.mf-grid{grid-template-columns:minmax(0,1fr)}.mf-side{position:static;max-height:none}}
+@media (max-width:1000px){.mf-grid{grid-template-columns:minmax(0,1fr)}.mf-side{position:static;max-height:none}#mfC{height:min(96vw,640px)}}
