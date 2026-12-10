@@ -220,7 +220,7 @@ window.Semantic = (() => {
         const v = center(await embed(st.q), st.q);
         const filt = st.per || st.nat || st.lang || st.sib;
         const keep = filt ? (g) => { const L = locate(m, g), w = W[L.w]; return !!w && (!st.per || w.period === st.per) && (!st.nat || w.nat === st.nat) && (!st.lang || w.lang === st.lang) && (!st.sib || L.sib); } : null;
-        ALL = await search(v, filt ? Math.min(ENG.ix.nlist, ENG.ix.nprobe * 3) : ENG.ix.nprobe, keep, 300);
+        ALL = await search(v, filt ? Math.min(ENG.ix.nlist, ENG.ix.nprobe * 2) : ENG.ix.nprobe, keep, 300);
         if (!out.isConnected) return;
         S.innerHTML = '';
         ALL = (await meta(), ALL.map((x) => ({...x, ...locate(m, x.gi)}))).filter((x) => W[x.w]);
