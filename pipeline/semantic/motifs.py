@@ -147,7 +147,7 @@ def main():
                 need.append(c); lb = None
         elif not lb:
             need.append(c)
-        clusters.append({'id': c, 'n': int(sizes[rank[c]]), 'ru': lb['ru'] if lb else '', 'en': lb['en'] if lb else '', 'note': (lb or {}).get('note', ''),
+        clusters.append({'id': c, 'n': int(sizes[rank[c]]), 'ru': lb['ru'] if lb else '', 'en': lb['en'] if lb else '', 'note': (lb or {}).get('note', ''), 'note_en': (lb or {}).get('note_en', ''),
                          'kw': kw_all[c], 'kwl': {l: kw_lang[l][c] for l in LANGS_KW}, 'ex': ex[c],
                          'per': dict(per[c]), 'nat': dict(nat[c]), 'lang': dict(lng[c]), 'sib': sib[c],
                          'books': dict(bk[c].most_common()), 'xy': [int(v) for v in np.median(q[lab == c], axis=0)]})

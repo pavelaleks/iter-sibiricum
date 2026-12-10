@@ -47,6 +47,8 @@ def main():
     kc = np.array(kc)
     thr = max(C['floor'], float(np.quantile(kc, C['quantile_of_known']))) if len(kc) else C['floor']
     ok = words >= C['min_words']
+    lang = np.array(P['lang'])
+    thr_x = C['floor_xl']
     cand = {}
     B = 512
     for s in range(0, len(X), B):
@@ -58,11 +60,16 @@ def main():
         S[:, ~ok] = -9
         S[~ok[s:e]] = -9
         I = np.argpartition(-S, 5, axis=1)[:, :5]          # не больше 5 кандидатов на абзац
-        V = np.take_along_axis(S, I, 1)
-        for r, (row, val) in enumerate(zip(I, V)):
+        # межъязыковые пары по обычному косинусу проигрывают парам на одном языке, поэтому для них — отдельный отбор
+        Sx = S.copy()
+        for l in set(lang[s:e]):
+            rows = np.nonzero(lang[s:e] == l)[0]
+            Sx[np.ix_(rows, np.nonzero(lang == l)[0])] = -9
+        Ix = np.argpartition(-Sx, 3, axis=1)[:, :3]
+        for r in range(e - s):
             i = s + r
-            for j, c in zip(row, val):
-                if c >= thr:
+            for j, c, t in [(j, S[r, j], thr) for j in I[r]] + [(j, Sx[r, j], thr_x) for j in Ix[r]]:
+                if c >= t:
                     p = (min(i, int(j)), max(i, int(j)))
                     if p not in kset:
                         cand[p] = float(c)
@@ -86,11 +93,14 @@ def main():
                     'xl': P['lang'][i] != P['lang'][j], 'sa': wi['author'] == wj['author'], 'ov': round(ov, 3),
                     'wb': int(words[i]), 'ws': int(words[j])})
     out.sort(key=lambda r: -r['c'])
-    out = out[:C['max_pairs']]
+    # межъязыковые пары разных авторов — отдельная квота (их близость ниже, чем у пар на одном языке)
+    xl = [r for r in out if r['xl'] and not r['sa']][:C['max_xl']]
+    rest = [r for r in out if not (r['xl'] and not r['sa']) and r['c'] >= thr * 1000][:C['max_pairs']]
+    out = sorted(xl + rest, key=lambda r: -r['c'])
     dump(OUT / 'reuse_candidates.json', out)
     rep = {'known_pairs': len(kc), 'known_cos_q10': round(float(np.quantile(kc, .1)), 3) if len(kc) else None,
-           'known_cos_median': round(float(np.median(kc)), 3) if len(kc) else None, 'threshold': round(thr, 3),
-           'candidates': len(cand), 'kept': len(out), 'cross_lingual': sum(r['xl'] for r in out),
+           'known_cos_median': round(float(np.median(kc)), 3) if len(kc) else None, 'threshold': round(thr, 3), 'threshold_cross_lingual': thr_x,
+           'candidates': len(cand), 'kept': len(out), 'cross_lingual': sum(r['xl'] for r in out), 'cross_lingual_other_author': len(xl),
            'same_author': sum(r['sa'] for r in out), 'verbatim_like': sum(r['ov'] >= 0.2 for r in out)}
     json.dump(rep, open(WORK / 'reuse_report.json', 'w'))
     print('заимствования:', rep)

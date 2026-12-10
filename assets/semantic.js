@@ -443,7 +443,7 @@ window.Semantic = (() => {
       const nats = Object.entries(c.nat).map(([k, v]) => [k, v / (M.totals.nat[k] || 1) * 100]).sort((a, b) => b[1] - a[1]).slice(0, 6);
       side.innerHTML = `<p class="small"><button class="lnk" id="mfBack">← ${T('все мотивы', 'all motifs')}</button></p>
         <h2>${esc(name(c))}</h2>
-        <p class="small mute">${T(`Мотив ${c.id + 1} из ${M.k} · ${fmt(c.n)} абзацев (${fmt(sh(c.n), 1)} % корпуса) · о Сибири ${fmt(c.sib / c.n * 100, 0)} %`, `Motif ${c.id + 1} of ${M.k} · ${fmt(c.n)} paragraphs (${fmt(sh(c.n), 1)} % of the corpus) · about Siberia ${fmt(c.sib / c.n * 100, 0)} %`)}${c.note ? `<br>${esc(c.note)}` : ''}</p>
+        <p class="small mute">${T(`Мотив ${c.id + 1} из ${M.k} · ${fmt(c.n)} абзацев (${fmt(sh(c.n), 1)} % корпуса) · о Сибири ${fmt(c.sib / c.n * 100, 0)} %`, `Motif ${c.id + 1} of ${M.k} · ${fmt(c.n)} paragraphs (${fmt(sh(c.n), 1)} % of the corpus) · about Siberia ${fmt(c.sib / c.n * 100, 0)} %`)}${(EN ? c.note_en : c.note) ? `<br>${esc(EN ? c.note_en : c.note)}` : ''}</p>
         ${P ? `<p class="small">${T(`Абзацев о народе «${esc(G[st.g].name)}» в этом мотиве: <b>${fmt(P.c[c.id])}</b> (${fmt(P.c[c.id] / P.n * 100, 1)} % абзацев о нём).`, `Paragraphs about “${esc(G[st.g].name_en)}” in this motif: <b>${fmt(P.c[c.id])}</b> (${fmt(P.c[c.id] / P.n * 100, 1)} % of those about it).`)}</p>` : ''}
         <h3>${T('Ключевые слова', 'Key words')}</h3><p class="mf-kw">${c.kw.map(esc).join(', ')}</p>
         <p class="small mute">${Object.entries(c.kwl).filter(([, v]) => v.length).map(([l, v]) => `<b>${esc(T(...LANGN[l]))}</b> ${v.slice(0, 6).map(esc).join(', ')}`).join(' · ')}</p>

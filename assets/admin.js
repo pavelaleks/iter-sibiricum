@@ -389,11 +389,11 @@ async function reuse() {
   A.innerHTML = `<section class="wrap band"><h1>Заимствования: кандидаты по смыслу</h1>
     <p class="lede">Пары абзацев из разных книг, очень близкие по смыслу (модель bge-m3), которых нет среди дословных совпадений 8-грамм. Так находятся пересказы, переводы и сокращённые цитаты — в том числе между книгами на разных языках. Прочитайте оба абзаца и отметьте, что это. Подтверждённые пары войдут в раздел «Общие отрывки».</p>
     <p class="mute">Кандидатов: ${C.length}; межъязыковых — ${C.filter((r) => r.xl).length}; проверено — <b>${C.filter((r) => R[key(r)]).length}</b>.</p>
-    <div class="row"><label>Показать <select id="rf"><option value="xl">на разных языках</option><option value="same">на одном языке, не дословно</option><option value="verb">на одном языке, близко к дословному</option><option value="sa">у одного автора</option><option value="all">все</option></select></label>
+    <div class="row"><label>Показать <select id="rf"><option value="xl">на разных языках, разные авторы</option><option value="same">на одном языке, не дословно</option><option value="verb">на одном языке, близко к дословному</option><option value="sa">у одного автора (самоповторы, переводы своей книги)</option><option value="all">все</option></select></label>
       <label class="ck"><input type="checkbox" id="rt" checked> только непроверенные</label></div>
     <div id="rlist"></div><div class="row" id="rpg"></div>
     <p class="savebar"><button id="rsave" class="primary" disabled>Сохранить</button> <span id="rcnt" class="mute"></span></p></section>`;
-  const flt = (r) => (st.f === 'xl' ? r.xl : st.f === 'same' ? !r.xl && r.ov < 0.2 && !r.sa : st.f === 'verb' ? !r.xl && r.ov >= 0.2 : st.f === 'sa' ? r.sa : true) && (!st.todo || !R[key(r)]);
+  const flt = (r) => (st.f === 'xl' ? r.xl && !r.sa : st.f === 'same' ? !r.xl && r.ov < 0.2 && !r.sa : st.f === 'verb' ? !r.xl && r.ov >= 0.2 : st.f === 'sa' ? r.sa : true) && (!st.todo || !R[key(r)]);
   const draw = async () => {
     const L = C.filter(flt), pages = Math.ceil(L.length / PER); st.page = Math.min(st.page, Math.max(0, pages - 1));
     const P = L.slice(st.page * PER, st.page * PER + PER), m = await smeta();
