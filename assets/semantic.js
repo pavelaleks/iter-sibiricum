@@ -175,7 +175,7 @@ window.Semantic = (() => {
       </ul></details></div>
       <div class="cc-modes" role="tablist"><a role="tab" href="#concordance">${T('Народ или место', 'People or place')}</a><a role="tab" href="#concordance?m=w">${T('Слово или фраза', 'Word or phrase')}</a><button role="tab" class="on" aria-selected="true" id="smMode">${T('По смыслу', 'By meaning')}</button></div>
       <form class="cc-row cc-wq" id="smF"><label class="grow">${T('О чём искать', 'What to look for')}<input type="search" id="smQ" value="${esc(st.q)}" placeholder="${T('например: шаманское камлание', 'e.g. a shaman performing a ritual')}" autocomplete="off" spellcheck="true" maxlength="300"></label><button class="primary">${T('Найти', 'Search')}</button></form>
-      <p class="cc-ex"><span class="mute">${T('Например:', 'For example:')}</span> ${Q.slice(0, 9).map((x) => `<a href="#concordance/meaning?q=${encodeURIComponent(EN ? x.en : x.ru)}">${esc(EN ? x.en : x.ru)}</a>`).join(' · ')}</p>
+      <p class="cc-ex"><span class="mute">${T('Например:', 'For example:')}</span> ${Q.slice(0, 8).map((x) => `<a href="#concordance/meaning?q=${encodeURIComponent(EN ? x.en : x.ru)}">${esc(EN ? x.en : x.ru)}</a>`).join(' · ')}</p>
       <div id="smS"></div>
       <div class="cc-grid nof" id="smG"><aside class="cc-facets" id="smFc" aria-label="${T('Фильтры', 'Filters')}"></aside><div class="cc-main" id="smOut"></div></div>
     </div></section>`;
