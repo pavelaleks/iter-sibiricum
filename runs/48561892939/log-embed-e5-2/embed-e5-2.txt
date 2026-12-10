@@ -1,0 +1,8 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+e5 2/4: 512/27115 за 9 с (58.7 окон/с)
+e5 2/4: 5632/27115 за 121 с (46.4 окон/с)
+e5 2/4: 10752/27115 за 317 с (34.0 окон/с)
+e5 2/4: 15872/27115 за 623 с (25.5 окон/с)
+e5 2/4: 20992/27115 за 986 с (21.3 окон/с)
+e5 2/4: 26112/27115 за 1463 с (17.9 окон/с)
+{"model": "intfloat/multilingual-e5-small", "key": "e5", "lo": 54230, "hi": 81345, "n": 27115, "load_s": 2.2, "encode_s": 1585.6, "per_s": 17.1, "threads": 4, "cpu": 4}
