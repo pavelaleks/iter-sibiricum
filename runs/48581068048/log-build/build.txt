@@ -1,0 +1,29 @@
+== assemble.py
+e5: окон 108461, абзацев 91104, размерность 384; ненормированных векторов 0
+bge: окон 108461, абзацев 91104, размерность 1024; ненормированных векторов 0
+== assemble.py: 3 с
+== neighbors.py
+соседи: {'paragraphs': 91104, 'k': 10, 'center_lang': True, 'share_cross_lingual': 0.445, 'median_top1': 0.684, 'size_mb': 10.21}
+== neighbors.py: 80 с
+== reuse.py
+заимствования: {'known_pairs': 334, 'known_cos_q10': 0.641, 'known_cos_median': 0.772, 'threshold': 0.8, 'candidates': 5670, 'kept': 800, 'cross_lingual': 338, 'same_author': 345, 'verbatim_like': 9}
+== reuse.py: 85 с
+== motifs.py
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/umap/umap_.py:4160: FutureWarning: compatibility_layout was not set, so UMAP is using the legacy (0.5.x) nearest-neighbor, initialization and layout pipeline. In a future release the default will change to compatibility_layout=False, which uses recursive initialization and the Adam optimizer and produces different embeddings. Set compatibility_layout=True to keep the current behavior and silence this warning, or compatibility_layout=False (or optimizer='adam') to adopt the new behavior now.
+  self.fit(X, y, ensure_all_finite, **kwargs)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/umap/umap_.py:3099: UserWarning: n_jobs value -1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+мотивы: {'k': 40, 'sizes': [3456, 3285, 2993, 2960, 2924, 2804, 2758, 2693, 2648, 2610, 2579, 2526, 2483, 2422, 2400, 2396, 2337, 2316, 2304, 2223, 2164, 2150, 2118, 2084, 2084, 2061, 1996, 1977, 1956, 1944, 1943, 1898, 1890, 1879, 1877, 1782, 1761, 1654, 1590, 1179], 'need_labels': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39], 'peoples': 38, 'lang_purity_mean': 0.595}
+== motifs.py: 136 с
+== search_ix.py
+индекс поиска: окон 108461, групп 256 (от 141 до 788 окон), всего 42.9 МБ
+== search_ix.py: 22 с
+== browser_model.py
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Traceback (most recent call last):
+  File "/home/runner/work/iter-sibiricum/iter-sibiricum/pipeline/semantic/browser_model.py", line 196, in <module>
+    main()
+  File "/home/runner/work/iter-sibiricum/iter-sibiricum/pipeline/semantic/browser_model.py", line 140, in main
+    assert len(hit) == 1, [h.name for h in hit]
+           ^^^^^^^^^^^^^
+AssertionError: []
