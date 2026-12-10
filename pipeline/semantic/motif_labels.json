@@ -1,39 +1,53 @@
 {
  "0": {
-  "ru": "Драматические сцены: смерть, бой, переживания",
-  "en": "Dramatic scenes: death, fighting, emotion",
-  "kw": [
-   "your",
-   "eyes",
-   "face",
-   "know",
-   "shall",
-   "voice",
-   "death",
-   "don",
-   "cried",
-   "hands"
-  ],
-  "note": "Повествовательные сцены; часто военные мемуары 1914–1920 гг.",
-  "note_en": "Narrative scenes, often in war memoirs of 1914–1920."
- },
- "1": {
   "ru": "Встречи с губернаторами и офицерами",
   "en": "Meetings with governors and officers",
   "kw": [
    "governor",
    "your",
+   "captain",
+   "received",
    "emperor",
    "myself",
-   "received",
    "asked",
-   "wife",
    "letter",
-   "captain",
+   "wife",
    "friend"
   ]
  },
+ "1": {
+  "ru": "Драматические сцены: переживания, смерть, близкие",
+  "en": "Dramatic scenes: emotion, death, family",
+  "kw": [
+   "eyes",
+   "face",
+   "myself",
+   "thought",
+   "your",
+   "bed",
+   "room",
+   "death",
+   "mother",
+   "hands"
+  ]
+ },
  "2": {
+  "ru": "Рассуждения: мораль, закон, общество",
+  "en": "Reflections: morals, law, society",
+  "kw": [
+   "cannot",
+   "nature",
+   "power",
+   "question",
+   "moral",
+   "children",
+   "does",
+   "system",
+   "shall",
+   "law"
+  ]
+ },
+ "3": {
   "ru": "Путь по тракту: станции, версты, погода",
   "en": "On the post road: stations, versts, weather",
   "kw": [
@@ -43,13 +57,13 @@
    "arrived",
    "clock",
    "sledge",
-   "evening",
+   "train",
+   "irkutsk",
    "roads",
-   "weather",
-   "travelling"
+   "evening"
   ]
  },
- "3": {
+ "4": {
   "ru": "Издательские объявления и библиография",
   "en": "Publishers’ advertisements and bibliography",
   "kw": [
@@ -59,239 +73,127 @@
    "edition",
    "cloth",
    "author",
-   "vol",
    "crown",
    "vols",
-   "volume"
+   "volume",
+   "history"
   ],
   "note": "Служебный текст изданий (каталоги издательств, списки книг), не описания.",
   "note_en": "Apparatus of the editions (publishers’ catalogues, book lists), not descriptions."
  },
- "4": {
-  "ru": "Светская жизнь: визиты, обеды, беседы",
-  "en": "Society: visits, dinners, conversation",
-  "kw": [
-   "room",
-   "wife",
-   "lady",
-   "governor",
-   "young",
-   "dinner",
-   "received",
-   "spoke",
-   "friend",
-   "madame"
-  ]
- },
  "5": {
-  "ru": "Реки, озёра и горные хребты",
-  "en": "Rivers, lakes and mountain ranges",
+  "ru": "Плавание: суда, берега, лёд",
+  "en": "Navigation: vessels, shores, ice",
   "kw": [
-   "lake",
-   "rivers",
-   "west",
-   "baikal",
-   "range",
-   "valley",
-   "bank",
-   "angara",
-   "amur",
-   "yenisei"
+   "boat",
+   "ship",
+   "wind",
+   "ice",
+   "shore",
+   "anchor",
+   "board",
+   "boats",
+   "captain",
+   "island"
   ]
  },
  "6": {
+  "ru": "Поезд, гостиница, ночлег",
+  "en": "Trains, hotels, night quarters",
+  "kw": [
+   "train",
+   "station",
+   "room",
+   "sleep",
+   "hotel",
+   "myself",
+   "bed",
+   "clock",
+   "carriage",
+   "hour"
+  ]
+ },
+ "7": {
+  "ru": "Россия и державы: политика, влияние, торговля",
+  "en": "Russia and the powers: policy, influence, commerce",
+  "kw": [
+   "russians",
+   "policy",
+   "british",
+   "foreign",
+   "england",
+   "church",
+   "german",
+   "power",
+   "influence",
+   "commercial"
+  ]
+ },
+ "8": {
   "ru": "Гражданская война: Колчак, чехи, красные",
   "en": "Civil War: Kolchak, the Czechs, the Reds",
   "kw": [
    "colonel",
-   "front",
    "soldiers",
+   "front",
    "officers",
-   "koltchak",
    "troupes",
-   "army",
-   "cosaques",
+   "commandant",
+   "koltchak",
+   "rouges",
    "amiral",
-   "rouges"
-  ]
- },
- "7": {
-  "ru": "Размышления: мораль, характер, свобода",
-  "en": "Reflections: morals, character, freedom",
-  "kw": [
-   "cannot",
-   "mind",
-   "nature",
-   "moral",
-   "power",
-   "love",
-   "your",
-   "question",
-   "know",
-   "does"
-  ]
- },
- "8": {
-  "ru": "Поезд и вокзал",
-  "en": "Trains and stations",
-  "kw": [
-   "station",
-   "train",
-   "hotel",
-   "clock",
-   "evening",
-   "hour",
-   "arrived",
-   "carriage",
-   "myself",
-   "fahrt"
+   "régiment"
   ]
  },
  "9": {
-  "ru": "Письма, разрешения, связи в столицах",
-  "en": "Letters, permits and connections in the capitals",
+  "ru": "Реки, озёра и горные хребты",
+  "en": "Rivers, lakes and mountain ranges",
   "kw": [
-   "petersburg",
-   "governor",
-   "letter",
-   "myself",
-   "irkutsk",
-   "friends",
-   "received",
-   "return",
-   "moscow",
-   "tobolsk"
+   "lake",
+   "west",
+   "range",
+   "rivers",
+   "baikal",
+   "valley",
+   "altai",
+   "mountain",
+   "amur",
+   "angara"
   ]
  },
  "10": {
-  "ru": "Народы и племена: этнографические обзоры",
-  "en": "Peoples and tribes: ethnographic surveys",
-  "kw": [
-   "tribes",
-   "tataren",
-   "race",
-   "kirgisen",
-   "samojeden",
-   "mongol",
-   "khan",
-   "races",
-   "sprache",
-   "mongols"
-  ]
- },
- "11": {
-  "ru": "Россия: нация, власть, политика",
-  "en": "Russia: nation, state and politics",
-  "kw": [
-   "russians",
-   "church",
-   "england",
-   "foreign",
-   "petersburg",
-   "class",
-   "classes",
-   "nation",
-   "policy",
-   "national"
-  ]
- },
- "12": {
-  "ru": "Города: улицы, здания, население",
-  "en": "Towns: streets, buildings, population",
-  "kw": [
-   "city",
-   "houses",
-   "buildings",
-   "streets",
-   "built",
-   "petersburg",
-   "irkutsk",
-   "churches",
-   "population",
-   "inhabitants"
-  ]
- },
- "13": {
-  "ru": "Лес, степь, растительность",
-  "en": "Forest, steppe and vegetation",
-  "kw": [
-   "trees",
-   "forest",
-   "hills",
-   "valley",
-   "vegetation",
-   "grass",
-   "rocks",
-   "birch",
-   "mountain",
-   "fuß"
-  ]
- },
- "14": {
-  "ru": "Ночлег: комната, сон, усталость",
-  "en": "Night quarters: rooms, sleep, fatigue",
-  "kw": [
-   "room",
-   "myself",
-   "bed",
-   "sleep",
-   "door",
-   "eyes",
-   "felt",
-   "air",
-   "lay",
-   "window"
-  ]
- },
- "15": {
   "ru": "Трудная дорога: горы, снег, переправы",
   "en": "Hard going: mountains, snow, crossings",
   "kw": [
-   "wind",
    "valley",
+   "wind",
    "deep",
-   "mountain",
    "rocks",
+   "mountain",
    "hour",
-   "got",
+   "trees",
+   "ride",
    "track",
-   "ice",
-   "horse"
+   "clock"
   ]
  },
- "16": {
-  "ru": "Пароходы, лодки и команда",
-  "en": "Steamers, boats and crews",
+ "11": {
+  "ru": "Светская жизнь: визиты, обеды, беседы",
+  "en": "Society: visits, dinners, conversation",
   "kw": [
-   "boat",
-   "boats",
-   "ship",
-   "board",
-   "captain",
-   "deck",
-   "steamer",
-   "vessel",
-   "crew",
-   "shore"
+   "governor",
+   "room",
+   "dinner",
+   "lady",
+   "received",
+   "hotel",
+   "evening",
+   "wife",
+   "spoke",
+   "station"
   ]
  },
- "17": {
-  "ru": "Охота и встречи со зверем",
-  "en": "Hunting and encounters with animals",
-  "kw": [
-   "shot",
-   "dogs",
-   "bear",
-   "yards",
-   "animal",
-   "herd",
-   "rifle",
-   "forest",
-   "wild",
-   "behind"
-  ]
- },
- "18": {
+ "12": {
   "ru": "Китай: Пекин, торговля, европейцы",
   "en": "China: Peking, trade, Europeans",
   "kw": [
@@ -300,160 +202,110 @@
    "city",
    "pekin",
    "shanghai",
-   "pechino",
-   "pékin",
-   "british",
    "trade",
+   "british",
+   "pékin",
+   "pechino",
    "foreign"
   ]
  },
- "19": {
+ "13": {
+  "ru": "Письма, разрешения, связи в столицах",
+  "en": "Letters, permits and connections in the capitals",
+  "kw": [
+   "petersburg",
+   "governor",
+   "letter",
+   "myself",
+   "irkutsk",
+   "moscow",
+   "friends",
+   "return",
+   "tobolsk",
+   "post"
+  ]
+ },
+ "14": {
+  "ru": "Охота и встречи со зверем",
+  "en": "Hunting and encounters with animals",
+  "kw": [
+   "shot",
+   "bear",
+   "dogs",
+   "animal",
+   "forest",
+   "yards",
+   "rifle",
+   "behind",
+   "reindeer",
+   "wild"
+  ]
+ },
+ "15": {
+  "ru": "Города: улицы, здания, население",
+  "en": "Towns: streets, buildings, population",
+  "kw": [
+   "city",
+   "houses",
+   "buildings",
+   "streets",
+   "churches",
+   "built",
+   "moscow",
+   "church",
+   "petersburg",
+   "irkutsk"
+  ]
+ },
+ "16": {
   "ru": "Цены, деньги, торговля",
   "en": "Prices, money and trade",
   "kw": [
    "roubles",
    "rubel",
-   "pud",
    "price",
-   "gold",
-   "cost",
+   "pud",
+   "goods",
    "money",
+   "pay",
+   "trade",
    "value",
-   "rouble",
-   "pay"
+   "paid"
   ]
  },
- "20": {
-  "ru": "Минералы и рудники",
-  "en": "Minerals and mines",
-  "kw": [
-   "gold",
-   "krystalle",
-   "quarz",
-   "flächen",
-   "farbe",
-   "gestein",
-   "mines",
-   "enthält",
-   "granit",
-   "zuweilen"
-  ]
- },
- "21": {
+ "17": {
   "ru": "Пейзаж: небо, свет, красота",
   "en": "Landscape: sky, light, beauty",
   "kw": [
    "sun",
    "sky",
    "horizon",
-   "blue",
    "light",
-   "air",
+   "blue",
    "clouds",
-   "trees",
-   "green",
-   "scene"
-  ]
- },
- "22": {
-  "ru": "Промыслы и хозяйство: рыба, олени, пушнина, скот",
-  "en": "Livelihoods: fish, reindeer, furs, cattle",
-  "kw": [
-   "fish",
-   "reindeer",
-   "animals",
-   "wild",
-   "hunting",
-   "food",
-   "animal",
-   "bear",
-   "dogs",
-   "natives"
-  ]
- },
- "23": {
-  "ru": "Колонизация и хозяйственное освоение Сибири",
-  "en": "Colonisation and economic development of Siberia",
-  "kw": [
-   "population",
-   "peasants",
-   "peasant",
-   "western",
-   "gold",
-   "european",
-   "development",
-   "agriculture",
-   "agricultural",
-   "mines"
-  ]
- },
- "24": {
-  "ru": "Труд и капитал, британские колонии",
-  "en": "Labour and capital, British colonies",
-  "kw": [
-   "neuseeland",
-   "labour",
-   "australien",
-   "money",
-   "trade",
-   "england",
-   "natives",
-   "system",
-   "certain",
-   "arbeiter"
-  ],
-  "note": "Главным образом книги с главами об Австралии и Новой Зеландии.",
-  "note_en": "Mostly books with chapters on Australia and New Zealand."
- },
- "25": {
-  "ru": "Караваны в степи и пустыне: киргизы, монголы",
-  "en": "Caravans in steppe and desert: Kirghiz, Mongols",
-  "kw": [
-   "valley",
-   "kirghis",
-   "mongol",
+   "air",
+   "scene",
    "hills",
-   "camp",
-   "camels",
-   "desert",
-   "plain",
-   "mongols",
-   "sheep"
+   "trees"
   ]
  },
- "26": {
-  "ru": "Северный морской путь: экспедиции к Оби и Енисею",
-  "en": "The northern sea route: expeditions to the Ob and Yenisei",
+ "18": {
+  "ru": "Люди и судьбы: рассказы о встреченных",
+  "en": "People and fates: stories of those met",
   "kw": [
-   "captain",
-   "wiggins",
-   "expedition",
-   "ice",
-   "ship",
-   "steamer",
-   "yenesei",
-   "island",
-   "ships",
-   "coast"
-  ]
- },
- "27": {
-  "ru": "Обряды и праздники: свадьба, служба, танцы",
-  "en": "Rites and festivities: weddings, services, dances",
-  "kw": [
+   "wife",
    "young",
-   "bride",
-   "women",
-   "church",
-   "priest",
-   "room",
-   "ceremony",
-   "bridegroom",
-   "service",
-   "music"
+   "money",
+   "asked",
+   "friend",
+   "poor",
+   "name",
+   "roubles",
+   "fellow",
+   "governor"
   ]
  },
- "28": {
+ "19": {
   "ru": "Лошади, ямщики, сани, тарантас",
   "en": "Horses, drivers, sledges, tarantass",
   "kw": [
@@ -461,63 +313,191 @@
    "sledge",
    "driver",
    "station",
-   "tarantass",
    "dogs",
-   "post",
-   "pferd",
    "animals",
-   "sledges"
+   "pferd",
+   "tarantass",
+   "speed",
+   "post"
   ]
  },
- "29": {
-  "ru": "Жилища и постройки",
-  "en": "Dwellings and buildings",
+ "20": {
+  "ru": "Народы и племена: этнографические обзоры",
+  "en": "Peoples and tribes: ethnographic surveys",
   "kw": [
-   "houses",
-   "walls",
-   "built",
-   "building",
+   "tataren",
+   "tribes",
+   "race",
+   "samojeden",
+   "races",
+   "population",
+   "sprache",
+   "kirgisen",
+   "tribe",
+   "russians"
+  ]
+ },
+ "21": {
+  "ru": "Караваны в степи и пустыне: киргизы, монголы",
+  "en": "Caravans in steppe and desert: Kirghiz, Mongols",
+  "kw": [
+   "valley",
+   "kirghis",
+   "mongol",
+   "mongols",
+   "camels",
+   "camp",
+   "desert",
+   "rode",
+   "sheep",
+   "hills"
+  ]
+ },
+ "22": {
+  "ru": "Обряды и праздники: свадьба, служба, танцы",
+  "en": "Rites and festivities: weddings, services, dances",
+  "kw": [
+   "women",
+   "church",
+   "bride",
+   "young",
    "room",
-   "wooden",
-   "roof",
-   "wall",
-   "temple",
-   "buildings"
+   "ceremony",
+   "bridegroom",
+   "music",
+   "priest",
+   "service"
   ]
  },
- "30": {
-  "ru": "Побережье и плавание: острова, заливы, лёд",
-  "en": "Coasts and navigation: islands, bays, ice",
+ "23": {
+  "ru": "Промыслы и хозяйство: рыба, олени, пушнина, скот",
+  "en": "Livelihoods: fish, reindeer, furs, cattle",
   "kw": [
+   "reindeer",
+   "fish",
+   "animals",
+   "wild",
+   "food",
+   "hunting",
+   "animal",
+   "cattle",
+   "dogs",
+   "skins"
+  ]
+ },
+ "24": {
+  "ru": "Лес, степь, растительность",
+  "en": "Forest, steppe and vegetation",
+  "kw": [
+   "trees",
+   "forest",
+   "grass",
+   "hills",
+   "birch",
+   "vegetation",
+   "flowers",
+   "valley",
+   "wild",
+   "forests"
+  ]
+ },
+ "25": {
+  "ru": "Северный морской путь: экспедиции к Оби и Енисею",
+  "en": "The northern sea route: expeditions to the Ob and Yenisei",
+  "kw": [
+   "captain",
+   "wiggins",
+   "expedition",
    "ice",
-   "wind",
-   "island",
-   "shore",
-   "bay",
-   "coast",
-   "anchor",
+   "steamer",
    "ship",
-   "weather",
+   "ships",
+   "yenesei",
+   "island",
+   "coast"
+  ]
+ },
+ "26": {
+  "ru": "Реки: берега, течение, лодки",
+  "en": "Rivers: banks, current, boats",
+  "kw": [
+   "stream",
+   "bank",
+   "banks",
+   "boats",
+   "rocks",
+   "island",
+   "ice",
+   "lake",
+   "shore",
    "boat"
   ]
  },
- "31": {
+ "27": {
+  "ru": "Жилища и постройки",
+  "en": "Dwellings and buildings",
+  "kw": [
+   "room",
+   "walls",
+   "wooden",
+   "houses",
+   "building",
+   "built",
+   "roof",
+   "rooms",
+   "windows",
+   "floor"
+  ]
+ },
+ "28": {
   "ru": "Религия: шаманы, ламы, духи",
   "en": "Religion: shamans, lamas, spirits",
   "kw": [
    "lama",
    "religion",
    "lamas",
-   "spirits",
    "shaman",
+   "spirits",
    "evil",
-   "buddha",
    "spirit",
+   "buddha",
    "faith",
-   "worship"
+   "priests"
   ]
  },
- "32": {
+ "29": {
+  "ru": "Колонизация и хозяйственное освоение Сибири",
+  "en": "Colonisation and economic development of Siberia",
+  "kw": [
+   "population",
+   "peasant",
+   "peasants",
+   "european",
+   "western",
+   "development",
+   "villages",
+   "districts",
+   "agriculture",
+   "agricultural"
+  ]
+ },
+ "30": {
+  "ru": "История завоевания: Ермак, ханы, договоры",
+  "en": "History of conquest: Yermak, khans, treaties",
+  "kw": [
+   "amur",
+   "russians",
+   "khan",
+   "mongolia",
+   "century",
+   "treaty",
+   "mongols",
+   "cossacks",
+   "mongol",
+   "peking"
+  ]
+ },
+ "31": {
   "ru": "Еда и чаепитие",
   "en": "Food and tea-drinking",
   "kw": [
@@ -529,8 +509,24 @@
    "table",
    "dinner",
    "milk",
-   "butter",
-   "drink"
+   "drink",
+   "soup"
+  ]
+ },
+ "32": {
+  "ru": "Транссибирская магистраль",
+  "en": "The Trans-Siberian Railway",
+  "kw": [
+   "railway",
+   "line",
+   "trans",
+   "construction",
+   "vladivostok",
+   "manchuria",
+   "irkutsk",
+   "traffic",
+   "trade",
+   "train"
   ]
  },
  "33": {
@@ -541,28 +537,28 @@
    "bird",
    "species",
    "nest",
-   "arten",
-   "eggs",
    "shot",
+   "eggs",
+   "arten",
    "vogel",
-   "vögel",
-   "plumage"
+   "plumage",
+   "vögel"
   ]
  },
  "34": {
-  "ru": "Транссибирская магистраль",
-  "en": "The Trans-Siberian Railway",
+  "ru": "Япония, Корея, Маньчжурия",
+  "en": "Japan, Korea, Manchuria",
   "kw": [
+   "japan",
+   "japanese",
+   "korea",
+   "giappone",
+   "yen",
+   "japonais",
+   "tokio",
+   "manchuria",
    "railway",
-   "line",
-   "train",
-   "trans",
-   "station",
-   "irkutsk",
-   "vladivostok",
-   "construction",
-   "baikal",
-   "trains"
+   "foreign"
   ]
  },
  "35": {
@@ -578,26 +574,10 @@
    "political",
    "criminals",
    "convict",
-   "mines"
+   "labour"
   ]
  },
  "36": {
-  "ru": "Дальневосточная политика: Маньчжурия, Китай, Япония",
-  "en": "Far Eastern politics: Manchuria, China, Japan",
-  "kw": [
-   "railway",
-   "manchuria",
-   "mongolia",
-   "treaty",
-   "trade",
-   "japan",
-   "line",
-   "russians",
-   "japanese",
-   "amur"
-  ]
- },
- "37": {
   "ru": "Одежда и внешность",
   "en": "Dress and appearance",
   "kw": [
@@ -605,15 +585,15 @@
    "dress",
    "women",
    "skin",
-   "black",
-   "worn",
    "frauen",
-   "boots",
+   "worn",
+   "black",
    "wear",
+   "boots",
    "costume"
   ]
  },
- "38": {
+ "37": {
   "ru": "Климат и морозы",
   "en": "Climate and frost",
   "kw": [
@@ -629,20 +609,38 @@
    "below"
   ]
  },
- "39": {
-  "ru": "Япония и Корея",
-  "en": "Japan and Korea",
+ "38": {
+  "ru": "Золотые прииски и горное дело",
+  "en": "Gold fields and mining",
   "kw": [
-   "japan",
-   "japanese",
-   "giappone",
-   "yen",
-   "korea",
-   "japonais",
-   "tokio",
-   "giapponese",
-   "giapponesi",
-   "korean"
+   "gold",
+   "mines",
+   "mining",
+   "pud",
+   "silver",
+   "worked",
+   "iron",
+   "district",
+   "ural",
+   "placers"
   ]
+ },
+ "39": {
+  "ru": "Минералогия: кристаллы и породы",
+  "en": "Mineralogy: crystals and rocks",
+  "kw": [
+   "krystalle",
+   "flächen",
+   "farbe",
+   "gestein",
+   "quarz",
+   "granit",
+   "zuweilen",
+   "enthält",
+   "theils",
+   "grundmasse"
+  ],
+  "note": "В основном немецкие научные описания (Г. Розе и др.).",
+  "note_en": "Mostly German scientific descriptions (G. Rose and others)."
  }
 }

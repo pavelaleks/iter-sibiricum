@@ -375,7 +375,7 @@ async function studies(h) { await studiesLoad(); await window.Studies.page(V, st
 const studiesBlock = (el, sel) => { studiesLoad().then(() => window.Studies.block(el, studiesCtx(), sel)).catch(() => {}); };
 window.studiesBlock = studiesBlock;  // статьи проекта в панели места атласа (atlas2.js)
 async function research(page) {
-  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=105'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=106'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Research[page](V, {get, esc, toH, fmt, PER, NAT, EN, cites, citeDialog, reportLinks, SITE_URL, pad5, project});
 }
 // смысловой слой: поиск по смыслу, похожие фрагменты, карта мотивов (assets/semantic.js, data/semantic/)

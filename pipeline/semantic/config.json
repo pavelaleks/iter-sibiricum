@@ -26,7 +26,7 @@
  "search": {
   "model": "e5",
   "nlist": 256,
-  "nprobe": 16,
+  "nprobe": 32,
   "seed": 7,
   "center_lang": true
  },
