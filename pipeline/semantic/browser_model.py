@@ -136,8 +136,10 @@ def main():
     import onnx
     from onnx import numpy_helper
     m = onnx.load(src_onnx)
-    hit = [init for init in m.graph.initializer if len(init.dims) == 2 and init.dims[0] == V0]
-    assert len(hit) == 1, [h.name for h in hit]
+    # строк в матрице может быть больше, чем частей в словаре (config.vocab_size, у e5-small — 250037 при 250002)
+    VC = json.load(open(src['config.json']))['vocab_size']
+    hit = [init for init in m.graph.initializer if len(init.dims) == 2 and init.dims[0] in (V0, VC)]
+    assert len(hit) == 1, ([h.name for h in hit], [(i.name, list(i.dims)) for i in m.graph.initializer if len(i.dims) == 2][:8])
     W = numpy_helper.to_array(hit[0])
     hit[0].CopyFrom(numpy_helper.from_array(W[keep], hit[0].name))
     tmp = tempfile.mkdtemp()
