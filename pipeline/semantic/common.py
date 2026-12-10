@@ -84,19 +84,24 @@ def book_ranges(P):
 
 WORDLIKE = re.compile(r"^[(\[«\"“'‘]*[^\W\d_]{2,}(?:[-'’][^\W\d_]+)*[.,;:!?)\]»\"”'’]*$")
 JUNK_SHARE = 0.6
+PAGENUM = re.compile(r"^\d{1,4}(?:[-–]\d{1,4})?[,;.:)]?$")
+PAGENUM_SHARE = 0.15
 
 
 def junk_mask(P, G, T):
-    """Абзацы, где меньше JUNK_SHARE «слов» (буквенных токенов от 2 знаков): предметные указатели, таблицы, мусор
-    распознавания. Они не входят в соседей, карту мотивов, кандидаты в заимствования и индекс поиска."""
+    """Служебные и испорченные абзацы: меньше JUNK_SHARE «слов» (буквенных токенов от 2 знаков) — таблицы, мусор
+    распознавания; больше PAGENUM_SHARE номеров страниц («388;», «26-57,») — указатели, библиография, списки опечаток.
+    Они не входят в соседей, карту мотивов, кандидаты в заимствования и индекс поиска."""
     import collections
-    tok = collections.Counter(); good = collections.Counter()
+    tok = collections.Counter(); good = collections.Counter(); pn = collections.Counter()
     for g, t in zip(G, T):
         for x in t.split():
             tok[int(g)] += 1
             if WORDLIKE.match(x):
                 good[int(g)] += 1
-    return np.array([good[g] / max(1, tok[g]) < JUNK_SHARE for g in P['gi']])
+            elif PAGENUM.match(x):
+                pn[int(g)] += 1
+    return np.array([good[g] / max(1, tok[g]) < JUNK_SHARE or pn[g] / max(1, tok[g]) > PAGENUM_SHARE for g in P['gi']])
 
 
 def subset(P, mask):
