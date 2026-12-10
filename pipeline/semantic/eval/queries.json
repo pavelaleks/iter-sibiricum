@@ -1,0 +1,290 @@
+[
+ {
+  "id": "shaman",
+  "ru": "шаманское камлание и бубен шамана",
+  "en": "a shaman performing a ritual with his drum",
+  "lex": "shaman* chaman* schaman* sciaman* drum tambour* trommel*"
+ },
+ {
+  "id": "fur_vodka",
+  "ru": "обмен пушнины на водку, спаивание туземцев",
+  "en": "natives cheated of their furs in exchange for vodka",
+  "lex": "fur furs vodka brandy spirits drunk* eau-de-vie branntwein pelz* fourrure*"
+ },
+ {
+  "id": "yasak",
+  "ru": "ясак — сбор пушной дани с инородцев",
+  "en": "fur tribute (yasak) collected from the natives",
+  "lex": "yasak iasak jassak tribute tribut* tax taxes"
+ },
+ {
+  "id": "polish_exiles",
+  "ru": "ссыльные поляки в Сибири",
+  "en": "Polish exiles in Siberia",
+  "lex": "polish poles polonais polen polnisch* exile* exil* verbann*"
+ },
+ {
+  "id": "convicts",
+  "ru": "каторжники в кандалах на этапе",
+  "en": "convicts in chains marching to their place of exile",
+  "lex": "convict* forçat* chain* fetter* chaîne* kette* katorga etape étape"
+ },
+ {
+  "id": "intermarriage",
+  "ru": "браки русских с туземками, смешение народов",
+  "en": "Russians marrying native women and mixed-blood descendants",
+  "lex": "marri* intermarr* mariage* heirat* half-caste métis mixed"
+ },
+ {
+  "id": "russification",
+  "ru": "обрусение коренных народов",
+  "en": "natives becoming Russified and losing their language",
+  "lex": "russified russianised russianized russif* assimil* russisch*"
+ },
+ {
+  "id": "missionaries",
+  "ru": "миссионеры и крещение инородцев",
+  "en": "missionaries baptising the natives",
+  "lex": "missionar* baptis* convert* baptê* tauf* christian* chrétien*"
+ },
+ {
+  "id": "lamas",
+  "ru": "буддийский дацан и ламы у бурят",
+  "en": "Buddhist lamas and their temples among the Buryats",
+  "lex": "lama* lamaser* datsan* buddh* bouddh*"
+ },
+ {
+  "id": "islam_kazakh",
+  "ru": "ислам у казахов, муллы и мечети в степи",
+  "en": "Islam among the Kirghiz, mullahs and mosques in the steppe",
+  "lex": "islam* mahomet* mohammedan* mullah* mosque* mosquée* moschee*"
+ },
+ {
+  "id": "yurt",
+  "ru": "кочевая юрта — жилище кочевников",
+  "en": "the felt tent (yurt) of the nomads",
+  "lex": "yurt* yourte* jurte* kibitka* felt feutre filz"
+ },
+ {
+  "id": "reindeer",
+  "ru": "оленеводство и оленьи упряжки",
+  "en": "herds of reindeer and reindeer sledges",
+  "lex": "reindeer renne* renntier* rentier* sledge* traîneau* schlitten"
+ },
+ {
+  "id": "dogsled",
+  "ru": "собачьи упряжки на Камчатке",
+  "en": "travelling with dog sledges in Kamchatka",
+  "lex": "dog* sledge* chien* traîneau* hunde* kamtschat* kamchat*"
+ },
+ {
+  "id": "tea_kiakhta",
+  "ru": "торговля чаем с Китаем в Кяхте",
+  "en": "the tea trade with China at Kiakhta",
+  "lex": "tea thé thee tee kiachta kiakhta kjachta kiakhta"
+ },
+ {
+  "id": "fair_barter",
+  "ru": "ярмарка и меновая торговля с туземцами",
+  "en": "a fair where natives barter goods with Russian traders",
+  "lex": "fair foire jahrmarkt market barter troc tausch*"
+ },
+ {
+  "id": "smallpox",
+  "ru": "оспа и эпидемии, вымирание туземцев",
+  "en": "smallpox epidemics and the dying out of native tribes",
+  "lex": "smallpox small-pox variole pocken epidemic* extinct* dying"
+ },
+ {
+  "id": "famine_ostyak",
+  "ru": "голод и нищета у остяков",
+  "en": "starvation and poverty among the Ostyaks",
+  "lex": "famine starv* hunger* faim poverty misère ostiak* ostjak*"
+ },
+ {
+  "id": "officials_abuse",
+  "ru": "злоупотребления чиновников по отношению к инородцам",
+  "en": "Russian officials oppressing and extorting the natives",
+  "lex": "oppress* extort* abuse* officials tschinownik* chinovnik* fonctionnaire* corrupt*"
+ },
+ {
+  "id": "yakut_hospitality",
+  "ru": "гостеприимство якутов к путешественникам",
+  "en": "the hospitality of the Yakuts towards travellers",
+  "lex": "hospitab* hospitalit* gastfreund* yakut* iakout* jakut*"
+ },
+ {
+  "id": "physiognomy",
+  "ru": "внешность туземцев: скулы, разрез глаз, цвет кожи",
+  "en": "physical appearance of the natives: high cheek-bones, narrow eyes, complexion",
+  "lex": "features complexion physiognom* cheek-bones visage gesicht* pommettes"
+ },
+ {
+  "id": "dirt",
+  "ru": "грязь и нечистоплотность в жилищах туземцев",
+  "en": "the filth and dirt of native dwellings",
+  "lex": "dirt* filth* saleté schmutz* sale unclean"
+ },
+ {
+  "id": "honesty",
+  "ru": "честность туземцев и отсутствие воровства",
+  "en": "the honesty of the natives, theft unknown among them",
+  "lex": "honest* honnête* ehrlich* theft vol diebstahl steal*"
+ },
+ {
+  "id": "cossacks_buryat",
+  "ru": "казаки и буряты на границе",
+  "en": "Cossacks and Buryats on the frontier",
+  "lex": "cossack* cosaque* kosak* buriat* bouriat* burjat*"
+ },
+ {
+  "id": "settlers",
+  "ru": "русские крестьяне-переселенцы осваивают землю",
+  "en": "Russian peasant settlers colonising new land",
+  "lex": "settler* emigrant* colon* peasant* moujik* muzhik* übersiedl* migrat*"
+ },
+ {
+  "id": "old_believers",
+  "ru": "староверы и сектанты в Сибири",
+  "en": "Old Believers and religious sectarians in Siberia",
+  "lex": "old-believer* raskol* starover* sectar* dissent* altgläubig*"
+ },
+ {
+  "id": "jews",
+  "ru": "евреи в Сибири",
+  "en": "Jews living in Siberian towns",
+  "lex": "jew* juif* juive* jude* jüd* jewish"
+ },
+ {
+  "id": "tatar_merchants",
+  "ru": "татарские купцы и торговцы",
+  "en": "Tatar merchants and traders",
+  "lex": "tatar* tartar* merchant* marchand* kaufm* trader*"
+ },
+ {
+  "id": "chinese_amur",
+  "ru": "китайские торговцы и рабочие на Амуре",
+  "en": "Chinese traders and labourers on the Amur",
+  "lex": "chinese chinois chines* manza* coolie* amur amour"
+ },
+ {
+  "id": "koreans",
+  "ru": "корейцы и японцы на Дальнем Востоке",
+  "en": "Korean and Japanese immigrants in the Russian Far East",
+  "lex": "japanese japonais japan* korean* coréen* korea*"
+ },
+ {
+  "id": "schools",
+  "ru": "школы и образование для инородцев",
+  "en": "schools and education for native children",
+  "lex": "school* école* schule* educat* instruct* teacher*"
+ },
+ {
+  "id": "interpreter",
+  "ru": "переводчик и трудности общения на чужом языке",
+  "en": "communicating through an interpreter in a foreign language",
+  "lex": "interpreter* interprète* dolmetsch* language langue sprache"
+ },
+ {
+  "id": "songs_dances",
+  "ru": "песни, музыка и танцы туземцев",
+  "en": "native songs, music and dances",
+  "lex": "song* chant* lied* danc* danse* tanz* music* musique"
+ },
+ {
+  "id": "burial",
+  "ru": "похороны и погребальные обычаи",
+  "en": "funeral and burial customs",
+  "lex": "burial* funeral* grave* tomb* sépult* begräbn* grab* coffin*"
+ },
+ {
+  "id": "bear_cult",
+  "ru": "медвежий праздник и почитание медведя",
+  "en": "the bear festival and worship of the bear",
+  "lex": "bear ours bär bären feast fête worship"
+ },
+ {
+  "id": "sable",
+  "ru": "охота на соболя",
+  "en": "hunting the sable",
+  "lex": "sable* zibelin* zobel* hunt* chasse jagd trap*"
+ },
+ {
+  "id": "fishing_ob",
+  "ru": "рыболовство на Оби, рыба как главная пища",
+  "en": "fishing on the Ob, fish as the staple food",
+  "lex": "fish* pêche poisson* fisch* obi"
+ },
+ {
+  "id": "kumis",
+  "ru": "кумыс и табуны лошадей у казахов",
+  "en": "kumis and the horse herds of the Kirghiz",
+  "lex": "kumis koumiss kumys koumis mare* jument* stute* horse*"
+ },
+ {
+  "id": "women_kalym",
+  "ru": "положение женщины, калым за невесту",
+  "en": "the position of women and bride-price (kalym)",
+  "lex": "wife wives femme* frau* bride* kalym kalim kalim"
+ },
+ {
+  "id": "sakhalin",
+  "ru": "каторга на Сахалине",
+  "en": "the penal colony on Sakhalin",
+  "lex": "sakhalin saghalien sachalin saghalin convict* forçat* penal"
+ },
+ {
+  "id": "revolt",
+  "ru": "восстание и сопротивление туземцев русским",
+  "en": "native revolt and resistance against the Russians",
+  "lex": "revolt* rebel* insurrect* aufstand* resist* uprising"
+ },
+ {
+  "id": "tarantass",
+  "ru": "поездка на тарантасе по тракту, почтовые станции",
+  "en": "travelling by tarantass along the post road, changing horses at stations",
+  "lex": "tarantass* tarantas* post-station* relais* posthorses station*"
+ },
+ {
+  "id": "frost",
+  "ru": "сибирские морозы и зимняя стужа",
+  "en": "the bitter cold of the Siberian winter",
+  "lex": "frost* cold froid* kälte winter hiver"
+ },
+ {
+  "id": "gold_mines",
+  "ru": "золотые прииски и старатели",
+  "en": "gold mines and the miners who work them",
+  "lex": "gold mine* mines miner* prisk* pryisk* orpailleur*"
+ },
+ {
+  "id": "tungus_taiga",
+  "ru": "тунгусы — охотники тайги",
+  "en": "the Tungus as hunters of the taiga forest",
+  "lex": "tungus* toungous* tongus* tunguse* taiga hunter* chasseur*"
+ },
+ {
+  "id": "indians_compare",
+  "ru": "сравнение сибирских туземцев с американскими индейцами",
+  "en": "Siberian natives compared with American Indians",
+  "lex": "indian* indien* indianer* red-skin* redskin* america*"
+ },
+ {
+  "id": "noble_savage",
+  "ru": "идеализация туземцев: простота и невинность нравов",
+  "en": "idealising the natives as simple, innocent children of nature",
+  "lex": "noble savage* sauvage* wilde* innocen* primitive simplicity"
+ },
+ {
+  "id": "civilizing",
+  "ru": "цивилизаторская миссия России в Азии",
+  "en": "Russia's civilising mission in Asia",
+  "lex": "civiliz* civilis* zivilis* coloniz* colonis* empire mission"
+ },
+ {
+  "id": "chukchi_whalers",
+  "ru": "чукчи и торговля с американскими китобоями",
+  "en": "the Chukchi trading with American whalers",
+  "lex": "chukch* tchouktch* tschuktsch* whal* baleinier* american*"
+ }
+]

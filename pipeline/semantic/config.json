@@ -1,0 +1,7 @@
+{
+  "nn": {"model": "bge", "k": 10, "center_lang": true, "min_score": 0.0, "min_words": 20},
+  "reuse": {"model": "bge", "min_words": 40, "quantile_of_known": 0.1, "floor": 0.80, "max_pairs": 800},
+  "motifs": {"model": "bge", "k": 40, "pca": 100, "center_lang": true, "seed": 7, "min_words": 30},
+  "search": {"model": "e5", "nlist": 256, "nprobe": 16, "seed": 7},
+  "browser_model": {"repo": "Xenova/multilingual-e5-small", "ref_model": "intfloat/multilingual-e5-small", "latin_top": 30000}
+}

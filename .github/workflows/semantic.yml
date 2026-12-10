@@ -117,10 +117,13 @@ jobs:
           fi
           bash pipeline/semantic/build_all.sh 2>&1 | tee logs/build.txt; exit ${PIPESTATUS[0]}
       - name: commit
+        if: always()
         run: |
           git config user.name "iter-sibiricum-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A data/semantic pipeline/semantic/*.md pipeline/semantic/eval 2>/dev/null || true
+          for p in data/semantic data/review/semantic_eval.json pipeline/semantic/BENCH.md pipeline/semantic/REPORT.md pipeline/semantic/eval; do
+            [ -e "$p" ] && git add -A "$p"
+          done
           if ! git diff --cached --quiet; then
             git commit -m "Смысловой слой: расчёт ${{ needs.setup.outputs.stage }} (${{ needs.setup.outputs.sha }})"
             for i in 1 2 3 4 5; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 7; done
@@ -135,18 +138,19 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with: {sparse-checkout: README.md}
       - uses: actions/download-artifact@v4
         with: {pattern: 'log-*', path: L/}
         continue-on-error: true
-      - run: |
+      - env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir lg && cd lg && git init -q
           git config user.name "iter-sibiricum-bot"
           git config user.email "actions@users.noreply.github.com"
-          D="runs/${GITHUB_RUN_ID}"
-          git fetch origin semantic-logs:semantic-logs 2>/dev/null && git checkout semantic-logs || git checkout --orphan semantic-logs
-          git rm -rq --cached . 2>/dev/null || true
-          mkdir -p "$D"; cp -r L/. "$D/" 2>/dev/null || true
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}"
+          if git fetch -q origin semantic-logs; then git checkout -q -b semantic-logs FETCH_HEAD; else git checkout -q --orphan semantic-logs; fi
+          D="runs/${GITHUB_RUN_ID}"; mkdir -p "$D"
+          cp -r ../L/. "$D/" 2>/dev/null || true
           echo "setup=${{ needs.setup.result }} embed=${{ needs.embed.result }} build=${{ needs.build.result }} ref=${GITHUB_REF_NAME} sha=${GITHUB_SHA}" > "$D/STATUS.txt"
-          git add runs
-          git commit -qm "Журналы расчёта ${GITHUB_RUN_ID}" && for i in 1 2 3; do git push origin semantic-logs && break; sleep 5; git pull --rebase origin semantic-logs; done
+          git add runs && git commit -qm "Журналы расчёта ${GITHUB_RUN_ID}"
+          for i in 1 2 3; do git push -q origin semantic-logs && break; sleep 5; git pull -q --rebase origin semantic-logs; done
