@@ -1,0 +1,152 @@
+# Смысловой слой корпуса: векторы абзацев двумя моделями и производные данные сайта (data/semantic/).
+# Расчёт тяжёлый (≈ 110 тыс. окон × bge-m3), поэтому он делится на части и идёт параллельно на раннерах GitHub.
+# Запуск: вручную (Actions → semantic → Run workflow) или изменением pipeline/semantic/RUN в ветке.
+#   RUN.stage = "bench" — замер скорости обеих моделей на 300 окнах (pipeline/semantic/BENCH.md);
+#   RUN.stage = "full"  — полный расчёт и сборка data/semantic/, отчёт pipeline/semantic/REPORT.md.
+# Векторы частей кэшируются по контрольной сумме текстов: повторный запуск без изменений корпуса их не пересчитывает.
+name: semantic
+on:
+  workflow_dispatch:
+  push:
+    paths: ['pipeline/semantic/RUN']
+permissions:
+  contents: write
+concurrency:
+  group: semantic-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  HF_HUB_DISABLE_PROGRESS_BARS: '1'
+  TOKENIZERS_PARALLELISM: 'false'
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      stage: ${{ steps.m.outputs.stage }}
+      sha: ${{ steps.m.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python3 pipeline/semantic/units.py
+      - id: m
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json
+          R = json.load(open('pipeline/semantic/RUN'))
+          man = json.load(open('pipeline/semantic/work/manifest.json'))
+          if R['stage'] == 'bench':
+              inc = [{'model': m, 'shard': 0, 'of': 1} for m in ('e5', 'bge')]
+          else:
+              inc = [{'model': 'e5', 'shard': i, 'of': R['e5_shards']} for i in range(R['e5_shards'])]
+              inc += [{'model': 'bge', 'shard': i, 'of': R['bge_shards']} for i in range(R['bge_shards'])]
+          print('matrix=' + json.dumps({'include': inc}))
+          print('stage=' + R['stage'])
+          print('sha=' + man['sha256'][:16])
+          EOF
+      - uses: actions/upload-artifact@v4
+        with: {name: units, path: pipeline/semantic/work/, retention-days: 7}
+
+  embed:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.setup.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: pipeline/semantic}
+      - uses: actions/download-artifact@v4
+        with: {name: units, path: pipeline/semantic/work/}
+      - id: vc
+        if: needs.setup.outputs.stage == 'full'
+        uses: actions/cache@v4
+        with:
+          path: pipeline/semantic/work/vec/${{ matrix.model }}-${{ matrix.shard }}.*
+          key: vec-v1-${{ matrix.model }}-${{ needs.setup.outputs.sha }}-${{ matrix.shard }}of${{ matrix.of }}
+      - uses: actions/setup-python@v5
+        if: steps.vc.outputs.cache-hit != 'true'
+        with: {python-version: '3.12', cache: pip, cache-dependency-path: pipeline/semantic/requirements.txt}
+      - uses: actions/cache@v4
+        if: steps.vc.outputs.cache-hit != 'true'
+        with: {path: ~/.cache/huggingface, key: hf-${{ matrix.model }}-v1}
+      - name: install
+        if: steps.vc.outputs.cache-hit != 'true'
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r pipeline/semantic/requirements.txt
+      - name: embed
+        if: steps.vc.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p logs
+          if [ "${{ needs.setup.outputs.stage }}" = bench ]; then ARGS="--bench 300"; else ARGS="--shard ${{ matrix.shard }} --of ${{ matrix.of }}"; fi
+          python3 pipeline/semantic/embed.py --model ${{ matrix.model }} $ARGS 2>&1 | tee logs/embed-${{ matrix.model }}-${{ matrix.shard }}.txt
+          exit ${PIPESTATUS[0]}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'vec-${{ matrix.model }}-${{ matrix.shard }}', path: pipeline/semantic/work/vec/, retention-days: 90}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'log-embed-${{ matrix.model }}-${{ matrix.shard }}', path: logs/, if-no-files-found: ignore, retention-days: 14}
+
+  build:
+    needs: [setup, embed]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip, cache-dependency-path: pipeline/semantic/requirements.txt}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/huggingface, key: hf-build-v1}
+      - uses: actions/download-artifact@v4
+        with: {name: units, path: pipeline/semantic/work/}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'vec-*', path: pipeline/semantic/work/vec/, merge-multiple: true}
+      - name: install
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r pipeline/semantic/requirements.txt
+      - name: build
+        run: |
+          mkdir -p logs
+          if [ "${{ needs.setup.outputs.stage }}" = bench ]; then
+            python3 pipeline/semantic/bench_report.py 2>&1 | tee logs/build.txt; exit ${PIPESTATUS[0]}
+          fi
+          bash pipeline/semantic/build_all.sh 2>&1 | tee logs/build.txt; exit ${PIPESTATUS[0]}
+      - name: commit
+        run: |
+          git config user.name "iter-sibiricum-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A data/semantic pipeline/semantic/*.md pipeline/semantic/eval 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Смысловой слой: расчёт ${{ needs.setup.outputs.stage }} (${{ needs.setup.outputs.sha }})"
+            for i in 1 2 3 4 5; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 7; done
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: log-build, path: logs/, if-no-files-found: ignore, retention-days: 14}
+
+  # журналы всех заданий — в ветку semantic-logs (их можно прочитать без входа в GitHub)
+  logs:
+    needs: [setup, embed, build]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: README.md}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'log-*', path: L/}
+        continue-on-error: true
+      - run: |
+          git config user.name "iter-sibiricum-bot"
+          git config user.email "actions@users.noreply.github.com"
+          D="runs/${GITHUB_RUN_ID}"
+          git fetch origin semantic-logs:semantic-logs 2>/dev/null && git checkout semantic-logs || git checkout --orphan semantic-logs
+          git rm -rq --cached . 2>/dev/null || true
+          mkdir -p "$D"; cp -r L/. "$D/" 2>/dev/null || true
+          echo "setup=${{ needs.setup.result }} embed=${{ needs.embed.result }} build=${{ needs.build.result }} ref=${GITHUB_REF_NAME} sha=${GITHUB_SHA}" > "$D/STATUS.txt"
+          git add runs
+          git commit -qm "Журналы расчёта ${GITHUB_RUN_ID}" && for i in 1 2 3; do git push origin semantic-logs && break; sleep 5; git pull --rebase origin semantic-logs; done
