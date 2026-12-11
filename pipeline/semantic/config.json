@@ -12,7 +12,7 @@
   "quantile_of_known": 0.1,
   "floor": 0.8,
   "max_pairs": 700,
-  "floor_xl": 0.74,
+  "floor_xl": 0.82,
   "max_xl": 300
  },
  "motifs": {
