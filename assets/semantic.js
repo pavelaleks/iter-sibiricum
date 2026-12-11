@@ -164,13 +164,15 @@ window.Semantic = (() => {
     const {get, esc, toH, fmt, PER, NAT, EN} = C, T = (ru, en) => (EN ? en : ru);
     const nm = (s) => (EN && window.I18N && I18N.tr ? I18N.tr(String(s ?? '')) || s : s);
     const q0 = new URLSearchParams(h.split('?')[1] || '');
-    const [works, ixm, Q] = await Promise.all([get('works.json'), J('data/semantic/ix/meta.json'), J('data/semantic/examples.json').catch(() => [])]);
+    const [works, ixm, TP] = await Promise.all([get('works.json'), J('data/semantic/ix/meta.json'), J('data/semantic/topics.json').then((d) => d.topics).catch(() => [])]);
+    const TOP = Object.fromEntries(TP.map((t) => [t.id, t]));
+    const FEAT = ['shaman', 'fur_vodka', 'yakut_hospitality', 'polish_exiles', 'lamas', 'smallpox', 'intermarriage', 'indians_compare'].filter((k) => TOP[k]);
     const W = Object.fromEntries(works.map((w) => [w.id, w]));
-    const st = {q: q0.get('q') || '', w: W[q0.get('w')] ? q0.get('w') : '', p: q0.get('p') || '', per: q0.get('per') || '', nat: q0.get('nat') || '', lang: q0.get('lang') || '', sib: q0.get('sib') === '1'};
+    const st = {q: q0.get('q') || '', t: TOP[q0.get('t')] ? q0.get('t') : '', w: W[q0.get('w')] ? q0.get('w') : '', p: q0.get('p') || '', per: q0.get('per') || '', nat: q0.get('nat') || '', lang: q0.get('lang') || '', sib: q0.get('sib') === '1'};
     const sim = !!(st.w && st.p);
     const mb = ixm.model_mb ? fmt(ixm.model_mb, 0) : '≈ 60';
-    V.innerHTML = `<section class="band cc sm${st.q || sim ? ' has-q' : ''}" data-noi18n><div class="wrap">
-      <div class="cc-top"><h1>${sim ? T('Похожие фрагменты', 'Similar passages') : T('Поиск по смыслу', 'Search by meaning')}</h1><button class="lnk cc-about" type="button" id="smAbout">${T('Что это и как работает ▸', 'What it is and how it works ▸')}</button></div>
+    V.innerHTML = `<section class="band cc sm${st.q || st.t || sim ? ' has-q' : ''}" data-noi18n><div class="wrap">
+      <div class="cc-top"><h1>${sim ? T('Похожие фрагменты', 'Similar passages') : T('Поиск по смыслу', 'Search by meaning')}${sim ? '' : ` <span class="sm-beta" title="${T('Свободный запрос обрабатывает облегчённая модель в браузере; готовые подборки рассчитаны более сильной моделью', 'Free queries use a light in-browser model; the ready-made collections were computed with a stronger model')}">${T('бета', 'beta')}</span>`}</h1><button class="lnk cc-about" type="button" id="smAbout">${T('Что это и как работает ▸', 'What it is and how it works ▸')}</button></div>
       <div class="cc-intro"><p class="lede">${T(
         'Поиск по смыслу находит абзацы, близкие запросу по содержанию, на любом из девяти языков корпуса — даже если в них нет ни одного слова запроса. Запрос можно писать по-русски: «шаманское камлание», «обмен пушнины на водку», «гостеприимство якутов». Это инструмент для поиска материала, а не для подсчётов: выдача зависит от модели и не исчерпывает корпус. Для частот и сравнений служит точный поиск в конкордансе.',
         'Search by meaning finds paragraphs close to the query in content, in any of the nine languages of the corpus, even when they share no word with it. Queries may be written in Russian or English: “a shaman performing a ritual”, “furs exchanged for vodka”, “hospitality of the Yakuts”. It is a tool for finding material, not for counting: results depend on the model and do not exhaust the corpus. Frequencies and comparisons belong to the exact search in the concordance.')}</p>
@@ -182,14 +184,16 @@ window.Semantic = (() => {
       </ul></details></div>
       <div class="cc-modes" role="tablist"><a role="tab" href="#concordance">${T('Народ или место', 'People or place')}</a><a role="tab" href="#concordance?m=w">${T('Слово или фраза', 'Word or phrase')}</a><button role="tab" class="on" aria-selected="true" id="smMode">${T('По смыслу', 'By meaning')}</button></div>
       <form class="cc-row cc-wq" id="smF"><label class="grow">${T('О чём искать', 'What to look for')}<input type="search" id="smQ" value="${esc(st.q)}" placeholder="${T('например: шаманское камлание', 'e.g. a shaman performing a ritual')}" autocomplete="off" spellcheck="true" maxlength="300"></label><button class="primary">${T('Найти', 'Search')}</button></form>
-      <p class="cc-ex"><span class="mute">${T('Например:', 'For example:')}</span> ${Q.slice(0, 8).map((x) => `<a href="#concordance/meaning?q=${encodeURIComponent(EN ? x.en : x.ru)}">${esc(EN ? x.en : x.ru)}</a>`).join(' · ')}</p>
+      <p class="cc-ex"><span class="mute">${T('Готовые подборки:', 'Ready-made collections:')}</span> ${FEAT.map((k) => `<a href="#concordance/meaning?t=${k}">${esc(EN ? TOP[k].en : TOP[k].ru)}</a>`).join(' · ')} · <a href="#concordance/meaning">${T('все 48 тем', 'all 48 topics')}</a></p>
       <div id="smS"></div>
       <div class="cc-grid nof" id="smG"><aside class="cc-facets" id="smFc" aria-label="${T('Фильтры', 'Filters')}"></aside><div class="cc-main" id="smOut"></div></div>
     </div></section>`;
     const $ = (i) => document.getElementById(i), out = $('smOut');
     $('smAbout').onclick = () => { const c = V.querySelector('.cc'); c.classList.toggle('show-intro'); $('smAbout').textContent = c.classList.contains('show-intro') ? T('Скрыть пояснение ▴', 'Hide the explanation ▴') : T('Что это и как работает ▸', 'What it is and how it works ▸'); };
     const go = (o, push) => { const s = new URLSearchParams(Object.entries(o).filter(([, v]) => v)).toString(); const u = '#concordance/meaning' + (s ? '?' + s : ''); if (u !== location.hash) { if (push) location.hash = u; else history.replaceState(null, '', u); } };
-    $('smF').onsubmit = (e) => { e.preventDefault(); const q = $('smQ').value.trim(); if (!q) return; go({q, per: st.per, nat: st.nat, lang: st.lang, sib: st.sib ? '1' : ''}, true); };
+    $('smF').onsubmit = (e) => { e.preventDefault(); const q = $('smQ').value.trim(); if (!q) return;
+      const t = TP.find((x) => [x.ru, x.en].some((y) => y.toLowerCase() === q.toLowerCase()));
+      go(t ? {t: t.id} : {q, per: st.per, nat: st.nat, lang: st.lang, sib: st.sib ? '1' : ''}, true); };
     const DIM = {
       per: [T('Период поездки', 'Period of journey'), Object.keys(PER), (k) => nm(PER[k]), (w) => w.period],
       nat: [T('Страна автора', 'Author’s country'), [...new Set(works.map((w) => w.nat))], (k) => nm(NAT[k] || k), (w) => w.nat],
@@ -198,6 +202,7 @@ window.Semantic = (() => {
     bindCards(out, C, W, () => RES);
 
     if (sim) return similar();
+    if (st.t) return topic();
     if (!st.q) { out.innerHTML = landing(); return; }
     // согласие на загрузку модели (один раз)
     if (!ENG.sess && LS.get('sm:ok') !== '1') {
@@ -233,16 +238,16 @@ window.Semantic = (() => {
     function facets() {
       $('smG').classList.remove('nof');
       const cnt = (f) => { const c = {}; ALL.forEach((r) => { const k = DIM[f][3](W[r.w]); c[k] = (c[k] || 0) + 1; }); return c; };
-      $('smFc').innerHTML = `<p class="small mute">${T(`Среди ${fmt(ALL.length)} абзацев, ближайших к запросу:`, `Among the ${fmt(ALL.length)} paragraphs nearest to the query:`)}</p>` + Object.keys(DIM).map((f) => { const c = cnt(f); const vals = DIM[f][1].filter((k) => c[k] || st[f] === k); if (f !== 'per') vals.sort((a, b) => (c[b] || 0) - (c[a] || 0));
+      $('smFc').innerHTML = `<p class="small mute">${st.t ? T(`Среди ${fmt(ALL.length)} абзацев подборки:`, `Among the ${fmt(ALL.length)} paragraphs of the collection:`) : T(`Среди ${fmt(ALL.length)} абзацев, ближайших к запросу:`, `Among the ${fmt(ALL.length)} paragraphs nearest to the query:`)}</p>` + Object.keys(DIM).map((f) => { const c = cnt(f); const vals = DIM[f][1].filter((k) => c[k] || st[f] === k); if (f !== 'per') vals.sort((a, b) => (c[b] || 0) - (c[a] || 0));
         return vals.length ? `<div class="cc-fc"><h3>${esc(DIM[f][0])}</h3><ul>${vals.map((k) => `<li><button data-f="${f}" data-v="${esc(k)}" class="${st[f] === k ? 'on' : ''}"><span>${esc(DIM[f][2](k))}</span><b>${fmt(c[k] || 0)}</b></button></li>`).join('')}</ul></div>` : ''; }).join('')
         + `<label class="chk cc-sib"><input type="checkbox" id="smSib"${st.sib ? ' checked' : ''}> ${T('только абзацы о Сибири', 'only paragraphs about Siberia')}</label>`
         + (st.per || st.nat || st.lang || st.sib ? `<button class="lnk" id="smClr">${T('сбросить фильтры', 'clear filters')}</button>` : '')
-        + `<p class="small mute">${T('Фильтр применяется до отбора ближайших: выдача пересчитывается.', 'A filter is applied before the nearest paragraphs are chosen: the list is recomputed.')}</p>`;
+        + (st.t ? '' : `<p class="small mute">${T('Фильтр применяется до отбора ближайших: выдача пересчитывается.', 'A filter is applied before the nearest paragraphs are chosen: the list is recomputed.')}</p>`);
       $('smFc').querySelectorAll('[data-f]').forEach((b) => b.onclick = () => { const f = b.dataset.f; go({...cur(), [f]: st[f] === b.dataset.v ? '' : b.dataset.v}, true); });
       $('smSib').onchange = (e) => go({...cur(), sib: e.target.checked ? '1' : ''}, true);
-      const c = $('smClr'); if (c) c.onclick = () => go({q: st.q}, true);
+      const c = $('smClr'); if (c) c.onclick = () => go({q: st.q, t: st.t}, true);
     }
-    const cur = () => ({q: st.q, per: st.per, nat: st.nat, lang: st.lang, sib: st.sib ? '1' : ''});
+    const cur = () => ({q: st.q, t: st.t, per: st.per, nat: st.nat, lang: st.lang, sib: st.sib ? '1' : ''});
     let lim = 30;
     async function draw() {
       RES = await resolve(ALL.slice(0, lim));
@@ -252,6 +257,7 @@ window.Semantic = (() => {
           <p class="small cc-links">${/[a-z]/i.test(st.q) && !/[а-яё]/i.test(st.q) ? `<a href="#concordance?m=w&q=${encodeURIComponent(st.q)}">${T('искать эти слова точным поиском', 'search these words exactly')}</a> · ` : ''}${T('порядок — по близости к запросу', 'ordered by closeness to the query')}</p></div></div>
         ${st.q.trim().split(/\s+/).length < 3 ? `<p class="cc-hint">${T('Поиск по смыслу лучше работает с описанием предмета в несколько слов: не «оспа», а «эпидемия оспы среди туземцев». Отдельное слово модель понимает плохо и может спутать с похожими по написанию; для отдельных слов надёжнее', 'Search by meaning works better with a description of several words: not “smallpox” but “a smallpox epidemic among the natives”. A single word is poorly understood and may be confused with similar spellings; for single words use')} <a href="#concordance?m=w">${T('точный поиск', 'exact search')}</a>.</p>` : ''}
         ${ALL.length ? '' : `<p>${T('Ничего не найдено. Ослабьте фильтры или переформулируйте запрос.', 'Nothing found. Relax the filters or rephrase the query.')}</p>`}
+        <p class="small mute">${T('Свободный запрос обрабатывает облегчённая модель в браузере: по проверке на 16 темах проекта примерно 4 из 10 первых абзацев отвечают запросу хотя бы отчасти. Точнее — <a href="#concordance/meaning">готовые подборки</a> и «≈ похожие» у подходящего абзаца: они рассчитаны более сильной моделью.', 'Free queries use a light in-browser model: on 16 project topics about 4 of the first 10 paragraphs answer the query at least in part. More precise are the <a href="#concordance/meaning">ready-made collections</a> and “≈ similar” at a fitting paragraph, computed with a stronger model.')}</p>
         <ol class="sm-list">${cards(C, W, RES, {score: T('Косинусная близость вектора абзаца и вектора запроса (сравнима только внутри этой выдачи)', 'Cosine similarity of paragraph and query vectors (comparable only within this list)')})}</ol>
         ${ALL.length > lim ? `<p class="more"><button id="smMore">${T('Показать ещё', 'Show more')}</button></p>` : ''}`;
       const mo = $('smMore'); if (mo) mo.onclick = async () => { lim += 30; const y = scrollY; await draw(); scrollTo(0, y); };
@@ -260,7 +266,23 @@ window.Semantic = (() => {
       return `<div class="sm-land"><h2 class="cc-h2">${T('Чем поиск по смыслу отличается от поиска по словам', 'How search by meaning differs from word search')}</h2>
         <div class="sm-cmp"><div><h3>${T('Слово или фраза', 'Word or phrase')}</h3><p>${T('Находит все абзацы с заданным написанием: <code>shaman* OR chaman*</code>. Результат полон и воспроизводим — на нём строятся подсчёты. Нужно знать, как писали авторы, на каждом языке.', 'Finds every paragraph with a given spelling: <code>shaman* OR chaman*</code>. Complete and reproducible — the basis for counts. You need to know how authors spelled things in each language.')}</p></div>
         <div><h3>${T('По смыслу', 'By meaning')}</h3><p>${T('Находит описания предмета, как бы они ни были сформулированы и на каком бы языке ни были написаны: «камлание» найдёт и <i>the shaman beat his drum</i>, и <i>der Schamane tanzte</i>. Выдача неполна и зависит от модели — это способ найти материал, а не посчитать его.', 'Finds descriptions of a subject however they are worded and whatever their language: “a shaman’s ritual” finds both <i>the shaman beat his drum</i> and <i>der Schamane tanzte</i>. The list is incomplete and model-dependent: a way to find material, not to count it.')}</p></div></div>
+        <h2 class="cc-h2">${T('Готовые подборки по темам проекта', 'Ready-made collections on project topics')}</h2>
+        <p class="small mute">${T('По 40 абзацев на тему, рассчитаны заранее моделью BAAI/bge-m3 — она заметно точнее модели свободного поиска (по проверке на 16 темах: 7 из 10 первых абзацев по теме хотя бы отчасти против 4 из 10). Открываются сразу, без загрузки модели.', '40 paragraphs per topic, precomputed with BAAI/bge-m3, which is markedly more precise than the free-search model (on 16 topics: 7 of the first 10 paragraphs at least partly on topic versus 4 of 10). They open at once, with no model download.')}</p>
+        <ul class="sm-topics">${TP.map((t) => `<li><a href="#concordance/meaning?t=${t.id}">${esc(EN ? t.en : t.ru)}</a></li>`).join('')}</ul>
         <p class="small mute">${T('Похожие фрагменты к любому абзацу открываются из читалки (номер абзаца → «Похожие у других авторов») и по ссылке «≈ похожие» в результатах.', 'Similar passages for any paragraph open from the reader (paragraph number → “Similar passages by other authors”) and via “≈ similar” in the results.')} <a href="#analytics/motifs">${T('Карта мотивов корпуса', 'Map of motifs in the corpus')} →</a></p></div>`;
+    }
+    async function topic() {
+      const t = TOP[st.t], m = await meta();
+      $('smQ').value = EN ? t.en : t.ru;
+      ALL = t.g.map((gi, i) => ({gi, s: t.s[i] / 1000, ...locate(m, gi)})).filter((x) => W[x.w]);
+      const keep = (x) => { const w = W[x.w]; return (!st.per || w.period === st.per) && (!st.nat || w.nat === st.nat) && (!st.lang || w.lang === st.lang) && (!st.sib || x.sib); };
+      facets(); ALL = ALL.filter(keep);
+      RES = await resolve(ALL);
+      if (!out.isConnected) return;
+      const nl = new Set(ALL.map((r) => W[r.w].lang)).size;
+      out.innerHTML = `<div class="cc-head"><div><h2>${esc(EN ? t.en : t.ru)}</h2><p class="cc-n">${T(`Подборка: ${fmt(ALL.length)} абзацев · ${fmt(new Set(ALL.map((r) => r.w)).size)} книг · ${fmt(nl)} яз.`, `Collection: ${fmt(ALL.length)} paragraphs · ${fmt(new Set(ALL.map((r) => r.w)).size)} books · ${fmt(nl)} languages`)}</p>
+          <p class="small mute">${T('Рассчитана заранее моделью BAAI/bge-m3 по запросу на русском; порядок — по близости. Это материал для чтения, а не полный список: все абзацы с нужными словами даёт', 'Precomputed with BAAI/bge-m3 from the Russian query; ordered by closeness. It is reading material, not a complete list: every paragraph with the relevant words is found by')} <a href="#concordance?m=w&q=${encodeURIComponent(t.lex)}">${T('точный поиск', 'exact search')}: <code>${esc(t.lex.length > 70 ? t.lex.slice(0, 70) + '…' : t.lex)}</code></a>.</p></div></div>
+        <ol class="sm-list">${cards(C, W, RES, {score: T('Косинусная близость векторов запроса и абзаца (bge-m3)', 'Cosine similarity of query and paragraph vectors (bge-m3)')})}</ol>`;
     }
     async function similar() {
       $('smF').style.display = 'none'; V.querySelector('.cc-ex').style.display = 'none';

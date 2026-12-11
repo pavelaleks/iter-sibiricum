@@ -379,7 +379,7 @@ async function research(page) {
   await window.Research[page](V, {get, esc, toH, fmt, PER, NAT, EN, cites, citeDialog, reportLinks, SITE_URL, pad5, project});
 }
 // смысловой слой: поиск по смыслу, похожие фрагменты, карта мотивов (assets/semantic.js, data/semantic/)
-const semLoad = async () => { if (!window.Semantic) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/semantic.js?v=1'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); };
+const semLoad = async () => { if (!window.Semantic) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/semantic.js?v=2'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); };
 window.semLoad = semLoad;
 const semCtx = () => ({get, esc, toH, fmt, PER, NAT, EN, citeDialog, crumbs, pad5, SITE_URL});
 window.semCtx = semCtx;
