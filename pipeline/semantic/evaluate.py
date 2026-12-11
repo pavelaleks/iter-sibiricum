@@ -11,6 +11,7 @@
   — полнота IVF: доля абзацев из 20 лучших e5 без IVF, найденных индексом при nprobe = 8 / 16 / 32;
   — языки найденных абзацев (межъязыковой поиск должен находить не только английские тексты);
   — пересечение режимов.
+Готовые подборки для сайта — data/semantic/topics.json: по каждому запросу 40 лучших абзацев bge-m3.
 Для экспертной оценки — data/review/semantic_eval.json: по каждому запросу объединение первых 10 абзацев трёх режимов
 (lex, site, bge) в случайном порядке, без указания режима. Оценки (0 — не о том, 1 — отчасти, 2 — о том) ставятся
 в рабочем месте → «Поиск по смыслу» (admin.html#sem); там же считаются P@10 и nDCG@10.
@@ -112,6 +113,15 @@ def main():
                     rec[npb].append(len(ref & got) / len(ref))
         res[q['id']] = {k: [[int(g), round(float(s), 4)] for g, s in v] for k, v in r.items()}
     json.dump(res, open(WORK / 'eval_results.json', 'w'))
+    # готовые подборки: 40 лучших абзацев bge-m3 по каждому проверочному запросу (без служебных абзацев)
+    junk = {g for g, j in zip(P['gi'], np.load(WORK / 'junk.npy')) if j}
+    topics = []
+    for q in Q:
+        vb = bge.encode([q['ru']], normalize_embeddings=True)[0]
+        top = [(g, s) for g, s in para_top(Ub, G, vb, k=80) if g not in junk][:40]
+        topics.append({'id': q['id'], 'ru': q['ru'], 'en': q['en'], 'lex': ' OR '.join(q['lex'].split()), 'g': [int(g) for g, _ in top], 's': [int(round(s * 1000)) for _, s in top]})
+    with open(SITE / 'data/semantic/topics.json', 'w', encoding='utf-8') as f:
+        json.dump({'v': 1, 'model': 'BAAI/bge-m3', 'topics': topics}, f, ensure_ascii=False, separators=(',', ':'))
     # показатели
     def langs(key):
         c = collections.Counter(lang[g] for q in res.values() for g, _ in q[key][:20])

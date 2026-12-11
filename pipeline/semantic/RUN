@@ -1,1 +1,1 @@
-{"stage": "full", "e5_shards": 4, "bge_shards": 24, "note": "Изменение этого файла в ветке запускает расчёт (.github/workflows/semantic.yml)", "try": 6}
+{"stage": "full", "e5_shards": 4, "bge_shards": 24, "note": "Изменение этого файла в ветке запускает расчёт (.github/workflows/semantic.yml)", "try": 7}
