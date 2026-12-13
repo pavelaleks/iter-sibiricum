@@ -94,7 +94,7 @@ def main():
                     'wb': int(words[i]), 'ws': int(words[j])})
     out.sort(key=lambda r: -r['c'])
     # межъязыковые пары разных авторов — отдельная квота (их близость ниже, чем у пар на одном языке)
-    xl = [r for r in out if r['xl'] and not r['sa']][:C['max_xl']]
+    xl = [r for r in out if r['xl'] and not r['sa'] and r['c'] >= thr_x * 1000][:C['max_xl']]   # такие пары могли пройти и по общему порогу
     rest = [r for r in out if not (r['xl'] and not r['sa']) and r['c'] >= thr * 1000][:C['max_pairs']]
     out = sorted(xl + rest, key=lambda r: -r['c'])
     dump(OUT / 'reuse_candidates.json', out)
