@@ -1,0 +1,6 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+bge 18/24: 128/4519 за 24 с (5.2 окон/с)
+bge 18/24: 1408/4519 за 427 с (3.3 окон/с)
+bge 18/24: 2688/4519 за 1198 с (2.2 окон/с)
+bge 18/24: 3968/4519 за 2363 с (1.7 окон/с)
+{"model": "BAAI/bge-m3", "key": "bge", "lo": 81345, "hi": 85864, "n": 4519, "load_s": 2.5, "encode_s": 3025.5, "per_s": 1.49, "threads": 4, "cpu": 4}

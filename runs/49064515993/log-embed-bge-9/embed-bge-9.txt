@@ -1,0 +1,14 @@
+Could not resolve the revision of 'BAAI/bge-m3' ((Request ID: Root=1-6b1e1986-0afa61af15e99d1b5b90c81d;b6aba308-4f4b-4bcd-b488-943a12975b13)
+
+429 Too Many Requests: you have reached your 'api' rate limit.
+Retry after 86 seconds (0/500 requests remaining in current 300s window).
+Url: https://huggingface.co/api/models/BAAI/bge-m3.
+We had to rate limit your IP (3.42.157.142). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.). Loading without pinning to a single commit.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/models/BAAI/bge-m3/xet-read-token/5617a9f61b028005a4858fdac845db406aefb181
+Rate limited. Waiting 85.0s before retry [Retry 1/5].
+bge 9/24: 128/4520 за 11 с (12.0 окон/с)
+bge 9/24: 1408/4520 за 200 с (7.1 окон/с)
+bge 9/24: 2688/4520 за 566 с (4.7 окон/с)
+bge 9/24: 3968/4520 за 1108 с (3.6 окон/с)
+{"model": "BAAI/bge-m3", "key": "bge", "lo": 40672, "hi": 45192, "n": 4520, "load_s": 102.3, "encode_s": 1425.1, "per_s": 3.17, "threads": 4, "cpu": 4}
