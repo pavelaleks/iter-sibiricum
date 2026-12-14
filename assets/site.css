@@ -1286,3 +1286,11 @@ code a{color:light-dark(#2f5f80,#8fbbdb)}
 .sm-topics{list-style:none;margin:8px 0 18px;padding:0;columns:3 260px;column-gap:28px}
 .sm-topics li{break-inside:avoid;padding:3px 0;font-size:15px}.sm-topics a{color:var(--acc2);text-decoration:none}.sm-topics a:hover{text-decoration:underline}
 .qres li.qtx.first{border-top:1px solid var(--line);margin-top:4px;padding-top:4px}.qres li.qtx a span:first-child{color:var(--acc2)}
+
+/* главная: блок «Поиск по смыслу»; страница народа: поиск по смыслу */
+.hm-sem h2{margin:0 0 6px}.hm-sem .hm-sub{max-width:90ch;margin:0 0 16px}
+.hm-semg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:12px}
+.hm-semg a{display:flex;flex-direction:column;gap:8px;padding:16px 18px;border:1px solid var(--line);border-top:3px solid var(--acc2);border-radius:var(--r);background:var(--paper);color:var(--ink);text-decoration:none}
+.hm-semg a:hover{border-color:var(--acc2)}.hm-semg b{font-size:17px}.hm-semg span{font-size:14.5px;line-height:1.5;color:var(--ink)}.hm-semg em{font-style:normal;color:var(--acc2);font-weight:600;margin-top:auto}
+@media (max-width:860px){.hm-semg{grid-template-columns:1fr}}
+.p-sem{margin:4px 0 14px;padding:10px 14px;border-left:3px solid var(--acc2);background:var(--paper);border-radius:0 var(--r) var(--r) 0}.p-sem h3{margin:0 0 4px;font-size:15px}.p-sem p{margin:4px 0}

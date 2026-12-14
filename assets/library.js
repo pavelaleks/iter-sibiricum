@@ -439,6 +439,8 @@ window.LibInit = (X) => {
       el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 1800); pinP = el;
       if (pl) el.querySelectorAll(`.plm[data-pl="${CSS.escape(pl)}"]`).forEach((m) => { m.classList.add('flash'); setTimeout(() => m.classList.remove('flash'), 1600); }); return true; };
     const toast = (h, ms = 5000) => { const t = $('rdToast'); t.innerHTML = h; t.hidden = false; clearTimeout(t._t); t._t = setTimeout(() => (t.hidden = true), ms); };
+    // один раз: как открыть похожие места у других авторов (смысловой слой)
+    if (!LS.get('is:simtip')) { LS.set('is:simtip', 1); setTimeout(() => { if ($('rdToast') && $('rdToast').hidden) toast(T('<b>Совет.</b> Наведите на абзац — слева появится его номер. Нажмите на номер → «≈ Похожие у других авторов»: как то же описали другие путешественники, на любом языке.', '<b>Tip.</b> Hover over a paragraph — its number appears on the left. Click it → “≈ Similar passages by other authors”: how other travellers described the same thing, in any language.'), 12000); }, 2500); }
 
     // ---------- скан рядом с текстом ----------
     let scanOn = false, shown = '';

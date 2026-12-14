@@ -346,6 +346,8 @@ window.Concordance = (() => {
       if (st.m === 'e' && st.g && st.g2) { const [a, b] = [st.g, st.g2].sort(); links.push(`<a href="#links?sel=${encodeURIComponent('e:' + a + '|' + b)}">${T('эта связь в сети «Связи»', 'this link in the Networks')}</a>`); }
       else if (st.m === 'e' && st.g) links.push(`<a href="#links?sel=${encodeURIComponent('n:' + st.g)}">${T('связи народа', 'links of the people')}</a>`);
       if (st.w) links.push(`<a href="#book-${toH(st.w)}">${T('страница книги', 'book page')}</a>`);
+      if (st.m === 'e' && st.g) links.push(`<a href="#analytics/motifs?g=${encodeURIComponent(st.g)}">${T('о чём о нём пишут: карта мотивов', 'what is written about it: map of motifs')}</a>`);
+      if (st.m === 'w' && st.q) links.push(`<a href="#concordance/meaning?q=${encodeURIComponent(st.q.replace(/\*|\bOR\b|"/g, ' ').replace(/\s+/g, ' ').trim())}">≈ ${T('искать по смыслу на всех языках', 'search by meaning in all languages')}</a>`);
       out.innerHTML = `<div class="cc-head"><div><h2>${esc(titleOf())}</h2>
           <p class="cc-n" id="ccN">${nLine()}</p>
           ${forms || wforms ? `<p class="small mute cc-fl">${forms}${wforms}</p>` : ''}${hint}

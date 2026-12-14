@@ -207,6 +207,16 @@ window.HomeInit = (X) => {
       </div>
       <article class="hm-voice" id="voice" aria-labelledby="voiceH"></article>
     </section>
+    <section class="band hm-sem" aria-labelledby="semH"><div class="wrap">
+      <h2 id="semH">${T('Поиск по смыслу — на всех языках корпуса', 'Search by meaning — in all languages of the corpus')}</h2>
+      <p class="hm-sub">${T('Языковая модель сопоставляет абзацы по содержанию, а не по словам: русский запрос находит описания на английском, французском и немецком, даже если нужных слов в них нет. Набирайте тему в строке поиска выше или начните с этих входов.', 'A language model matches paragraphs by content rather than by words: a Russian or English query finds descriptions in English, French and German even when they share no word with it. Type a topic in the search box above or start here.')}</p>
+      <div class="hm-semg">
+        <a href="#concordance/meaning?t=yakut_hospitality"><b>${T('Готовые подборки по 48 темам', 'Ready-made collections on 48 topics')}</b><span>${T('Например, «гостеприимство якутов»: 40 абзацев на английском, немецком, итальянском — от Эрмана до Стадлинга.', 'For example, “hospitality of the Yakuts”: 40 paragraphs in English, German, Italian — from Erman to Stadling.')}</span><em>${T('Открыть подборку', 'Open the collection')} →</em></a>
+        <a href="#concordance/meaning?w=lansdell1883&p=00985"><b>${T('Похожие места у других авторов', 'Similar passages by other authors')}</b><span>${T('К каждому абзацу — десять самых близких по смыслу из других книг. Например, Якутск у Лансделла и ещё у девяти путешественников. В читалке: номер абзаца → «≈ Похожие».', 'For every paragraph, the ten closest in meaning from other books. For example, Yakutsk in Lansdell and in nine other travellers. In the reader: paragraph number → “≈ Similar”.')}</span><em>${T('Посмотреть пример', 'See an example')} →</em></a>
+        <a href="#analytics/motifs"><b>${T('Карта мотивов', 'Map of motifs')}</b><span>${T('Все абзацы корпуса в 40 темах: шаманы и ламы, ссылка, тракт, торговля, охота. Выберите народ — увидите, в каких темах о нём пишут.', 'All paragraphs of the corpus in 40 topics: shamans and lamas, exile, the post road, trade, hunting. Choose a people to see the topics in which it appears.')}</span><em>${T('Открыть карту', 'Open the map')} →</em></a>
+      </div>
+      <p class="small mute">${T('Это инструмент поиска материала, а не подсчёта: выдача зависит от модели. Как это устроено и насколько точно —', 'It is a tool for finding material, not for counting: results depend on the model. How it works and how precise it is —')} <a href="#method">${T('в разделе «Метод»', 'see “Method”')}</a>.</p>
+    </div></section>
     <section class="band hm-qs"><div class="wrap">
       <h2>${T('С чего начать', 'Where to start')}</h2>
       <div class="hm-qgrid">${Q.map(([h, items]) => `<div class="hm-qcol"><h3>${h}</h3><ul>${items.map(([q, href, d]) => `<li><a href="${esc(href)}"${href.startsWith('http') ? ' rel="noopener"' : ''}><span class="q">${q}</span><span class="d">${d}</span></a></li>`).join('')}</ul></div>`).join('')}</div>

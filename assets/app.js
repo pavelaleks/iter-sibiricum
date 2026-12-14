@@ -24,7 +24,7 @@ let D3P = null;
 const needD3 = () => (D3P ||= window.d3 ? Promise.resolve() : new Promise((res) => { const s = document.createElement('script'); s.src = 'assets/vendor/d3.min.js?v=7'; s.onload = res; s.onerror = res; document.head.appendChild(s); }));
 // главная: её данные и модуль запрашиваются сразу, параллельно с остальным кодом
 if (!location.hash || /^#home(\?|$)/.test(location.hash)) { ['home_demo.json', 'works.json', 'project.json', 'changelog.json'].forEach((n) => get(n).catch(() => {}));
-  const sc = document.createElement('link'); sc.rel = 'preload'; sc.as = 'script'; sc.href = 'assets/home.js?v=107'; document.head.appendChild(sc); }
+  const sc = document.createElement('link'); sc.rel = 'preload'; sc.as = 'script'; sc.href = 'assets/home.js?v=108'; document.head.appendChild(sc); }
 // Решения проверки маршрутов (админка) накладываются на маршруты конвейера: проверенное по тексту и подтверждённое экспертом рисуется линией.
 let AGEO = null; // ареалы 1914 г. грузятся только для страниц, где они нужны (народ, классический атлас)
 // Белый список проверки (pipeline/validation/verify_all.py): показывается только то, что сверено с текстами книг.
@@ -212,7 +212,7 @@ function citation(P, extra = '') {
 const profiles = () => '';
 // Главная и «О проекте»: assets/home.js
 async function homeLoad() {
-  if (!window.HomeInit) await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/home.js?v=107'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+  if (!window.HomeInit) await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/home.js?v=108'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
   window.Home ||= window.HomeInit({V, get, esc, toH, fmt, pl, EN, getRoutes, getV, project, citation, REPO, pad5, PER, getIll, illBy});
   return window.Home;
 }
@@ -385,7 +385,7 @@ const semCtx = () => ({get, esc, toH, fmt, PER, NAT, EN, citeDialog, crumbs, pad
 window.semCtx = semCtx;
 async function semantic(kind, h) { await semLoad(); if (kind === 'motifs') await window.Semantic.motifs(V, semCtx()); else await window.Semantic.page(V, semCtx(), h); }
 async function concordance() {
-  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=106'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Concordance) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/concordance.js?v=107'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Concordance.render(V, {get, esc, toH, fmt, PER, NAT, EN, citeDialog, pageRef, SITE_URL, pad5});
 }
 async function atlas2() {
@@ -463,6 +463,23 @@ async function peoples() {
     ${window.CATS.order.filter((c) => sec(c).length).map((c) => `<h2 class="cap" style="margin-top:28px">${CAT[c]}</h2><div class="cards">${sec(c).map(card).join('')}</div>`).join('')}
   </div></section>`;
 }
+// подборки поиска по смыслу (data/semantic/topics.json), связанные с народом
+const TOPG = {sakha: ['yakut_hospitality'], buryat: ['lamas', 'cossacks_buryat', 'yurt'], mongol: ['lamas', 'yurt'], kazakh_kirghiz: ['islam_kazakh', 'kumis', 'women_kalym', 'yurt'],
+  khanty: ['famine_ostyak', 'fishing_ob', 'bear_cult'], evenki_even: ['tungus_taiga', 'reindeer'], chukchi: ['chukchi_whalers'], itelmen_kamchadal: ['dogsled'], nivkh: ['sakhalin', 'bear_cult'],
+  ainu: ['bear_cult'], pole: ['polish_exiles'], political_exiles: ['polish_exiles', 'convicts'], exiles: ['convicts', 'sakhalin'], old_believer: ['old_believers'], jew: ['jews'],
+  siberian_tatar: ['tatar_merchants'], chinese: ['chinese_amur', 'tea_kiakhta'], korean: ['koreans'], japanese: ['koreans'], cossack: ['cossacks_buryat'], pereselentsy: ['settlers'],
+  russian: ['intermarriage', 'settlers', 'officials_abuse'], natives_generic: ['yasak', 'russification', 'smallpox', 'missionaries', 'fur_vodka', 'noble_savage', 'indians_compare'], nenets: ['reindeer'], samoyedic: ['reindeer']};
+async function peopleSem(g) {
+  const el = document.getElementById('pSem'); if (!el) return;
+  const [M, TP] = await Promise.all([fetch('data/semantic/motifs.json').then((r) => r.json()), fetch('data/semantic/topics.json').then((r) => r.json()).then((d) => d.topics)]).catch(() => [null, []]);
+  if (!M || !el.isConnected) return;
+  const P = M.peoples[g.id], T2 = (TOPG[g.id] || []).map((k) => TP.find((t) => t.id === k)).filter(Boolean);
+  if (!P && !T2.length) return;
+  const top = P ? M.clusters.map((c) => [c, P.c[c.id] / P.n / (c.n / M.n)]).filter(([c, l]) => l >= 1.5 && P.c[c.id] >= 10).sort((a, b) => b[1] - a[1]).slice(0, 3) : [];
+  el.innerHTML = `<div class="p-sem"><h3>${EN ? 'Search by meaning' : 'Поиск по смыслу'}</h3>
+    ${P ? `<p class="small">${EN ? 'Most characteristic motifs' : 'Чаще всего о народе пишут в мотивах'}: ${top.map(([c, l]) => `<a href="#analytics/motifs?c=${c.id}&g=${esc(g.id)}">${esc(EN ? c.en : c.ru)}</a> <span class="mute">×${fmt(l, 1)}</span>`).join(', ')}. <a href="#analytics/motifs?g=${esc(g.id)}">${EN ? 'All motifs on the map' : 'Все мотивы на карте'} →</a></p>` : ''}
+    ${T2.length ? `<p class="small">${EN ? 'Ready-made collections in all languages' : 'Подборки на всех языках корпуса'}: ${T2.map((t) => `<a href="#concordance/meaning?t=${t.id}">${esc(EN ? t.en : t.ru)}</a>`).join(' · ')}</p>` : ''}</div>`;
+}
 async function people(id) {
   const [groups, works, places, geo, VF] = await Promise.all([get('groups.json'), get('works.json'), get('places.json'), get('geo.json'), getV()]);
   const g = groups.find((x) => x.id === id); if (!g) return peoples();
@@ -478,7 +495,7 @@ async function people(id) {
     ${GCAUT[id] ? `<p class="caution" data-noi18n>${esc(EN ? GCAUT[id][1] : GCAUT[id][0])}</p>` : ''}
     <div class="chips">${g.forms.map((f) => `<span class="chip">${esc(f)}</span>`).join('')}</div>
     <div class="side" style="margin-top:20px">
-      <div><p><a class="btnlike" href="#concordance?g=${esc(g.id)}">${EN ? 'All contexts in the concordance' : 'Все контексты в конкордансе'} (${fmt(g.mentions)}) →</a></p><div class="mapbox" id="pMap"></div><p class="small mute" data-noi18n>${(() => { const f = ((AGEO && AGEO.features) || []).find((x) => x.properties.groups.includes(g.id)); return EN ? (f ? `Hatching shows the area as drawn on the Ethnographic Map of Asiatic Russia (1914), where this people is named “${esc(f.properties.term)}”` : 'The area of this people on the Ethnographic Map of Asiatic Russia (1914) has not yet been digitised') + '; circles mark places named in the same paragraphs as this people.' : (f ? `Штриховкой показан ареал по «Этнографической карте Азиатской России» (1914), где народ назван «${esc(f.properties.term)}»` : 'Ареал этого народа с «Этнографической карты Азиатской России» (1914) пока не оцифрован') + '; кругами отмечены места, упомянутые в одних абзацах с этим народом.'; })()}</p></div>
+      <div><p><a class="btnlike" href="#concordance?g=${esc(g.id)}">${EN ? 'All contexts in the concordance' : 'Все контексты в конкордансе'} (${fmt(g.mentions)}) →</a></p><div id="pSem" data-noi18n></div><div class="mapbox" id="pMap"></div><p class="small mute" data-noi18n>${(() => { const f = ((AGEO && AGEO.features) || []).find((x) => x.properties.groups.includes(g.id)); return EN ? (f ? `Hatching shows the area as drawn on the Ethnographic Map of Asiatic Russia (1914), where this people is named “${esc(f.properties.term)}”` : 'The area of this people on the Ethnographic Map of Asiatic Russia (1914) has not yet been digitised') + '; circles mark places named in the same paragraphs as this people.' : (f ? `Штриховкой показан ареал по «Этнографической карте Азиатской России» (1914), где народ назван «${esc(f.properties.term)}»` : 'Ареал этого народа с «Этнографической карты Азиатской России» (1914) пока не оцифрован') + '; кругами отмечены места, упомянутые в одних абзацах с этим народом.'; })()}</p></div>
       <div><h3>Упоминания во времени</h3><div class="chart" id="pSeries"></div><p class="small mute">Частота на миллион слов о Сибири по десятилетиям поездок; над столбцами — та же частота, число упоминаний — во всплывающей подсказке.</p></div>
     </div>
     <div class="cols" style="margin-top:20px">
@@ -488,6 +505,7 @@ async function people(id) {
     </div>
     ${quotes.length ? `<h2 style="margin-top:28px">${SA ? 'Оценки в источниках: примеры из размеченной выборки' : 'Фрагменты из источников'}</h2><p class="small mute" data-noi18n>${EN ? 'Quotations reflect the views of their time; names are spelled as in the source. Text produced by OCR may contain errors.' : 'Цитаты отражают представления своего времени; названия даны в написании источника. В распознанном тексте возможны ошибки.'}</p>${quotes.map((q) => `<div class="quote" lang="${esc((W[q.pid.split('_p')[0]] || {}).lang || 'en')}">${esc(q.text)}<div class="m">${esc(q.work)}${SA ? ` · оценка: <span class="${q.pol === 'отрицательная' ? 'neg' : q.pol === 'положительная' ? 'pos' : ''}">${esc(q.pol)}</span>${q.stereotype ? ' · ' + esc(q.stereotype) : ''}` : ''} · <a href="#book-${toH(q.pid.split('_p')[0])}-p${esc(q.pid.split('_p')[1])}">абзац</a></div></div>`).join('')}` : ''}
   </div></section>`;
+  peopleSem(g);
   const val = (p) => (p.groups.find((x) => x[0] === g.name) || [0, 0])[1];
   const gf = ((AGEO && AGEO.features) || []).filter((f) => f.properties.groups.includes(g.id));
   const flat = (c) => (typeof c[0] === 'number' ? [c] : c.flatMap(flat));
@@ -516,7 +534,7 @@ function seriesChart(el, s) {
 // ---------- библиотека, страница книги, читалка: assets/library.js ----------
 const libLoad = async () => {
   if (window.Lib) return;
-  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=106'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=107'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   window.Lib = window.LibInit({V, get, esc, toH, fmt, yr, PER, NAT, EN, C, getRoutes, inBox, ruOf, NAT_RU, ROLE_RU, crumbs, citeDialog, reportLinks, SITE_URL, pad5, setDestroy: (f) => { atlasDestroy = f; }});
 };
 async function library() { await libLoad(); return window.Lib.library(); }
