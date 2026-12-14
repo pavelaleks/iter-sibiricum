@@ -1285,3 +1285,4 @@ code a{color:light-dark(#2f5f80,#8fbbdb)}
 .sm-beta{display:inline-block;vertical-align:middle;margin-left:10px;padding:2px 9px;border:1px solid var(--line);border-radius:999px;font:600 12px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--mute);cursor:help}
 .sm-topics{list-style:none;margin:8px 0 18px;padding:0;columns:3 260px;column-gap:28px}
 .sm-topics li{break-inside:avoid;padding:3px 0;font-size:15px}.sm-topics a{color:var(--acc2);text-decoration:none}.sm-topics a:hover{text-decoration:underline}
+.qres li.qtx.first{border-top:1px solid var(--line);margin-top:4px;padding-top:4px}.qres li.qtx a span:first-child{color:var(--acc2)}

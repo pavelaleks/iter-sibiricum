@@ -175,6 +175,8 @@ window.HomeInit = (X) => {
         [T('Иллюстрации: гравюры и фотографии', 'Illustrations: engravings and photographs'), '#illustrations', T('Из книг корпуса', 'From the books of the corpus')]]],
       [T('Поиск и сравнение', 'Search and comparison'), [
         [T('Поиск слова, имени или названия по всем текстам', 'Search for a word, name or place in all texts'), '#concordance?m=w', T('Конкорданс', 'Concordance')],
+        [T('Шаманское камлание на всех языках корпуса', 'A shaman’s ritual in all languages of the corpus'), '#concordance/meaning?t=shaman', T('Поиск по смыслу: готовые подборки по 48 темам', 'Search by meaning: ready-made collections on 48 topics')],
+        [T('О чём пишут путешественники: карта мотивов', 'What travellers write about: the map of motifs'), '#analytics/motifs', T('40 тем по смыслу текста, по периодам и народам', '40 topics by meaning, by period and people')],
         [T('Якуты и русские в одном абзаце', 'The Sakha and the Russians in the same paragraph'), '#concordance?g=sakha&g2=russian', T('Пример сравнения в конкордансе', 'An example comparison in the concordance')],
         [T('Маршруты путешествий', 'Travel routes'), '#atlas', T(`Маршруты ${rN('routes')} книг; каждая остановка автоматически сверена с абзацем источника`, `Routes from ${rN('routes')} books; every stop automatically checked against a paragraph of the source`)],
         [T('Буряты и соседние народы: совместные упоминания', 'The Buryats and neighbouring peoples: co-mentions'), '#links?sel=n:buryat', T('Сеть совместных упоминаний', 'Co-mention network')],
@@ -192,8 +194,8 @@ window.HomeInit = (X) => {
         <p class="purpose">${T(`Народы и межнациональные отношения в ${fmt(works.length)} травелогах на ${langs} языках: полные тексты (${fmt(wordsSib / 1e6, 1)} млн слов в абзацах о Сибири), маршруты путешествий, сведения о народах и социальных группах, открытые наборы данных. Каждая цитата, место и остановка маршрута снабжены ссылкой на абзац источника.`, `Peoples and interethnic relations in ${fmt(works.length)} travelogues in ${langs} languages: full texts (${fmt(wordsSib / 1e6, 1)} million words in paragraphs on Siberia), travel routes, information on peoples and social groups, and open datasets. Every quotation, place and route stop carries a link to a paragraph of the source.`)}</p>
         <div class="finder">
           <label for="q" class="sr">${T('Поиск по ресурсу', 'Search the resource')}</label>
-          <input id="q" type="search" placeholder="${esc(T('Автор, книга, народ или место', 'Author, book, people or place'))}" autocomplete="off" aria-describedby="qhint">
-          <span class="hm-qex mute small">${T('Например: Lansdell, буряты, Иркутск', 'For example: Lansdell, Buryats, Irkutsk')}</span><span id="qhint" class="sr">${T('Результаты появятся ниже; стрелка вниз переходит к ним.', 'Results appear below; press the down arrow to move to them.')}</span>
+          <input id="q" type="search" placeholder="${esc(T('Автор, книга, народ, место или тема', 'Author, book, people, place or topic'))}" autocomplete="off" aria-describedby="qhint">
+          <span class="hm-qex mute small">${T('Например: Lansdell, буряты, Иркутск, гостеприимство якутов', 'For example: Lansdell, Buryats, Irkutsk, hospitality of the Yakuts')}</span><span id="qhint" class="sr">${T('Результаты появятся ниже; стрелка вниз переходит к ним.', 'Results appear below; press the down arrow to move to them.')}</span>
           <ul id="qres" class="qres" hidden></ul><p id="qlive" class="sr" aria-live="polite"></p>
         </div>
         <nav class="hm-entry" aria-label="${T('Основные разделы', 'Main sections')}">
@@ -242,9 +244,15 @@ window.HomeInit = (X) => {
     const showQ = (on) => { qr.hidden = !on; };
     qi.addEventListener('input', () => { const v = qi.value.trim().toLowerCase(); if (v.length < 2) { showQ(false); return; }
       const sc = (x) => (x.k.startsWith(v) ? 0 : x.k.includes(' ' + v) ? 1 : 2);
-      const R = IDX.filter((x) => x.k.includes(v)).sort((a, b) => sc(a) - sc(b)).slice(0, 8);
+      const R = IDX.filter((x) => x.k.includes(v)).sort((a, b) => sc(a) - sc(b)).slice(0, 7);
+      const raw = qi.value.trim(), qq = encodeURIComponent(raw);
+      // поиск в самих текстах: по смыслу (на всех языках) и точный — всегда в конце списка
+      const TX = raw.length >= 3 ? [{t: T(`«${raw}» — по смыслу во всех текстах`, `“${raw}” — by meaning in all texts`), h: '#concordance/meaning?q=' + qq, c: T('на всех языках', 'all languages')},
+        {t: T(`«${raw}» — слова в текстах`, `“${raw}” — words in the texts`), h: '#concordance?m=w&q=' + qq, c: T('точный поиск', 'exact search')}].filter((x, i) => !i || !/[а-яё]/i.test(raw)) : [];   // тексты корпуса не на русском: точный поиск кириллицей бесполезен
       document.getElementById('qlive').textContent = R.length ? T(`Найдено: ${R.length}`, `${R.length} found`) : T('Ничего не найдено', 'Nothing found');
-      qr.innerHTML = R.length ? R.map((x) => `<li><a href="${x.h}"><span>${esc(x.t)}</span><span class="mute small">${x.c}</span></a></li>`).join('') : `<li class="mute small" style="padding:10px 14px">${T('Ничего не найдено. Поиск по словам во всех текстах —', 'Nothing found. Full-text search in all books —')} <a href="#concordance?m=w&q=${encodeURIComponent(qi.value.trim())}">${T('в конкордансе', 'in the concordance')}</a>.</li>`;
+      qr.innerHTML = R.concat(TX).length ? R.map((x) => `<li><a href="${x.h}"><span>${esc(x.t)}</span><span class="mute small">${x.c}</span></a></li>`).join('')
+        + TX.map((x, i) => `<li class="qtx${i ? '' : ' first'}"><a href="${x.h}"><span>${esc(x.t)}</span><span class="mute small">${x.c}</span></a></li>`).join('')
+        : `<li class="mute small" style="padding:10px 14px">${T('Наберите ещё букву', 'Type one more letter')}</li>`;
       showQ(true); });
     qi.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const a = qr.querySelector('a'); if (a) location.hash = a.getAttribute('href'); } if (e.key === 'Escape') showQ(false); if (e.key === 'ArrowDown') { const a = qr.querySelector('a'); if (a && !qr.hidden) { e.preventDefault(); a.focus(); } } });
     qr.addEventListener('keydown', (e) => { const L = [...qr.querySelectorAll('a')], i = L.indexOf(document.activeElement); if (i < 0) return;
@@ -306,6 +314,10 @@ window.HomeInit = (X) => {
 
     // ---------- фоновая загрузка: числа, указатель поиска, наблюдения, иллюстрации ----------
     const setN = (k, v) => document.querySelectorAll(`.hm-n[data-n="${k}"]`).forEach((e) => { e.textContent = fmt(v); });
+    fetch('data/semantic/topics.json').then((r) => r.json()).then((d) => {
+      IDX.push(...d.topics.map((t) => ({t: EN ? t.en : t.ru, k: (t.ru + ' ' + t.en).toLowerCase(), h: '#concordance/meaning?t=' + t.id, c: T('подборка по теме', 'topic collection')})));
+      if (qi.isConnected && qi.value.trim().length >= 2) qi.dispatchEvent(new Event('input'));
+    }).catch(() => {});
     Promise.all([get('groups.json'), get('places.json')]).then(([groups, places]) => {
       setN('groups', groups.length); addIdx(groups, places);
       if (qi.isConnected && qi.value.trim().length >= 2) qi.dispatchEvent(new Event('input'));   // запрос, набранный до загрузки
