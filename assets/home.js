@@ -219,7 +219,7 @@ window.HomeInit = (X) => {
     </div></section>
     <section class="band hm-qs"><div class="wrap">
       <h2>${T('С чего начать', 'Where to start')}</h2>
-      <div class="hm-qgrid">${Q.map(([h, items]) => `<div class="hm-qcol"><h3>${h}</h3><ul>${items.map(([q, href, d]) => `<li><a href="${esc(href)}"${href.startsWith('http') ? ' rel="noopener"' : ''}><span class="q">${q}</span><span class="d">${d}</span></a></li>`).join('')}</ul></div>`).join('')}</div>
+      <div class="hm-qgrid">${Q.map(([h, items], qi) => `<div class="hm-qcol"><h3>${window.ICO ? ICO[['texts', 'find', 'data'][qi]] || '' : ''}${h}</h3><ul>${items.map(([q, href, d]) => `<li><a href="${esc(href)}"${href.startsWith('http') ? ' rel="noopener"' : ''}><span class="q">${q}</span><span class="d">${d}</span></a></li>`).join('')}</ul></div>`).join('')}</div>
     </div></section>
     <section class="band alt"><div class="wrap">
       <div class="sechead"><h2 id="stepsH">${T('Разметка текста на примере одного абзаца', 'Annotation of the text: one paragraph as an example')}</h2><button type="button" class="hm-play" id="hmPlay" aria-pressed="false">${T('Показать последовательно', 'Play through')}</button></div>
