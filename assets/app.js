@@ -24,7 +24,7 @@ let D3P = null;
 const needD3 = () => (D3P ||= window.d3 ? Promise.resolve() : new Promise((res) => { const s = document.createElement('script'); s.src = 'assets/vendor/d3.min.js?v=7'; s.onload = res; s.onerror = res; document.head.appendChild(s); }));
 // главная: её данные и модуль запрашиваются сразу, параллельно с остальным кодом
 if (!location.hash || /^#home(\?|$)/.test(location.hash)) { ['home_demo.json', 'works.json', 'project.json', 'changelog.json'].forEach((n) => get(n).catch(() => {}));
-  const sc = document.createElement('link'); sc.rel = 'preload'; sc.as = 'script'; sc.href = 'assets/home.js?v=108'; document.head.appendChild(sc); }
+  const sc = document.createElement('link'); sc.rel = 'preload'; sc.as = 'script'; sc.href = 'assets/home.js?v=109'; document.head.appendChild(sc); }
 // Решения проверки маршрутов (админка) накладываются на маршруты конвейера: проверенное по тексту и подтверждённое экспертом рисуется линией.
 let AGEO = null; // ареалы 1914 г. грузятся только для страниц, где они нужны (народ, классический атлас)
 // Белый список проверки (pipeline/validation/verify_all.py): показывается только то, что сверено с текстами книг.
@@ -212,7 +212,7 @@ function citation(P, extra = '') {
 const profiles = () => '';
 // Главная и «О проекте»: assets/home.js
 async function homeLoad() {
-  if (!window.HomeInit) await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/home.js?v=108'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+  if (!window.HomeInit) await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/home.js?v=109'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
   window.Home ||= window.HomeInit({V, get, esc, toH, fmt, pl, EN, getRoutes, getV, project, citation, REPO, pad5, PER, getIll, illBy});
   return window.Home;
 }
@@ -534,7 +534,7 @@ function seriesChart(el, s) {
 // ---------- библиотека, страница книги, читалка: assets/library.js ----------
 const libLoad = async () => {
   if (window.Lib) return;
-  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=107'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=108'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   window.Lib = window.LibInit({V, get, esc, toH, fmt, yr, PER, NAT, EN, C, getRoutes, inBox, ruOf, NAT_RU, ROLE_RU, crumbs, citeDialog, reportLinks, SITE_URL, pad5, setDestroy: (f) => { atlasDestroy = f; }});
 };
 async function library() { await libLoad(); return window.Lib.library(); }
