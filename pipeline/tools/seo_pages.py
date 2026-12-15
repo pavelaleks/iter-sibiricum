@@ -1,9 +1,13 @@
 """Статические страницы для поисковых систем.
 
 Сайт — одностраничное приложение с адресами после «#», а поисковики считают всё после «#» одной страницей.
-Скрипт делает по лёгкой HTML-странице на каждую книгу (/b/<id>/), народ (/p/<id>/) и место (/pl/<id>/)
+Скрипт делает по лёгкой HTML-странице на каждую книгу (/b/<id>/), народ (/p/<id>/), место (/pl/<id>/)
+и маршрут (/r/<id>/ — для книг с маршрутом в открытой выгрузки data/export/iter-sibiricum-routes.geojson)
 на русском и английском (/en/...), с заголовком, описанием, разметкой schema.org и ссылкой в сам ресурс;
 плюс sitemap.xml и robots.txt. Тексты книг на эти страницы не выносятся — только описание и счётчики.
+
+У каждой страницы своя картинка превью img/og/<b|p|pl>/<id>-<ru|en>.jpg (pipeline/tools/og_cards.py; маршрут берёт
+картинку книги); если картинки нет — общая img/og-<ru|en>.jpg.
 
 Запуск из корня сайта: python3 pipeline/tools/seo_pages.py
 """
@@ -18,6 +22,11 @@ groups = json.load(open(D / 'groups.json', encoding='utf-8'))
 places = json.load(open(D / 'places.json', encoding='utf-8'))
 P = json.load(open(D / 'project.json', encoding='utf-8'))
 HAS_ROUTE = {w for w, v in json.load(open(D / 'review/journeys_review.json', encoding='utf-8')).items() if v.get('status') in ('checked', 'verified', 'reconstructed') and len(v.get('stops') or []) >= 2}  # книги с маршрутом на карте
+ROUTES = {}
+for _f in json.load(open(D / 'export/iter-sibiricum-routes.geojson', encoding='utf-8'))['features']:
+    ROUTES.setdefault(_f['properties']['work'], []).append(_f['properties'])
+for _v in ROUTES.values():
+    _v.sort(key=lambda r: r['journey'])
 EN = json.loads(re.search(r'=\s*(\{.*\})\s*;?\s*$', (ROOT / 'assets/i18n-en.js').read_text(encoding='utf-8'), re.S).group(1))
 VER = re.search(r'site\.css\?v=(\d+)', (ROOT / 'index.html').read_text(encoding='utf-8')).group(1)
 W = {w['id']: w for w in works}
@@ -41,13 +50,16 @@ STYLE = """<style>.seo{max-width:760px}.seo h1{font-size:clamp(28px,4.4vw,44px);
 .seo .go{display:inline-block;margin:1em 0 1.6em;padding:11px 18px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600}
 .seo .crumbs{font-size:14px;color:var(--mute);margin:1.4em 0 .4em}.seo .crumbs a{color:inherit}.seo footer{margin:3em 0 2em;font-size:13.5px;color:var(--mute)}.seo a,.seo dd{overflow-wrap:anywhere}</style>"""
 
-def page(path, en, title, desc, body, ld, alt_path):
+def page(path, en, title, desc, body, ld, alt_path, og=None, og_alt=None):
     """path — относительный путь без языка ('b/x/'); en — английская версия."""
     url = BASE + ('en/' if en else '') + path
     ru_url, en_url = BASE + alt_path, BASE + 'en/' + alt_path
     depth = (2 if en else 1) + path.count('/') - 1
     up = '../' * depth
     home = up + ('?lang=en' if en else '')
+    lg = 'en' if en else 'ru'
+    img = f'{BASE}img/{og}-{lg}.jpg' if og and (ROOT / f'img/{og}-{lg}.jpg').exists() else f'{BASE}img/og-{lg}.jpg'
+    img_alt = og_alt if og and img.endswith(f'{og}-{lg}.jpg') and og_alt else ('Iter Sibiricum: routes of European travellers across Siberia, 1800–1930' if en else 'Iter Sibiricum: маршруты европейских путешественников по Сибири, 1800–1930')
     doc = f"""<!DOCTYPE html>
 <html lang="{'en' if en else 'ru'}">
 <head>
@@ -65,13 +77,14 @@ def page(path, en, title, desc, body, ld, alt_path):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:locale" content="{'en_GB' if en else 'ru_RU'}">
-<meta property="og:image" content="{BASE}img/og-{'en' if en else 'ru'}.jpg">
+<meta property="og:image" content="{img}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{'Iter Sibiricum: routes of European travellers across Siberia, 1800–1930' if en else 'Iter Sibiricum: маршруты европейских путешественников по Сибири, 1800–1930'}">
+<meta property="og:image:alt" content="{e(img_alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{img}">
 <link rel="stylesheet" href="{up}assets/site.css?v={VER}">
 {STYLE}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -115,7 +128,7 @@ for w in works:
         body = f"""<p class="crumbs"><a href="{{HOME}}">Iter Sibiricum</a> › <a href="{{UP}}{{Q}}#library">{'Library' if en else 'Библиотека'}</a></p>
 <h1>{e(t)}</h1>
 <p class="meta">{e(w['author'])} · {w['year']}</p>
-<a class="go" href="{go}">{'Read in the library' if en else 'Читать в библиотеке'}</a>
+<a class="go" href="{go}">{'Read in the library' if en else 'Читать в библиотеке'}</a>{f' &nbsp;<a href="{{UP}}{"en/" if en else ""}r/{toH(w["id"])}/">{"The route on the map" if en else "Маршрут на карте"}</a>' if w['id'] in ROUTES else ''}
 <dl>{''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a, b in rows)}</dl>
 {f'<h2>{"Peoples most often mentioned" if en else "Чаще всего упоминаемые народы"}</h2><ul>{peo}</ul>' if peo else ''}
 {f'<h2>{"Digitised copy" if en else "Оцифрованное издание"}</h2><ul>{src}</ul>' if src else ''}"""
@@ -123,7 +136,8 @@ for w in works:
               'publisher': w.get('publisher') or None, 'url': BASE + ('en/' if en else '') + f"b/{toH(w['id'])}/", 'sameAs': (w.get('sources') or [])[:3], 'isPartOf': ISPART,
               'about': [{'@type': 'Place', 'name': 'Siberia'}] + [{'@type': 'Thing', 'name': gname(GN[n], True)} for n, _ in tg[:4] if n in GN]}
         ld = {k: v for k, v in ld.items() if v}
-        urls.append(page(f"b/{toH(w['id'])}/", en, title, desc, body, ld, f"b/{toH(w['id'])}/"))
+        urls.append(page(f"b/{toH(w['id'])}/", en, title, desc, body, ld, f"b/{toH(w['id'])}/", f"og/b/{w['id']}",
+                         (f"{w['author']}, {w['year']}: " + ('route on the map' if en else 'маршрут на карте')) if w['id'] in ROUTES else None))
 
 # ---------- народы ----------
 for g in groups:
@@ -145,7 +159,8 @@ for g in groups:
 <p><a href="{{UP}}{{Q}}#concordance?g={e(g['id'])}">{'All contexts in the concordance' if en else 'Все контексты в конкордансе'}</a></p>"""
         ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': nm, 'description': desc, 'url': BASE + ('en/' if en else '') + f"p/{toH(g['id'])}/", 'isPartOf': ISPART,
               'about': {'@type': 'Thing', 'name': g.get('name_en') or g['name'], 'alternateName': (g.get('forms') or [])[:10]}}
-        urls.append(page(f"p/{toH(g['id'])}/", en, cap if en else f'{cap} в европейских травелогах', desc, body, ld, f"p/{toH(g['id'])}/"))
+        urls.append(page(f"p/{toH(g['id'])}/", en, cap if en else f'{cap} в европейских травелогах', desc, body, ld, f"p/{toH(g['id'])}/", f"og/p/{g['id']}",
+                         f"{cap}: places where travellers mention them most" if en else f"{cap}: места, рядом с которыми их чаще всего упоминают путешественники"))
 
 # ---------- места ----------
 for p in places:
@@ -163,7 +178,48 @@ for p in places:
         ld = {'@context': 'https://schema.org', '@type': 'Place', 'name': nm, 'description': desc, 'url': BASE + ('en/' if en else '') + f"pl/{toH(p['id'])}/",
               'geo': {'@type': 'GeoCoordinates', 'latitude': p['lat'], 'longitude': p['lon']}, 'isPartOf': ISPART} if p.get('lat') is not None else \
              {'@context': 'https://schema.org', '@type': 'Place', 'name': nm, 'url': BASE + ('en/' if en else '') + f"pl/{toH(p['id'])}/"}
-        urls.append(page(f"pl/{toH(p['id'])}/", en, nm if en else f'{nm} в европейских травелогах о Сибири', desc, body, ld, f"pl/{toH(p['id'])}/"))
+        urls.append(page(f"pl/{toH(p['id'])}/", en, nm if en else f'{nm} в европейских травелогах о Сибири', desc, body, ld, f"pl/{toH(p['id'])}/", f"og/pl/{p['id']}",
+                         f"{nm} on the map" if en else f"{nm} на карте"))
+
+# ---------- маршруты ----------
+PCO = {p['id']: p for p in places}
+for wid, rs in ROUTES.items():
+    if wid not in W:
+        continue
+    w = W[wid]
+    t = w.get('title_short') or w.get('title') or w['label']
+    n = sum(len(r['stops']) for r in rs)
+    yrs_r = ', '.join(dict.fromkeys(r['years'] for r in rs))
+    expert = all(r.get('verified_by_expert') for r in rs)
+    for en in (False, True):
+        title = (f"Route: {w['author']}, {w['year']}" if en else f"Маршрут: {w['author']}, {w['year']}")
+        desc = (f"The journey of {w['author']} ({yrs_r}) reconstructed from the text of “{t}”: {n} stops on the map, each with a link to the paragraph that names it."
+                if en else f"Путешествие {w['author']} ({yrs_r}), восстановленное по тексту книги «{t}»: {n} {plural(n, 'остановка', 'остановки', 'остановок')} на карте, у каждой — ссылка на абзац, где она названа.")
+        status = rs[0].get('status_en' if en else 'status_ru') or ''
+        jl = []
+        for r in rs:
+            li = ''.join(
+                f'<li><a href="{{UP}}{{Q}}{e(s_["paragraph"].split(BASE, 1)[-1].lstrip("/"))}">{e(tr(s_["name"]) if en else s_["name"])}</a>{" ≈" if s_.get("approx") else ""}</li>'
+                for s_ in r['stops'])
+            head = f'<h2>{"Journey" if en else "Поездка"} {r["journey"]} · {e(r["years"])}</h2>' if len(rs) > 1 else f'<h2>{"Stops" if en else "Остановки"}</h2>'
+            jl.append(f'{head}<ol>{li}</ol>')
+        lg = 'en' if en else 'ru'
+        fig = f'<p><img src="{{UP}}img/og/b/{wid}-{lg}.jpg" width="1200" height="630" alt="{e(title)}" style="width:100%;height:auto;border-radius:10px" loading="lazy"></p>' if (ROOT / f'img/og/b/{wid}-{lg}.jpg').exists() else ''
+        body = f"""<p class="crumbs"><a href="{{HOME}}">Iter Sibiricum</a> › <a href="{{UP}}{{Q}}#atlas">{'Atlas' if en else 'Атлас'}</a></p>
+<h1>{e(title)}</h1>
+<p class="meta"><a href="{{UP}}{"en/" if en else ""}b/{toH(wid)}/">{e(t)}</a> · {e(yrs_r)} · {n} {'stops' if en else plural(n, 'остановка', 'остановки', 'остановок')}</p>
+<a class="go" href="{{UP}}{{Q}}#atlas?work={e(wid)}">{'Open the route in the atlas' if en else 'Открыть маршрут в атласе'}</a>
+{fig}
+<p>{e(status[:1].upper() + status[1:])}.{(' Approximate coordinates are marked ≈.' if en else ' Приблизительные координаты отмечены ≈.') if any(s_.get('approx') for r in rs for s_ in r['stops']) else ''}</p>
+{''.join(jl)}
+<p><a href="{{UP}}{{Q}}#book-{toH(wid)}">{'Read the book in the library' if en else 'Читать книгу в библиотеке'}</a></p>"""
+        items = [{'@type': 'ListItem', 'position': i + 1, 'item': {'@type': 'Place', 'name': tr(s_['name']) if en else s_['name']}}
+                 for i, s_ in enumerate(st for r in rs for st in r['stops'])]
+        ld = {'@context': 'https://schema.org', '@type': 'Trip', 'name': title, 'description': desc, 'url': BASE + ('en/' if en else '') + f"r/{toH(wid)}/", 'isPartOf': ISPART,
+              'subjectOf': {'@type': 'Book', 'name': t, 'author': {'@type': 'Person', 'name': w['author']}, 'datePublished': str(w['year'])},
+              'itinerary': {'@type': 'ItemList', 'numberOfItems': len(items), 'itemListElement': items}}
+        urls.append(page(f"r/{toH(wid)}/", en, title, desc, body, ld, f"r/{toH(wid)}/", f"og/b/{wid}",
+                         f"{w['author']}: route on the map" if en else f"{w['author']}: маршрут на карте"))
 
 # ---------- sitemap и robots ----------
 def alt(u):
