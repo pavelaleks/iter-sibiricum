@@ -475,8 +475,8 @@ Third-party libraries in `assets/vendor/` keep their own licences. Details: [`LI
 - **Pavel V. Alekseev** — principal investigator, Gorno-Altaisk State University — [ORCID 0000-0003-3680-1785](https://orcid.org/0000-0003-3680-1785)
 - **Sergei S. Zhdanov** — Siberian State University of Geosystems and Technologies — [ORCID 0000-0002-8898-6497](https://orcid.org/0000-0002-8898-6497)
 - **Valeria S. Sharypova** — National Research Tomsk State University — [ORCID 0000-0001-8743-6584](https://orcid.org/0000-0001-8743-6584)
-- **S. P. Alekseeva** — Gorno-Altaisk State University — [ORCID 0009-0006-6296-8895](https://orcid.org/0009-0006-6296-8895)
-- **D. N. Dyussekenev** — Alikhan Bokeikhan University, Semey, Kazakhstan — [ORCID 0009-0000-4821-3636](https://orcid.org/0009-0000-4821-3636)
+- **Sarbinaz P. Alekseeva** — Gorno-Altaisk State University — [ORCID 0009-0006-6296-8895](https://orcid.org/0009-0006-6296-8895)
+- **Damir N. Dyussekenev** — Alikhan Bokeikhan University, Semey, Kazakhstan — [ORCID 0009-0000-4821-3636](https://orcid.org/0009-0000-4821-3636)
 
 **Acknowledgement.** This research was funded by the Russian Science Foundation, grant No. 25-28-20397, https://rscf.ru/project/25-28-20397/, and by the Government of the Altai Republic.
 
