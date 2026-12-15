@@ -70,7 +70,7 @@ Source texts come from the open collections of the Internet Archive (OCR) and Pr
 | Research | — | Project publications and a curated digest of new literature on the topic (Atom feeds per people, place, book and theme) |
 | Data | `#data` | Files, licences, code samples, citation formats and changelog |
 
-Static pages for search engines and sharing are built for books (`/b/<id>/`), peoples (`/p/<id>/`) and places (`/pl/<id>/`), in Russian and English (`/en/…`). They carry schema.org JSON-LD (`Book`, `Place`; `Dataset` and `WebSite` on the home page).
+Static pages for search engines and sharing are built for books (`/b/<id>/`), routes (`/r/<id>/`), peoples (`/p/<id>/`) and places (`/pl/<id>/`), in Russian and English (`/en/…`). Each has its own link-preview image with a map (`img/og/`, made by `pipeline/tools/og_cards.py`). They carry schema.org JSON-LD (`Book`, `Trip`, `Place`; `Dataset` and `WebSite` on the home page).
 
 ## Repository layout
 
