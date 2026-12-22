@@ -49,7 +49,7 @@ The resource was built in a two-year project funded by the Russian Science Found
 | Peoples | 41 groups (21 indigenous); 45,235 mentions, 25,984 of them in paragraphs about Siberia |
 | Places | 101 gazetteer places + 538 route stops = 639 places in the Linked Places export |
 | Routes | 129 journeys with 1,892 stops, each stop backed by a paragraph |
-| Networks | 41 groups and 423 co-mention edges; 272 citation links and 121 text-reuse links between books |
+| Networks | 41 groups and 423 co-mention edges; 272 citation links and 83 text-reuse links between books |
 | Illustrations | 3,029 images from 88 books |
 | Historical maps | *Charte vom Asiatischen Russland* (Weimar, 1822); *Ethnographic Map of Asiatic Russia* (1914), with 12 group areas vectorised |
 
@@ -186,7 +186,7 @@ The texts are annotated in layers. Each layer points back to paragraphs, so any 
    - **Route status:** `checked` = reconstructed and checked automatically; `verified` = confirmed by an expert; `no_journey` = the book does not describe the author's own journey.
 6. **Relations between texts.** Two kinds of links are recorded:
    - **Citations:** names of predecessors, excluding self-references and anachronisms.
-   - **Text reuse:** shared 8-grams, split into attributed quotation, quotation marks, unattributed overlap and self-repetition.
+   - **Text reuse:** shared 8-grams, split into attributed quotation, quotation marks, unattributed overlap and self-repetition. Library notices and publishers’ catalogues are excluded (`pipeline/tools/reuse_clean.py`).
 7. **Interpretive layer** (evaluations, frames, types of relations, stereotypes). An expert annotation of a stratified sample is in progress. It will be released and shown on the site only after expert review.
 
 ## Open exports: GeoJSON and Linked Places (JSON-LD)

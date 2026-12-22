@@ -44,6 +44,7 @@ python3 "$SITE"/pipeline/validation/check_places.py --filter-export   # в га�
 python3 "$SITE"/pipeline/tools/og_cards.py 2>/dev/null || true   # картинки превью ссылок для книг, народов, мест (img/og/; нужны playwright и Chrome)
 python3 "$SITE"/pipeline/tools/seo_pages.py 2>/dev/null || true   # страницы для поисковиков и превью: книги, народы, места, маршруты (/r/); sitemap.xml, robots.txt
 python3 "$SITE"/pipeline/validation/verify_all.py   # белый список данных, сверенных с текстами (сайт показывает только его)
+python3 "$SITE"/pipeline/tools/reuse_clean.py   # общие отрывки: без пометок библиотек и каталогов издателей
 python3 "$SITE"/pipeline/tools/reuse_ack.py   # общие отрывки: фамилия источника рядом с отрывком (сноска, соседние абзацы)
 python3 "$SITE"/pipeline/tools/network_data.py   # сети вкладки «Связи» с предложениями и абзацами-доказательствами (после verify_all)
 python3 "$SITE"/pipeline/tools/reader_data.py   # библиотека и читалка: оглавления, служебные абзацы, файлы изданий в Internet Archive (--fetch — обновить)

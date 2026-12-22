@@ -19,6 +19,7 @@ jobs:
         with: {python-version: '3.12'}
       - run: pip install pandas
       - run: python3 pipeline/validation/verify_all.py
+      - run: python3 pipeline/tools/reuse_clean.py
       - run: python3 pipeline/tools/reuse_ack.py
       - run: python3 pipeline/tools/network_data.py
       - run: python3 pipeline/validation/check_numbers.py

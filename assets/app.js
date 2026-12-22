@@ -688,14 +688,14 @@ async function book(id, par) { await libLoad(); if (par === 'read') return windo
 
 // ---------------- связи (assets/links.js) ----------------
 async function links() {
-  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=105'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Links) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/links.js?v=106'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Links.render(V, {get, esc, toH, fmt, PER, NAT, EN, CATC});
 }
 function loadScript(src) { return new Promise((res, rej) => { if (window.ForceGraph3D) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
 
 // ---------------- аналитика (assets/analytics.js) ----------------
 async function analytics() {
-  if (!window.Analytics) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/analytics.js?v=106'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Analytics) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/analytics.js?v=107'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   const [A, VF] = await Promise.all([get('analytics.json'), getV()]);
   const SA = !!(VF.sample_annotation && VF.sample_annotation.verified);  // оценки и отношения — только после проверки разметки
   const ex = (dim) => A.expert.filter((r) => r.dimension === dim);
