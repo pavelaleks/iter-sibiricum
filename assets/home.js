@@ -391,7 +391,7 @@ window.HomeInit = (X) => {
       <p class="lede">${T(`Iter Sibiricum — собрание европейских описаний Сибири 1800–1930 гг. с разметкой упоминаний народов, мест и маршрутов. Ресурс создан в рамках проекта Российского научного фонда № ${esc(P.grant)} «Межнациональные отношения в Сибири в рецепции европейских путешественников конца XIX — начала XX вв.» (2025–2026). Хронологические рамки корпуса шире рамок проекта: материал начала XIX в. и 1920-х гг. позволяет проследить, как складывались и менялись устойчивые представления о народах Сибири.`, `Iter Sibiricum is a collection of European accounts of Siberia from 1800 to 1930, annotated for mentions of peoples, places and routes. The resource was created within Russian Science Foundation project No. ${esc(P.grant)}, ‘Interethnic relations in Siberia as perceived by European travellers of the late 19th and early 20th centuries’ (2025–2026). The chronological range of the corpus is wider than that of the project: material from the early nineteenth century and the 1920s makes it possible to trace how persistent images of the peoples of Siberia formed and changed.`)}</p>
       <p>${T(`На декабрь 2026 г. в библиотеке ${pl(works.length, ['книга', 'книги', 'книг'])} (книга Ф. Нансена представлена английским и норвежским изданиями). По материалам проекта опубликовано ${pl(pubN, ['работа', 'работы', 'работ'])}${pressN ? `, ещё ${pressN} ${pressN === 1 ? 'принята' : 'приняты'} к печати` : ''} (см. <a href="#publications">«Публикации»</a>).`, `As of December 2026 the library holds ${fmt(works.length)} books (F. Nansen’s book is represented by its English and Norwegian editions). ${pubN === 7 ? 'Seven' : fmt(pubN)} papers based on the project have been published${pressN ? ` and ${pressN === 3 ? 'three' : pressN} more are in press` : ''} (see <a href="#publications">Publications</a>).`)}</p>
 
-      <h2>${T('Руководитель', 'Project leader')}</h2>
+      <h2>${T('Автор ресурса и руководитель проекта', 'Author of the resource and project leader')}</h2>
       ${lead ? `<div class="ab-lead">
         <div><p class="ab-nm">${esc(EN ? lead.full_en || lead.name_en : lead.full || lead.name)}</p><p class="ab-deg">${esc(EN ? lead.degree_en : lead.degree)}<br>${esc(EN ? lead.position_en : lead.position)}, ${esc(EN ? lead.org_en : lead.org)}</p>${orcid(lead)}
           <p class="ab-mail"><a href="${subj(T('вопрос', 'question'))}">${esc(MAIL)}</a></p></div>
@@ -399,7 +399,8 @@ window.HomeInit = (X) => {
           ${(lead.works || []).length ? `<p class="small mute">${T('Избранные труды', 'Selected works')}:</p><ul class="ab-works">${lead.works.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}</div>
       </div>` : ''}
 
-      <h2>${T('Коллектив', 'Team')}</h2>
+      <h2>${T('Коллектив научного проекта', 'Research team')}</h2>
+      <p>${T('Участники исследования и соавторы статей проекта.', 'Members of the research project and co-authors of its articles.')}</p>
       <ul class="ab-team">${rest.map((t) => `<li><p class="ab-nm">${esc(nb(nm(t)))}</p>${t.role && t.role !== 'исполнитель' ? `<p class="ab-role">${esc(EN ? t.role_en || t.role : t.role)}</p>` : ''}<p class="ab-deg">${esc(EN ? t.degree_en || t.degree : t.degree)}<br>${t.position ? esc(EN ? t.position_en || t.position : t.position) + ', ' : ''}${esc(EN ? t.org_en || enName(t.org) : t.org)}</p><p>${esc(nb(EN ? t.bio_en : t.bio))}</p>${orcid(t)}</li>`).join('')}</ul>
 
       <h2>${T('Принципы', 'Principles')}</h2>
