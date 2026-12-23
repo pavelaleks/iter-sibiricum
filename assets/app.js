@@ -24,7 +24,7 @@ let D3P = null;
 const needD3 = () => (D3P ||= window.d3 ? Promise.resolve() : new Promise((res) => { const s = document.createElement('script'); s.src = 'assets/vendor/d3.min.js?v=7'; s.onload = res; s.onerror = res; document.head.appendChild(s); }));
 // главная: её данные и модуль запрашиваются сразу, параллельно с остальным кодом
 if (!location.hash || /^#home(\?|$)/.test(location.hash)) { ['home_demo.json', 'works.json', 'project.json', 'changelog.json'].forEach((n) => get(n).catch(() => {}));
-  const sc = document.createElement('link'); sc.rel = 'preload'; sc.as = 'script'; sc.href = 'assets/home.js?v=109'; document.head.appendChild(sc); }
+  const sc = document.createElement('link'); sc.rel = 'preload'; sc.as = 'script'; sc.href = 'assets/home.js?v=110'; document.head.appendChild(sc); }
 // Решения проверки маршрутов (админка) накладываются на маршруты конвейера: проверенное по тексту и подтверждённое экспертом рисуется линией.
 let AGEO = null; // ареалы 1914 г. грузятся только для страниц, где они нужны (народ, классический атлас)
 // Белый список проверки (pipeline/validation/verify_all.py): показывается только то, что сверено с текстами книг.
@@ -195,16 +195,16 @@ const REPO = 'https://github.com/pavelaleks/iter-sibiricum';
 async function project() { try { return await get('project.json'); } catch (e) { return {}; } }
 function citation(P, extra = '') {
   const d = new Date(), dd = String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + d.getFullYear();
-  const team = (P.team || []).length ? ' / ' + P.team.map((t) => typeof t === 'string' ? t : t.name.replace(/^(\S+) (.+)$/, '$2 $1')).join(', ') : '';
+  const team = (P.team || []).length ? ' / ' + P.team.slice(0, 1).map((t) => typeof t === 'string' ? t : t.name.replace(/^(\S+) (.+)$/, '$2 $1')).join(', ') : '';
   const grant = P.grant ? `. Грант РНФ № ${P.grant}` : '';
   const url = P.url || location.href.split('#')[0];
   if (EN) {   // Chicago-подобная ссылка для английской версии
-    const names = (P.team || []).map((t) => typeof t === 'string' ? t : t.name_short_en || t.name_en || t.name);
+    const names = (P.team || []).slice(0, 1).map((t) => typeof t === 'string' ? t : t.name_short_en || t.name_en || t.name);
     const by = names.length ? ` By ${names.slice(0, -1).join(', ')}${names.length > 1 ? ', and ' : ''}${names[names.length - 1]}.` : '';
     return `Iter Sibiricum: European Travelogues of Siberia and Its Peoples, 1800–1930. Digital resource.${by}${P.grant ? ` Russian Science Foundation grant no. ${P.grant}.` : ''} Version ${P.version || '1.0'}, ${P.year || d.getFullYear()}. ${url}${extra} (accessed ${d.toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'})}).`;
   }
   // ГОСТ Р 7.0.100-2018: до трёх авторов, далее «[и др.]»; грант — в благодарности, не в ссылке
-  const nm = (P.team || []).map((t) => typeof t === 'string' ? t : t.name.replace(/^(\S+) (.+)$/, '$2 $1'));
+  const nm = (P.team || []).slice(0, 1).map((t) => typeof t === 'string' ? t : t.name.replace(/^(\S+) (.+)$/, '$2 $1'));
   const resp = nm.length ? ` / ${nm.slice(0, 3).join(', ')}${nm.length > 3 ? ' [и др.]' : ''}` : '';
   return `Iter Sibiricum: европейские травелоги о Сибири и её народах, 1800–1930 : [сайт]${resp}. — Версия ${P.version || '1.0'}. — Горно-Алтайск, ${P.year || d.getFullYear()}. — URL: ${url}${extra} (дата обращения: ${dd}). — Текст : электронный.`;
 }
@@ -212,7 +212,7 @@ function citation(P, extra = '') {
 const profiles = () => '';
 // Главная и «О проекте»: assets/home.js
 async function homeLoad() {
-  if (!window.HomeInit) await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/home.js?v=109'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+  if (!window.HomeInit) await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/home.js?v=110'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
   window.Home ||= window.HomeInit({V, get, esc, toH, fmt, pl, EN, getRoutes, getV, project, citation, REPO, pad5, PER, getIll, illBy});
   return window.Home;
 }
@@ -375,7 +375,7 @@ async function studies(h) { await studiesLoad(); await window.Studies.page(V, st
 const studiesBlock = (el, sel) => { studiesLoad().then(() => window.Studies.block(el, studiesCtx(), sel)).catch(() => {}); };
 window.studiesBlock = studiesBlock;  // статьи проекта в панели места атласа (atlas2.js)
 async function research(page) {
-  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=106'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.Research) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/research.js?v=107'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   await window.Research[page](V, {get, esc, toH, fmt, PER, NAT, EN, cites, citeDialog, reportLinks, SITE_URL, pad5, project});
 }
 // смысловой слой: поиск по смыслу, похожие фрагменты, карта мотивов (assets/semantic.js, data/semantic/)

@@ -13,22 +13,6 @@ authors:
     given-names: Pavel V.
     orcid: "https://orcid.org/0000-0003-3680-1785"
     affiliation: "Gorno-Altaisk State University"
-  - family-names: Zhdanov
-    given-names: Sergei S.
-    orcid: "https://orcid.org/0000-0002-8898-6497"
-    affiliation: "Siberian State University of Geosystems and Technologies"
-  - family-names: Sharypova
-    given-names: Valeria S.
-    orcid: "https://orcid.org/0000-0001-8743-6584"
-    affiliation: "National Research Tomsk State University"
-  - family-names: Alekseeva
-    given-names: Sarbinaz P.
-    orcid: "https://orcid.org/0009-0006-6296-8895"
-    affiliation: "Gorno-Altaisk State University"
-  - family-names: Dyussekenev
-    given-names: Damir N.
-    orcid: "https://orcid.org/0009-0000-4821-3636"
-    affiliation: "Alikhan Bokeikhan University"
 version: "1.0"
 date-released: "2026-11-26"
 url: "https://iter-sibiricum.ru/"

@@ -7,26 +7,32 @@
    "name": "Alekseev, Pavel V.",
    "orcid": "0000-0003-3680-1785",
    "affiliation": "Gorno-Altaisk State University"
-  },
+  }
+ ],
+ "contributors": [
   {
    "name": "Zhdanov, Sergei S.",
    "orcid": "0000-0002-8898-6497",
-   "affiliation": "Siberian State University of Geosystems and Technologies"
+   "affiliation": "Siberian State University of Geosystems and Technologies",
+   "type": "ProjectMember"
   },
   {
    "name": "Sharypova, Valeria S.",
    "orcid": "0000-0001-8743-6584",
-   "affiliation": "National Research Tomsk State University"
+   "affiliation": "National Research Tomsk State University",
+   "type": "ProjectMember"
   },
   {
    "name": "Alekseeva, Sarbinaz P.",
    "orcid": "0009-0006-6296-8895",
-   "affiliation": "Gorno-Altaisk State University"
+   "affiliation": "Gorno-Altaisk State University",
+   "type": "ProjectMember"
   },
   {
    "name": "Dyussekenev, Damir N.",
    "orcid": "0009-0000-4821-3636",
-   "affiliation": "Alikhan Bokeikhan University"
+   "affiliation": "Alikhan Bokeikhan University",
+   "type": "ProjectMember"
   }
  ],
  "license": "cc-by-nc-4.0",

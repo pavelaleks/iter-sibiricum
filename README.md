@@ -446,7 +446,7 @@ Both records belong to the Zenodo community [iter-sibiricum](https://zenodo.org/
 
 **Cite the resource** (see [`CITATION.cff`](CITATION.cff); GitHub's *Cite this repository* button uses it)
 
-> Alekseev, P. V., Zhdanov, S. S., Sharypova, V. S., Alekseeva, S. P., & Dyussekenev, D. N. (2026). *Iter Sibiricum: European travelogues about Siberia and its peoples, 1800–1930* (Version 1.0) [Digital resource]. https://iter-sibiricum.ru/
+> Alekseev, P. V. (2026). *Iter Sibiricum: European travelogues about Siberia and its peoples, 1800–1930* (Version 1.0) [Digital resource]. https://iter-sibiricum.ru/
 
 The website's *Data* section gives the same references in GOST R 7.0.100, Chicago and BibTeX. Every paragraph in the reader also has its own citation.
 
@@ -472,7 +472,9 @@ Third-party libraries in `assets/vendor/` keep their own licences. Details: [`LI
 
 ## Team
 
-- **Pavel V. Alekseev** — principal investigator, Gorno-Altaisk State University — [ORCID 0000-0003-3680-1785](https://orcid.org/0000-0003-3680-1785)
+- **Pavel V. Alekseev** — author of the resource (website, atlas, data), principal investigator, Gorno-Altaisk State University — [ORCID 0000-0003-3680-1785](https://orcid.org/0000-0003-3680-1785)
+Members of the research project:
+
 - **Sergei S. Zhdanov** — Siberian State University of Geosystems and Technologies — [ORCID 0000-0002-8898-6497](https://orcid.org/0000-0002-8898-6497)
 - **Valeria S. Sharypova** — National Research Tomsk State University — [ORCID 0000-0001-8743-6584](https://orcid.org/0000-0001-8743-6584)
 - **Sarbinaz P. Alekseeva** — Gorno-Altaisk State University — [ORCID 0009-0006-6296-8895](https://orcid.org/0009-0006-6296-8895)
