@@ -23,6 +23,15 @@ window.Atlas2 = (() => {
   // радиус по признаку q (1 — приблизительно, 2 — центр объекта); zoom — только на верхнем уровне выражения
   const kmQ = () => ['interpolate', ['exponential', 2], ['zoom'], 0, ['case', ['==', ['get', 'q'], 2], UKM[2] * PX0, UKM[1] * PX0], 10, ['case', ['==', ['get', 'q'], 2], UKM[2] * PX0 * 1024, UKM[1] * PX0 * 1024]];
   const wrap = (lo) => ((lo + 540) % 360) - 180;
+  // Подложки PMTiles: если запрос оборвался, источник загружается заново (до 3 раз). Новый адрес (?r=N) нужен, потому что pmtiles.js хранит отклонённый запрос.
+  function retryTiles(map) {
+    const n = {}, busy = {};
+    map.on('error', (e) => {
+      const id = e && e.sourceId, src = id && map.getSource(id), u0 = src && src.url; if (!u0 || !/^pmtiles:/.test(u0) || busy[id] || (n[id] || 0) >= 3) return;
+      busy[id] = true; n[id] = (n[id] || 0) + 1;
+      setTimeout(() => { busy[id] = false; try { const s = map.getSource(id); if (s) s.setUrl(u0.split('?')[0] + '?r=' + n[id]); } catch (x) { /* карта уже закрыта */ } }, 800 * n[id]);
+    });
+  }
   const ulon = (lon) => (lon < -100 ? lon + 360 : lon); // Чукотка: 180…200, чтобы линии и подписи не прыгали через весь мир
 
   function palette(el) {
@@ -176,7 +185,7 @@ window.Atlas2 = (() => {
         style: {version: 8, projection: {type: st.globe ? 'globe' : 'mercator'}, sources: {}, layers: [{id: 'bg', type: 'background', paint: {'background-color': C.sea}}]},
       });
     } catch (e) { return noMap(`${T('Карту не удалось создать', 'The map could not be created')}: ${esc(e.message)}.`); }
-    map.touchZoomRotate.disableRotation(); stage.__map = map;
+    map.touchZoomRotate.disableRotation(); stage.__map = map; retryTiles(map);
     const ro = new ResizeObserver(() => { if (!dead) { map.resize(); map.setPadding(pad()); place(); } }); ro.observe(stage); cleanup.push(() => ro.disconnect());
 
     // ---------- данные слоёв ----------
@@ -686,27 +695,30 @@ window.Atlas2 = (() => {
     const map = new maplibregl.Map({container: box, attributionControl: false, dragRotate: false, pitchWithRotate: false, maxPitch: 0, cooperativeGestures: true, bounds: bb, fitBoundsOptions: {padding: 30, maxZoom: 5},
       locale: {'CooperativeGesturesHandler.WindowsHelpText': T('Чтобы менять масштаб, прокручивайте с нажатой Ctrl', 'Use Ctrl + scroll to zoom the map'), 'CooperativeGesturesHandler.MacHelpText': T('Чтобы менять масштаб, прокручивайте с нажатой ⌘', 'Use ⌘ + scroll to zoom the map'), 'CooperativeGesturesHandler.MobileHelpText': T('Двигайте карту двумя пальцами', 'Use two fingers to move the map')},
       style: {version: 8, projection: {type: 'globe'}, sources: {}, layers: [{id: 'bg', type: 'background', paint: {'background-color': C.sea}}]}});
-    map.touchZoomRotate.disableRotation(); el.__map = map;
+    map.touchZoomRotate.disableRotation(); el.__map = map; retryTiles(map);
     const ro = new ResizeObserver(() => !dead && map.resize()); ro.observe(el);
     const fc = (F) => ({type: 'FeatureCollection', features: F});
     const placeFC = () => fc(pts.map(([p, n]) => ({type: 'Feature', id: p.id, properties: {id: p.id, r: Math.sqrt(n / mx), q: /^(geonames|wikidata)/.test(p.coord || '') ? 0 : isArea(p) ? 2 : 1, cur: curIds.includes(p.id) ? 1 : 0}, geometry: {type: 'Point', coordinates: [ulon(p.lon), p.lat]}})));
     const stopFC = (k) => fc(r ? r.stops.map((s, i) => N[i] && {type: 'Feature', properties: {i, done: i <= k ? 1 : 0, here: i === k ? 1 : 0, nf: s[5] === 'not_found_in_text' ? 1 : 0}, geometry: {type: 'Point', coordinates: N[i]}}).filter(Boolean) : []);
     let K = -1;
+    const darkR = () => { const m = String(C.bg).match(/\d+/g); return !!m && (+m[0] + +m[1] + +m[2]) < 300; };
     map.on('load', () => {
       if (dead) return;
       map.addSource('base', {type: 'vector', url: 'pmtiles://' + new URL('data/tiles/basemap.pmtiles', location.href).href});
+      map.addSource('relief', {type: 'raster', url: 'pmtiles://' + new URL('data/tiles/relief.pmtiles', location.href).href, tileSize: 256});
       map.addSource('pl', {type: 'geojson', data: placeFC(), promoteId: 'id'});
       map.addSource('all', {type: 'geojson', data: r ? lineTo(r.stops.length) : fc([])});
       map.addSource('done', {type: 'geojson', data: fc([])});
       map.addSource('st', {type: 'geojson', data: stopFC(-1)});
       const L = [
         {id: 'land', type: 'fill', source: 'base', 'source-layer': 'land', paint: {'fill-color': C.land}},
+        {id: 'relief', type: 'raster', source: 'relief', paint: {'raster-fade-duration': 0, 'raster-saturation': -.12, 'raster-brightness-max': darkR() ? .62 : 1, 'raster-contrast': darkR() ? -.1 : 0}},
         {id: 'coast', type: 'line', source: 'base', 'source-layer': 'land', paint: {'line-color': C.land2, 'line-width': .6}},
-        {id: 'lakes', type: 'fill', source: 'base', 'source-layer': 'lakes', paint: {'fill-color': C.sea}},
+        {id: 'lakes', layout: {visibility: 'none'}, type: 'fill', source: 'base', 'source-layer': 'lakes', paint: {'fill-color': C.sea}},
         {id: 'rivers', type: 'line', source: 'base', 'source-layer': 'rivers', filter: ['<=', ['coalesce', ['get', 'scalerank'], 9], ['+', 3.2, ['*', .9, ['zoom']]]], paint: {'line-color': C.river, 'line-opacity': .6, 'line-width': .8}},
         {id: 'pl', type: 'circle', source: 'pl', paint: {'circle-color': C.ink, 'circle-opacity': ['case', ['==', ['get', 'cur'], 1], .55, .12], 'circle-stroke-color': C.ink, 'circle-stroke-opacity': ['case', ['==', ['get', 'cur'], 1], 1, .35],
           'circle-stroke-width': ['case', ['boolean', ['feature-state', 'hover'], false], 2.5, ['==', ['get', 'cur'], 1], 1.6, .6], 'circle-radius': ['case', ['boolean', ['feature-state', 'hover'], false], ['+', 6, ['*', 12, ['get', 'r']]], ['+', 2, ['*', 10, ['get', 'r']]]], 'circle-blur': ['case', ['==', ['get', 'q'], 0], 0, .4]}},
-        {id: 'all', type: 'line', source: 'all', layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': C.land2, 'line-width': 2, 'line-dasharray': [1, 2]}},
+        {id: 'all', type: 'line', source: 'all', layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': C.ink, 'line-opacity': .5, 'line-width': 1.8, 'line-dasharray': [1, 2]}},
         {id: 'done-case', type: 'line', source: 'done', layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': C.paper, 'line-width': 6.5}},
         {id: 'done', type: 'line', source: 'done', layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': pcol(), 'line-width': 3.4}},
         {id: 'st', type: 'circle', source: 'st', paint: {'circle-color': ['case', ['==', ['get', 'nf'], 1], C.paper, ['==', ['get', 'done'], 1], pcol(), C.land2], 'circle-radius': ['case', ['==', ['get', 'here'], 1], 7, 3.6], 'circle-stroke-color': ['case', ['==', ['get', 'here'], 1], C.ink, C.paper], 'circle-stroke-width': ['case', ['==', ['get', 'here'], 1], 2.5, 1]}},
@@ -795,7 +807,7 @@ window.Atlas2 = (() => {
       bounds: o.bounds || [[8, 34], [182, 72]], fitBoundsOptions: {padding: small() ? 6 : 24},   // o.bounds — рамка одного маршрута (страница книги)
       locale: {'CooperativeGesturesHandler.WindowsHelpText': T('Чтобы менять масштаб, прокручивайте с нажатой Ctrl', 'Use Ctrl + scroll to zoom the map'), 'CooperativeGesturesHandler.MacHelpText': T('Чтобы менять масштаб, прокручивайте с нажатой ⌘', 'Use ⌘ + scroll to zoom the map'), 'CooperativeGesturesHandler.MobileHelpText': T('Двигайте карту двумя пальцами', 'Use two fingers to move the map')},
       style: {version: 8, projection: {type: 'globe'}, sources: {}, layers: [{id: 'bg', type: 'background', paint: {'background-color': C.sea}}]}});
-    map.touchZoomRotate.disableRotation(); el.__map = map;
+    map.touchZoomRotate.disableRotation(); el.__map = map; retryTiles(map);
     const ro = new ResizeObserver(() => !dead && map.resize()); ro.observe(el);
     const PC = () => ['match', ['get', 'per'], 0, C.per[0], 1, C.per[1], 2, C.per[2], 3, C.per[3], 4, C.per[4], C.acc];
     const darkP = () => { const m = String(C.bg).match(/\d+/g); return !!m && (+m[0] + +m[1] + +m[2]) < 300; };
