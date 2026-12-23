@@ -681,7 +681,7 @@ html:not([lang=en]) .en-only,html[lang=en] .ru-only{display:none}
 .bk-toc li a{display:block;padding:6px 12px;color:var(--ink);text-decoration:none;font-size:14.5px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}.bk-toc li a:hover{background:var(--bg2)}
 .bk-toc li a span:first-child{color:var(--mute);margin-right:4px}
 .bk-map{height:300px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:relative;background:var(--sea);margin-bottom:8px}
-.bk-map .pv-map{position:absolute;inset:0}
+.bk-map .pv-map,.mapbox .pv-map{position:absolute;inset:0}
 .bk-pubs{margin:0;padding-left:18px;font-size:14.5px;line-height:1.5}.bk-pubs li{margin-bottom:8px}
 .bk-ill{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.bk-ill a{flex:none}.bk-ill img{display:block;height:150px;width:auto;border-radius:4px;border:1px solid var(--line);background:var(--bg2)}
 .bk-rep{margin-top:28px}

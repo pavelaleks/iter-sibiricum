@@ -767,8 +767,11 @@ window.Atlas2 = (() => {
     if (!window.__a2proto) { window.__a2proto = new pmtiles.Protocol(); maplibregl.addProtocol('pmtiles', window.__a2proto.tile); }
     const W = Object.fromEntries(o.works.map((w) => [w.id, w])), per = (w) => PERK.indexOf((W[w] || {}).period);
     let C = palette(el), dead = false;
-    el.innerHTML = '<div class="pv-map"></div><div class="tip" hidden></div>';
-    const box = el.querySelector('.pv-map'), tip = el.querySelector('.tip');
+    el.innerHTML = '<div class="pv-map"></div><div class="a2-labels" aria-hidden="true"></div><div class="tip" hidden></div>';
+    const box = el.querySelector('.pv-map'), labEl = el.querySelector('.a2-labels'), tip = el.querySelector('.tip');
+    // o.places: [[место, число упоминаний]] — круги мест (страница народа); o.nLabels — сколько подписей
+    const PLS = (o.places || []).slice().sort((a, b) => b[1] - a[1]), pmx = Math.max(1, ...PLS.map((x) => x[1])), PLm = Object.fromEntries(PLS.map(([p, n]) => [p.id, [p, n]]));
+    const areaLike = (p) => /centroid|area/.test(p.coord || '');
     const fc = (F) => ({type: 'FeatureCollection', features: F});
     const lines = [];
     for (const r of o.routes) {
@@ -799,7 +802,8 @@ window.Atlas2 = (() => {
     const paint = () => ({
       bg: {'background-color': C.sea}, land: {'fill-color': C.land}, coast: {'line-color': C.land2}, lakes: {'fill-color': C.sea}, rivers: {'line-color': C.river},
       relief: {'raster-fade-duration': 0, 'raster-saturation': -.12, 'raster-brightness-max': darkP() ? .62 : 1, 'raster-contrast': darkP() ? -.1 : 0},
-      ar: {'fill-color': C.acc, 'fill-opacity': .09}, 'ar-edge': {'line-color': C.acc, 'line-opacity': .45},
+      ar: {'fill-color': C.acc, 'fill-opacity': o.places ? .2 : .09}, 'ar-edge': {'line-color': C.acc, 'line-opacity': o.places ? .9 : .45},
+      ...(o.places ? {pc: {'circle-color': C.ink, 'circle-stroke-color': C.ink}} : {}),
       'rt-case': {'line-color': C.paper}, rt: {'line-color': PC()}, 'rt-gap': {'line-color': PC()},
     });
     map.on('load', () => {
@@ -820,21 +824,37 @@ window.Atlas2 = (() => {
         {id: 'rt-gap', type: 'line', source: 'rt', filter: ['==', ['get', 'gap'], 1], paint: {'line-opacity': .6, 'line-dasharray': [1.5, 2.5], 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 1, 5, 1.6]}},
         {id: 'rt', type: 'line', source: 'rt', filter: ['==', ['get', 'gap'], 0], layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 1, .72], 'line-width': ['interpolate', ['linear'], ['zoom'], 1, ['case', ['boolean', ['feature-state', 'hover'], false], 3.2, 1.3], 5, ['case', ['boolean', ['feature-state', 'hover'], false], 4.5, 2.4]]}},
       ].forEach((l) => map.addLayer(l));
+      if (o.places) {
+        map.addSource('pc', {type: 'geojson', data: fc(PLS.map(([p, n]) => ({type: 'Feature', properties: {id: p.id, r: Math.sqrt(n / pmx), a: areaLike(p) ? 1 : 0}, geometry: {type: 'Point', coordinates: [ulon(p.lon), p.lat]}})))});
+        map.addLayer({id: 'pc', type: 'circle', source: 'pc', paint: {'circle-opacity': .32, 'circle-stroke-width': ['case', ['==', ['get', 'a'], 1], 0, 1.2], 'circle-stroke-opacity': .85, 'circle-blur': ['case', ['==', ['get', 'a'], 1], .5, 0], 'circle-radius': ['+', 2.5, ['*', 14, ['get', 'r']]]}});
+        map.on('move', labels); labels();
+      }
       restyle();
       let hov = null;
       // подсветка всей поездки: сплошные отрезки и пунктирные перегоны одной книги
       const IDS = {}; lines.forEach((f) => (IDS[f.properties.work] ||= []).push(f.id));
       const setHov = (w) => { if (hov === w) return; if (hov != null) IDS[hov].forEach((id) => map.setFeatureState({source: 'rt', id}, {hover: false})); hov = w; if (w != null) IDS[w].forEach((id) => map.setFeatureState({source: 'rt', id}, {hover: true})); };
       map.on('mousemove', (e) => {
-        const f = map.queryRenderedFeatures([[e.point.x - 4, e.point.y - 4], [e.point.x + 4, e.point.y + 4]], {layers: ['rt', 'rt-gap']})[0];
-        map.getCanvas().style.cursor = f ? 'pointer' : ''; setHov(f ? f.properties.work : null);
+        const f = map.queryRenderedFeatures([[e.point.x - 4, e.point.y - 4], [e.point.x + 4, e.point.y + 4]], {layers: o.places ? ['pc', 'rt', 'rt-gap'] : ['rt', 'rt-gap']})[0];
+        map.getCanvas().style.cursor = f ? 'pointer' : ''; setHov(f && f.properties.work ? f.properties.work : null);
         if (!f) { tip.hidden = true; return; }
-        const w = W[f.properties.work] || {}; tip.innerHTML = `<b>${esc(w.label || f.properties.work)}</b><span class="mute">${w.j0 ? esc(w.j0 + (w.j1 && w.j1 !== w.j0 ? '–' + w.j1 : '')) + ' · ' : ''}${T('щёлкните — открыть книгу', 'click to open the book')}</span>${f.properties.gap ? `<br><span class="mute small">${T(`пунктир: на перегоне длиннее ${GAP} км автор не называет мест`, `dashed: over ${GAP} km with no places named`)}</span>` : ''}`;
+        const w = W[f.properties.work] || {}; tip.innerHTML = f.layer.id === 'pc' ? `<b>${esc(nm(PLm[f.properties.id][0].name))}</b>${ment(PLm[f.properties.id][1])} ${T('в одних абзацах с этим народом', 'in the same paragraphs as this people')}<br><span class="mute">${T('щёлкните — место в атласе', 'click to open the place in the atlas')}</span>` : `<b>${esc(w.label || f.properties.work)}</b><span class="mute">${w.j0 ? esc(w.j0 + (w.j1 && w.j1 !== w.j0 ? '–' + w.j1 : '')) + ' · ' : ''}${T('щёлкните — открыть книгу', 'click to open the book')}</span>${f.properties.gap ? `<br><span class="mute small">${T(`пунктир: на перегоне длиннее ${GAP} км автор не называет мест`, `dashed: over ${GAP} km with no places named`)}</span>` : ''}`;
         tip.hidden = false; let x = e.point.x + 12, y = e.point.y + 12; if (x + tip.offsetWidth > box.clientWidth) x = e.point.x - tip.offsetWidth - 8; if (y + tip.offsetHeight > box.clientHeight) y = e.point.y - tip.offsetHeight - 8; tip.style.left = Math.max(4, x) + 'px'; tip.style.top = Math.max(4, y) + 'px';
       });
       map.on('mouseout', () => { tip.hidden = true; setHov(null); });
-      map.on('click', (e) => { const f = map.queryRenderedFeatures([[e.point.x - 5, e.point.y - 5], [e.point.x + 5, e.point.y + 5]], {layers: ['rt', 'rt-gap']})[0]; if (f && o.onWork) o.onWork(f.properties.work); });
+      map.on('click', (e) => { const f = map.queryRenderedFeatures([[e.point.x - 5, e.point.y - 5], [e.point.x + 5, e.point.y + 5]], {layers: o.places ? ['pc', 'rt', 'rt-gap'] : ['rt', 'rt-gap']})[0]; if (f && f.layer.id === 'pc') { if (o.onPlace) o.onPlace(f.properties.id); return; } if (f && o.onWork) o.onWork(f.properties.work); });
     });
+    let lraf = 0;
+    function labels() {
+      cancelAnimationFrame(lraf); lraf = requestAnimationFrame(() => {
+        if (dead) return; const LW = box.clientWidth, LH = box.clientHeight, placed = [], html = []; let k = 0;
+        for (const [p] of PLS) { if (k >= (o.nLabels || 8)) break; const q = map.project([ulon(p.lon), p.lat]); if (q.x < 0 || q.y < 8 || q.y > LH - 8) continue;
+          const t = nm(p.name), w = 6.7 * t.length + 6; let x = q.x + 9; if (x + w > LW) continue; const b = [x, q.y - 8, x + w, q.y + 8];
+          if (placed.some((z) => !(b[2] < z[0] || b[0] > z[2] || b[3] < z[1] || b[1] > z[3]))) continue; placed.push(b); k++;
+          html.push(`<span class="${areaLike(p) ? 'reg' : 'pl'}" style="transform:translate(${Math.round(b[0])}px,${Math.round(b[1])}px)">${esc(t)}</span>`); }
+        labEl.innerHTML = html.join('');
+      });
+    }
     function restyle() { if (dead || !map.getLayer('rt')) return; C = palette(el); const P = paint(); for (const [id, pr] of Object.entries(P)) for (const [k, v] of Object.entries(pr)) map.setPaintProperty(id, k, v); }
     const mo = new MutationObserver(restyle); mo.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
     const mq = matchMedia('(prefers-color-scheme: dark)'); mq.addEventListener('change', restyle);

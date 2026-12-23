@@ -389,7 +389,7 @@ async function concordance() {
   await window.Concordance.render(V, {get, esc, toH, fmt, PER, NAT, EN, citeDialog, pageRef, SITE_URL, pad5});
 }
 async function atlas2() {
-  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=105'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  await new Promise((res, rej) => { if (window.Atlas2) return res(); const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=106'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   const d = await window.Atlas2.render(V, {get, getRoutes, esc, toH, PER, NAT});
   if (/^#atlas(\?|$)/.test(location.hash)) atlasDestroy = d; else d();
 }
@@ -495,7 +495,7 @@ async function people(id) {
     ${GCAUT[id] ? `<p class="caution" data-noi18n>${esc(EN ? GCAUT[id][1] : GCAUT[id][0])}</p>` : ''}
     <div class="chips">${g.forms.map((f) => `<span class="chip">${esc(f)}</span>`).join('')}</div>
     <div class="side" style="margin-top:20px">
-      <div><p><a class="btnlike" href="#concordance?g=${esc(g.id)}">${EN ? 'All contexts in the concordance' : 'Все контексты в конкордансе'} (${fmt(g.mentions)}) →</a></p><div id="pSem" data-noi18n></div><div class="mapbox" id="pMap"></div><p class="small mute" data-noi18n>${(() => { const f = ((AGEO && AGEO.features) || []).find((x) => x.properties.groups.includes(g.id)); return EN ? (f ? `Hatching shows the area as drawn on the Ethnographic Map of Asiatic Russia (1914), where this people is named “${esc(f.properties.term)}”` : 'The area of this people on the Ethnographic Map of Asiatic Russia (1914) has not yet been digitised') + '; circles mark places named in the same paragraphs as this people.' : (f ? `Штриховкой показан ареал по «Этнографической карте Азиатской России» (1914), где народ назван «${esc(f.properties.term)}»` : 'Ареал этого народа с «Этнографической карты Азиатской России» (1914) пока не оцифрован') + '; кругами отмечены места, упомянутые в одних абзацах с этим народом.'; })()}</p></div>
+      <div><p><a class="btnlike" href="#concordance?g=${esc(g.id)}">${EN ? 'All contexts in the concordance' : 'Все контексты в конкордансе'} (${fmt(g.mentions)}) →</a></p><div id="pSem" data-noi18n></div><div class="mapbox" id="pMap"></div><p class="small mute" data-noi18n>${(() => { const f = ((AGEO && AGEO.features) || []).find((x) => x.properties.groups.includes(g.id)); return EN ? (f ? `Red shading shows the area as drawn on the Ethnographic Map of Asiatic Russia (1914), where this people is named “${esc(f.properties.term)}”` : 'The area of this people on the Ethnographic Map of Asiatic Russia (1914) has not yet been digitised') + (places.some((p) => p.groups.some((x) => x[0] === g.name)) ? '; circles mark places named in the same paragraphs as this people' : '') + '. Lines are the routes of the books that mention it; colour shows the period of the journey. <a href="#atlas?g=' + esc(g.id) + '">Open in the atlas →</a>' : (f ? `Красным показан ареал по «Этнографической карте Азиатской России» (1914), где народ назван «${esc(f.properties.term)}»` : 'Ареал этого народа с «Этнографической карты Азиатской России» (1914) пока не оцифрован') + (places.some((p) => p.groups.some((x) => x[0] === g.name)) ? '; кругами отмечены места, упомянутые в одних абзацах с этим народом' : '') + '. Линии — маршруты книг, где он назван, цвет — период поездки. <a href="#atlas?g=' + esc(g.id) + '">Открыть в атласе →</a>'; })()}</p></div>
       <div><h3>Упоминания во времени</h3><div class="chart" id="pSeries"></div><p class="small mute">Частота на миллион слов о Сибири по десятилетиям поездок; над столбцами — та же частота, число упоминаний — во всплывающей подсказке.</p></div>
     </div>
     <div class="cols" style="margin-top:20px">
@@ -512,10 +512,29 @@ async function people(id) {
   const ext = gf.length ? (() => { const P = gf.flatMap((f) => flat(f.geometry.coordinates)), lo = P.map((p) => p[0]), la = P.map((p) => p[1]); return {type: 'MultiPoint', coordinates: [[Math.min(...lo) - 6, Math.min(...la) - 4], [Math.max(...lo) + 6, Math.max(...la) + 4]]}; })()
     : g.areas.length ? {type: 'MultiPoint', coordinates: g.areas.flatMap((a) => [[a[0] - a[2] - 8, a[1] - a[3] - 5], [a[0] + a[2] + 8, a[1] + a[3] + 5]])} : null;
   studiesBlock(V.querySelector('section.band .wrap'), {group: g.id});
-  mapIn(document.getElementById('pMap'), () => ({geo, places, areas: [g], areaGeo: AGEO, focusGroup: g.id, placeValue: val, placeMax: 16, nLabels: 6, extent: ext, labels: true}));
+  peopleMap(g, {geo, places, works, val, ext, gf});
   seriesChart(document.getElementById('pSeries'), g.series);
   const col = (l) => { const el = document.getElementById('pCol'); if (!el) return; const rows = g.collocations[l] || []; el.innerHTML = `<table><thead><tr><th>Слово</th><th class="n">Частота</th><th class="n">logDice</th><th>Пример</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(r[0])}</td><td class="n">${r[1]}</td><td class="n">${fmt(r[2], 2)}</td><td><a href="#book-${toH(r[3].split('_p')[0])}-p${esc(r[3].split('_p')[1])}">${esc(r[3].split('_p')[0])}</a></td></tr>`).join('')}</tbody></table>`; };
   if (langs.length) { col(langs[0]); V.querySelectorAll('[data-l]').forEach((b) => b.addEventListener('click', () => { V.querySelectorAll('[data-l]').forEach((x) => x.classList.toggle('on', x === b)); col(b.dataset.l); })); }
+}
+// карта народа: та же рельефная подложка, что в атласе (Atlas2.preview): ареал 1914 г., места, маршруты книг, где народ описан; без WebGL — схема (SibMap)
+async function peopleMap(g, {geo, places, works, val, ext, gf}) {
+  const el = document.getElementById('pMap'); if (!el) return;
+  const flatMap = () => { if (el.isConnected) mapIn(el, () => ({geo, places, areas: [g], areaGeo: AGEO, focusGroup: g.id, placeValue: val, placeMax: 16, nLabels: 6, extent: ext, labels: true})); };
+  const gl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } })(); if (!gl) return flatMap();
+  try {
+    if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=106'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    const by = Object.fromEntries(g.by_work || []), routes = (await getRoutes()).filter((r) => by[r.work]);
+    if (!el.isConnected) return;
+    const P = places.map((p) => [p, val(p)]).filter(([p, n]) => n > 0 && (p.sib || ['kazakh_steppe', 'mongolia', 'manchuria', 'urals'].includes(p.region)));
+    let b = null;
+    if (ext) { const c = ext.coordinates; b = [[Math.min(...c.map((x) => x[0])), Math.min(...c.map((x) => x[1]))], [Math.max(...c.map((x) => x[0])), Math.min(77, Math.max(...c.map((x) => x[1])))]]; }
+    if (!b || b[1][0] - b[0][0] > 150) b = [[56, 44], [170, 72]];
+    el.classList.add('pv');
+    const d = await window.Atlas2.preview(el, {routes, works, ind: [g], areaGeo: AGEO, bounds: b, places: P, nLabels: 9,
+      onWork: (w) => { location.hash = 'book-' + toH(w); }, onPlace: (id) => { location.hash = 'atlas?pl=' + id; }});
+    if (el.isConnected) atlasDestroy = d.destroy; else d.destroy();
+  } catch (e) { el.classList.remove('pv'); el.innerHTML = ''; flatMap(); }
 }
 function seriesChart(el, s) {
   const draw = () => {
@@ -534,7 +553,7 @@ function seriesChart(el, s) {
 // ---------- библиотека, страница книги, читалка: assets/library.js ----------
 const libLoad = async () => {
   if (window.Lib) return;
-  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=111'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  if (!window.LibInit) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/library.js?v=112'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   window.Lib = window.LibInit({V, get, esc, toH, fmt, yr, PER, NAT, EN, C, getRoutes, inBox, ruOf, NAT_RU, ROLE_RU, crumbs, citeDialog, reportLinks, SITE_URL, pad5, setDestroy: (f) => { atlasDestroy = f; }});
 };
 async function library() { await libLoad(); return window.Lib.library(); }
