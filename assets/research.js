@@ -43,7 +43,7 @@ base  <- "${BASE}"
 works <- fromJSON(paste0(base, "data/works.json"))
 works %>% group_by(period) %>% summarise(books = n(), per10k = mean(per10k))`;
     const qgis = T('QGIS: «Слой → Добавить слой → Векторный слой», источник — адрес', 'QGIS: “Layer → Add Layer → Vector Layer”, source — the URL') + ` ${BASE}data/export/iter-sibiricum-routes.geojson`;
-    const cite = `${T('Iter Sibiricum: европейские травелоги о Сибири и её народах, 1800–1930 : цифровой ресурс', 'Iter Sibiricum: European Travelogues of Siberia and Its Peoples, 1800–1930: digital resource')} / ${T('рук. П. В. Алексеев', 'led by P. Alekseev')}. — ${T('Версия', 'Version')} ${v}. — ${yr}. — URL: ${BASE} (${T('дата обращения', 'accessed')}: ${new Date().toLocaleDateString(EN ? 'en-GB' : 'ru-RU')}).`;
+    const cite = `${T('Iter Sibiricum: европейские травелоги о Сибири и её народах, 1800–1930 : цифровой ресурс', 'Iter Sibiricum: European Travelogues of Siberia and Its Peoples, 1800–1930: digital resource')} / ${T('П. В. Алексеев', 'P. V. Alekseev')}. — ${T('Версия', 'Version')} ${v}. — ${yr}. — URL: ${BASE} (${T('дата обращения', 'accessed')}: ${new Date().toLocaleDateString(EN ? 'en-GB' : 'ru-RU')}).`;
     const nb = `https://colab.research.google.com/github/pavelaleks/iter-sibiricum/blob/main/notebooks/iter_sibiricum_quickstart.ipynb`;
     V.innerHTML = `<section class="band data-pg" data-noi18n><div class="wrap">
       <h1>${T('Данные', 'Data')}</h1>
