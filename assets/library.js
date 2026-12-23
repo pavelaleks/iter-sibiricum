@@ -229,9 +229,27 @@ window.LibInit = (X) => {
   }
 
   // ===================================================== страница книги =====================================================
+  // отклики в печати (data/reception.json): только те, чей текст доступен; ссылка ведёт на страницу скана, где стоит отклик
+  const MON = EN ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    : ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+  const MONG = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  const recDate = (d) => { const [y, m, a] = d.split('-'); return a ? `${+a} ${EN ? MON[m - 1] : MONG[m - 1]} ${y}` : m ? `${MON[m - 1]} ${y}` : y; };
+  function receptionHTML(R) {
+    if (!R.length) return '';
+    const t = (r, k) => (EN && r[k + 'e']) || r[k];   // английская форма русских изданий и имён
+    const li = (r) => `<li><a href="${esc(r.u)}" target="_blank" rel="noopener" data-noi18n>${esc(t(r, 'j'))}</a>, ${esc(recDate(r.d))}${r.v ? `, ${T('т.', 'vol.')} ${esc(r.v)}` : ''}${r.n ? `, ${T('№', 'no.')} ${esc(r.n)}` : ''}${r.w ? `, <span data-noi18n>${esc(t(r, 'w'))}</span>` : ''}${r.r ? ` <span data-noi18n>(${esc(t(r, 'r'))})</span>` : ''}${
+      r.k === 'mention' ? ` · ${T('упоминание', 'mention')}` : r.k === 'reprint' ? ` · ${T('перепечатка или извлечение', 'reprint or extract')}` : ''}${
+      r.a === 'journey' ? ` · ${T('о поездке или авторе', 'on the journey or the author')}` : r.a === 'other' ? ` · ${T('о другой книге автора', 'on another book by the author')}` : ''}</li>`;
+    const list = (L) => { const top = L.length > 10 ? 8 : L.length;
+      return `<ul class="bk-pubs">${L.slice(0, top).map(li).join('')}</ul>${L.length > top ? `<details class="bk-more"><summary class="small">${T('Показать остальные', 'Show the rest')} (${L.length - top})</summary><ul class="bk-pubs">${L.slice(top).map(li).join('')}</ul></details>` : ''}`; };
+    const ru = R.filter((r) => r.ru), ab = R.filter((r) => !r.ru), ys = R.map((r) => r.d.slice(0, 4)).sort(), y0 = ys[0], y1 = ys[ys.length - 1];
+    return `<h2 id="bkRec">${T('Отклики в печати', 'Reception in the press')} <span class="mute small">${R.length}</span></h2>
+      <p class="small mute">${T('Рецензии, заметки и упоминания', 'Reviews, notices and mentions')}, ${y0}${y1 !== y0 ? '–' + y1 : ''}. ${T('Ссылка открывает страницу издания с откликом; список неполный.', 'Each link opens the page with the text; the list is not exhaustive.')}</p>
+      ${ru.length ? `<h3 style="font-size:15px;margin:14px 0 6px">${T('В России', 'In Russia')} <span class="mute small">${ru.length}</span></h3>${list(ru)}` : ''}${ab.length ? `${ru.length ? `<h3 style="font-size:15px;margin:14px 0 6px">${T('За рубежом', 'Outside Russia')} <span class="mute small">${ab.length}</span></h3>` : ''}${list(ab)}` : ''}`;
+  }
   async function bookPage(id) {
-    const [works, B, routes, SN, pubs, ill, groups] = await Promise.all([get('works.json'), get('books.json').catch(() => ({})), getRoutes(), get('source_notes.json').catch(() => ({})),
-      get('publications.json').catch(() => []), get('illustrations.json').catch(() => ({items: []})), get('groups.json')]);
+    const [works, B, routes, SN, pubs, ill, groups, REC] = await Promise.all([get('works.json'), get('books.json').catch(() => ({})), getRoutes(), get('source_notes.json').catch(() => ({})),
+      get('publications.json').catch(() => []), get('illustrations.json').catch(() => ({items: []})), get('groups.json'), get('reception.json').catch(() => ({}))]);
     const w = works.find((x) => x.id === id); if (!w) return library();
     const b = B[id] || {src: []}, BK = await get('books/' + id + '.json').catch(() => ({toc: [], skip: []}));
     const r0 = routes.find((x) => x.work === id); const r = r0 && r0.method === 'manual' ? {...r0, stops: r0.stops.filter(inBox)} : null;
@@ -278,6 +296,7 @@ window.LibInit = (X) => {
             : `<li><span>${T('Источник', 'Source')}</span><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a></li>`).join('')}</ul>
           ${vols ? `<p class="small mute">${T('Сканы и PDF хранятся в Internet Archive и скачиваются оттуда. Текст на этом сайте получен из этих сканов, очищен и разбит на абзацы с постоянными номерами.', 'Scans and PDFs are kept in and downloaded from the Internet Archive. The text on this site was produced from these scans, cleaned and divided into permanently numbered paragraphs.')}</p>` : `<p class="small mute">${T('Текст взят из Project Gutenberg, где он выверен добровольцами по печатному изданию, и разбит на абзацы с постоянными номерами. Сканов этого издания на сайте нет.', 'The text comes from Project Gutenberg, where volunteers proofread it against the printed edition; on this site it is divided into permanently numbered paragraphs. There are no scans of this edition on the site.')}</p>`}
           ${BK.toc.length ? `<h2>${T('Оглавление', 'Contents')}</h2><ol class="bk-toc">${BK.toc.map((e) => `<li><a href="#book-${toH(id)}-p${e.p}"><span>${esc(e.n)}</span>${e.t ? ` <span lang="${esc(w.lang)}" data-noi18n>${esc(e.t)}</span>` : ''}</a></li>`).join('')}</ol><p class="small mute">${T('Оглавление собрано автоматически по заголовкам глав в тексте.', 'The table of contents was compiled automatically from chapter headings in the text.')}</p>` : ''}
+          ${receptionHTML(REC[id] || [])}
         </div>
         <div class="bk-col">
           <h2>${T('Народы в книге', 'Peoples in the book')}</h2>

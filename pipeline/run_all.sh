@@ -41,6 +41,7 @@ python3 analysis/08c_illustrations_gutenberg.py   # иллюстрации из 
 python3 analysis/10c_titles.py && python3 analysis/10_build_site.py && python3 "$SITE"/pipeline/tools/bibliography.py && python3 analysis/10b_book_places.py && python3 analysis/10d_evidence.py && python3 analysis/08b_illustrations_site.py   # данные сайта, иллюстрации с учётом проверки
 python3 analysis/11_export_lpf.py           # газеттир в Linked Places Format (WHG) и маршруты в GeoJSON
 python3 "$SITE"/pipeline/validation/check_places.py --filter-export   # в газеттир — только места, названные в абзацах корпуса
+python3 "$SITE"/pipeline/tools/reception.py   # отклики в печати на книги корпуса (перед seo_pages)
 python3 "$SITE"/pipeline/tools/og_cards.py 2>/dev/null || true   # картинки превью ссылок для книг, народов, мест (img/og/; нужны playwright и Chrome)
 python3 "$SITE"/pipeline/tools/seo_pages.py 2>/dev/null || true   # страницы для поисковиков и превью: книги, народы, места, маршруты (/r/); sitemap.xml, robots.txt
 python3 "$SITE"/pipeline/validation/verify_all.py   # белый список данных, сверенных с текстами (сайт показывает только его)

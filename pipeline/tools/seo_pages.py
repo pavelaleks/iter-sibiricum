@@ -21,6 +21,13 @@ works = json.load(open(D / 'works.json', encoding='utf-8'))
 groups = json.load(open(D / 'groups.json', encoding='utf-8'))
 places = json.load(open(D / 'places.json', encoding='utf-8'))
 P = json.load(open(D / 'project.json', encoding='utf-8'))
+REC = json.load(open(D / 'reception.json', encoding='utf-8'))   # отклики в печати (pipeline/tools/reception.py)
+MON = (['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],
+       ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+       ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'])
+def rec_date(d, en):
+    p = d.split('-')
+    return p[0] if len(p) == 1 else f"{MON[1 if en else 2][int(p[1]) - 1]} {p[0]}" if len(p) == 2 else f"{int(p[2])} {MON[1 if en else 0][int(p[1]) - 1]} {p[0]}"
 HAS_ROUTE = {w for w, v in json.load(open(D / 'review/journeys_review.json', encoding='utf-8')).items() if v.get('status') in ('checked', 'verified', 'reconstructed') and len(v.get('stops') or []) >= 2}  # книги с маршрутом на карте
 ROUTES = {}
 for _f in json.load(open(D / 'export/iter-sibiricum-routes.geojson', encoding='utf-8'))['features']:
@@ -125,13 +132,14 @@ for w in works:
                 (('Length', 'Объём')[not en], e(f"{num(w['words'], en)} {'words' if en else plural(w['words'], 'слово', 'слова', 'слов')}") + (e(f"; {num(w['mentions'], en)} {'mentions of peoples' if en else plural(w['mentions'], 'упоминание', 'упоминания', 'упоминаний') + ' народов'}") if w.get('mentions') else ''))]
         src = ''.join(f'<li><a href="{e(u)}" rel="nofollow">{e(re.sub(r"^https?://(www\.)?", "", u)[:70])}</a></li>' for u in (w.get('sources') or [])[:3])
         peo = ''.join(f'<li><a href="{{UP}}{"en/" if en else ""}p/{toH(GN[n]["id"])}/">{e(gname(GN[n], en))}</a> — {c}</li>' if n in GN else f'<li>{e(n)} — {c}</li>' for n, c in tg)
+        rec = ''.join(f'<li><a href="{e(r["u"])}" rel="nofollow">{e(r.get("je") if en and r.get("je") else r["j"])}</a>, {e(rec_date(r["d"], en))}{", " + e(r["we"] if en else r["w"]) if r.get("w") else ""}</li>' for r in REC.get(w['id'], []))
         body = f"""<p class="crumbs"><a href="{{HOME}}">Iter Sibiricum</a> › <a href="{{UP}}{{Q}}#library">{'Library' if en else 'Библиотека'}</a></p>
 <h1>{e(t)}</h1>
 <p class="meta">{e(w['author'])} · {w['year']}</p>
 <a class="go" href="{go}">{'Read in the library' if en else 'Читать в библиотеке'}</a>{f' &nbsp;<a href="{{UP}}{"en/" if en else ""}r/{toH(w["id"])}/">{"The route on the map" if en else "Маршрут на карте"}</a>' if w['id'] in ROUTES else ''}
 <dl>{''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a, b in rows)}</dl>
 {f'<h2>{"Peoples most often mentioned" if en else "Чаще всего упоминаемые народы"}</h2><ul>{peo}</ul>' if peo else ''}
-{f'<h2>{"Digitised copy" if en else "Оцифрованное издание"}</h2><ul>{src}</ul>' if src else ''}"""
+{f'<h2>{"Digitised copy" if en else "Оцифрованное издание"}</h2><ul>{src}</ul>' if src else ''}{f'<h2>{"Reception in the press" if en else "Отклики в печати"}</h2><ul>{rec}</ul>' if rec else ''}"""
         ld = {'@context': 'https://schema.org', '@type': 'Book', 'name': t, 'author': {'@type': 'Person', 'name': w['author']}, 'datePublished': str(w['year']), 'inLanguage': w['lang'],
               'publisher': w.get('publisher') or None, 'url': BASE + ('en/' if en else '') + f"b/{toH(w['id'])}/", 'sameAs': (w.get('sources') or [])[:3], 'isPartOf': ISPART,
               'about': [{'@type': 'Place', 'name': 'Siberia'}] + [{'@type': 'Thing', 'name': gname(GN[n], True)} for n, _ in tg[:4] if n in GN]}
