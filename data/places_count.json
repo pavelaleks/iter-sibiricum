@@ -1,7 +1,7 @@
 {
- "attested": 3709,
+ "attested": 3776,
  "gazetteer": 101,
- "route_stops": 3608,
- "checked": 3709,
+ "route_stops": 3675,
+ "checked": 3776,
  "rule": "place named in at least one corpus paragraph"
 }
