@@ -35,6 +35,8 @@ CHUK=NE.intersection(unary_union([box(162,64.6,195,73),box(172,62.3,195,73)]))
 KOR=NE.intersection(box(155.4,57.6,175,64.6)).difference(CHUK)
 KAM=NE.intersection(box(155.4,50.8,164.5,57.6))
 EXTRA={'chukchi':CHUK,'koryak':KOR,'itelmen_kamchadal':KAM}
+# подпись на карте 1914 г.: транслитерация и перевод для английской версии
+TERM_EN={"остяки": ["ostyaki", "Ostyaks"], "юраки, самоеды и тавгийцы": ["yuraki, samoyedy i tavgiytsy", "Yuraks, Samoyeds and Tavgi"], "остяко-самоеды": ["ostyako-samoyedy", "Ostyak-Samoyeds"], "киргизы": ["kirgizy", "Kirghiz"], "татары": ["tatary", "Tatars"], "якуты": ["yakuty", "Yakuts"], "тунгусы": ["tungusy", "Tungus"], "чукчи": ["chukchi", "Chukchi"], "коряки": ["koryaki", "Koryaks"], "камчадалы": ["kamchadaly", "Kamchadals"], "юкагиры, чуванцы и другие палеоазиаты": ["yukagiry, chuvantsy i drugiye paleoaziaty", "Yukaghirs, Chuvans and other Palaeo-Asiatic peoples"], "юкагиры, чуванцы и другие палеоазиаты (на Амуре и Сахалине — гиляки)": ["yukagiry, chuvantsy i drugiye paleoaziaty; na Amure i Sakhaline — gilyaki", "Yukaghirs, Chuvans and other Palaeo-Asiatic peoples; on the Amur and Sakhalin, Gilyaks"]}
 F=[]
 for k,m in C.items():
     sm=ndi.gaussian_filter(m.astype(float),1.2)
@@ -55,7 +57,7 @@ for k,m in C.items():
         from shapely.geometry import MultiPolygon; u=MultiPolygon([orient(g,1.0) for g in u.geoms])
     geom=mapping(u)  # внешние кольца против часовой стрелки (RFC 7946)
     groups=[k]+(['nenets'] if k=='samoyedic' else [])+(['samoyedic'] if k=='selkup' else [])
-    F.append({'type':'Feature','properties':{'groups':groups,'term':LBL[k],'source':'1914'},'geometry':geom})
+    F.append({'type':'Feature','properties':{'groups':groups,'term':LBL[k],'source':'1914','term_lat':TERM_EN[LBL[k]][0],'term_en':TERM_EN[LBL[k]][1]},'geometry':geom})
     print(k, u.geom_type, round(u.area,1), len(json.dumps(geom))//1000,'KB')
 json.dump({'type':'FeatureCollection','features':F},open('areas1914.geojson','w'),ensure_ascii=False,separators=(',',':'))
 import os; print(os.path.getsize('areas1914.geojson')//1024,'KB')

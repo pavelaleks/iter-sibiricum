@@ -1,0 +1,208 @@
+# Английские названия мест: правила и исправления (применяет pipeline/i18n/apply_places.py).
+# 1) есть принятое английское название — оно (Dundee, Port Arthur, Dorpat); 2) место переименовано — название времени поездок,
+# современное в скобках: Vyatka (Kirov); 3) остальные русские названия — упрощённая система BGN/PCGN: -y вместо -iy/-yy.
+Айгунь	Aigun
+Айгунь (Китай)	Aigun (China)
+Ак-Джулпас (берег Арала)	Ak-Dzhulpas (Aral Sea coast)
+Акмолинск	Akmolinsk (Astana)
+Аксу	Aksu
+Александровский Завод	Aleksandrovsky Zavod
+Александровский пост (Сахалин)	Aleksandrovsky Post (Sakhalin)
+Амга (Амгинская слобода)	Amga (Amginskaya Sloboda)
+Аньдун (Antung)	Antung (Dandong)
+Аулие-Ата	Aulie-Ata (Taraz)
+Багдад	Baghdad
+Братский острог	Bratsky Ostrog (Bratsk)
+Брест-Литовск	Brest-Litovsk (Brest)
+Бреховские острова	Brekhovsky Islands
+Валдай	Valday
+Великий Устюг	Veliky Ustyug
+Вильна	Vilna (Vilnius)
+Вольмарсгоф	Wolmarshof
+Вонсан (Гензан)	Wonsan (Gensan)
+Вонсан (Корея)	Wonsan (Korea)
+Вятка	Vyatka (Kirov)
+Гонолулу	Honolulu
+Гусиное озеро	Lake Gusinoye
+Дальний (Далянь)	Dalny (Dalian)
+Далянь	Dalian
+Даньдун	Dandong
+Данди	Dundee
+Дерпт (Тарту)	Dorpat (Tartu)
+Джульфа	Julfa
+Динабург (Даугавпилс)	Dünaburg (Daugavpils)
+Дрезден	Dresden
+Зайсан (Зайсанский пост)	Zaysan (Zaysan Post)
+Змеиногорск (Шлангенберг)	Zmeinogorsk (Schlangenberg)
+Инстоу/Эпплдор (Девон)	Instow/Appledore (Devon)
+Каменец-Подольский	Kamenets-Podolsky (Kamianets-Podilskyi)
+Каменец-Подольский (Украина)	Kamenets-Podolsky (Ukraine)
+Каратуз	Karatuz (Karatuzskoye)
+Карымская	Karymskaya (Karymskoye)
+ст. Карымская	Karymskaya station (Karymskoye)
+Кёнигсберг	Königsberg (Kaliningrad)
+Керманшах	Kermanshah
+Киев	Kiev (Kyiv)
+Кизыл-Арват (Сердар)	Kizil-Arvat (Serdar)
+Кобдо	Kobdo (Khovd)
+Колыванское озеро	Lake Kolyvan
+Кондинский монастырь	Kondinsky Monastery
+Константинополь	Constantinople (Istanbul)
+Копал	Kopal (Kapal)
+Корсаковский пост (Сахалин)	Korsakovsky Post (Sakhalin)
+Красноводск	Krasnovodsk (Türkmenbaşy)
+Кривощёково (переправа через Обь)	Krivoshchyokovo (crossing of the Ob)
+Кристиания (Осло)	Kristiania (Oslo)
+Курейка	Kureika
+Куча	Kucha
+Маймачен	Maimachin
+Малка	Malka
+Мемель (Клайпеда)	Memel (Klaipėda)
+Мерв	Merv (Mary)
+Митава (Елгава)	Mitau (Jelgava)
+Михайловское (Нижний Амур)	Mikhaylovskoye (Lower Amur)
+Мукден	Mukden (Shenyang)
+Нерчинский Завод	Nerchinsky Zavod
+Нерчинский завод	Nerchinsky Zavod
+Нижнетамбовское	Nizhnetambovskoye
+Николаевск-на-Амуре	Nikolayevsk-on-Amur
+Никольск-Уссурийский	Nikolsk-Ussuriysky (Ussuriysk)
+Никольское-Уссурийское	Nikolskoye-Ussuriyskoye (Ussuriysk)
+Нисибин (Нусайбин)	Nisibin (Nusaybin)
+Ново-Николаевск	Novo-Nikolayevsk (Novosibirsk)
+Ном (Аляска)	Nome (Alaska)
+Пенджикент	Panjakent
+Перовск (Ак-Мечеть)	Perovsk (Kyzylorda)
+Петровский завод	Petrovsky Zavod (Petrovsk-Zabaykalsky)
+Петропавловск (Степной край)	Petropavlovsk (Petropavl)
+Петропавловский прииск (тайга)	Petropavlovsk gold mine (taiga)
+Пешт	Pest (Budapest)
+Пограничная	Pogranichnaya (Suifenhe)
+Пограничная (станция)	Pogranichnaya station (Suifenhe)
+ст. Пограничная	Pogranichnaya station (Suifenhe)
+Порт-Артур	Port Arthur (Lüshun)
+Преображенское (Нижняя Тунгуска)	Preobrazhenskoye (Lower Tunguska)
+Пусан (Корея)	Busan (Korea)
+Ревандуз	Rawanduz
+Риддерск	Riddersk (Ridder)
+Свято-Троицкий монастырь (Монастырское/Туруханск)	Holy Trinity Monastery (Monastyrskoye/Turukhansk)
+Семипалатинск	Semipalatinsk (Semey)
+Семлячик (рыбалка)	Semlyachik (fishing station)
+Сергиополь (Аягоз)	Sergiopol (Ayaguz)
+Синыйджу (New Wiju), Корея	New Wiju (Sinuiju), Korea
+Соловецкий монастырь	Solovetsky Monastery
+Старый Туруханск	Stary Turukhansk (Old Turukhansk)
+Стокмансгоф (Плявиняс)	Stockmannshof (Pļaviņas)
+Тайюань	Taiyuan
+Тифлис	Tiflis (Tbilisi)
+Удский Крест (Юдомский Крест)	Udsky Krest (Yudomsky Krest)
+Улясутай	Uliastai
+Усун (Шанхай)	Woosung (Shanghai)
+Форт-Симпсон	Fort Simpson
+Форт-Франклин	Fort Franklin
+Форт-Чипевайан	Fort Chipewyan
+Хабарово (Югорский Шар)	Khabarovo (Yugorsky Shar)
+Хантайское (Енисей)	Khantayskoye (Yenisei)
+Хатгал (у Косогола)	Khatgal (near Lake Khövsgöl)
+Ходжент	Khojent (Khujand)
+Хунза	Hunza
+Цакир (Джида, золотой прииск)	Tsakir (Dzhida, gold mine)
+Цицикар	Tsitsihar (Qiqihar)
+Цицикар (Китай)	Tsitsihar (Qiqihar, China)
+Чимкент	Chimkent (Shymkent)
+Чугучак	Chuguchak (Tacheng)
+Чугучак (Тачэн)	Chuguchak (Tacheng)
+Чусовая	Chusovaya (Chusovoy)
+Чёрный Ануй	Chyorny Anuy
+Энзели	Enzeli (Bandar-e Anzali)
+Юньнань-фу (Куньмин)	Yunnan-fu (Kunming)
+Яркенд	Yarkand
+р. Яркенд	Yarkand River
+бухта Барракута (Императорская Гавань)	Barracouta Bay (Imperial Harbour)
+бухта Моржовая (Marsovya)	Morzhovaya Bay (Marsovya)
+бухта Сибилл (Приморье)	Sybille Bay (Primorye)
+волок Мети	Methy Portage
+г. Белуха (ледник, долина Аккема)	Mount Belukha (glacier, Akkem valley)
+долина Оки (Восточный Саян)	Oka valley (Eastern Sayan)
+долина Селенги	Selenga valley
+долина Чуи (Алтай)	Chuya valley (Altai)
+долина р. Амыл (Саяны)	Amyl valley (Sayan Mountains)
+долина р. Коры (Джунгарский Алатау)	Kora valley (Dzungarian Alatau)
+зал. Креста (Чукотка)	Kresta Bay (Chukotka)
+залив Креста	Kresta Bay
+зал. Св. Ольги	St Olga Bay
+залив Анива (Сахалин)	Aniva Bay (Sakhalin)
+залив Де-Кастри	De-Kastri Bay
+мыс Дежнёва / Уэлен	Cape Dezhnev / Uelen
+о. Вайгач (бухта Варнека)	Vaygach Island (Varnek Bay)
+о. Диксон	Dikson Island
+оз. Косогол (Хубсугул)	Lake Kosogol (Khövsgöl)
+оз. Убсу-Нур (Монголия)	Lake Ubsu-Nur (Uvs, Mongolia)
+перевал Чаган-Бургазы / Монгольский Алтай	Chagan-Burgazy Pass, Mongolian Altai
+перевал через Саян, р. Алгияк	pass across the Sayan Mountains, Algiyak River
+переправа через Бурею	crossing of the Bureya
+пост Буссе (Уссури)	Busse post (Ussuri)
+пролив Карские Ворота	Kara Strait
+р. Баскан (Алатау)	Baskan River (Alatau)
+р. Енисей	Yenisei River
+р. Копал (Семиречье)	Kopal River (Semirechye)
+р. Лепсы	Lepsy River
+ст. Маньчжурия	Manchuria station (Manzhouli)
+ст. Маньчжурия (граница)	Manchuria station (Manzhouli, border)
+станция Маньчжурия	Manchuria station (Manzhouli)
+Маньчжурия (ст.)	Manchuria station (Manzhouli)
+р. Хуанпу	Huangpu River
+Яньтай	Yantai
+Нижний Амур	Lower Amur
+Саяны	Sayan Mountains
+Сахалян (Хэйхэ)	Sakhalian (Heihe)
+Хэйхэ (Сахалян)	Heihe (Sakhalian)
+Суйдин	Suiding
+Галиция	Galicia
+Александровск-Сахалинский	Aleksandrovsk-Sakhalinsky
+Андижан	Andijan
+Хуайлай	Huailai
+Верхний Енисей	Upper Yenisei
+ледник Колумбия (Аляска)	Columbia Glacier (Alaska)
+р. Колумбия	Columbia River
+р. Северная Двина	Northern Dvina River
+о. Перри	Perry Island
+Берёзовский	Beryozovsky
+Шаньхайгуань	Shanhaiguan
+Сычуань	Sichuan
+пустыня Мохаве (США)	Mojave Desert (USA)
+Джунгария	Dzungaria
+КВЖД	Chinese Eastern Railway
+Ролинс (США)	Rawlins (USA)
+Токайдо	Tokaido
+р. Хуньхэ	Hun River
+долина Хунза	Hunza valley
+р. Канджут	Kanjut River
+долина Канджут	Kanjut valley
+р. Янцзы	Yangtze River
+Датч-Харбор (о. Уналашка)	Dutch Harbor (Unalaska Island)
+о. Уналашка	Unalaska Island
+Санд-Пойнт (Аляска)	Sand Point (Alaska)
+Эли (США)	Ely (USA)
+Селдовия (Аляска)	Seldovia (Alaska)
+Кадьяк	Kodiak
+р. Касилоф (Аляска)	Kasilof River (Alaska)
+Гиндза	Ginza
+Цзигуаньшань	Jiguanshan
+Лансдаун	Lansdowne
+Джефферсон (США)	Jefferson (USA)
+Хами (Кумул)	Hami (Kumul)
+р. Чжуцзян	Pearl River
+бухта Золотой Рог	Golden Horn Bay
+Неби-Юнус	Nabi Yunus
+Стоун-Кэбин (Невада, США)	Stone Cabin (Nevada, USA)
+Гуанчжоу	Guangzhou
+зал. Принс-Уильям (Аляска)	Prince William Sound (Alaska)
+Восточный Туркестан	East Turkestan
+Пакстон (США)	Paxton (USA)
+Муроран (Хоккайдо)	Muroran (Hokkaido)
+Гирин (Цзилинь, Китай)	Kirin (Jilin, China)
+Улан-Батор (Урга)	Ulaanbaatar (Urga)
+р. Курейка	Kureika River
+Кристиания	Kristiania
+Енисей	Yenisei

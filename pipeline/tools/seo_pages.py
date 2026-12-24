@@ -95,7 +95,7 @@ def page(path, en, title, desc, body, ld, alt_path, og=None, og_alt=None):
 <link rel="stylesheet" href="{up}assets/site.css?v={VER}">
 {STYLE}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-<script src="{up}assets/stats.js?v=4" defer></script>
+<script src="{up}assets/stats.js?v=5" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="{home}">Iter Sibiricum</a>

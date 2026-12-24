@@ -62,6 +62,8 @@
       + '#ck-note .ck-b{display:flex;gap:8px;flex-wrap:wrap}'
       + '#ck-note button{font:inherit;font-weight:600;padding:7px 16px;border-radius:999px;cursor:pointer;border:1px solid var(--ink,#13263a)}'
       + '#ck-note .ck-ok{background:var(--ink,#13263a);color:var(--paper,#fff)}#ck-note .ck-off{background:transparent;color:var(--ink,#13263a)}'
+      // на широком экране — полоса внизу, чтобы не закрывать кнопки и легенду атласа
+      + '@media (min-width:861px){#ck-note{left:0;right:0;bottom:0;max-width:none;display:flex;align-items:center;justify-content:center;gap:20px;padding:8px 24px;border-radius:0;border-width:1px 0 0;font-size:13px;line-height:1.4}#ck-note p{margin:0;max-width:900px}#ck-note .ck-b{flex:none;flex-wrap:nowrap}#ck-note button{padding:5px 14px}}'
       + '@media print{#ck-note{display:none}}';
     document.head.appendChild(css);
     var d = document.createElement('div');
