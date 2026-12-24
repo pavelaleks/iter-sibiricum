@@ -67,6 +67,11 @@ for p in PARTS:
         c=[t for t in S if id(t) not in used and t['pid']==r['pid'] and t['quote']==r['quote'] and nrm(t['name'])==nrm(nice(r['place_ru']))] or [t for t in S if id(t) not in used and t['pid']==r['pid'] and t['quote']==r['quote']]
         if c: M[n]=c[0]; used.add(id(c[0]))
     JM={L[n-1]['journey']:t['journey'] for n,t in M.items()}
+    # запись была ненадёжной (low) и не публиковалась, а проверяющий её подтвердил — вносим как новую
+    for o in list(O):
+        if o['op']=='fix' and o['n'] not in M and o['set'].get('sure') in('medium','high') and L[o['n']-1].get('sure')=='low':
+            O.append({'op':'add','after':next((x['after'] for x in O if x['op']=='move' and x['n']==o['n']),o['n']-1),'rec':{**L[o['n']-1],**o['set']}})
+            O=[x for x in O if x.get('n')!=o['n']]; print(p,'подтверждено, вносится:',o['set'].get('place_ru') or L[o['n']-1]['place_ru'])
     def upd(t,s,r):
         old=dict(t); r.update(s)
         for a,b in(('kind','kind'),('pid','pid'),('quote','quote'),('sure','sure')):

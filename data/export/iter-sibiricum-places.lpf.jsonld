@@ -20759,10 +20759,6 @@
        "@id": "https://iter-sibiricum.ru/#book-ledebour1829-p00463"
       },
       {
-       "label": "Samuel Turner, 1911: «We were very glad when we reached Abbi»",
-       "@id": "https://iter-sibiricum.ru/#book-turner1905-p00419"
-      },
-      {
        "label": "Samuel Turner, 1911: «At Abbi the man from whom we ordered the drosky developed a most unpleasant obstinacy»",
        "@id": "https://iter-sibiricum.ru/#book-turner1905-p00615"
       }
@@ -21790,6 +21786,10 @@
       {
        "label": "Alan Bourchier Lethbridge, 1915: «It was fatigue which decided us to stop at Goroblagodatska.»",
        "@id": "https://iter-sibiricum.ru/#book-lethbridge1915-p00658"
+      },
+      {
+       "label": "Alan Bourchier Lethbridge, 1915: «is connected with it by a railway which belongs to the Boguslavsky works»",
+       "@id": "https://iter-sibiricum.ru/#book-lethbridge1915-p00681"
       }
      ]
     }
@@ -22414,6 +22414,10 @@
       {
        "label": "Henry Norman, 1902: «and we were at Krasnovodsk»",
        "@id": "https://iter-sibiricum.ru/#book-norman1902-p00862"
+      },
+      {
+       "label": "Henry Norman, 1902: «Coming back we took forty, for there was a wind and sea»",
+       "@id": "https://iter-sibiricum.ru/#book-norman1902-p00861"
       }
      ]
     }
@@ -24129,10 +24133,6 @@
      "lang": "ru",
      "citations": [
       {
-       "label": "Jonas Stadling, 1901: «We spent three days in Turukansk»",
-       "@id": "https://iter-sibiricum.ru/#book-stadling1901-p00705"
-      },
-      {
        "label": "Otto Heller, 1930: «Po dvou dnech jízdy jsme se konečně dostali do Turuchansku.»",
        "@id": "https://iter-sibiricum.ru/#book-heller1930-p00410"
       },
@@ -24147,6 +24147,10 @@
       {
        "label": "M. A. Castrén, 1856: «In Turuchansk blieb ich nur drei Tage»",
        "@id": "https://iter-sibiricum.ru/#book-castren1856-p01215"
+      },
+      {
+       "label": "Ferdinand Müller, 1882: «dagegen zur Zeit unserer Anwesenheit daselbst, im September 1873, der Preis»",
+       "@id": "https://iter-sibiricum.ru/#book-muller1882-p00100"
       }
      ]
     }
@@ -25082,6 +25086,10 @@
       {
        "label": "Wilhelm Radloff, 1893: «jetzt russischen Ansiedelungen, Tokmak, Pischtek und Märkä»",
        "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00068"
+      },
+      {
+       "label": "Wilhelm Radloff, 1893: «wandte ich mich auf demselben Wege»",
+       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00068"
       }
      ]
     }
@@ -25148,6 +25156,10 @@
       },
       {
        "label": "Wilhelm Radloff, 1893: «wandte mich zu den Städten Aulieta, Tschemkend und Taschkend»",
+       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00068"
+      },
+      {
+       "label": "Wilhelm Radloff, 1893: «wandte ich mich auf demselben Wege»",
        "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00068"
       }
      ]
@@ -25219,6 +25231,10 @@
       },
       {
        "label": "Wilhelm Radloff, 1893: «wandte mich zu den Städten Aulieta, Tschemkend und Taschkend»",
+       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00068"
+      },
+      {
+       "label": "Wilhelm Radloff, 1893: «wandte ich mich auf demselben Wege»",
        "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00068"
       }
      ]
@@ -26241,7 +26257,7 @@
        "earliest": "1833"
       },
       "end": {
-       "latest": "1837"
+       "latest": "1833"
       }
      }
     ]
@@ -26251,10 +26267,6 @@
      "toponym": "Бисерть",
      "lang": "ru",
      "citations": [
-      {
-       "label": "Gustav Rose, 1837: «entfernten Dorfe Bisserskaja erreichten wir diese Gebirgskette selbst»",
-       "@id": "https://iter-sibiricum.ru/#book-rose1837-p00564"
-      },
       {
        "label": "Adolph Erman, 1833: «bis BUersk wo wir um S60 P. Fufs über dem Meere uns befanden»",
        "@id": "https://iter-sibiricum.ru/#book-erman1833-p01290"
@@ -29382,7 +29394,7 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1901"
+       "earliest": "1902"
       },
       "end": {
        "latest": "1902"
@@ -29395,10 +29407,6 @@
      "toponym": "Ясная Поляна",
      "lang": "ru",
      "citations": [
-      {
-       "label": "Jonas Stadling, 1901: «After having spent a few days at Yasnaya Polyana, the estate of Count Leo Tolstoy»",
-       "@id": "https://iter-sibiricum.ru/#book-stadling1901-p00715"
-      },
       {
        "label": "Henry Norman, 1902: «I have dwelt thus long upon my visit to Yasnaya Polyana»",
        "@id": "https://iter-sibiricum.ru/#book-norman1902-p00368"
@@ -32988,10 +32996,6 @@
       {
        "label": "Fridtjof Nansen, 1914: «kom vi til Karaulnoje (d. e. vaktstedet)»",
        "@id": "https://iter-sibiricum.ru/#book-nansen1914-no-p00888"
-      },
-      {
-       "label": "Fridtjof Nansen, 1914: «at 8.30 a.m. we arrived at Karaulnoye»",
-       "@id": "https://iter-sibiricum.ru/#book-nansen1914-p00909"
       }
      ]
     }
@@ -35137,7 +35141,7 @@
        "earliest": "1856"
       },
       "end": {
-       "latest": "1871"
+       "latest": "1896"
       }
      }
     ]
@@ -35379,60 +35383,6 @@
     "coordinates": [
      136.6,
      45.0
-    ],
-    "certainty": "less-certain"
-   },
-   "links": []
-  },
-  {
-   "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-sybille_bay",
-   "properties": {
-    "title": "бухта Сибилл (Приморье)",
-    "src": "route_stop",
-    "coord_source": "estimate_manual",
-    "precision": "area",
-    "fclasses": [
-     "H"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "водный объект"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1859"
-      },
-      "end": {
-       "latest": "1859"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "бухта Сибилл (Приморье)",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "J. M. Tronson, 1859: «till we reached Sybille Bay, a distance of twenty-seven miles from our last anchorage»",
-       "@id": "https://iter-sibiricum.ru/#book-tronson1859-p01244"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     136.0,
-     44.5
     ],
     "certainty": "less-certain"
    },
@@ -36167,12 +36117,12 @@
        "@id": "https://iter-sibiricum.ru/#book-heller1930-p00196"
       },
       {
-       "label": "Sigurd Patursson, 1901: «Ved Indløbet til Jugorstrædet blev vi siddende fast i Pakisen.»",
-       "@id": "https://iter-sibiricum.ru/#book-patursson1901-p00844"
+       "label": "Otto Heller, 1930: «„Krasin“ bouřlivě vyjel z mořské úžiny na širé moře»",
+       "@id": "https://iter-sibiricum.ru/#book-heller1930-p00204"
       },
       {
-       "label": "Sigurd Patursson, 1901: «efter to Timers Forlob var vi komne gennem Strædet og ud af det lunefulde Karahav»",
-       "@id": "https://iter-sibiricum.ru/#book-patursson1901-p00874"
+       "label": "Sigurd Patursson, 1901: «Ved Indløbet til Jugorstrædet blev vi siddende fast i Pakisen.»",
+       "@id": "https://iter-sibiricum.ru/#book-patursson1901-p00844"
       }
      ]
     }
@@ -37495,7 +37445,7 @@
        "earliest": "1902"
       },
       "end": {
-       "latest": "1902"
+       "latest": "1911"
       }
      }
     ]
@@ -37505,6 +37455,10 @@
      "toponym": "Батраки (мост через Волгу)",
      "lang": "ru",
      "citations": [
+      {
+       "label": "Samuel Turner, 1911: «The Samara- Ziatoust railway commences at Batraki on the right bank of the Volga»",
+       "@id": "https://iter-sibiricum.ru/#book-turner1905-p00161"
+      },
       {
        "label": "Henry Norman, 1902: «which we cross at Batraki by the magnificent Alexandrofski Bridge»",
        "@id": "https://iter-sibiricum.ru/#book-norman1902-p00608"
@@ -44043,10 +43997,6 @@
       {
        "label": "John Dundas Cochrane, 1829: «I walked round this city the following day; but as I have nothing good to say of it»",
        "@id": "https://iter-sibiricum.ru/#book-cochrane1829-p00227"
-      },
-      {
-       "label": "Rufin Piotrowski, 1863: «the good offices of the celebrated and generous bookseller of Leipsig, Eobert Blum»",
-       "@id": "https://iter-sibiricum.ru/#book-piotrowski1863-p00675"
       },
       {
        "label": "James Holman, 1825: «At noon, on the following day, we entered the city of Leipsic»",
@@ -69086,68 +69036,6 @@
   },
   {
    "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-tundrino",
-   "properties": {
-    "title": "Тундрина (Тундрино)",
-    "src": "route_stop",
-    "coord_source": "estimate",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1901"
-      },
-      "end": {
-       "latest": "1901"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Тундрина (Тундрино)",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Sigurd Patursson, 1901: «Tredje Juledag rejste jeg med Postheste til Landsbyen Tundrena»",
-       "@id": "https://iter-sibiricum.ru/#book-patursson1901-p00406"
-      },
-      {
-       "label": "Sigurd Patursson, 1901: «Ved min Ankomst til Tundrena skulde netop en Juraksamojed døbes»",
-       "@id": "https://iter-sibiricum.ru/#book-patursson1901-p00407"
-      },
-      {
-       "label": "Sigurd Patursson, 1901: «hvor jeg blev genkendt fra mit tidligere Ophold og hilst velkommen»",
-       "@id": "https://iter-sibiricum.ru/#book-patursson1901-p00505"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     74.2,
-     61.2
-    ],
-    "certainty": "less-certain"
-   },
-   "links": []
-  },
-  {
-   "type": "Feature",
    "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-andreyevskoye_lake",
    "properties": {
     "title": "Андреевское озеро",
@@ -69567,69 +69455,6 @@
     {
      "type": "closeMatch",
      "identifier": "gn:1504075"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-vorontsova",
-   "properties": {
-    "title": "Воронцова",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1830"
-      },
-      "end": {
-       "latest": "1901"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Воронцова",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Peter Dobell, 1830: «village of Voronzova, composed often or twelve houses»",
-       "@id": "https://iter-sibiricum.ru/#book-dobell1830-p01577"
-      },
-      {
-       "label": "Sigurd Patursson, 1901: «Vi kom i Land og gik op til det eneste Hus, som fandtes der paa Stedet.»",
-       "@id": "https://iter-sibiricum.ru/#book-patursson1901-p00816"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     83.55687,
-     71.69679
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:1486860"
     }
    ]
   },
@@ -70551,124 +70376,6 @@
   },
   {
    "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-soldatskaya",
-   "properties": {
-    "title": "Солдатская",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1863"
-      },
-      "end": {
-       "latest": "1863"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Солдатская",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Rufin Piotrowski, 1863: «until I arrived late at night at a village called Soldatskaia, where I became the victim of a theft»",
-       "@id": "https://iter-sibiricum.ru/#book-piotrowski1863-p00434"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     73.98333,
-     56.75
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:1491515"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-kay",
-   "properties": {
-    "title": "Кай",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1863"
-      },
-      "end": {
-       "latest": "1863"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Кай",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Rufin Piotrowski, 1863: «by way of Tcherdine, Kai, Lalsk and NocheL»",
-       "@id": "https://iter-sibiricum.ru/#book-piotrowski1863-p00491"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     47.3835,
-     60.0796
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:7513319"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
    "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-lalsk",
    "properties": {
     "title": "Лальск",
@@ -71219,69 +70926,6 @@
     {
      "type": "closeMatch",
      "identifier": "gn:490068"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-paraty",
-   "properties": {
-    "title": "Параты",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1894"
-      },
-      "end": {
-       "latest": "1894"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Параты",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Charles Rabot, 1894: «Après plusieurs heures de route, voici le village de Parate, moitié russe, moitié tchérémisse.»",
-       "@id": "https://iter-sibiricum.ru/#book-rabot1894-p00187"
-      },
-      {
-       "label": "Charles Rabot, 1894: «Le lendemain nous quittons définitivement Parate pour aller visiter un village païen situé très loin dans la campagne»",
-       "@id": "https://iter-sibiricum.ru/#book-rabot1894-p00226"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     48.51784,
-     55.84376
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:463835"
     }
    ]
   },
@@ -72423,65 +72067,6 @@
     {
      "type": "closeMatch",
      "identifier": "gn:472910"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-volosnitsa_river",
-   "properties": {
-    "title": "Волосница",
-    "src": "route_stop",
-    "coord_source": "geonames",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1894"
-      },
-      "end": {
-       "latest": "1894"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Волосница",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Charles Rabot, 1894: «au delà nous traversons à gué la Volonitsa»",
-       "@id": "https://iter-sibiricum.ru/#book-rabot1894-p00569"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     57.16938,
-     61.71542
-    ],
-    "certainty": "certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:472374"
     }
    ]
   },
@@ -75423,7 +75008,7 @@
        "earliest": "1857"
       },
       "end": {
-       "latest": "1885"
+       "latest": "1857"
       }
      }
     ]
@@ -75436,10 +75021,6 @@
       {
        "label": "Christopher Hansteen, 1857: «nous passâmes l'embouchure du fleuve Kâmen»",
        "@id": "https://iter-sibiricum.ru/#book-hansteen1857-p00563"
-      },
-      {
-       "label": "Stephen Sommier, 1885: «Kiminka (Kàmennaia) 25 »»",
-       "@id": "https://iter-sibiricum.ru/#book-sommier1885-p03548"
       }
      ]
     }
@@ -79279,65 +78860,6 @@
   },
   {
    "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-aga_station",
-   "properties": {
-    "title": "Ага (станция)",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "S"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "сооружение / станция"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1903"
-      },
-      "end": {
-       "latest": "1903"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Ага (станция)",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Charles H. Hawes, 1903: «After Aga station, about three-quarters of the way along this loop-line»",
-       "@id": "https://iter-sibiricum.ru/#book-hawes1903-p02249"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     114.54173,
-     51.10754
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:2028078"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
    "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-kitayskiy_razyezd",
    "properties": {
     "title": "Китайский разъезд",
@@ -80130,7 +79652,7 @@
        "earliest": "1856"
       },
       "end": {
-       "latest": "1856"
+       "latest": "1901"
       }
      }
     ]
@@ -80143,6 +79665,18 @@
       {
        "label": "M. A. Castrén, 1856: «gab es auf einer Strecke von fast 200 Werst fast enr drei nnbedentende Russische Dörfer: Kuschnikowa (Kuninskaja)^ Tnndr»",
        "@id": "https://iter-sibiricum.ru/#book-castren1856-p00459"
+      },
+      {
+       "label": "Sigurd Patursson, 1901: «Tredje Juledag rejste jeg med Postheste til Landsbyen Tundrena»",
+       "@id": "https://iter-sibiricum.ru/#book-patursson1901-p00406"
+      },
+      {
+       "label": "Sigurd Patursson, 1901: «Ved min Ankomst til Tundrena skulde netop en Juraksamojed døbes»",
+       "@id": "https://iter-sibiricum.ru/#book-patursson1901-p00407"
+      },
+      {
+       "label": "Sigurd Patursson, 1901: «hvor jeg blev genkendt fra mit tidligere Ophold og hilst velkommen»",
+       "@id": "https://iter-sibiricum.ru/#book-patursson1901-p00505"
       }
      ]
     }
@@ -82694,65 +82228,6 @@
   },
   {
    "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-kainsk",
-   "properties": {
-    "title": "Каинск",
-    "src": "route_stop",
-    "coord_source": "geonames",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1901"
-      },
-      "end": {
-       "latest": "1901"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Каинск",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Annette M. B. Meakin, 1901: «a fresh engine arrived from Kainsk and we reached the buffet at last»",
-       "@id": "https://iter-sibiricum.ru/#book-meakin1901-p00204"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     78.32,
-     55.45
-    ],
-    "certainty": "certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:1501460"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
    "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-chernaya_sopka",
    "properties": {
     "title": "Чёрная Сопка",
@@ -83434,6 +82909,14 @@
      "lang": "ru",
      "citations": [
       {
+       "label": "F. H. von Kittlitz, 1858: «den äußersten Eingang der Awat— schabai, dessen südliches Kap wir ganz nah' umschifften»",
+       "@id": "https://iter-sibiricum.ru/#book-kittlitz1858-p00813"
+      },
+      {
+       "label": "F. H. von Kittlitz, 1858: «als wir uns aber dem Eingange der Bai näherten, stellte sich ein leichter Wind ein»",
+       "@id": "https://iter-sibiricum.ru/#book-kittlitz1858-p00881"
+      },
+      {
        "label": "F. H. von Kittlitz, 1858: «daß wir noch innerhalb des Eingangs der Bai vor Anker blieben»",
        "@id": "https://iter-sibiricum.ru/#book-kittlitz1858-p01508"
       },
@@ -83444,10 +82927,6 @@
       {
        "label": "Félix Maynard, 1859: «au moment où nous allions donner en plein dans le goulet, un feu de Bengale illumina la nuit»",
        "@id": "https://iter-sibiricum.ru/#book-maynard1859-p00599"
-      },
-      {
-       "label": "Félix Maynard, 1859: «une heure après cet événement, nous torchions de la toile en pleine mer»",
-       "@id": "https://iter-sibiricum.ru/#book-maynard1859-p00638"
       }
      ]
     }
@@ -87108,60 +86587,6 @@
      "identifier": "gn:560142"
     }
    ]
-  },
-  {
-   "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-emperor_s_colony",
-   "properties": {
-    "title": "Императорская колония (немецкая колония под Царским Селом)",
-    "src": "route_stop",
-    "coord_source": "estimate",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1825"
-      },
-      "end": {
-       "latest": "1825"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Императорская колония (немецкая колония под Царским Селом)",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "James Holman, 1825: «Two versts farther is a village, called the Emperor’s Colony, consisting of arow of twenty-four handsome wooden houses»",
-       "@id": "https://iter-sibiricum.ru/#book-holman1825-p00845"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     30.3141,
-     59.9386
-    ],
-    "certainty": "less-certain"
-   },
-   "links": []
   },
   {
    "type": "Feature",
@@ -90956,6 +90381,10 @@
        "@id": "https://iter-sibiricum.ru/#book-kotzebue1802-p00482"
       },
       {
+       "label": "August von Kotzebue, 1802: «The gloomy Sura, the beautiful Kama, the majestic Wolga, the rapid Wiatka, had all subsided»",
+       "@id": "https://iter-sibiricum.ru/#book-kotzebue1802-p00993"
+      },
+      {
        "label": "Adolph Erman, 1833: «Auch auf den Wiesen am linken Ufer der Sura sieht man nur noch Elsen- und Weiden-Gesträuch»",
        "@id": "https://iter-sibiricum.ru/#book-erman1833-p01050"
       },
@@ -91053,65 +90482,6 @@
     {
      "type": "closeMatch",
      "identifier": "gn:561887"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-johvi_jewe",
-   "properties": {
-    "title": "Йыхви (Еве, Jewe)",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "EE"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1802"
-      },
-      "end": {
-       "latest": "1802"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Йыхви (Еве, Jewe)",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "August von Kotzebue, 1802: «We passed some weeks at Jesse, with M. Koch and his excellent family»",
-       "@id": "https://iter-sibiricum.ru/#book-kotzebue1802-p01597"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     24.85194,
-     58.43278
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:591896"
     }
    ]
   },
@@ -92455,6 +91825,10 @@
       {
        "label": "Henry Norman, 1902: «after a couple of days spent at Andijan, its terminus, I drove fifty versts to Osh»",
        "@id": "https://iter-sibiricum.ru/#book-norman1902-p01176"
+      },
+      {
+       "label": "Henry Norman, 1902: «homeward journey I was fortunate»",
+       "@id": "https://iter-sibiricum.ru/#book-norman1902-p01188"
       }
      ]
     }
@@ -92580,6 +91954,10 @@
       },
       {
        "label": "Wilhelm Radloff, 1893: «jetzt russischen Ansiedelungen, Tokmak, Pischtek und Märkä»",
+       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00068"
+      },
+      {
+       "label": "Wilhelm Radloff, 1893: «wandte ich mich auf demselben Wege»",
        "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00068"
       }
      ]
@@ -107346,65 +106724,6 @@
   },
   {
    "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-aa_lielupe",
-   "properties": {
-    "title": "Аа Курляндская (Лиелупе)",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "LV"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1837"
-      },
-      "end": {
-       "latest": "1837"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Аа Курляндская (Лиелупе)",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Gustav Rose, 1837: «Die Ueberfahrt über die Aa am Morgen des 24sten ging ‚trotz des hohen Wassers recht gut»",
-       "@id": "https://iter-sibiricum.ru/#book-rose1837-p00224"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     23.87615,
-     56.98882
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:864237"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
    "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-walk_valka_valga",
    "properties": {
     "title": "Валк",
@@ -107951,69 +107270,6 @@
   },
   {
    "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-klyazma_river",
-   "properties": {
-    "title": "Клязьма",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1837"
-      },
-      "end": {
-       "latest": "1866"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Клязьма",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Gustav Rose, 1837: «setzten wir über die Kläsma, an deren linkem Ufer»",
-       "@id": "https://iter-sibiricum.ru/#book-rose1837-p00468"
-      },
-      {
-       "label": "Agaton Giller, 1866: «a kilkanaście wiorst dalej przez Klazmę»",
-       "@id": "https://iter-sibiricum.ru/#book-giller1866-p00867"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     37.84611,
-     55.97583
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:547379"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
    "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-spassk",
    "properties": {
     "title": "Спасск",
@@ -108480,65 +107736,6 @@
     {
      "type": "closeMatch",
      "identifier": "gn:547743"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-berezovaya_gora_near_kirgishany",
-   "properties": {
-    "title": "Берёзовая гора (у Киргишан)",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1837"
-      },
-      "end": {
-       "latest": "1837"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Берёзовая гора (у Киргишан)",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Gustav Rose, 1837: «Auf ibm fanden wir auch das vorher erwähnte grobe Conglomerat mit den Spuren von Versteinerungen»",
-       "@id": "https://iter-sibiricum.ru/#book-rose1837-p00568"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     57.8503,
-     57.0987
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:576985"
     }
    ]
   },
@@ -109853,187 +109050,6 @@
   },
   {
    "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-imyannaya",
-   "properties": {
-    "title": "деревня Имянная",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1837"
-      },
-      "end": {
-       "latest": "1837"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "деревня Имянная",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Gustav Rose, 1837: «bleibt an deren linker Seite bis jenseits des Dorfes Imjannaja»",
-       "@id": "https://iter-sibiricum.ru/#book-rose1837-p01551"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     59.48667,
-     58.61028
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:574400"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-shaytan_mountain",
-   "properties": {
-    "title": "гора Шайтан (Шайтанская гора)",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "T"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "элемент рельефа"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1837"
-      },
-      "end": {
-       "latest": "1837"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "гора Шайтан (Шайтанская гора)",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Gustav Rose, 1837: «an dessen: Seite der Weg entlang geht, während man den Hüttenteich zur linken behält»",
-       "@id": "https://iter-sibiricum.ru/#book-rose1837-p01551"
-      },
-      {
-       "label": "Gustav Rose, 1837: «Auf ‘der Höhe des’ Schaiton, ‘welchen ich den andern. Tag bestieg»",
-       "@id": "https://iter-sibiricum.ru/#book-rose1837-p01555"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     60.38333,
-     58.65
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:1492365"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-tura_river_ferry_near_nekhoroshkova",
-   "properties": {
-    "title": "Паром через Туру перед Нехорошковой",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1837"
-      },
-      "end": {
-       "latest": "1837"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Паром через Туру перед Нехорошковой",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Gustav Rose, 1837: «wo man mit einer Fähre über den. schon ' beträchtlichen Fluss setzt»",
-       "@id": "https://iter-sibiricum.ru/#book-rose1837-p01581"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     59.5236,
-     58.3463
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:8061670"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
    "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-frolovsky_mine",
    "properties": {
     "title": "Фроловский рудник",
@@ -110156,65 +109172,6 @@
   },
   {
    "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-tura_river_ferry_near_verkhoturye",
-   "properties": {
-    "title": "Паром через Туру за Верхотурьем",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1837"
-      },
-      "end": {
-       "latest": "1837"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Паром через Туру за Верхотурьем",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Gustav Rose, 1837: «setzten bald darauf mittelst einer Fähre über die Tura»",
-       "@id": "https://iter-sibiricum.ru/#book-rose1837-p01725"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     59.5236,
-     58.3463
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:8061670"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
    "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-alapayevsk",
    "properties": {
     "title": "Алапаевский завод",
@@ -110269,65 +109226,6 @@
     {
      "type": "closeMatch",
      "identifier": "gn:1511954"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-neyva_river_ferry_at_alapayevsk",
-   "properties": {
-    "title": "Паром через Нейву у Алапаевска",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1837"
-      },
-      "end": {
-       "latest": "1837"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Паром через Нейву у Алапаевска",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Gustav Rose, 1837: «setzten wir mittelst einer Fähre über die Neiwa»",
-       "@id": "https://iter-sibiricum.ru/#book-rose1837-p01735"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     62.31026,
-     57.91246
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:1497782"
     }
    ]
   },
@@ -110930,65 +109828,6 @@
     {
      "type": "closeMatch",
      "identifier": "gn:8057584"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-pyshma_river_bridge_near_kamyshlov",
-   "properties": {
-    "title": "Мост через Пышму перед Камышловом",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1837"
-      },
-      "end": {
-       "latest": "1837"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Мост через Пышму перед Камышловом",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Gustav Rose, 1837: «Die Brücke von Kamyschloff hatte nach unsern Beobachtungen eine Höhe von 211 Fuss»",
-       "@id": "https://iter-sibiricum.ru/#book-rose1837-p01878"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     63.25231,
-     56.95327
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:1493870"
     }
    ]
   },
@@ -117141,7 +115980,7 @@
        "earliest": "1858"
       },
       "end": {
-       "latest": "1858"
+       "latest": "1893"
       }
      }
     ]
@@ -117151,6 +115990,10 @@
      "toponym": "Балыксу",
      "lang": "ru",
      "citations": [
+      {
+       "label": "Wilhelm Radloff, 1893: «Jenseits des Balyksu trafen wir an der Bija auf das erste Kumandinendorf.»",
+       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p02344"
+      },
       {
        "label": "Thomas Witlam Atkinson, 1858: «then descended to the Balicsou, which means \" a river abounding in fish.\"»",
        "@id": "https://iter-sibiricum.ru/#book-atkinson1858-p01543"
@@ -120127,7 +118970,7 @@
        "earliest": "1863"
       },
       "end": {
-       "latest": "1863"
+       "latest": "1911"
       }
      }
     ]
@@ -120137,6 +118980,10 @@
      "toponym": "Кокса",
      "lang": "ru",
      "citations": [
+      {
+       "label": "Samuel Turner, 1911: «the track ran for a distance of about 200 yards along the edge of a sheer precipice overhanging the River Koksa»",
+       "@id": "https://iter-sibiricum.ru/#book-turner1905-p00423"
+      },
       {
        "label": "Lucy Atkinson, 1863: «one we crossed near the river Koksa is well impressed on my mind.»",
        "@id": "https://iter-sibiricum.ru/#book-latkinson1863-p00552"
@@ -123677,81 +122524,6 @@
   },
   {
    "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-fort_norman",
-   "properties": {
-    "title": "Форт Норман",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "CA"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1853"
-      },
-      "end": {
-       "latest": "1853"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Форт Норман",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "William Hulme Hooper, 1853: «We reached Fort Norman about noon, and were kindly received by Mr. H. E. Mac Kenzie»",
-       "@id": "https://iter-sibiricum.ru/#book-hooper1853-p01090"
-      },
-      {
-       "label": "William Hulme Hooper, 1853: «I remained with Mr. MacKenzie until the arrival of the return express men from Fort Simpson»",
-       "@id": "https://iter-sibiricum.ru/#book-hooper1853-p01185"
-      },
-      {
-       "label": "William Hulme Hooper, 1853: «After a stay of two days, I started on return to Fort Norman, the journey occupying this time only two and a half days»",
-       "@id": "https://iter-sibiricum.ru/#book-hooper1853-p01207"
-      },
-      {
-       "label": "William Hulme Hooper, 1853: «halting for a night at Fort Norman, where my old friend and fisherman, Taylor, was in charge»",
-       "@id": "https://iter-sibiricum.ru/#book-hooper1853-p01263"
-      },
-      {
-       "label": "William Hulme Hooper, 1853: «On the 25th, Fort Norman and my old friend Taylor, gave us shelter»",
-       "@id": "https://iter-sibiricum.ru/#book-hooper1853-p01383"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -125.57407,
-     64.90171
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:6170056"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
    "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-great_bear_lake",
    "properties": {
     "title": "Большое Медвежье озеро",
@@ -126782,6 +125554,10 @@
      "toponym": "мыс Крильон",
      "lang": "ru",
      "citations": [
+      {
+       "label": "Bernard Whittingham, 1856: «When we passed it four weeks earlier, it did not look inviting»",
+       "@id": "https://iter-sibiricum.ru/#book-whittingham1856-p00463"
+      },
       {
        "label": "Bernard Whittingham, 1856: «anchored near Cape Crillon, the south-western extremity of the island of Sagalien»",
        "@id": "https://iter-sibiricum.ru/#book-whittingham1856-p00459"
@@ -133177,65 +131953,6 @@
   },
   {
    "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-cape_osaki",
-   "properties": {
-    "title": "мыс Осаки",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "T"
-    ],
-    "ccodes": [
-     "JP"
-    ]
-   },
-   "types": [
-    {
-     "label": "элемент рельефа"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1861"
-      },
-      "end": {
-       "latest": "1861"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "мыс Осаки",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Henry Arthur Tilley, 1861: «When off Osaki, the most easterly cape of Nipon, We received a succession of fiery squalls»",
-       "@id": "https://iter-sibiricum.ru/#book-tilley1861-p00724"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     140.973,
-     38.58866
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:6822188"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
    "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-de_kastri",
    "properties": {
     "title": "Де-Кастри",
@@ -134898,65 +133615,6 @@
   },
   {
    "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-narrows_strait_of_magellan",
-   "properties": {
-    "title": "Узости Магелланова пролива",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "CL"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1861"
-      },
-      "end": {
-       "latest": "1861"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Узости Магелланова пролива",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Henry Arthur Tilley, 1861: «During the day, in the Narrows, we jferceived a herd of guanacos»",
-       "@id": "https://iter-sibiricum.ru/#book-tilley1861-p01309"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -71.10214,
-     -53.9282
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:3845265"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
    "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-gregory_bay_bahia_san_gregorio",
    "properties": {
     "title": "бухта Грегори",
@@ -136059,7 +134717,7 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1893"
+       "earliest": "1914"
       },
       "end": {
        "latest": "1914"
@@ -136072,10 +134730,6 @@
      "toponym": "Белокурихинская",
      "lang": "ru",
      "citations": [
-      {
-       "label": "Wilhelm Radloff, 1893: «erreichten wir die Station Bjelokurinskaja (25 W.)»",
-       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00172"
-      },
       {
        "label": "H. G. C. Perry-Ayscough & R. B. Otter-Barry, 1914: «Just got over narrow bridge in time»",
        "@id": "https://iter-sibiricum.ru/#book-perryayscough1914-p01002"
@@ -136656,124 +135310,6 @@
     {
      "type": "closeMatch",
      "identifier": "gn:1493201"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-bichiktu_kaya_bom",
-   "properties": {
-    "title": "Бом Бичикту-Кая",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1893"
-      },
-      "end": {
-       "latest": "1893"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Бом Бичикту-Кая",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Wilhelm Radloff, 1893: «so passirten wir den Pöm zu Fusse»",
-       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00247"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     85.9122,
-     50.7931
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:1510083"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-bichiktu_kaya_rock",
-   "properties": {
-    "title": "Бичикту-Кая",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1893"
-      },
-      "end": {
-       "latest": "1893"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Бичикту-Кая",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Wilhelm Radloff, 1893: «An diesem Tage machte ich einen Ritt zum Bitschiktü Kaja»",
-       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00248"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     85.9122,
-     50.7931
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:1510083"
     }
    ]
   },
@@ -140994,6 +139530,10 @@
       {
        "label": "Wilhelm Radloff, 1893: «jetzt russischen Ansiedelungen, Tokmak, Pischtek und Märkä»",
        "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00068"
+      },
+      {
+       "label": "Wilhelm Radloff, 1893: «wandte ich mich auf demselben Wege»",
+       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00068"
       }
      ]
     }
@@ -142082,65 +140622,6 @@
   },
   {
    "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-bichiktu_kaya",
-   "properties": {
-    "title": "Бичикту-Кая",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1893"
-      },
-      "end": {
-       "latest": "1893"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Бичикту-Кая",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Wilhelm Radloff, 1893: «Am Morgen früh verliessen wir den Bitschiktü Kaja»",
-       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00249"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     85.9122,
-     50.7931
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:1510083"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
    "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-opposite_the_chagan_river_mouth_chagan_b",
    "properties": {
     "title": "Чаган-Белтир, напротив устья Чагана",
@@ -142303,8 +140784,8 @@
        "@id": "https://iter-sibiricum.ru/#book-mpprice1912-p00429"
       },
       {
-       "label": "Ludwik Niemojowski, 1883: «These were the beginning of the Sayan mountains, which extend in an unbroken chain towards Mongolia.»",
-       "@id": "https://iter-sibiricum.ru/#book-niemojowski1883-p01937"
+       "label": "Ludwik Niemojowski, 1883: «We had to stop frequently during the day to rest the horses, and the night was spent in a crevasse of the rocks.»",
+       "@id": "https://iter-sibiricum.ru/#book-niemojowski1883-p01975"
       }
      ]
     }
@@ -144859,7 +143340,7 @@
        "earliest": "1871"
       },
       "end": {
-       "latest": "1871"
+       "latest": "1883"
       }
      }
     ]
@@ -144869,6 +143350,10 @@
      "toponym": "Ильинская",
      "lang": "ru",
      "citations": [
+      {
+       "label": "Henry Lansdell, 1883: «Among them are four villages only with a church — namely, Kazakevltch, Ilyinska, Kozloffski, and Venyukova»",
+       "@id": "https://iter-sibiricum.ru/#book-lansdell1883-p02411"
+      },
       {
        "label": "William Athenry Whyte, 1871: «reached without accident Elinga — twenty-three versts»",
        "@id": "https://iter-sibiricum.ru/#book-whyte1871-p00606"
@@ -148219,60 +146704,6 @@
   },
   {
    "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-olenyok_river_balagan",
-   "properties": {
-    "title": "Оленёк (балаган у реки)",
-    "src": "route_stop",
-    "coord_source": "estimate",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1882"
-      },
-      "end": {
-       "latest": "1882"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Оленёк (балаган у реки)",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Ferdinand Müller, 1882: «am 29. October unser letztes Nachtlager an diesem Flusse bezogen»",
-       "@id": "https://iter-sibiricum.ru/#book-muller1882-p00581"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     121.0,
-     72.0
-    ],
-    "certainty": "less-certain"
-   },
-   "links": []
-  },
-  {
-   "type": "Feature",
    "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-kyusyur",
    "properties": {
     "title": "Кюсюр",
@@ -148391,124 +146822,6 @@
   },
   {
    "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-tas_apka_stan",
-   "properties": {
-    "title": "Тас-Апка (стан)",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1882"
-      },
-      "end": {
-       "latest": "1882"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Тас-Апка (стан)",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Ferdinand Müller, 1882: «das Flüsschen Tass- Apka und den Stan gleichen Namens erreichten, der uns zum Nachtquartier dienen sollte»",
-       "@id": "https://iter-sibiricum.ru/#book-muller1882-p00641"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     132.56762,
-     68.93105
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:2056019"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-bytantay_river",
-   "properties": {
-    "title": "Бытантай",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1882"
-      },
-      "end": {
-       "latest": "1882"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Бытантай",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Ferdinand Müller, 1882: «das Thal des Tass-Apka hinab bis zu seiner Mündung in den Fluss Bytantai»",
-       "@id": "https://iter-sibiricum.ru/#book-muller1882-p00642"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     134.42155,
-     68.76206
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:2025727"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
    "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-tas_tumsa_stan",
    "properties": {
     "title": "Тас-Тумса (стан)",
@@ -148622,65 +146935,6 @@
     {
      "type": "closeMatch",
      "identifier": "gn:2016502"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-tanda_post_station",
-   "properties": {
-    "title": "Танда (станция)",
-    "src": "route_stop",
-    "coord_source": "geonames",
-    "precision": "",
-    "fclasses": [
-     "S"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "сооружение / станция"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1882"
-      },
-      "end": {
-       "latest": "1882"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Танда (станция)",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Ferdinand Müller, 1882: «erreichten wir nach weitern zwei Werst die Station, von der wir am andern Tage erst nach Mittag aufbrechen konnten»",
-       "@id": "https://iter-sibiricum.ru/#book-muller1882-p00734"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     132.96667,
-     62.93333
-    ],
-    "certainty": "certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:2015594"
     }
    ]
   },
@@ -150659,7 +148913,7 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1879"
+       "earliest": "1837"
       },
       "end": {
        "latest": "1879"
@@ -150675,6 +148929,10 @@
       {
        "label": "Otto Finsch, 1879: «In dem genannten Dorie wurden uns kleine schlecht aussehende Yaks gezeigt»",
        "@id": "https://iter-sibiricum.ru/#book-finsch1879-p01429"
+      },
+      {
+       "label": "Gustav Rose, 1837: «rechts das Thal der Beresowka einige Zeit»",
+       "@id": "https://iter-sibiricum.ru/#book-rose1837-p02399"
       }
      ]
     }
@@ -152723,6 +150981,10 @@
      "lang": "ru",
      "citations": [
       {
+       "label": "Henry Lansdell, 1883: «On the road to Barnaul, at a place called Medvedsky, is an elementary school»",
+       "@id": "https://iter-sibiricum.ru/#book-lansdell1883-p00558"
+      },
+      {
        "label": "Henry Lansdell, 1883: «to which, in returning, we paid a visit»",
        "@id": "https://iter-sibiricum.ru/#book-lansdell1883-p00558"
       }
@@ -154417,6 +152679,10 @@
       {
        "label": "Henry Lansdell, 1883: «At Viatskoy, 50 miles from Khabarofka, I stayed on my return journey»",
        "@id": "https://iter-sibiricum.ru/#book-lansdell1883-p01990"
+      },
+      {
+       "label": "Henry Lansdell, 1883: «At Viatskoy, 50 miles from Khabarofka, I stayed on my return journey»",
+       "@id": "https://iter-sibiricum.ru/#book-lansdell1883-p01990"
       }
      ]
     }
@@ -154560,65 +152826,6 @@
     "certainty": "less-certain"
    },
    "links": []
-  },
-  {
-   "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-ilyinskaya_2",
-   "properties": {
-    "title": "Ильинская",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1883"
-      },
-      "end": {
-       "latest": "1883"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Ильинская",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Henry Lansdell, 1883: «Among them are four villages only with a church — namely, Kazakevltch, Ilyinska, Kozloffski, and Venyukova»",
-       "@id": "https://iter-sibiricum.ru/#book-lansdell1883-p02411"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     135.1235,
-     48.36811
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:2023657"
-    }
-   ]
   },
   {
    "type": "Feature",
@@ -155243,69 +153450,6 @@
     "certainty": "less-certain"
    },
    "links": []
-  },
-  {
-   "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-utyosny",
-   "properties": {
-    "title": "Утёсный",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1883"
-      },
-      "end": {
-       "latest": "1883"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Утёсный",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Henry Lansdell, 1883: «The first three stations — Mo, Vstrechni, and Utosni — were single post-houses»",
-       "@id": "https://iter-sibiricum.ru/#book-lansdell1883-p02449"
-      },
-      {
-       "label": "Henry Lansdell, 1883: «At three o'clock in the morning we reached the station, where they knew nothing of the pocket-book»",
-       "@id": "https://iter-sibiricum.ru/#book-lansdell1883-p02451"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     131.94346,
-     43.75181
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:6419702"
-    }
-   ]
   },
   {
    "type": "Feature",
@@ -158073,65 +156217,6 @@
     {
      "type": "closeMatch",
      "identifier": "gn:484266"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-abzelilovo_askarovo",
-   "properties": {
-    "title": "Абзелилова (Аскарова)",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1885"
-      },
-      "end": {
-       "latest": "1885"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Абзелилова (Аскарова)",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Stephen Sommier, 1885: «Absdflova (Askàrova), 589»",
-       "@id": "https://iter-sibiricum.ru/#book-sommier1885-p03612"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     58.664,
-     53.4676
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:873772"
     }
    ]
   },
@@ -175430,65 +173515,6 @@
   },
   {
    "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-morzhovets_island",
-   "properties": {
-    "title": "остров Моржовец",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "T"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "элемент рельефа"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1894"
-      },
-      "end": {
-       "latest": "1894"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "остров Моржовец",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Helen Peel, 1894: «At noon we stopped alongside Morjovet Island, where was stationed a light -ship»",
-       "@id": "https://iter-sibiricum.ru/#book-peel1894-p00441"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     42.55331,
-     66.73471
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:525094"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
    "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-nordkinn_peninsula",
    "properties": {
     "title": "мыс Нордкин",
@@ -177402,7 +175428,7 @@
        "earliest": "1898"
       },
       "end": {
-       "latest": "1911"
+       "latest": "1898"
       }
      }
     ]
@@ -177412,10 +175438,6 @@
      "toponym": "Карачи",
      "lang": "ru",
      "citations": [
-      {
-       "label": "Samuel Turner, 1911: «Our next settlement of importance was Karachi, 20 miles from the station of that name»",
-       "@id": "https://iter-sibiricum.ru/#book-turner1905-p00293"
-      },
       {
        "label": "Joseph de Baye, 1898: «A la station Karatchi, près Omsk, se trouve un lac»",
        "@id": "https://iter-sibiricum.ru/#book-debaye1898-p00112"
@@ -182258,6 +180280,10 @@
       {
        "label": "Charles Tytgat, 1901: «A Tong-Kou, nous débarquons et montons dans le train chinois»",
        "@id": "https://iter-sibiricum.ru/#book-tytgat1901-p00635"
+      },
+      {
+       "label": "Charles Tytgat, 1901: «Je me suis embarqué à bord de la Mathilde»",
+       "@id": "https://iter-sibiricum.ru/#book-tytgat1901-p00989"
       }
      ]
     }
@@ -185971,6 +183997,10 @@
      "citations": [
       {
        "label": "Henry Norman, 1902: «Five hours later we are at the junction of Chernayevo, where the line divides»",
+       "@id": "https://iter-sibiricum.ru/#book-norman1902-p00920"
+      },
+      {
+       "label": "Henry Norman, 1902: «where the line divides, one branch going northward to Tashkent, the other continuing eastward to Andijan»",
        "@id": "https://iter-sibiricum.ru/#book-norman1902-p00920"
       }
      ]
@@ -190953,6 +188983,10 @@
      "lang": "ru",
      "citations": [
       {
+       "label": "Erich Pistor, 1905: «Da ich noch vor Dunkelheit eintraf»",
+       "@id": "https://iter-sibiricum.ru/#book-pistor1905-p01494"
+      },
+      {
        "label": "Erich Pistor, 1905: «Bei prächtigem Mondschein kehrte ich nach Rotorua»",
        "@id": "https://iter-sibiricum.ru/#book-pistor1905-p01501"
       },
@@ -193683,7 +191717,7 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1904"
+       "earliest": "1893"
       },
       "end": {
        "latest": "1904"
@@ -193696,6 +191730,10 @@
      "toponym": "Устье Чуи",
      "lang": "ru",
      "citations": [
+      {
+       "label": "Wilhelm Radloff, 1893: «auf dem vorher beschriebenen Wege»",
+       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00277"
+      },
       {
        "label": "Holger Rosenberg, 1904: «I Nærheden af Tshujaflodens Udløb i Katun stødte jeg paa den første Kalmuklejr»",
        "@id": "https://iter-sibiricum.ru/#book-rosenberg1904-p01078"
@@ -194327,7 +192365,7 @@
        "earliest": "1904"
       },
       "end": {
-       "latest": "1904"
+       "latest": "1906"
       }
      }
     ]
@@ -194337,6 +192375,10 @@
      "toponym": "Дашицяо",
      "lang": "ru",
      "citations": [
+      {
+       "label": "Péter Vay de Vaya, 1906: «As far as Ying-tse we travelled over the main Manchurian line»",
+       "@id": "https://iter-sibiricum.ru/#book-vaydevaya1906-p00603"
+      },
       {
        "label": "Holger Rosenberg, 1904: «Herfra gaar der en kort Sidebane Vest paa til Stationen Inkoi»",
        "@id": "https://iter-sibiricum.ru/#book-rosenberg1904-p01759"
@@ -198039,65 +196081,6 @@
   },
   {
    "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-barancha",
-   "properties": {
-    "title": "Баранча",
-    "src": "route_stop",
-    "coord_source": "geonames",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1911"
-      },
-      "end": {
-       "latest": "1911"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Баранча",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Samuel Turner, 1911: «We reached Barancha at about noon, having enjoyed the journey immensely»",
-       "@id": "https://iter-sibiricum.ru/#book-turner1905-p00410"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     84.98333,
-     51.46667
-    ],
-    "certainty": "certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:1510901"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
    "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-taurak",
    "properties": {
     "title": "Таурак",
@@ -198710,7 +196693,7 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1911"
+       "earliest": "1893"
       },
       "end": {
        "latest": "1911"
@@ -198723,6 +196706,10 @@
      "toponym": "Старобелокуриха",
      "lang": "ru",
      "citations": [
+      {
+       "label": "Wilhelm Radloff, 1893: «erreichten wir die Station Bjelokurinskaja (25 W.)»",
+       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00172"
+      },
       {
        "label": "Samuel Turner, 1911: «We arrived at Starahelokura at two o’clock and dined at the station.»",
        "@id": "https://iter-sibiricum.ru/#book-turner1905-p00664"
@@ -205680,65 +203667,6 @@
   },
   {
    "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-santa_clara",
-   "properties": {
-    "title": "Санта-Клара",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "US"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1909"
-      },
-      "end": {
-       "latest": "1909"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Санта-Клара",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Antonio Scarfoglio, 1909: «Los Olivos, Ventura, Santa Clara, through which we pass as quickly as possible»",
-       "@id": "https://iter-sibiricum.ru/#book-scarfoglio1909-p00614"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -119.26372,
-     34.23528
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:5393038"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
    "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-santa_barbara",
    "properties": {
     "title": "Санта-Барбара",
@@ -206088,65 +204016,6 @@
     {
      "type": "closeMatch",
      "identifier": "gn:1864945"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-okabe",
-   "properties": {
-    "title": "Окабе",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "JP"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1909"
-      },
-      "end": {
-       "latest": "1909"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Окабе",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Antonio Scarfoglio, 1909: «At Okabe, a little village at the end of the descent, we stopped for ten minutes»",
-       "@id": "https://iter-sibiricum.ru/#book-scarfoglio1909-p00699"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     138.28333,
-     34.91667
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:1854434"
     }
    ]
   },
@@ -215143,7 +213012,7 @@
        "earliest": "1914"
       },
       "end": {
-       "latest": "1914"
+       "latest": "1930"
       }
      }
     ]
@@ -215153,6 +213022,10 @@
      "toponym": "остров Сибирякова",
      "lang": "ru",
      "citations": [
+      {
+       "label": "Otto Heller, 1930: «Pluli jsme na sta mil od ostrova Dicksonu proti proudu. Postupovali jsme téměř stále podél pravého východního břehu hlub»",
+       "@id": "https://iter-sibiricum.ru/#book-heller1930-p00221"
+      },
       {
        "label": "Fridtjof Nansen, 1914: «Ved syv-tiden om morgenen fikk de Sibiriakov-0en i sikte»",
        "@id": "https://iter-sibiricum.ru/#book-nansen1914-no-p00553"
@@ -215916,10 +213789,6 @@
       {
        "label": "Fridtjof Nansen, 1914: «Om formiddagen stoppet vi litt ved Kholmogörovo for å få det br0d til manskapet»",
        "@id": "https://iter-sibiricum.ru/#book-nansen1914-no-p01337"
-      },
-      {
-       "label": "Fridtjof Nansen, 1914: «During the forenoon we stopped for a little while at Kholmogorovo to get the bread for the crew»",
-       "@id": "https://iter-sibiricum.ru/#book-nansen1914-p01322"
       }
      ]
     }
@@ -217540,6 +215409,10 @@
       {
        "label": "Fridtjof Nansen, 1914: «Filers er det gull-vaskerier på mange steder her, og vi så dem vaske gullet nede ved bredden av elven»",
        "@id": "https://iter-sibiricum.ru/#book-nansen1914-no-p01853"
+      },
+      {
+       "label": "Fridtjof Nansen, 1914: «The line continues to wind down through the valley of the Black Uryiim.»",
+       "@id": "https://iter-sibiricum.ru/#book-nansen1914-p01833"
       }
      ]
     }
@@ -217658,6 +215531,10 @@
       {
        "label": "Fridtjof Nansen, 1914: «stiger banen igjen langsomt opefter langs den Hvite Urjiim»",
        "@id": "https://iter-sibiricum.ru/#book-nansen1914-no-p01854"
+      },
+      {
+       "label": "Fridtjof Nansen, 1914: «the line again climbs slowly upward along the White Uryum to the water-parting between it and the Aleiir»",
+       "@id": "https://iter-sibiricum.ru/#book-nansen1914-p01833"
       }
      ]
     }
@@ -219609,65 +217486,6 @@
     {
      "type": "closeMatch",
      "identifier": "gn:1484946"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-novaya_zemlya",
-   "properties": {
-    "title": "Новая Земля",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1915"
-      },
-      "end": {
-       "latest": "1915"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Новая Земля",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Maud D. Haviland, 1915: «Late in the evening we sighted the coast of Novaya Zemlya, and lay-to for the night»",
-       "@id": "https://iter-sibiricum.ru/#book-haviland1915-p00744"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     56.0,
-     74.0
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:519406"
     }
    ]
   },
@@ -229240,7 +227058,7 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1922"
+       "earliest": "1914"
       },
       "end": {
        "latest": "1922"
@@ -229256,6 +227074,10 @@
       {
        "label": "Lodewijk H. Grondijs, 1922: «A Taptougari, où nous nous arrêtons dans la maison d'un garde du chemin de fer»",
        "@id": "https://iter-sibiricum.ru/#book-grondijs1922-p02644"
+      },
+      {
+       "label": "Fridtjof Nansen, 1914: «with the engineer in charge of machinery, who had lived for three years in this district at Taptugari station, farther o»",
+       "@id": "https://iter-sibiricum.ru/#book-nansen1914-p01820"
       }
      ]
     }
@@ -231502,7 +229324,7 @@
     "timespans": [
      {
       "start": {
-       "earliest": "1924"
+       "earliest": "1905"
       },
       "end": {
        "latest": "1924"
@@ -231515,6 +229337,10 @@
      "toponym": "Пик Виктория",
      "lang": "ru",
      "citations": [
+      {
+       "label": "Erich Pistor, 1905: «uns von der Höhe des Mount Victoria zum Hafen hinunter bringen sollte»",
+       "@id": "https://iter-sibiricum.ru/#book-pistor1905-p00991"
+      },
       {
        "label": "Arnaldo Cipolla, 1924: «Quivi la visione della terra e del mare, i colori cangianti delle baie»",
        "@id": "https://iter-sibiricum.ru/#book-cipolla1919-p00835"
@@ -235382,6 +233208,10 @@
       {
        "label": "James Young Simpson, 1898: «At last we come to the station in the wood ; it is called Ob.»",
        "@id": "https://iter-sibiricum.ru/#book-simpson1898-p00248"
+      },
+      {
+       "label": "James Young Simpson, 1898: «Very rarely we steam past some settlement spreading along the bank.»",
+       "@id": "https://iter-sibiricum.ru/#book-simpson1898-p00424"
       }
      ]
     }
@@ -235666,6 +233496,10 @@
       {
        "label": "Ernest John Harrison, 1910: «Kouenga, a small station between Nerchinsk and Stretensk on the Shilka»",
        "@id": "https://iter-sibiricum.ru/#book-harrison1910-p00378"
+      },
+      {
+       "label": "Fridtjof Nansen, 1914: «FROM THE BORDER OF TRANSBAIKALIA TO THE KUENGA»",
+       "@id": "https://iter-sibiricum.ru/#book-nansen1914-p01830"
       }
      ]
     }
@@ -236183,7 +234017,7 @@
        "earliest": "1847"
       },
       "end": {
-       "latest": "1847"
+       "latest": "1898"
       }
      }
     ]
@@ -236196,6 +234030,14 @@
       {
        "label": "George Simpson, 1847: «On leaving this city, we crossed the Tom, which was hereabout half a mile wide»",
        "@id": "https://iter-sibiricum.ru/#book-gsimpson1847-p01408"
+      },
+      {
+       "label": "Robert L. Jefferson, 1897: «After crossing the Obi, the line is continued to Atchinsk, 551 versts further on, crossing the rivers Tom and Chulim»",
+       "@id": "https://iter-sibiricum.ru/#book-jefferson1897-p00378"
+      },
+      {
+       "label": "James Young Simpson, 1898: «yet even on this little stream one was impressed with the energy that characterises the laudable attempts directed to ma»",
+       "@id": "https://iter-sibiricum.ru/#book-simpson1898-p00416"
       }
      ]
     }
@@ -237370,6 +235212,3856 @@
     {
      "type": "closeMatch",
      "identifier": "gn:2019733"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-novaya_zemlya_south_coast_near_the_kara_",
+   "properties": {
+    "title": "Новая Земля (южный берег у Карских Ворот)",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1915"
+      },
+      "end": {
+       "latest": "1915"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Новая Земля (южный берег у Карских Ворот)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Maud D. Haviland, 1915: «Late in the evening we sighted the coast of Novaya Zemlya, and lay-to for the night»",
+       "@id": "https://iter-sibiricum.ru/#book-haviland1915-p00744"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     57.3,
+     70.6
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-aga_station_2",
+   "properties": {
+    "title": "Ага (станция)",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "S"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "сооружение / станция"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1903"
+      },
+      "end": {
+       "latest": "1903"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Ага (станция)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Charles H. Hawes, 1903: «After Aga station, about three-quarters of the way along this loop-line»",
+       "@id": "https://iter-sibiricum.ru/#book-hawes1903-p02249"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     115.167,
+     51.189
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:7840085"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-emperor_s_colony_2",
+   "properties": {
+    "title": "Императорская колония (деревня между Пулковской горой и Царским Селом)",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1825"
+      },
+      "end": {
+       "latest": "1825"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Императорская колония (деревня между Пулковской горой и Царским Селом)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "James Holman, 1825: «Two versts farther is a village, called the Emperor’s Colony, consisting of arow of twenty-four handsome wooden houses»",
+       "@id": "https://iter-sibiricum.ru/#book-holman1825-p00845"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.35,
+     59.755
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-tom_river",
+   "properties": {
+    "title": "Томь",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1825"
+      },
+      "end": {
+       "latest": "1909"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Томь",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Charles Wenyon, 1896: «In the Tom River we saw a dozen sturdy Russians with a long tow-line»",
+       "@id": "https://iter-sibiricum.ru/#book-wenyon1896-p00641"
+      },
+      {
+       "label": "Otto Finsch, 1879: «\"Wir auf dem flachen Sandstrande des linken Tomufers (62 Meter»",
+       "@id": "https://iter-sibiricum.ru/#book-finsch1879-p01657"
+      },
+      {
+       "label": "Wilhelm Joest, 1883: «Wir folgten einige 50 Werst dem linken Ufer des Tom stromaufwärts nach Süden»",
+       "@id": "https://iter-sibiricum.ru/#book-joest1883-p01226"
+      },
+      {
+       "label": "Antonio Scarfoglio, 1909: «on the other side of the river we put in his hand fifty very meagre copecks»",
+       "@id": "https://iter-sibiricum.ru/#book-scarfoglio1909-p01131"
+      },
+      {
+       "label": "Edgar Boulangier, 1891: «les loisirs d'une villégiature de deux jours, au bord du Tom»",
+       "@id": "https://iter-sibiricum.ru/#book-boulangier1891-p00790"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.95,
+     56.49
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-yelovka_river_mouth",
+   "properties": {
+    "title": "устье реки Еловки",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1858"
+      },
+      "end": {
+       "latest": "1858"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "устье реки Еловки",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "F. H. von Kittlitz, 1858: «welcher der von Norden herkommende Pellofka-Fluß mündet»",
+       "@id": "https://iter-sibiricum.ru/#book-kittlitz1858-p01101"
+      },
+      {
+       "label": "F. H. von Kittlitz, 1858: «Mündung der Pellofka zeigte sich uns bei schon sehr gesunkener»",
+       "@id": "https://iter-sibiricum.ru/#book-kittlitz1858-p01148"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     160.657,
+     56.391
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:2119530"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-johvi_jewe_2",
+   "properties": {
+    "title": "Йыхви (Еве, Jewe)",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "EE"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1802"
+      },
+      "end": {
+       "latest": "1802"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Йыхви (Еве, Jewe)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "August von Kotzebue, 1802: «We passed some weeks at Jesse, with M. Koch and his excellent family»",
+       "@id": "https://iter-sibiricum.ru/#book-kotzebue1802-p01597"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     27.42111,
+     59.35917
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:591893"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-moji",
+   "properties": {
+    "title": "Модзи",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "JP"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1896"
+      },
+      "end": {
+       "latest": "1896"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Модзи",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Pierre Leroy-Beaulieu, 1900: «En y passant, je voyais ancrés près de la rive sud six grands vapeurs»",
+       "@id": "https://iter-sibiricum.ru/#book-leroybeaulieu1900-p00692"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     130.966,
+     33.947
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:11983652"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-kainsk_station_barabinsk",
+   "properties": {
+    "title": "Каинск, станция (Барабинск)",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1901"
+      },
+      "end": {
+       "latest": "1901"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Каинск, станция (Барабинск)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Annette M. B. Meakin, 1901: «a fresh engine arrived from Kainsk and we reached the buffet at last»",
+       "@id": "https://iter-sibiricum.ru/#book-meakin1901-p00204"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     78.35873,
+     55.35072
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-kuoyka_river_mouth",
+   "properties": {
+    "title": "устье Куойки",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1882"
+      },
+      "end": {
+       "latest": "1882"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "устье Куойки",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Ferdinand Müller, 1882: «Von der Koikamündung erreichten wir wieder am dritten Tage, am 5. October, die Mündung der Boentschima»",
+       "@id": "https://iter-sibiricum.ru/#book-muller1882-p00508"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.527,
+     70.486
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:2021263"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-beyenchime_river_mouth",
+   "properties": {
+    "title": "устье Беенчиме",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1882"
+      },
+      "end": {
+       "latest": "1882"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "устье Беенчиме",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Ferdinand Müller, 1882: «Noch war unser Tschum an der Boentschimamündung nicht fertig»",
+       "@id": "https://iter-sibiricum.ru/#book-muller1882-p00509"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.509,
+     70.54
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:2026741"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-kyutyungde_river_mouth",
+   "properties": {
+    "title": "устье Кютюнгде",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1882"
+      },
+      "end": {
+       "latest": "1882"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "устье Кютюнгде",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Ferdinand Müller, 1882: «einige Werst dem Ufer des Olenek entlang bis zur Mündung der Kiitingna, dann eine Strecke diese hinauf»",
+       "@id": "https://iter-sibiricum.ru/#book-muller1882-p00517"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.5,
+     70.59
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-ebitiyem_balagan",
+   "properties": {
+    "title": "Эбитиём (балаган)",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1882"
+      },
+      "end": {
+       "latest": "1882"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Эбитиём (балаган)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Ferdinand Müller, 1882: «Wir übernachteten in einem noch im Ebetentbale liegenden Balagän»",
+       "@id": "https://iter-sibiricum.ru/#book-muller1882-p00616"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.314,
+     70.652
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:2024487"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-dzheyelyak_dzhana_stan",
+   "properties": {
+    "title": "Джейеляк-Джана (стан)",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1882"
+      },
+      "end": {
+       "latest": "1882"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Джейеляк-Джана (стан)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Ferdinand Müller, 1882: «Wir fanden hier eine treflfliche wohlgchcizte Jurte vor»",
+       "@id": "https://iter-sibiricum.ru/#book-muller1882-p00624"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     132.5,
+     70.4
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:2024688"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-tas_abka_stan",
+   "properties": {
+    "title": "Тас-Абка (стан)",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1882"
+      },
+      "end": {
+       "latest": "1882"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Тас-Абка (стан)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Ferdinand Müller, 1882: «das Flüsschen Tass- Apka und den Stan gleichen Namens erreichten, der uns zum Nachtquartier dienen sollte»",
+       "@id": "https://iter-sibiricum.ru/#book-muller1882-p00641"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     132.483,
+     69.25
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:2015517"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-bytantay_river_2",
+   "properties": {
+    "title": "Бытантай",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1882"
+      },
+      "end": {
+       "latest": "1882"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Бытантай",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Ferdinand Müller, 1882: «das Thal des Tass-Apka hinab bis zu seiner Mündung in den Fluss Bytantai»",
+       "@id": "https://iter-sibiricum.ru/#book-muller1882-p00642"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     132.568,
+     68.931
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-tykak_stan",
+   "properties": {
+    "title": "Тыкак (стан)",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1882"
+      },
+      "end": {
+       "latest": "1882"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Тыкак (стан)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Ferdinand Müller, 1882: «übernachteten im Stan Tykak am Flusse gleichen Namens»",
+       "@id": "https://iter-sibiricum.ru/#book-muller1882-p00643"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.0,
+     68.15
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-tyugyugyur",
+   "properties": {
+    "title": "Тюгюгюр",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1882"
+      },
+      "end": {
+       "latest": "1882"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Тюгюгюр",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Ferdinand Müller, 1882: «in der Ansiedelung Tügügur, welche wir am 25. November schon um 3 Uhr nachmittags erreichten»",
+       "@id": "https://iter-sibiricum.ru/#book-muller1882-p00695"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     132.867,
+     67.2
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:2014678"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-suruktakh_post_station",
+   "properties": {
+    "title": "Суруктах (станция)",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "S"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "сооружение / станция"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1882"
+      },
+      "end": {
+       "latest": "1882"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Суруктах (станция)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Ferdinand Müller, 1882: «Auf der Station selbst wurden uns Zweige der Zwergceder»",
+       "@id": "https://iter-sibiricum.ru/#book-muller1882-p00706"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     132.829,
+     65.327
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:2015886"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-keng_yuryakh_post_station",
+   "properties": {
+    "title": "Кенг-Юрях (станция)",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "S"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "сооружение / станция"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1882"
+      },
+      "end": {
+       "latest": "1882"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Кенг-Юрях (станция)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Ferdinand Müller, 1882: «Am nächsten Tage erreichten wir die letzte Station Köng-uräch vor der Wasserscheide»",
+       "@id": "https://iter-sibiricum.ru/#book-muller1882-p00710"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.417,
+     64.45
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:2022947"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-tanda_post_station_2",
+   "properties": {
+    "title": "Танда (станция)",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "S"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "сооружение / станция"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1882"
+      },
+      "end": {
+       "latest": "1882"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Танда (станция)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Ferdinand Müller, 1882: «erreichten wir nach weitern zwei Werst die Station, von der wir am andern Tage erst nach Mittag aufbrechen konnten»",
+       "@id": "https://iter-sibiricum.ru/#book-muller1882-p00734"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     131.83,
+     63.3
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-zherbinskaya_post_station",
+   "properties": {
+    "title": "Жербинская (станция)",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "S"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "сооружение / станция"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1882"
+      },
+      "end": {
+       "latest": "1882"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Жербинская (станция)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Ferdinand Müller, 1882: «Nachdem wir am 23. December in der Station Sherbinsk die Grenze der Provinz Jakutsk»",
+       "@id": "https://iter-sibiricum.ru/#book-muller1882-p00819"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.75,
+     60.45
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-karaulnoye",
+   "properties": {
+    "title": "Караульное",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1914"
+      },
+      "end": {
+       "latest": "1914"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Караульное",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Fridtjof Nansen, 1914: «at 8.30 a.m. we arrived at Karaulnoye»",
+       "@id": "https://iter-sibiricum.ru/#book-nansen1914-p00909"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     83.206,
+     70.069
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:1504438"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-kolmogorovo",
+   "properties": {
+    "title": "Колмогорово",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1914"
+      },
+      "end": {
+       "latest": "1914"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Колмогорово",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Fridtjof Nansen, 1914: «During the forenoon we stopped for a little while at Kholmogorovo to get the bread for the crew»",
+       "@id": "https://iter-sibiricum.ru/#book-nansen1914-p01322"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     91.30556,
+     59.26722
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:1502909"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-sandhornet_sandhornoya",
+   "properties": {
+    "title": "гора Саннхорн (остров Саннхорнёйа)",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "T"
+    ],
+    "ccodes": [
+     "NO"
+    ]
+   },
+   "types": [
+    {
+     "label": "элемент рельефа"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1894"
+      },
+      "end": {
+       "latest": "1894"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "гора Саннхорн (остров Саннхорнёйа)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Helen Peel, 1894: «We had a splendid view of the Sandhorn, which was covered with snow»",
+       "@id": "https://iter-sibiricum.ru/#book-peel1894-p00531"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.068,
+     67.111
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:3140347"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-burgaltai_stage_no_2",
+   "properties": {
+    "title": "Бургалтай, станция",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "MN"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1914"
+      },
+      "end": {
+       "latest": "1914"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Бургалтай, станция",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "H. G. C. Perry-Ayscough & R. B. Otter-Barry, 1914: «At night we slept in some Mongol hut, at the various stages»",
+       "@id": "https://iter-sibiricum.ru/#book-perryayscough1914-p00669"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.667,
+     48.333
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:2032158"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-kay_2",
+   "properties": {
+    "title": "Кай",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1863"
+      },
+      "end": {
+       "latest": "1863"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Кай",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Rufin Piotrowski, 1863: «by way of Tcherdine, Kai, Lalsk and NocheL»",
+       "@id": "https://iter-sibiricum.ru/#book-piotrowski1863-p00491"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     52.975,
+     59.96
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:551654"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-noshul",
+   "properties": {
+    "title": "Ношуль",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1863"
+      },
+      "end": {
+       "latest": "1863"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Ношуль",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Rufin Piotrowski, 1863: «by way of Tcherdine, Kai, Lalsk and NocheL»",
+       "@id": "https://iter-sibiricum.ru/#book-piotrowski1863-p00491"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     49.506,
+     60.151
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:519952"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-te_kauwhata",
+   "properties": {
+    "title": "Те-Каувата (в книге «Waitangi»)",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "NZ"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1905"
+      },
+      "end": {
+       "latest": "1905"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Те-Каувата (в книге «Waitangi»)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Erich Pistor, 1905: «Ich besuchte die staatliche Vi^rsuchsstation für Weinbau in Waitangiy»",
+       "@id": "https://iter-sibiricum.ru/#book-pistor1905-p01480"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.15,
+     -37.4
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-bolshiye_paraty",
+   "properties": {
+    "title": "Большие Параты",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1894"
+      },
+      "end": {
+       "latest": "1894"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Большие Параты",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Charles Rabot, 1894: «Après plusieurs heures de route, voici le village de Parate, moitié russe, moitié tchérémisse.»",
+       "@id": "https://iter-sibiricum.ru/#book-rabot1894-p00187"
+      },
+      {
+       "label": "Charles Rabot, 1894: «Le lendemain nous quittons définitivement Parate pour aller visiter un village païen situé très loin dans la campagne»",
+       "@id": "https://iter-sibiricum.ru/#book-rabot1894-p00226"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     48.657,
+     55.978
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-urazla",
+   "properties": {
+    "title": "Уразла",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1894"
+      },
+      "end": {
+       "latest": "1894"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Уразла",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Charles Rabot, 1894: «Très pittoresque est le village musulman d'Ourasli avec sa petite mosquée en bois perchée sur une colline.»",
+       "@id": "https://iter-sibiricum.ru/#book-rabot1894-p00216"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     48.726,
+     56.034
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:478793"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-ust_pozheg",
+   "properties": {
+    "title": "Усть-Пожег",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1894"
+      },
+      "end": {
+       "latest": "1894"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Усть-Пожег",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Charles Rabot, 1894: «le lendemain matin à trois heures nous atteignons le hameau d'Oust-Pojeg K»",
+       "@id": "https://iter-sibiricum.ru/#book-rabot1894-p00582"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     56.84,
+     61.957
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-yelovka_river",
+   "properties": {
+    "title": "Еловка",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1894"
+      },
+      "end": {
+       "latest": "1894"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Еловка",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Charles Rabot, 1894: «voici la Vogoulka, affluent de la lelovka, le dernier rameau du réseau fluvial que nous remontons»",
+       "@id": "https://iter-sibiricum.ru/#book-rabot1894-p00524"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     56.523,
+     61.485
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:467714"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-bichiktu_kaya_bom_2",
+   "properties": {
+    "title": "Бом Бичикту-Кая",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1893"
+      },
+      "end": {
+       "latest": "1893"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Бом Бичикту-Кая",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Wilhelm Radloff, 1893: «so passirten wir den Pöm zu Fusse»",
+       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00247"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     86.67,
+     50.41
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-bichiktu_kaya_rock_2",
+   "properties": {
+    "title": "Бичикту-Кая",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1893"
+      },
+      "end": {
+       "latest": "1893"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Бичикту-Кая",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Wilhelm Radloff, 1893: «An diesem Tage machte ich einen Ritt zum Bitschiktü Kaja»",
+       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00248"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     86.67,
+     50.41
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-bichiktu_kaya_2",
+   "properties": {
+    "title": "Бичикту-Кая",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1893"
+      },
+      "end": {
+       "latest": "1893"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Бичикту-Кая",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Wilhelm Radloff, 1893: «Am Morgen früh verliessen wir den Bitschiktü Kaja»",
+       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00249"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     86.67,
+     50.41
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-chagan_burgazy_river",
+   "properties": {
+    "title": "р. Чаган-Бургазы (Цаган-Бургасун)",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "H"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "водный объект"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1893"
+      },
+      "end": {
+       "latest": "1893"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "р. Чаган-Бургазы (Цаган-Бургасун)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Wilhelm Radloff, 1893: «Nach etwa 8 Werst erreichten wir den Tsagan Burgasun»",
+       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00270"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     88.65,
+     49.9
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:1508494"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-seliverstova",
+   "properties": {
+    "title": "Селиверстова (Semiwerstowa)",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1893"
+      },
+      "end": {
+       "latest": "1893"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Селиверстова (Semiwerstowa)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Wilhelm Radloff, 1893: «Bis zum Abend passirten wir die Dörfer Mormysch (15 W.), Semiwerstowa (24 W.)»",
+       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00448"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.967,
+     52.3
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:1492811"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-vostrovo",
+   "properties": {
+    "title": "Вострово (Острово)",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1893"
+      },
+      "end": {
+       "latest": "1893"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Вострово (Острово)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Wilhelm Radloff, 1893: «in der Nacht Ostrowo (28 W.)»",
+       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00448"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.627,
+     52.138
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:1486773"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-iliysk_ili_river",
+   "properties": {
+    "title": "Илийский (переправа через Или)",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "KZ"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1893"
+      },
+      "end": {
+       "latest": "1893"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Илийский (переправа через Или)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Wilhelm Radloff, 1893: «den ich noch im Jahre 1862 vorfand»",
+       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00514"
+      },
+      {
+       "label": "Wilhelm Radloff, 1893: «am Karatal, Koksu und Ili, wo auch jetzt der schöne TJferwald verschwunden ist»",
+       "@id": "https://iter-sibiricum.ru/#book-radloff1893-p00514"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.06304,
+     43.86681
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:1519948"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-abu_hureyra",
+   "properties": {
+    "title": "Абу-Хурейра",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "SY"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1904"
+      },
+      "end": {
+       "latest": "1904"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Абу-Хурейра",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Earl of Ronaldshay, 1904: «between Meskineh and Abu Hurareh, a ruined fort a day's journey farther east»",
+       "@id": "https://iter-sibiricum.ru/#book-ronaldshay1904-p00340"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     38.4,
+     35.87
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-bayramaly",
+   "properties": {
+    "title": "Байрам-Али",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "TM"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1904"
+      },
+      "end": {
+       "latest": "1904"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Байрам-Али",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Earl of Ronaldshay, 1904: «ten miles away from the present town, close to the station of Bairam Ali»",
+       "@id": "https://iter-sibiricum.ru/#book-ronaldshay1904-p00740"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     62.167,
+     37.619
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:1219762"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-aa_lielupe_crossing_at_mitau",
+   "properties": {
+    "title": "Аа Курляндская (Лиелупе), переправа у Митавы",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "LV"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1837"
+      },
+      "end": {
+       "latest": "1837"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Аа Курляндская (Лиелупе), переправа у Митавы",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Gustav Rose, 1837: «Die Ueberfahrt über die Aa am Morgen des 24sten ging ‚trotz des hohen Wassers recht gut»",
+       "@id": "https://iter-sibiricum.ru/#book-rose1837-p00224"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.73,
+     56.655
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-bisertskaya_fortress_afanasyevskoye",
+   "properties": {
+    "title": "Бисертская крепость (Афанасьевское)",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1837"
+      },
+      "end": {
+       "latest": "1837"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Бисертская крепость (Афанасьевское)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Gustav Rose, 1837: «entfernten Dorfe Bisserskaja erreichten wir diese Gebirgskette selbst»",
+       "@id": "https://iter-sibiricum.ru/#book-rose1837-p00564"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     58.29,
+     56.823
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-klenovskaya_gora",
+   "properties": {
+    "title": "Клёновская гора",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1837"
+      },
+      "end": {
+       "latest": "1837"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Клёновская гора",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Gustav Rose, 1837: «nach diesem Dorfe auch der Klenowskische Berg (Klenowskaja Gora) genannt, 1094 Fuss»",
+       "@id": "https://iter-sibiricum.ru/#book-rose1837-p00566"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     58.549,
+     56.804
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:12237771"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-neyva_river_ferry_at_alapayevsk_2",
+   "properties": {
+    "title": "Паром через Нейву у Алапаевска",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1837"
+      },
+      "end": {
+       "latest": "1837"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Паром через Нейву у Алапаевска",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Gustav Rose, 1837: «setzten wir mittelst einer Fähre über die Neiwa»",
+       "@id": "https://iter-sibiricum.ru/#book-rose1837-p01735"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     61.7,
+     57.845
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-beryozovka_river",
+   "properties": {
+    "title": "Берёзовка",
+    "src": "route_stop",
+    "coord_source": "geonames_ctx",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "KZ"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1829"
+      },
+      "end": {
+       "latest": "1829"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Берёзовка",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Carl Friedrich von Ledebour, 1829: «reichten twir Das Ufer der Berefomfa, und riften nun neben demselben fort»",
+       "@id": "https://iter-sibiricum.ru/#book-ledebour1829-p00580"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.86283,
+     49.21301
+    ],
+    "certainty": "less-certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:1533982"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-voykarskiye_winter_yurts",
+   "properties": {
+    "title": "Войкарские зимние юрты",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1885"
+      },
+      "end": {
+       "latest": "1885"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Войкарские зимние юрты",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Stephen Sommier, 1885: «Poco dopo avere attraversato l' imboccatura del Voikar, giungemmo alle»",
+       "@id": "https://iter-sibiricum.ru/#book-sommier1885-p01495"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     64.611,
+     65.665
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:1488035"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-karagayskiy",
+   "properties": {
+    "title": "Карагайская (у автора «Тараганская»)",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1885"
+      },
+      "end": {
+       "latest": "1885"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Карагайская (у автора «Тараганская»)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Stephen Sommier, 1885: «Taragànskaia 24 »»",
+       "@id": "https://iter-sibiricum.ru/#book-sommier1885-p03524"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     59.513,
+     54.121
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:552881"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-askarovo",
+   "properties": {
+    "title": "Аскарова (Абзелилова)",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1885"
+      },
+      "end": {
+       "latest": "1885"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Аскарова (Абзелилова)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Stephen Sommier, 1885: «Absdflova (Askàrova), 589»",
+       "@id": "https://iter-sibiricum.ru/#book-sommier1885-p03612"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     58.517,
+     53.333
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:580584"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-kamennoozyornoye",
+   "properties": {
+    "title": "Каменная (Каменноозёрная)",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1885"
+      },
+      "end": {
+       "latest": "1885"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Каменная (Каменноозёрная)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Stephen Sommier, 1885: «Kiminka (Kàmennaia) 25 »»",
+       "@id": "https://iter-sibiricum.ru/#book-sommier1885-p03548"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.565,
+     51.774
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:553512"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-chernavskoye",
+   "properties": {
+    "title": "Чернавская",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1885"
+      },
+      "end": {
+       "latest": "1885"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Чернавская",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Stephen Sommier, 1885: «t Ciorndfek, 588.»",
+       "@id": "https://iter-sibiricum.ru/#book-sommier1885-p03685"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     65.11333,
+     54.99472
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:1508124"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-lena_pillars",
+   "properties": {
+    "title": "Ленские столбы",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1847"
+      },
+      "end": {
+       "latest": "1901"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Ленские столбы",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "George Simpson, 1847: «I allude to the perpendicular rocks of great height on the right bank of the river, very appropi-iately called stolby»",
+       "@id": "https://iter-sibiricum.ru/#book-gsimpson1847-p00997"
+      },
+      {
+       "label": "Jonas Stadling, 1901: «On a sunny day we passed the \"Pillars of the Lena,\"»",
+       "@id": "https://iter-sibiricum.ru/#book-stadling1901-p00283"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.35,
+     61.1
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-turukhansk_staroturukhansk",
+   "properties": {
+    "title": "Туруханск (Старотуруханск)",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1901"
+      },
+      "end": {
+       "latest": "1901"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Туруханск (Старотуруханск)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Jonas Stadling, 1901: «We spent three days in Turukansk»",
+       "@id": "https://iter-sibiricum.ru/#book-stadling1901-p00705"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     87.61667,
+     65.9
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-yasnaya_polyana",
+   "properties": {
+    "title": "Ясная Поляна",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1901"
+      },
+      "end": {
+       "latest": "1901"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Ясная Поляна",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Jonas Stadling, 1901: «After having spent a few days at Yasnaya Polyana, the estate of Count Leo Tolstoy»",
+       "@id": "https://iter-sibiricum.ru/#book-stadling1901-p00715"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     37.52439,
+     54.06858
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-aldan_river_mouth",
+   "properties": {
+    "title": "Алдан (устье)",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1901"
+      },
+      "end": {
+       "latest": "1901"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Алдан (устье)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Jonas Stadling, 1901: «Having received its great tributaries, the Aldan and the Vilui, the Lena gives the impression of an interminable broad i»",
+       "@id": "https://iter-sibiricum.ru/#book-stadling1901-p00402"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     129.546,
+     63.447
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:2027967"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-cape_osaki_easternmost_point_of_honshu",
+   "properties": {
+    "title": "мыс Осаки (восточная оконечность Хонсю)",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "T"
+    ],
+    "ccodes": [
+     "JP"
+    ]
+   },
+   "types": [
+    {
+     "label": "элемент рельефа"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1861"
+      },
+      "end": {
+       "latest": "1861"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "мыс Осаки (восточная оконечность Хонсю)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Henry Arthur Tilley, 1861: «When off Osaki, the most easterly cape of Nipon, We received a succession of fiery squalls»",
+       "@id": "https://iter-sibiricum.ru/#book-tilley1861-p00724"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     142.07,
+     39.545
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-somon_river_salmon_river",
+   "properties": {
+    "title": "река Сомон",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "H"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "водный объект"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1861"
+      },
+      "end": {
+       "latest": "1861"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "река Сомон",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Henry Arthur Tilley, 1861: «we reached the Salmon River—a pretty stream»",
+       "@id": "https://iter-sibiricum.ru/#book-tilley1861-p00827"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.75,
+     51.467
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:2121078"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-sybille_bay_2",
+   "properties": {
+    "title": "бухта Сибиллы",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "H"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "водный объект"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1859"
+      },
+      "end": {
+       "latest": "1859"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "бухта Сибиллы",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "J. M. Tronson, 1859: «till we reached Sybille Bay, a distance of twenty-seven miles from our last anchorage»",
+       "@id": "https://iter-sibiricum.ru/#book-tronson1859-p01244"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     136.32,
+     44.75
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-karachi_railway_station",
+   "properties": {
+    "title": "Карачи, станция",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1911"
+      },
+      "end": {
+       "latest": "1911"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Карачи, станция",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Samuel Turner, 1911: «Our next settlement of importance was Karachi, 20 miles from the station of that name»",
+       "@id": "https://iter-sibiricum.ru/#book-turner1905-p00293"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.96958,
+     55.34961
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-krasny_yar",
+   "properties": {
+    "title": "Красный Яр",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1911"
+      },
+      "end": {
+       "latest": "1911"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Красный Яр",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Samuel Turner, 1911: «It was half-past seven when we reached Krasnobaisk»",
+       "@id": "https://iter-sibiricum.ru/#book-turner1905-p00405"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     85.338,
+     52.358
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:1501894"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-barancha_on_the_barancha_river_near_kuya",
+   "properties": {
+    "title": "Баранча (у реки Баранчи, близ Куягана)",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1911"
+      },
+      "end": {
+       "latest": "1911"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Баранча (у реки Баранчи, близ Куягана)",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Samuel Turner, 1911: «We reached Barancha at about noon, having enjoyed the journey immensely»",
+       "@id": "https://iter-sibiricum.ru/#book-turner1905-p00410"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.9,
+     51.77
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-abay",
+   "properties": {
+    "title": "Абай",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1911"
+      },
+      "end": {
+       "latest": "1911"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Абай",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Samuel Turner, 1911: «We were very glad when we reached Abbi»",
+       "@id": "https://iter-sibiricum.ru/#book-turner1905-p00419"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     85.055,
+     50.434
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:1512207"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-okushiri",
+   "properties": {
+    "title": "остров Окусири",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "T"
+    ],
+    "ccodes": [
+     "JP"
+    ]
+   },
+   "types": [
+    {
+     "label": "элемент рельефа"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1856"
+      },
+      "end": {
+       "latest": "1856"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "остров Окусири",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Bernard Whittingham, 1856: «were slowly passing between a long hilly island, thickly covered with timber»",
+       "@id": "https://iter-sibiricum.ru/#book-whittingham1856-p00328"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.47,
+     42.159
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:2038729"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-cape_trafalgar",
+   "properties": {
+    "title": "мыс Трафальгар",
+    "src": "route_stop",
+    "coord_source": "estimate_manual",
+    "precision": "",
+    "fclasses": [
+     "T"
+    ],
+    "ccodes": [
+     "ES"
+    ]
+   },
+   "types": [
+    {
+     "label": "элемент рельефа"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1856"
+      },
+      "end": {
+       "latest": "1856"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "мыс Трафальгар",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Bernard Whittingham, 1856: «within sight of the low shores of Trafalgar»",
+       "@id": "https://iter-sibiricum.ru/#book-whittingham1856-p01051"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -6.035,
+     36.183
+    ],
+    "certainty": "less-certain"
+   },
+   "links": []
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-polyakovskaya",
+   "properties": {
+    "title": "Полякова",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1885"
+      },
+      "end": {
+       "latest": "1885"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Полякова",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Stephen Sommier, 1885: «t Poliakóva, 588.»",
+       "@id": "https://iter-sibiricum.ru/#book-sommier1885-p04010"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     65.9726,
+     56.1234
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:1494473"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-pukhovaya",
+   "properties": {
+    "title": "Пухова",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1885"
+      },
+      "end": {
+       "latest": "1885"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Пухова",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Stephen Sommier, 1885: «f Pùkova, 588.»",
+       "@id": "https://iter-sibiricum.ru/#book-sommier1885-p04029"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     65.81639,
+     55.94667
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:1542814"
+    }
+   ]
+  },
+  {
+   "type": "Feature",
+   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-koshkino",
+   "properties": {
+    "title": "Кошкина",
+    "src": "route_stop",
+    "coord_source": "geonames",
+    "precision": "",
+    "fclasses": [
+     "P"
+    ],
+    "ccodes": [
+     "RU"
+    ]
+   },
+   "types": [
+    {
+     "label": "населённый пункт"
+    }
+   ],
+   "when": {
+    "timespans": [
+     {
+      "start": {
+       "earliest": "1885"
+      },
+      "end": {
+       "latest": "1885"
+      }
+     }
+    ]
+   },
+   "names": [
+    {
+     "toponym": "Кошкина",
+     "lang": "ru",
+     "citations": [
+      {
+       "label": "Stephen Sommier, 1885: «f Kóskina, 588.»",
+       "@id": "https://iter-sibiricum.ru/#book-sommier1885-p03824"
+      }
+     ]
+    }
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     65.55778,
+     55.63806
+    ],
+    "certainty": "certain"
+   },
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:1502405"
     }
    ]
   }
