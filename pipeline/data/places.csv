@@ -52,7 +52,7 @@ angara,р. Ангара,\bAngara\w*,east_siberia,True,river,57.0,100.0,manual ce
 listvyanka,Листвянка,\bListv[ie]ni?t?c?h\w*|\bListvianka\b,east_siberia,True,village,51.856,104.866,manual (approximate; verify)
 verkhneudinsk,Верхнеудинск (Улан-Удэ),\bVer(?:kh?|ch)[nu][eiy]?[- ]?[OU]u?dinsk\w*|\bWerchne-?Udinsk\w*,east_siberia,True,city,51.8272,107.6063,geonames_cities1000:Ulan-Ude|Respublika Buryatiya
 kiakhta,Кяхта,\bKi[aä]k?h?c?h?ta\w*|\bKjachta\w*|\bKiaxta\b,east_siberia,True,town,50.3574,106.4503,geonames_cities1000:Kyakhta|Respublika Buryatiya
-selenginsk,Селенгинск,\bSelenginsk\w*,east_siberia,True,village,51.3,106.88,manual (approximate; verify)
+selenginsk,Селенгинск,\bSelenginsk\w*,east_siberia,True,village,51.1,106.68333,geonames:2016066
 chita,Чита,\bT?[CT]s?chita\w*|\bChita\b,east_siberia,True,city,52.0317,113.5009,geonames_cities1000:Chita|Transbaikal Territory
 nerchinsk,Нерчинск,\bNer[ct]s?chinsk\w*|\bNerchinsk\b,east_siberia,True,town,51.9833,116.5833,geonames_cities1000:Nerchinsk|Transbaikal Territory
 sretensk,Сретенск,\bS[tr]?r[ei]e?t[ei]nsk\w*,east_siberia,True,town,52.2478,117.7083,geonames_cities1000:Sretensk|Transbaikal Territory
