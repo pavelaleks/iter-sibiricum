@@ -38,9 +38,9 @@ window.SibMap = (() => {
       // d3-geo ждёт внешние кольца по часовой стрелке, GeoJSON (RFC 7946) хранит их против — кольца разворачиваются.
       const AGm = {}; ((o.areaGeo && o.areaGeo.features) || []).forEach((f) => f.properties.groups.forEach((g) => (AGm[g] ||= []).push(f)));
       const rw = (g) => ({type: g.type, coordinates: g.type === 'Polygon' ? g.coordinates.map((r) => r.slice().reverse()) : g.coordinates.map((p) => p.map((r) => r.slice().reverse()))});
-      o.areas.forEach((gr) => (AGm[gr.id] || []).forEach((f) => A.push({gr, geom: rw(f.geometry), term: f.properties.term})));  // только ареалы с карты 1914 г.
+      o.areas.forEach((gr) => (AGm[gr.id] || []).forEach((f) => A.push({gr, geom: rw(f.geometry), term: f.properties.term, tl: f.properties.term_lat, te: f.properties.term_en})));  // только ареалы с карты 1914 г.
       g.append('g').selectAll('path').data(A).join('path').attr('class', (d) => 'area' + (o.focusGroup === d.gr.id ? ' hi' : '')).attr('d', (d) => path(d.geom))
-        .on('mousemove', (ev, d) => show(ev, `<b>${esc(EN ? d.gr.name_en : d.gr.name)}</b>${EN ? '' : esc(d.gr.name_en) + '<br>'}${d.term ? T(`по этнографической карте 1914 г.: «${esc(d.term)}»`, `after the 1914 ethnographic map: “${esc(d.term)}”`) : T('схематичный ареал около 1900 г.', 'schematic area, c. 1900')}<br>${ment(d.gr.mentions)} ${T('в', 'in')} ${books(d.gr.works)}`))
+        .on('mousemove', (ev, d) => show(ev, `<b>${esc(EN ? d.gr.name_en : d.gr.name)}</b>${EN ? '' : esc(d.gr.name_en) + '<br>'}${d.term ? T(`по этнографической карте 1914 г.: «${esc(d.term)}»`, `after the 1914 ethnographic map, labelled <i>${esc(d.tl)}</i> (“${esc(d.te)}”)`) : T('схематичный ареал около 1900 г.', 'schematic area, c. 1900')}<br>${ment(d.gr.mentions)} ${T('в', 'in')} ${books(d.gr.works)}`))
         .on('mouseleave', hide).on('click', (ev, d) => o.onGroup && o.onGroup(d.gr.id));
     }
     const workById = Object.fromEntries((o.works || []).map((w) => [w.id, w]));
