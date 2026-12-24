@@ -8,8 +8,8 @@ for w,v in d.items():
     for s in v['stops']:
         if s['lat'] is not None: KN[stem(s['name'])].append((s['lat'],s['lon'],'site',s['name'],w,s.get('coord_source') or ''))
 for p in json.load(open(S+'data/places.json')): KN[stem(p['name'])].append((p['lat'],p['lon'],'site',p['name'],'',p['coord']))
-US={'niedieck1909','meakin1901','gsimpson1847','hooper1853','kittlitz1858','tilley1861','lansdell1883','tytgat1901'}
-FAR={'BR','ZA','UY','AR','PF','ID','PH','GU','FM','SH','IQ','TH','TW','LK','CL','CV','ES','PT'}; FARB={'pistor1905','ronaldshay1904','tilley1861','tronson1859','whittingham1856','kittlitz1858','gsimpson1847','hooper1853','tytgat1901','guillemard1889','cotteau1885'}
+US={'niedieck1909','meakin1901','gsimpson1847','hooper1853','kittlitz1858','tilley1861','lansdell1883','tytgat1901','scarfoglio1909'}
+FAR={'BR','ZA','UY','AR','PF','ID','PH','GU','FM','SH','IQ','TH','TW','LK','CL','CV','ES','PT'}; FARB={'asselin1911','cipolla1919','pistor1905','ronaldshay1904','tilley1861','tronson1859','whittingham1856','kittlitz1858','gsimpson1847','hooper1853','tytgat1901','guillemard1889','cotteau1885'}
 POP={'P':0,'H':1,'T':1,'S':2,'L':2}
 def cands(w,r):
     C={}
@@ -24,7 +24,8 @@ def cands(w,r):
             C[(round(la,3),round(lo,3))]=min(C.get((round(la,3),round(lo,3)),(1e9,)),(pen,'site:'+n+('|'+cs if cs else ''),la,lo))
         for i in I.get(k,())[:4000]:
             g=rows[i]
-            if g[6]=='US' and g[2]<51 and g[5]<100000 and not (w in('gsimpson1847','tilley1861') and g[2]<23 and g[3]<-150): continue
+            if w=='scarfoglio1909' and g[6]=='CA': continue
+            if w!='scarfoglio1909' and g[6]=='US' and g[2]<51 and g[5]<100000 and not (w in('gsimpson1847','tilley1861') and g[2]<23 and g[3]<-150): continue
             if w not in US and g[6] in('US','CA'): continue
             if g[6] in FAR and w not in FARB: continue
             if '(historical)' in g[1]: continue
