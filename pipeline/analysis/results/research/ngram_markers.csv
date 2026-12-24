@@ -1,13 +1,13 @@
 work_id,marker,count,edition_year,jy,text_language,nat_group,period,words_siberia,decade
-atkinson1858,savage(s),8,1858,1848,en,british,P1 до 1855,72370,1840
-atkinson1858,barbarous/barbarian,2,1858,1848,en,british,P1 до 1855,72370,1840
-atkinson1858,race(s),8,1858,1848,en,british,P1 до 1855,72370,1840
-atkinson1858,tribe(s),20,1858,1848,en,british,P1 до 1855,72370,1840
-atkinson1858,natives,1,1858,1848,en,british,P1 до 1855,72370,1840
-atkinson1858,exile(s),1,1858,1848,en,british,P1 до 1855,72370,1840
-atkinson1858,convict(s),8,1858,1848,en,british,P1 до 1855,72370,1840
-atkinson1858,yasak/tribute,2,1858,1848,en,british,P1 до 1855,72370,1840
-atkinson1858,vodka,2,1858,1848,en,british,P1 до 1855,72370,1840
+atkinson1858,savage(s),8,1858,1847,en,british,P1 до 1855,72370,1840
+atkinson1858,barbarous/barbarian,2,1858,1847,en,british,P1 до 1855,72370,1840
+atkinson1858,race(s),8,1858,1847,en,british,P1 до 1855,72370,1840
+atkinson1858,tribe(s),20,1858,1847,en,british,P1 до 1855,72370,1840
+atkinson1858,natives,1,1858,1847,en,british,P1 до 1855,72370,1840
+atkinson1858,exile(s),1,1858,1847,en,british,P1 до 1855,72370,1840
+atkinson1858,convict(s),8,1858,1847,en,british,P1 до 1855,72370,1840
+atkinson1858,yasak/tribute,2,1858,1847,en,british,P1 до 1855,72370,1840
+atkinson1858,vodka,2,1858,1847,en,british,P1 до 1855,72370,1840
 atkinson1860,savage(s),16,1860,1848,en,british,P1 до 1855,82418,1840
 atkinson1860,barbarous/barbarian,2,1860,1848,en,british,P1 до 1855,82418,1840
 atkinson1860,civilised/civilized,7,1860,1848,en,british,P1 до 1855,82418,1840
@@ -74,7 +74,7 @@ castren1856,shaman,37,1856,1845,de,finnish,P1 до 1855,115729,1840
 castren1856,civilisation (fr),7,1856,1845,de,finnish,P1 до 1855,115729,1840
 castren1856,Wilde (de),1,1856,1845,de,finnish,P1 до 1855,115729,1840
 castren1856,Eingeborene (de),2,1856,1845,de,finnish,P1 до 1855,115729,1840
-cipolla1919,Russified,1,1919,1918,it,italian,P5 1918–1930,14820,1910
+cipolla1919,Russified,1,1924,1923,it,italian,P5 1918–1930,14820,1920
 cochrane1829,savage(s),15,1829,1820,en,british,P1 до 1855,125972,1820
 cochrane1829,barbarous/barbarian,4,1829,1820,en,british,P1 до 1855,125972,1820
 cochrane1829,civilised/civilized,11,1829,1820,en,british,P1 до 1855,125972,1820
@@ -92,20 +92,20 @@ cochrane1829,shaman,8,1829,1820,en,british,P1 до 1855,125972,1820
 cochrane1829,yasak/tribute,21,1829,1820,en,british,P1 до 1855,125972,1820
 cochrane1829,vodka,15,1829,1820,en,british,P1 до 1855,125972,1820
 cochrane1829,civilisation (fr),1,1829,1820,en,british,P1 до 1855,125972,1820
-colquhoun1900,savage(s),3,1900,1899,en,british,P3 1881–1904,26127,1890
-colquhoun1900,primitive,6,1900,1899,en,british,P3 1881–1904,26127,1890
-colquhoun1900,civilised/civilized,3,1900,1899,en,british,P3 1881–1904,26127,1890
-colquhoun1900,civilisation,1,1900,1899,en,british,P3 1881–1904,26127,1890
-colquhoun1900,race(s),5,1900,1899,en,british,P3 1881–1904,26127,1890
-colquhoun1900,tribe(s),13,1900,1899,en,british,P3 1881–1904,26127,1890
-colquhoun1900,natives,7,1900,1899,en,british,P3 1881–1904,26127,1890
-colquhoun1900,aborigines,3,1900,1899,en,british,P3 1881–1904,26127,1890
-colquhoun1900,extinct/dying out,3,1900,1899,en,british,P3 1881–1904,26127,1890
-colquhoun1900,exile(s),4,1900,1899,en,british,P3 1881–1904,26127,1890
-colquhoun1900,convict(s),3,1900,1899,en,british,P3 1881–1904,26127,1890
-colquhoun1900,settler(s)/colonist(s),15,1900,1899,en,british,P3 1881–1904,26127,1890
-colquhoun1900,yasak/tribute,2,1900,1899,en,british,P3 1881–1904,26127,1890
-colquhoun1900,vodka,2,1900,1899,en,british,P3 1881–1904,26127,1890
+colquhoun1900,savage(s),3,1900,1898,en,british,P3 1881–1904,26127,1890
+colquhoun1900,primitive,6,1900,1898,en,british,P3 1881–1904,26127,1890
+colquhoun1900,civilised/civilized,3,1900,1898,en,british,P3 1881–1904,26127,1890
+colquhoun1900,civilisation,1,1900,1898,en,british,P3 1881–1904,26127,1890
+colquhoun1900,race(s),5,1900,1898,en,british,P3 1881–1904,26127,1890
+colquhoun1900,tribe(s),13,1900,1898,en,british,P3 1881–1904,26127,1890
+colquhoun1900,natives,7,1900,1898,en,british,P3 1881–1904,26127,1890
+colquhoun1900,aborigines,3,1900,1898,en,british,P3 1881–1904,26127,1890
+colquhoun1900,extinct/dying out,3,1900,1898,en,british,P3 1881–1904,26127,1890
+colquhoun1900,exile(s),4,1900,1898,en,british,P3 1881–1904,26127,1890
+colquhoun1900,convict(s),3,1900,1898,en,british,P3 1881–1904,26127,1890
+colquhoun1900,settler(s)/colonist(s),15,1900,1898,en,british,P3 1881–1904,26127,1890
+colquhoun1900,yasak/tribute,2,1900,1898,en,british,P3 1881–1904,26127,1890
+colquhoun1900,vodka,2,1900,1898,en,british,P3 1881–1904,26127,1890
 cotteau1885,primitive,4,1885,1881,fr,french,P3 1881–1904,67549,1880
 cotteau1885,civilisation,3,1885,1881,fr,french,P3 1881–1904,67549,1880
 cotteau1885,race(s),17,1885,1881,fr,french,P3 1881–1904,67549,1880
@@ -290,12 +290,12 @@ felinska1854,settler(s)/colonist(s),2,1854,1839,en,polish,P1 до 1855,106647,18
 felinska1854,shaman,4,1854,1839,en,polish,P1 до 1855,106647,1830
 felinska1854,yasak/tribute,5,1854,1839,en,polish,P1 до 1855,106647,1830
 felinska1854,vodka,6,1854,1839,en,polish,P1 до 1855,106647,1830
-fell1916,primitive,1,1916,1900,en,british,P3 1881–1904,32129,1900
-fell1916,civilised/civilized,3,1916,1900,en,british,P3 1881–1904,32129,1900
-fell1916,civilisation,4,1916,1900,en,british,P3 1881–1904,32129,1900
-fell1916,race(s),7,1916,1900,en,british,P3 1881–1904,32129,1900
-fell1916,settler(s)/colonist(s),1,1916,1900,en,british,P3 1881–1904,32129,1900
-fell1916,vodka,13,1916,1900,en,british,P3 1881–1904,32129,1900
+fell1916,primitive,1,1916,1902,en,british,P3 1881–1904,32129,1900
+fell1916,civilised/civilized,3,1916,1902,en,british,P3 1881–1904,32129,1900
+fell1916,civilisation,4,1916,1902,en,british,P3 1881–1904,32129,1900
+fell1916,race(s),7,1916,1902,en,british,P3 1881–1904,32129,1900
+fell1916,settler(s)/colonist(s),1,1916,1902,en,british,P3 1881–1904,32129,1900
+fell1916,vodka,13,1916,1902,en,british,P3 1881–1904,32129,1900
 finsch1879,primitive,4,1879,1876,de,german,P2 1856–1880,145498,1870
 finsch1879,civilisation,3,1879,1876,de,german,P2 1856–1880,145498,1870
 finsch1879,Russified,7,1879,1876,de,german,P2 1856–1880,145498,1870
@@ -328,24 +328,24 @@ gaunt1919,exile(s),13,1919,1913,en,british,P4 1905–1917,27972,1910
 gaunt1919,convict(s),7,1919,1913,en,british,P4 1905–1917,27972,1910
 gaunt1919,settler(s)/colonist(s),1,1919,1913,en,british,P4 1905–1917,27972,1910
 gaunt1919,civilisation (fr),4,1919,1913,en,british,P4 1905–1917,27972,1910
-gerrare1903,savage(s),3,1903,1902,en,british,P3 1881–1904,46898,1900
-gerrare1903,barbarous/barbarian,1,1903,1902,en,british,P3 1881–1904,46898,1900
-gerrare1903,primitive,7,1903,1902,en,british,P3 1881–1904,46898,1900
-gerrare1903,civilised/civilized,4,1903,1902,en,british,P3 1881–1904,46898,1900
-gerrare1903,civilisation,4,1903,1902,en,british,P3 1881–1904,46898,1900
-gerrare1903,race(s),15,1903,1902,en,british,P3 1881–1904,46898,1900
-gerrare1903,tribe(s),11,1903,1902,en,british,P3 1881–1904,46898,1900
-gerrare1903,natives,18,1903,1902,en,british,P3 1881–1904,46898,1900
-gerrare1903,aborigines,2,1903,1902,en,british,P3 1881–1904,46898,1900
-gerrare1903,extinct/dying out,2,1903,1902,en,british,P3 1881–1904,46898,1900
-gerrare1903,Russified,1,1903,1902,en,british,P3 1881–1904,46898,1900
-gerrare1903,exile(s),20,1903,1902,en,british,P3 1881–1904,46898,1900
-gerrare1903,convict(s),14,1903,1902,en,british,P3 1881–1904,46898,1900
-gerrare1903,settler(s)/colonist(s),72,1903,1902,en,british,P3 1881–1904,46898,1900
-gerrare1903,shaman,3,1903,1902,en,british,P3 1881–1904,46898,1900
-gerrare1903,yasak/tribute,2,1903,1902,en,british,P3 1881–1904,46898,1900
-gerrare1903,vodka,1,1903,1902,en,british,P3 1881–1904,46898,1900
-gerrare1903,civilisation (fr),4,1903,1902,en,british,P3 1881–1904,46898,1900
+gerrare1903,savage(s),3,1903,1901,en,british,P3 1881–1904,46898,1900
+gerrare1903,barbarous/barbarian,1,1903,1901,en,british,P3 1881–1904,46898,1900
+gerrare1903,primitive,7,1903,1901,en,british,P3 1881–1904,46898,1900
+gerrare1903,civilised/civilized,4,1903,1901,en,british,P3 1881–1904,46898,1900
+gerrare1903,civilisation,4,1903,1901,en,british,P3 1881–1904,46898,1900
+gerrare1903,race(s),15,1903,1901,en,british,P3 1881–1904,46898,1900
+gerrare1903,tribe(s),11,1903,1901,en,british,P3 1881–1904,46898,1900
+gerrare1903,natives,18,1903,1901,en,british,P3 1881–1904,46898,1900
+gerrare1903,aborigines,2,1903,1901,en,british,P3 1881–1904,46898,1900
+gerrare1903,extinct/dying out,2,1903,1901,en,british,P3 1881–1904,46898,1900
+gerrare1903,Russified,1,1903,1901,en,british,P3 1881–1904,46898,1900
+gerrare1903,exile(s),20,1903,1901,en,british,P3 1881–1904,46898,1900
+gerrare1903,convict(s),14,1903,1901,en,british,P3 1881–1904,46898,1900
+gerrare1903,settler(s)/colonist(s),72,1903,1901,en,british,P3 1881–1904,46898,1900
+gerrare1903,shaman,3,1903,1901,en,british,P3 1881–1904,46898,1900
+gerrare1903,yasak/tribute,2,1903,1901,en,british,P3 1881–1904,46898,1900
+gerrare1903,vodka,1,1903,1901,en,british,P3 1881–1904,46898,1900
+gerrare1903,civilisation (fr),4,1903,1901,en,british,P3 1881–1904,46898,1900
 gowing1889,savage(s),3,1889,1886,en,british,P3 1881–1904,49768,1880
 gowing1889,barbarous/barbarian,1,1889,1886,en,british,P3 1881–1904,49768,1880
 gowing1889,primitive,1,1889,1886,en,british,P3 1881–1904,49768,1880
@@ -456,14 +456,14 @@ hill1854,settler(s)/colonist(s),8,1854,1847,en,british,P1 до 1855,140775,1840
 hill1854,yasak/tribute,1,1854,1847,en,british,P1 до 1855,140775,1840
 hill1854,vodka,9,1854,1847,en,british,P1 до 1855,140775,1840
 hill1854,civilisation (fr),11,1854,1847,en,british,P1 до 1855,140775,1840
-holman1825,savage(s),2,1825,1823,en,british,P1 до 1855,27827,1820
-holman1825,civilised/civilized,2,1825,1823,en,british,P1 до 1855,27827,1820
-holman1825,tribe(s),5,1825,1823,en,british,P1 до 1855,27827,1820
-holman1825,exile(s),11,1825,1823,en,british,P1 до 1855,27827,1820
-holman1825,convict(s),2,1825,1823,en,british,P1 до 1855,27827,1820
-holman1825,settler(s)/colonist(s),1,1825,1823,en,british,P1 до 1855,27827,1820
-holman1825,yasak/tribute,1,1825,1823,en,british,P1 до 1855,27827,1820
-holman1825,vodka,8,1825,1823,en,british,P1 до 1855,27827,1820
+holman1825,savage(s),2,1825,1822,en,british,P1 до 1855,27827,1820
+holman1825,civilised/civilized,2,1825,1822,en,british,P1 до 1855,27827,1820
+holman1825,tribe(s),5,1825,1822,en,british,P1 до 1855,27827,1820
+holman1825,exile(s),11,1825,1822,en,british,P1 до 1855,27827,1820
+holman1825,convict(s),2,1825,1822,en,british,P1 до 1855,27827,1820
+holman1825,settler(s)/colonist(s),1,1825,1822,en,british,P1 до 1855,27827,1820
+holman1825,yasak/tribute,1,1825,1822,en,british,P1 до 1855,27827,1820
+holman1825,vodka,8,1825,1822,en,british,P1 до 1855,27827,1820
 hooper1853,savage(s),5,1853,1848,en,british,P1 до 1855,31285,1840
 hooper1853,primitive,4,1853,1848,en,british,P1 до 1855,31285,1840
 hooper1853,civilised/civilized,4,1853,1848,en,british,P1 до 1855,31285,1840
@@ -483,23 +483,23 @@ hprice1919,race(s),7,1919,1915,en,british,P4 1905–1917,30065,1910
 hprice1919,tribe(s),1,1919,1915,en,british,P4 1905–1917,30065,1910
 hprice1919,natives,1,1919,1915,en,british,P4 1905–1917,30065,1910
 hprice1919,convict(s),2,1919,1915,en,british,P4 1905–1917,30065,1910
-jefferson1896,savage(s),2,1896,1895,en,british,P3 1881–1904,17614,1890
-jefferson1896,primitive,1,1896,1895,en,british,P3 1881–1904,17614,1890
-jefferson1896,civilisation,2,1896,1895,en,british,P3 1881–1904,17614,1890
-jefferson1896,race(s),6,1896,1895,en,british,P3 1881–1904,17614,1890
-jefferson1896,tribe(s),1,1896,1895,en,british,P3 1881–1904,17614,1890
-jefferson1896,exile(s),10,1896,1895,en,british,P3 1881–1904,17614,1890
-jefferson1896,convict(s),13,1896,1895,en,british,P3 1881–1904,17614,1890
-jefferson1897,primitive,7,1897,1896,en,british,P3 1881–1904,27715,1890
-jefferson1897,civilised/civilized,1,1897,1896,en,british,P3 1881–1904,27715,1890
-jefferson1897,civilisation,2,1897,1896,en,british,P3 1881–1904,27715,1890
-jefferson1897,race(s),3,1897,1896,en,british,P3 1881–1904,27715,1890
-jefferson1897,tribe(s),4,1897,1896,en,british,P3 1881–1904,27715,1890
-jefferson1897,aborigines,1,1897,1896,en,british,P3 1881–1904,27715,1890
-jefferson1897,Russified,1,1897,1896,en,british,P3 1881–1904,27715,1890
-jefferson1897,exile(s),10,1897,1896,en,british,P3 1881–1904,27715,1890
-jefferson1897,convict(s),3,1897,1896,en,british,P3 1881–1904,27715,1890
-jefferson1897,yasak/tribute,8,1897,1896,en,british,P3 1881–1904,27715,1890
+jefferson1896,savage(s),2,1896,1896,en,british,P3 1881–1904,17614,1890
+jefferson1896,primitive,1,1896,1896,en,british,P3 1881–1904,17614,1890
+jefferson1896,civilisation,2,1896,1896,en,british,P3 1881–1904,17614,1890
+jefferson1896,race(s),6,1896,1896,en,british,P3 1881–1904,17614,1890
+jefferson1896,tribe(s),1,1896,1896,en,british,P3 1881–1904,17614,1890
+jefferson1896,exile(s),10,1896,1896,en,british,P3 1881–1904,17614,1890
+jefferson1896,convict(s),13,1896,1896,en,british,P3 1881–1904,17614,1890
+jefferson1897,primitive,7,1897,1897,en,british,P3 1881–1904,27715,1890
+jefferson1897,civilised/civilized,1,1897,1897,en,british,P3 1881–1904,27715,1890
+jefferson1897,civilisation,2,1897,1897,en,british,P3 1881–1904,27715,1890
+jefferson1897,race(s),3,1897,1897,en,british,P3 1881–1904,27715,1890
+jefferson1897,tribe(s),4,1897,1897,en,british,P3 1881–1904,27715,1890
+jefferson1897,aborigines,1,1897,1897,en,british,P3 1881–1904,27715,1890
+jefferson1897,Russified,1,1897,1897,en,british,P3 1881–1904,27715,1890
+jefferson1897,exile(s),10,1897,1897,en,british,P3 1881–1904,27715,1890
+jefferson1897,convict(s),3,1897,1897,en,british,P3 1881–1904,27715,1890
+jefferson1897,yasak/tribute,8,1897,1897,en,british,P3 1881–1904,27715,1890
 joest1883,primitive,2,1883,1881,de,german,P3 1881–1904,52062,1880
 joest1883,civilisation,7,1883,1881,de,german,P3 1881–1904,52062,1880
 joest1883,shaman,4,1883,1881,de,german,P3 1881–1904,52062,1880
@@ -544,6 +544,21 @@ lansdell1883,settler(s)/colonist(s),19,1883,1879,en,british,P2 1856–1880,16414
 lansdell1883,shaman,18,1883,1879,en,british,P2 1856–1880,164142,1870
 lansdell1883,yasak/tribute,8,1883,1879,en,british,P2 1856–1880,164142,1870
 lansdell1883,vodka,26,1883,1879,en,british,P2 1856–1880,164142,1870
+lansdell1885,savage(s),1,1885,1882,en,british,P3 1881–1904,84873,1880
+lansdell1885,primitive,1,1885,1882,en,british,P3 1881–1904,84873,1880
+lansdell1885,civilised/civilized,1,1885,1882,en,british,P3 1881–1904,84873,1880
+lansdell1885,civilisation,4,1885,1882,en,british,P3 1881–1904,84873,1880
+lansdell1885,race(s),18,1885,1882,en,british,P3 1881–1904,84873,1880
+lansdell1885,tribe(s),19,1885,1882,en,british,P3 1881–1904,84873,1880
+lansdell1885,natives,31,1885,1882,en,british,P3 1881–1904,84873,1880
+lansdell1885,aborigines,1,1885,1882,en,british,P3 1881–1904,84873,1880
+lansdell1885,extinct/dying out,1,1885,1882,en,british,P3 1881–1904,84873,1880
+lansdell1885,exile(s),22,1885,1882,en,british,P3 1881–1904,84873,1880
+lansdell1885,convict(s),8,1885,1882,en,british,P3 1881–1904,84873,1880
+lansdell1885,settler(s)/colonist(s),37,1885,1882,en,british,P3 1881–1904,84873,1880
+lansdell1885,shaman,1,1885,1882,en,british,P3 1881–1904,84873,1880
+lansdell1885,yasak/tribute,6,1885,1882,en,british,P3 1881–1904,84873,1880
+lansdell1885,vodka,6,1885,1882,en,british,P3 1881–1904,84873,1880
 lasies1920,sauvages (fr),1,1920,1918,fr,french,P5 1918–1930,16508,1910
 latkinson1863,savage(s),1,1863,1848,en,british,P1 до 1855,62166,1840
 latkinson1863,civilised/civilized,3,1863,1848,en,british,P1 до 1855,62166,1840
@@ -559,14 +574,14 @@ ledebour1829,shaman,7,1829,1826,de,german,P1 до 1855,75891,1820
 ledebour1829,vodka,1,1829,1826,de,german,P1 до 1855,75891,1820
 ledebour1829,Wilde (de),1,1829,1826,de,german,P1 до 1855,75891,1820
 ledebour1829,Kultur (de),3,1829,1826,de,german,P1 до 1855,75891,1820
-legras1899,primitive,1,1899,1897,fr,french,P3 1881–1904,79795,1890
-legras1899,civilisation,15,1899,1897,fr,french,P3 1881–1904,79795,1890
-legras1899,race(s),7,1899,1897,fr,french,P3 1881–1904,79795,1890
-legras1899,natives,1,1899,1897,fr,french,P3 1881–1904,79795,1890
-legras1899,vodka,6,1899,1897,fr,french,P3 1881–1904,79795,1890
-legras1899,sauvages (fr),23,1899,1897,fr,french,P3 1881–1904,79795,1890
-legras1899,civilisation (fr),15,1899,1897,fr,french,P3 1881–1904,79795,1890
-legras1899,indigènes (fr),9,1899,1897,fr,french,P3 1881–1904,79795,1890
+legras1899,primitive,1,1899,1896,fr,french,P3 1881–1904,79795,1890
+legras1899,civilisation,15,1899,1896,fr,french,P3 1881–1904,79795,1890
+legras1899,race(s),7,1899,1896,fr,french,P3 1881–1904,79795,1890
+legras1899,natives,1,1899,1896,fr,french,P3 1881–1904,79795,1890
+legras1899,vodka,6,1899,1896,fr,french,P3 1881–1904,79795,1890
+legras1899,sauvages (fr),23,1899,1896,fr,french,P3 1881–1904,79795,1890
+legras1899,civilisation (fr),15,1899,1896,fr,french,P3 1881–1904,79795,1890
+legras1899,indigènes (fr),9,1899,1896,fr,french,P3 1881–1904,79795,1890
 leroybeaulieu1900,primitive,3,1900,1896,fr,french,P3 1881–1904,31871,1890
 leroybeaulieu1900,civilisation,3,1900,1896,fr,french,P3 1881–1904,31871,1890
 leroybeaulieu1900,race(s),10,1900,1896,fr,french,P3 1881–1904,31871,1890
@@ -583,25 +598,25 @@ lethbridge1915,convict(s),1,1915,1913,en,british,P4 1905–1917,12652,1910
 lethbridge1915,settler(s)/colonist(s),2,1915,1913,en,british,P4 1905–1917,12652,1910
 lethbridge1915,vodka,12,1915,1913,en,british,P4 1905–1917,12652,1910
 lethbridge1915,civilisation (fr),1,1915,1913,en,british,P4 1905–1917,12652,1910
-marsden1892,savage(s),3,1892,1891,en,british,P3 1881–1904,51883,1890
-marsden1892,barbarous/barbarian,1,1892,1891,en,british,P3 1881–1904,51883,1890
-marsden1892,primitive,5,1892,1891,en,british,P3 1881–1904,51883,1890
-marsden1892,civilised/civilized,1,1892,1891,en,british,P3 1881–1904,51883,1890
-marsden1892,civilisation,4,1892,1891,en,british,P3 1881–1904,51883,1890
-marsden1892,race(s),1,1892,1891,en,british,P3 1881–1904,51883,1890
-marsden1892,tribe(s),8,1892,1891,en,british,P3 1881–1904,51883,1890
-marsden1892,natives,34,1892,1891,en,british,P3 1881–1904,51883,1890
-marsden1892,extinct/dying out,1,1892,1891,en,british,P3 1881–1904,51883,1890
-marsden1892,exile(s),2,1892,1891,en,british,P3 1881–1904,51883,1890
-marsden1892,convict(s),11,1892,1891,en,british,P3 1881–1904,51883,1890
-marsden1892,yasak/tribute,2,1892,1891,en,british,P3 1881–1904,51883,1890
-marsden1892,vodka,2,1892,1891,en,british,P3 1881–1904,51883,1890
-marsden1892,civilisation (fr),4,1892,1891,en,british,P3 1881–1904,51883,1890
-maynard1859,civilisation,1,1859,1840,fr,french,P1 до 1855,37075,1840
-maynard1859,race(s),4,1859,1840,fr,french,P1 до 1855,37075,1840
-maynard1859,sauvages (fr),18,1859,1840,fr,french,P1 до 1855,37075,1840
-maynard1859,civilisation (fr),1,1859,1840,fr,french,P1 до 1855,37075,1840
-maynard1859,indigènes (fr),13,1859,1840,fr,french,P1 до 1855,37075,1840
+marsden1892,savage(s),3,1892,1890,en,british,P3 1881–1904,51883,1890
+marsden1892,barbarous/barbarian,1,1892,1890,en,british,P3 1881–1904,51883,1890
+marsden1892,primitive,5,1892,1890,en,british,P3 1881–1904,51883,1890
+marsden1892,civilised/civilized,1,1892,1890,en,british,P3 1881–1904,51883,1890
+marsden1892,civilisation,4,1892,1890,en,british,P3 1881–1904,51883,1890
+marsden1892,race(s),1,1892,1890,en,british,P3 1881–1904,51883,1890
+marsden1892,tribe(s),8,1892,1890,en,british,P3 1881–1904,51883,1890
+marsden1892,natives,34,1892,1890,en,british,P3 1881–1904,51883,1890
+marsden1892,extinct/dying out,1,1892,1890,en,british,P3 1881–1904,51883,1890
+marsden1892,exile(s),2,1892,1890,en,british,P3 1881–1904,51883,1890
+marsden1892,convict(s),11,1892,1890,en,british,P3 1881–1904,51883,1890
+marsden1892,yasak/tribute,2,1892,1890,en,british,P3 1881–1904,51883,1890
+marsden1892,vodka,2,1892,1890,en,british,P3 1881–1904,51883,1890
+marsden1892,civilisation (fr),4,1892,1890,en,british,P3 1881–1904,51883,1890
+maynard1859,civilisation,1,1859,1852,fr,french,P1 до 1855,37075,1850
+maynard1859,race(s),4,1859,1852,fr,french,P1 до 1855,37075,1850
+maynard1859,sauvages (fr),18,1859,1852,fr,french,P1 до 1855,37075,1850
+maynard1859,civilisation (fr),1,1859,1852,fr,french,P1 до 1855,37075,1850
+maynard1859,indigènes (fr),13,1859,1852,fr,french,P1 до 1855,37075,1850
 meakin1901,savage(s),2,1901,1900,en,british,P3 1881–1904,39243,1900
 meakin1901,primitive,1,1901,1900,en,british,P3 1881–1904,39243,1900
 meakin1901,civilised/civilized,3,1901,1900,en,british,P3 1881–1904,39243,1900
@@ -655,13 +670,13 @@ mpprice1912,convict(s),26,1912,1910,en,british,P4 1905–1917,47089,1910
 mpprice1912,settler(s)/colonist(s),18,1912,1910,en,british,P4 1905–1917,47089,1910
 mpprice1912,yasak/tribute,3,1912,1910,en,british,P4 1905–1917,47089,1910
 mpprice1912,vodka,12,1912,1910,en,british,P4 1905–1917,47089,1910
-muller1882,primitive,2,1882,1874,de,german,P2 1856–1880,63698,1870
-muller1882,civilisation,3,1882,1874,de,german,P2 1856–1880,63698,1870
-muller1882,inorodtsy,1,1882,1874,de,german,P2 1856–1880,63698,1870
-muller1882,shaman,23,1882,1874,de,german,P2 1856–1880,63698,1870
-muller1882,civilisation (fr),3,1882,1874,de,german,P2 1856–1880,63698,1870
-muller1882,Wilde (de),1,1882,1874,de,german,P2 1856–1880,63698,1870
-muller1882,Eingeborene (de),17,1882,1874,de,german,P2 1856–1880,63698,1870
+muller1882,primitive,2,1882,1873,de,german,P2 1856–1880,63698,1870
+muller1882,civilisation,3,1882,1873,de,german,P2 1856–1880,63698,1870
+muller1882,inorodtsy,1,1882,1873,de,german,P2 1856–1880,63698,1870
+muller1882,shaman,23,1882,1873,de,german,P2 1856–1880,63698,1870
+muller1882,civilisation (fr),3,1882,1873,de,german,P2 1856–1880,63698,1870
+muller1882,Wilde (de),1,1882,1873,de,german,P2 1856–1880,63698,1870
+muller1882,Eingeborene (de),17,1882,1873,de,german,P2 1856–1880,63698,1870
 nansen1914,savage(s),3,1914,1913,en,scandinavian,P4 1905–1917,135989,1910
 nansen1914,barbarous/barbarian,1,1914,1913,en,scandinavian,P4 1905–1917,135989,1910
 nansen1914,primitive,12,1914,1913,en,scandinavian,P4 1905–1917,135989,1910
@@ -683,15 +698,15 @@ nansen1914_no,race(s),13,1914,1913,no,scandinavian,P4 1905–1917,109642,1910
 nansen1914_no,vodka,10,1914,1913,no,scandinavian,P4 1905–1917,109642,1910
 nansen1914_no,civilisation (fr),4,1914,1913,no,scandinavian,P4 1905–1917,109642,1910
 nansen1914_no,Kultur (de),21,1914,1913,no,scandinavian,P4 1905–1917,109642,1910
-niedieck1909,savage(s),1,1909,1905,en,german,P4 1905–1917,17191,1900
-niedieck1909,civilised/civilized,1,1909,1905,en,german,P4 1905–1917,17191,1900
-niedieck1909,civilisation,3,1909,1905,en,german,P4 1905–1917,17191,1900
-niedieck1909,tribe(s),2,1909,1905,en,german,P4 1905–1917,17191,1900
-niedieck1909,natives,9,1909,1905,en,german,P4 1905–1917,17191,1900
-niedieck1909,aborigines,2,1909,1905,en,german,P4 1905–1917,17191,1900
-niedieck1909,extinct/dying out,1,1909,1905,en,german,P4 1905–1917,17191,1900
-niedieck1909,vodka,4,1909,1905,en,german,P4 1905–1917,17191,1900
-niedieck1909,civilisation (fr),3,1909,1905,en,german,P4 1905–1917,17191,1900
+niedieck1909,savage(s),1,1909,1906,en,german,P4 1905–1917,17191,1900
+niedieck1909,civilised/civilized,1,1909,1906,en,german,P4 1905–1917,17191,1900
+niedieck1909,civilisation,3,1909,1906,en,german,P4 1905–1917,17191,1900
+niedieck1909,tribe(s),2,1909,1906,en,german,P4 1905–1917,17191,1900
+niedieck1909,natives,9,1909,1906,en,german,P4 1905–1917,17191,1900
+niedieck1909,aborigines,2,1909,1906,en,german,P4 1905–1917,17191,1900
+niedieck1909,extinct/dying out,1,1909,1906,en,german,P4 1905–1917,17191,1900
+niedieck1909,vodka,4,1909,1906,en,german,P4 1905–1917,17191,1900
+niedieck1909,civilisation (fr),3,1909,1906,en,german,P4 1905–1917,17191,1900
 niemojowski1883,savage(s),19,1883,1863,en,polish,P2 1856–1880,65960,1860
 niemojowski1883,barbarous/barbarian,5,1883,1863,en,polish,P2 1856–1880,65960,1860
 niemojowski1883,primitive,23,1883,1863,en,polish,P2 1856–1880,65960,1860
@@ -708,17 +723,17 @@ niemojowski1883,shaman,41,1883,1863,en,polish,P2 1856–1880,65960,1860
 niemojowski1883,yasak/tribute,1,1883,1863,en,polish,P2 1856–1880,65960,1860
 niemojowski1883,vodka,7,1883,1863,en,polish,P2 1856–1880,65960,1860
 niemojowski1883,civilisation (fr),1,1883,1863,en,polish,P2 1856–1880,65960,1860
-norman1902,savage(s),1,1902,1901,en,british,P3 1881–1904,12550,1900
-norman1902,civilised/civilized,7,1902,1901,en,british,P3 1881–1904,12550,1900
-norman1902,uncivilised,1,1902,1901,en,british,P3 1881–1904,12550,1900
-norman1902,civilisation,5,1902,1901,en,british,P3 1881–1904,12550,1900
-norman1902,race(s),3,1902,1901,en,british,P3 1881–1904,12550,1900
-norman1902,natives,1,1902,1901,en,british,P3 1881–1904,12550,1900
-norman1902,extinct/dying out,1,1902,1901,en,british,P3 1881–1904,12550,1900
-norman1902,exile(s),7,1902,1901,en,british,P3 1881–1904,12550,1900
-norman1902,convict(s),14,1902,1901,en,british,P3 1881–1904,12550,1900
-norman1902,settler(s)/colonist(s),2,1902,1901,en,british,P3 1881–1904,12550,1900
-norman1902,civilisation (fr),5,1902,1901,en,british,P3 1881–1904,12550,1900
+norman1902,savage(s),1,1902,1899,en,british,P3 1881–1904,12550,1890
+norman1902,civilised/civilized,7,1902,1899,en,british,P3 1881–1904,12550,1890
+norman1902,uncivilised,1,1902,1899,en,british,P3 1881–1904,12550,1890
+norman1902,civilisation,5,1902,1899,en,british,P3 1881–1904,12550,1890
+norman1902,race(s),3,1902,1899,en,british,P3 1881–1904,12550,1890
+norman1902,natives,1,1902,1899,en,british,P3 1881–1904,12550,1890
+norman1902,extinct/dying out,1,1902,1899,en,british,P3 1881–1904,12550,1890
+norman1902,exile(s),7,1902,1899,en,british,P3 1881–1904,12550,1890
+norman1902,convict(s),14,1902,1899,en,british,P3 1881–1904,12550,1890
+norman1902,settler(s)/colonist(s),2,1902,1899,en,british,P3 1881–1904,12550,1890
+norman1902,civilisation (fr),5,1902,1899,en,british,P3 1881–1904,12550,1890
 ossendowski1922,primitive,1,1922,1920,en,polish,P5 1918–1930,24026,1920
 ossendowski1922,civilised/civilized,1,1922,1920,en,polish,P5 1918–1930,24026,1920
 ossendowski1922,tribe(s),4,1922,1920,en,polish,P5 1918–1930,24026,1920
@@ -727,14 +742,14 @@ ossendowski1922,convict(s),1,1922,1920,en,polish,P5 1918–1930,24026,1920
 ossendowski1922,settler(s)/colonist(s),20,1922,1920,en,polish,P5 1918–1930,24026,1920
 ossendowski1922,yasak/tribute,1,1922,1920,en,polish,P5 1918–1930,24026,1920
 ossendowski1922,vodka,2,1922,1920,en,polish,P5 1918–1930,24026,1920
-patursson1901,primitive,3,1901,1895,da,scandinavian,P3 1881–1904,84354,1890
-patursson1901,civilisation,1,1901,1895,da,scandinavian,P3 1881–1904,84354,1890
-patursson1901,race(s),5,1901,1895,da,scandinavian,P3 1881–1904,84354,1890
-patursson1901,Russified,2,1901,1895,da,scandinavian,P3 1881–1904,84354,1890
-patursson1901,shaman,26,1901,1895,da,scandinavian,P3 1881–1904,84354,1890
-patursson1901,vodka,3,1901,1895,da,scandinavian,P3 1881–1904,84354,1890
-patursson1901,civilisation (fr),1,1901,1895,da,scandinavian,P3 1881–1904,84354,1890
-patursson1901,Kultur (de),3,1901,1895,da,scandinavian,P3 1881–1904,84354,1890
+patursson1901,primitive,3,1901,1889,da,scandinavian,P3 1881–1904,84354,1880
+patursson1901,civilisation,1,1901,1889,da,scandinavian,P3 1881–1904,84354,1880
+patursson1901,race(s),5,1901,1889,da,scandinavian,P3 1881–1904,84354,1880
+patursson1901,Russified,2,1901,1889,da,scandinavian,P3 1881–1904,84354,1880
+patursson1901,shaman,26,1901,1889,da,scandinavian,P3 1881–1904,84354,1880
+patursson1901,vodka,3,1901,1889,da,scandinavian,P3 1881–1904,84354,1880
+patursson1901,civilisation (fr),1,1901,1889,da,scandinavian,P3 1881–1904,84354,1880
+patursson1901,Kultur (de),3,1901,1889,da,scandinavian,P3 1881–1904,84354,1880
 peel1894,primitive,1,1894,1893,en,british,P3 1881–1904,23816,1890
 peel1894,civilised/civilized,3,1894,1893,en,british,P3 1881–1904,23816,1890
 peel1894,uncivilised,2,1894,1893,en,british,P3 1881–1904,23816,1890
@@ -747,25 +762,25 @@ peel1894,settler(s)/colonist(s),4,1894,1893,en,british,P3 1881–1904,23816,1890
 peel1894,shaman,1,1894,1893,en,british,P3 1881–1904,23816,1890
 peel1894,vodka,3,1894,1893,en,british,P3 1881–1904,23816,1890
 peel1894,civilisation (fr),5,1894,1893,en,british,P3 1881–1904,23816,1890
-perryayscough1914,barbarous/barbarian,1,1914,1912,en,british,P4 1905–1917,21289,1910
-perryayscough1914,primitive,3,1914,1912,en,british,P4 1905–1917,21289,1910
-perryayscough1914,civilised/civilized,1,1914,1912,en,british,P4 1905–1917,21289,1910
-perryayscough1914,civilisation,2,1914,1912,en,british,P4 1905–1917,21289,1910
-perryayscough1914,race(s),6,1914,1912,en,british,P4 1905–1917,21289,1910
-perryayscough1914,settler(s)/colonist(s),12,1914,1912,en,british,P4 1905–1917,21289,1910
-perryayscough1914,yasak/tribute,1,1914,1912,en,british,P4 1905–1917,21289,1910
-perryayscough1914,vodka,2,1914,1912,en,british,P4 1905–1917,21289,1910
-perryayscough1914,civilisation (fr),2,1914,1912,en,british,P4 1905–1917,21289,1910
-piotrowski1863,savage(s),4,1863,1844,en,polish,P1 до 1855,14031,1840
-piotrowski1863,race(s),3,1863,1844,en,polish,P1 до 1855,14031,1840
-piotrowski1863,tribe(s),2,1863,1844,en,polish,P1 до 1855,14031,1840
-piotrowski1863,natives,5,1863,1844,en,polish,P1 до 1855,14031,1840
-piotrowski1863,extinct/dying out,1,1863,1844,en,polish,P1 до 1855,14031,1840
-piotrowski1863,exile(s),17,1863,1844,en,polish,P1 до 1855,14031,1840
-piotrowski1863,convict(s),19,1863,1844,en,polish,P1 до 1855,14031,1840
-pistor1905,primitive,1,1905,1902,de,german,P3 1881–1904,38117,1900
-pistor1905,Russified,1,1905,1902,de,german,P3 1881–1904,38117,1900
-pistor1905,Kultur (de),2,1905,1902,de,german,P3 1881–1904,38117,1900
+perryayscough1914,barbarous/barbarian,1,1914,1911,en,british,P4 1905–1917,21289,1910
+perryayscough1914,primitive,3,1914,1911,en,british,P4 1905–1917,21289,1910
+perryayscough1914,civilised/civilized,1,1914,1911,en,british,P4 1905–1917,21289,1910
+perryayscough1914,civilisation,2,1914,1911,en,british,P4 1905–1917,21289,1910
+perryayscough1914,race(s),6,1914,1911,en,british,P4 1905–1917,21289,1910
+perryayscough1914,settler(s)/colonist(s),12,1914,1911,en,british,P4 1905–1917,21289,1910
+perryayscough1914,yasak/tribute,1,1914,1911,en,british,P4 1905–1917,21289,1910
+perryayscough1914,vodka,2,1914,1911,en,british,P4 1905–1917,21289,1910
+perryayscough1914,civilisation (fr),2,1914,1911,en,british,P4 1905–1917,21289,1910
+piotrowski1863,savage(s),4,1863,1843,en,polish,P1 до 1855,14031,1840
+piotrowski1863,race(s),3,1863,1843,en,polish,P1 до 1855,14031,1840
+piotrowski1863,tribe(s),2,1863,1843,en,polish,P1 до 1855,14031,1840
+piotrowski1863,natives,5,1863,1843,en,polish,P1 до 1855,14031,1840
+piotrowski1863,extinct/dying out,1,1863,1843,en,polish,P1 до 1855,14031,1840
+piotrowski1863,exile(s),17,1863,1843,en,polish,P1 до 1855,14031,1840
+piotrowski1863,convict(s),19,1863,1843,en,polish,P1 до 1855,14031,1840
+pistor1905,primitive,1,1905,1901,de,german,P3 1881–1904,38117,1900
+pistor1905,Russified,1,1905,1901,de,german,P3 1881–1904,38117,1900
+pistor1905,Kultur (de),2,1905,1901,de,german,P3 1881–1904,38117,1900
 price1892,primitive,3,1892,1890,en,british,P3 1881–1904,42390,1890
 price1892,civilised/civilized,2,1892,1890,en,british,P3 1881–1904,42390,1890
 price1892,civilisation,4,1892,1890,en,british,P3 1881–1904,42390,1890
@@ -786,11 +801,11 @@ rabot1894,vodka,1,1894,1890,fr,french,P3 1881–1904,20623,1890
 rabot1894,sauvages (fr),11,1894,1890,fr,french,P3 1881–1904,20623,1890
 rabot1894,civilisation (fr),12,1894,1890,fr,french,P3 1881–1904,20623,1890
 rabot1894,indigènes (fr),70,1894,1890,fr,french,P3 1881–1904,20623,1890
-radloff1893,civilisation,7,1893,1860,de,german,P2 1856–1880,93980,1860
-radloff1893,shaman,17,1893,1860,de,german,P2 1856–1880,93980,1860
-radloff1893,civilisation (fr),7,1893,1860,de,german,P2 1856–1880,93980,1860
-radloff1893,Kultur (de),3,1893,1860,de,german,P2 1856–1880,93980,1860
-radloff1893,Eingeborene (de),39,1893,1860,de,german,P2 1856–1880,93980,1860
+radloff1893,civilisation,7,1893,1859,de,german,P2 1856–1880,93980,1850
+radloff1893,shaman,17,1893,1859,de,german,P2 1856–1880,93980,1850
+radloff1893,civilisation (fr),7,1893,1859,de,german,P2 1856–1880,93980,1850
+radloff1893,Kultur (de),3,1893,1859,de,german,P2 1856–1880,93980,1850
+radloff1893,Eingeborene (de),39,1893,1859,de,german,P2 1856–1880,93980,1850
 ready1904,exile(s),1,1904,1903,en,british,P3 1881–1904,2212,1900
 reid1899,civilisation,1,1899,1898,en,british,P3 1881–1904,17668,1890
 reid1899,race(s),1,1899,1898,en,british,P3 1881–1904,17668,1890
@@ -798,17 +813,17 @@ reid1899,exile(s),7,1899,1898,en,british,P3 1881–1904,17668,1890
 reid1899,convict(s),1,1899,1898,en,british,P3 1881–1904,17668,1890
 reid1899,settler(s)/colonist(s),2,1899,1898,en,british,P3 1881–1904,17668,1890
 reid1899,vodka,4,1899,1898,en,british,P3 1881–1904,17668,1890
-ronaldshay1904,savage(s),2,1904,1903,en,british,P3 1881–1904,12073,1900
-ronaldshay1904,barbarous/barbarian,1,1904,1903,en,british,P3 1881–1904,12073,1900
-ronaldshay1904,civilisation,1,1904,1903,en,british,P3 1881–1904,12073,1900
-ronaldshay1904,race(s),3,1904,1903,en,british,P3 1881–1904,12073,1900
-ronaldshay1904,tribe(s),1,1904,1903,en,british,P3 1881–1904,12073,1900
-ronaldshay1904,exile(s),1,1904,1903,en,british,P3 1881–1904,12073,1900
-ronaldshay1904,convict(s),2,1904,1903,en,british,P3 1881–1904,12073,1900
-ronaldshay1904,settler(s)/colonist(s),6,1904,1903,en,british,P3 1881–1904,12073,1900
-ronaldshay1904,yasak/tribute,2,1904,1903,en,british,P3 1881–1904,12073,1900
-ronaldshay1904,vodka,2,1904,1903,en,british,P3 1881–1904,12073,1900
-ronaldshay1904,civilisation (fr),1,1904,1903,en,british,P3 1881–1904,12073,1900
+ronaldshay1904,savage(s),2,1904,1902,en,british,P3 1881–1904,12073,1900
+ronaldshay1904,barbarous/barbarian,1,1904,1902,en,british,P3 1881–1904,12073,1900
+ronaldshay1904,civilisation,1,1904,1902,en,british,P3 1881–1904,12073,1900
+ronaldshay1904,race(s),3,1904,1902,en,british,P3 1881–1904,12073,1900
+ronaldshay1904,tribe(s),1,1904,1902,en,british,P3 1881–1904,12073,1900
+ronaldshay1904,exile(s),1,1904,1902,en,british,P3 1881–1904,12073,1900
+ronaldshay1904,convict(s),2,1904,1902,en,british,P3 1881–1904,12073,1900
+ronaldshay1904,settler(s)/colonist(s),6,1904,1902,en,british,P3 1881–1904,12073,1900
+ronaldshay1904,yasak/tribute,2,1904,1902,en,british,P3 1881–1904,12073,1900
+ronaldshay1904,vodka,2,1904,1902,en,british,P3 1881–1904,12073,1900
+ronaldshay1904,civilisation (fr),1,1904,1902,en,british,P3 1881–1904,12073,1900
 rose1837,civilisation,1,1837,1829,de,german,P1 до 1855,39703,1820
 rose1837,shaman,3,1837,1829,de,german,P1 до 1855,39703,1820
 rose1837,civilisation (fr),1,1837,1829,de,german,P1 до 1855,39703,1820
@@ -839,14 +854,14 @@ seebohm1882,exile(s),5,1882,1877,en,british,P2 1856–1880,16602,1870
 seebohm1882,yasak/tribute,1,1882,1877,en,british,P2 1856–1880,16602,1870
 seebohm1882,vodka,1,1882,1877,en,british,P2 1856–1880,16602,1870
 seebohm1882,civilisation (fr),1,1882,1877,en,british,P2 1856–1880,16602,1870
-sheepshanks1903,uncivilised,2,1903,1856,en,british,P2 1856–1880,9407,1850
-sheepshanks1903,civilisation,2,1903,1856,en,british,P2 1856–1880,9407,1850
-sheepshanks1903,race(s),4,1903,1856,en,british,P2 1856–1880,9407,1850
-sheepshanks1903,tribe(s),11,1903,1856,en,british,P2 1856–1880,9407,1850
-sheepshanks1903,aborigines,1,1903,1856,en,british,P2 1856–1880,9407,1850
-sheepshanks1903,Russified,1,1903,1856,en,british,P2 1856–1880,9407,1850
-sheepshanks1903,exile(s),1,1903,1856,en,british,P2 1856–1880,9407,1850
-sheepshanks1903,shaman,29,1903,1856,en,british,P2 1856–1880,9407,1850
+sheepshanks1903,uncivilised,2,1903,1867,en,british,P2 1856–1880,9407,1860
+sheepshanks1903,civilisation,2,1903,1867,en,british,P2 1856–1880,9407,1860
+sheepshanks1903,race(s),4,1903,1867,en,british,P2 1856–1880,9407,1860
+sheepshanks1903,tribe(s),11,1903,1867,en,british,P2 1856–1880,9407,1860
+sheepshanks1903,aborigines,1,1903,1867,en,british,P2 1856–1880,9407,1860
+sheepshanks1903,Russified,1,1903,1867,en,british,P2 1856–1880,9407,1860
+sheepshanks1903,exile(s),1,1903,1867,en,british,P2 1856–1880,9407,1860
+sheepshanks1903,shaman,29,1903,1867,en,british,P2 1856–1880,9407,1860
 simpson1898,savage(s),2,1898,1896,en,british,P3 1881–1904,74086,1890
 simpson1898,primitive,7,1898,1896,en,british,P3 1881–1904,74086,1890
 simpson1898,civilised/civilized,1,1898,1896,en,british,P3 1881–1904,74086,1890
@@ -917,6 +932,8 @@ tytgat1901,race(s),1,1901,1900,fr,french,P3 1881–1904,11026,1900
 tytgat1901,sauvages (fr),2,1901,1900,fr,french,P3 1881–1904,11026,1900
 ujfalvy1879,race(s),2,1879,1876,fr,central_european,P2 1856–1880,4821,1870
 ujfalvy1879,sauvages (fr),1,1879,1876,fr,central_european,P2 1856–1880,4821,1870
+ujfalvybourdon1880,sauvages (fr),2,1880,1876,fr,french,P2 1856–1880,8359,1870
+ujfalvybourdon1880,indigènes (fr),2,1880,1876,fr,french,P2 1856–1880,8359,1870
 vaydevaya1906,barbarous/barbarian,1,1906,1902,en,central_european,P3 1881–1904,6691,1900
 vaydevaya1906,primitive,4,1906,1902,en,central_european,P3 1881–1904,6691,1900
 vaydevaya1906,civilisation,1,1906,1902,en,central_european,P3 1881–1904,6691,1900
@@ -953,16 +970,16 @@ whittingham1856,extinct/dying out,1,1856,1854,en,british,P1 до 1855,17085,1850
 whittingham1856,exile(s),1,1856,1854,en,british,P1 до 1855,17085,1850
 whittingham1856,settler(s)/colonist(s),3,1856,1854,en,british,P1 до 1855,17085,1850
 whittingham1856,civilisation (fr),1,1856,1854,en,british,P1 до 1855,17085,1850
-whyte1871,savage(s),4,1871,1868,en,british,P2 1856–1880,39159,1860
-whyte1871,barbarous/barbarian,1,1871,1868,en,british,P2 1856–1880,39159,1860
-whyte1871,civilised/civilized,5,1871,1868,en,british,P2 1856–1880,39159,1860
-whyte1871,civilisation,4,1871,1868,en,british,P2 1856–1880,39159,1860
-whyte1871,race(s),2,1871,1868,en,british,P2 1856–1880,39159,1860
-whyte1871,tribe(s),8,1871,1868,en,british,P2 1856–1880,39159,1860
-whyte1871,natives,14,1871,1868,en,british,P2 1856–1880,39159,1860
-whyte1871,extinct/dying out,1,1871,1868,en,british,P2 1856–1880,39159,1860
-whyte1871,Russified,1,1871,1868,en,british,P2 1856–1880,39159,1860
-whyte1871,exile(s),7,1871,1868,en,british,P2 1856–1880,39159,1860
-whyte1871,convict(s),3,1871,1868,en,british,P2 1856–1880,39159,1860
-whyte1871,vodka,2,1871,1868,en,british,P2 1856–1880,39159,1860
-whyte1871,civilisation (fr),4,1871,1868,en,british,P2 1856–1880,39159,1860
+whyte1871,savage(s),4,1871,1869,en,british,P2 1856–1880,39159,1860
+whyte1871,barbarous/barbarian,1,1871,1869,en,british,P2 1856–1880,39159,1860
+whyte1871,civilised/civilized,5,1871,1869,en,british,P2 1856–1880,39159,1860
+whyte1871,civilisation,4,1871,1869,en,british,P2 1856–1880,39159,1860
+whyte1871,race(s),2,1871,1869,en,british,P2 1856–1880,39159,1860
+whyte1871,tribe(s),8,1871,1869,en,british,P2 1856–1880,39159,1860
+whyte1871,natives,14,1871,1869,en,british,P2 1856–1880,39159,1860
+whyte1871,extinct/dying out,1,1871,1869,en,british,P2 1856–1880,39159,1860
+whyte1871,Russified,1,1871,1869,en,british,P2 1856–1880,39159,1860
+whyte1871,exile(s),7,1871,1869,en,british,P2 1856–1880,39159,1860
+whyte1871,convict(s),3,1871,1869,en,british,P2 1856–1880,39159,1860
+whyte1871,vodka,2,1871,1869,en,british,P2 1856–1880,39159,1860
+whyte1871,civilisation (fr),4,1871,1869,en,british,P2 1856–1880,39159,1860

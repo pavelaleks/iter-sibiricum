@@ -153,6 +153,7 @@ def main():
         for w in p.get('works') or []:
             pubs[w].append(i)
     (SITE / 'data/books').mkdir(exist_ok=True)
+    TOCM = json.load(open(SITE / 'pipeline/data/toc_manual.json', encoding='utf-8'))
     books, JN, AUX = {}, {}, {}
     for w in W:
         P = J(f'texts/{w["id"]}.json')['p']
@@ -167,6 +168,7 @@ def main():
             skip = boilerplate(P)
             T = toc(P, set(skip), w.get('lang', ''))
             jn, aux = joins_aux(P, set(skip))
+        if w['id'] in TOCM: T = [{'p': p, 'n': n, 't': t} for p, n, t in TOCM[w['id']]]   # заглавия, выверенные по оглавлению издания
         JN[w['id']], AUX[w['id']] = len(jn), len(aux)
         json.dump({'toc': T, 'skip': skip, 'join': jn, 'aux': aux}, open(SITE / f'data/books/{w["id"]}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         src = []

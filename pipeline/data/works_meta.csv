@@ -80,7 +80,7 @@ harrison1910,m,British,british,journalist,transit,1908,1909,low,
 etherton1911,m,British,british,army officer,expedition,1909,1910,high,
 ronaldshay1904,m,British,british,aristocrat/politician,transit,1902,1903,medium,
 vaydevaya1906,m,Hungarian,central_european,clergyman (Catholic prelate),transit,1902,1903,low,
-niedieck1909,m,German,german,hunter,expedition,1905,1907,low,
+niedieck1909,m,German,german,hunter,expedition,1906,1906,low,
 gerrare1903,m,British,british,writer,transit,1901,1901,low,
 hooper1853,m,British,british,naval officer,expedition,1848,1851,high,Franklin search; Chukotka
 gsimpson1847,m,British,british,HBC governor,transit,1842,1842,high,
@@ -108,3 +108,5 @@ dwinger1930,m,German,german,POW,pow,1915,1920,high,
 ujfalvy1879,m,Hungarian-French,central_european,scholar (orientalist),expedition,1876,1878,medium,
 rose1837,m,German,german,scientist (mineralogist),expedition,1829,1829,high,Humboldt expedition
 ledebour1829,m,German,german,scientist (botanist; Dorpat),expedition,1826,1827,high,
+ujfalvybourdon1880,f,French,french,traveller/writer,expedition,1876,1877,high,travelled with her husband Ch.-E. de Ujfalvy (ujfalvy1879)
+lansdell1885,m,British,british,clergyman/missionary,transit,1882,1882,high,

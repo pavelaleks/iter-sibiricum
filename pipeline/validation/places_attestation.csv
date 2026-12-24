@@ -1,60 +1,60 @@
 place,title,src,status,evidence,reason
-paris,Париж,gazetteer,подтверждено,kotzebue1802:01223,774 абзацев с названием
-london,Лондон,gazetteer,подтверждено,cochrane1829:00007,920 абзацев с названием
-berlin,Берлин,gazetteer,подтверждено,kotzebue1802:00052,362 абзацев с названием
-helsinki,Хельсинки,gazetteer,подтверждено,hansteen1857:00255,95 абзацев с названием
+paris,Париж,gazetteer,подтверждено,kotzebue1802:01223,819 абзацев с названием
+london,Лондон,gazetteer,подтверждено,cochrane1829:00007,981 абзацев с названием
+berlin,Берлин,gazetteer,подтверждено,kotzebue1802:00052,366 абзацев с названием
+helsinki,Хельсинки,gazetteer,подтверждено,hansteen1857:00255,99 абзацев с названием
 viipuri,Выборг,gazetteer,подтверждено,hansteen1857:00084,109 абзацев с названием
-stpetersburg,Санкт-Петербург,gazetteer,подтверждено,kotzebue1802:00039,2774 абзацев с названием
-moscow,Москва,gazetteer,подтверждено,kotzebue1802:00457,1897 абзацев с названием
-nizhny,Нижний Новгород,gazetteer,подтверждено,holman1825:01382,435 абзацев с названием
-kazan,Казань,gazetteer,подтверждено,cochrane1829:00410,948 абзацев с названием
-perm,Пермь,gazetteer,подтверждено,kotzebue1802:00501,759 абзацев с названием
-ekaterinburg,Екатеринбург,gazetteer,подтверждено,kotzebue1802:00898,589 абзацев с названием
+stpetersburg,Санкт-Петербург,gazetteer,подтверждено,kotzebue1802:00039,2890 абзацев с названием
+moscow,Москва,gazetteer,подтверждено,kotzebue1802:00457,1964 абзацев с названием
+nizhny,Нижний Новгород,gazetteer,подтверждено,holman1825:01382,436 абзацев с названием
+kazan,Казань,gazetteer,подтверждено,cochrane1829:00410,968 абзацев с названием
+perm,Пермь,gazetteer,подтверждено,kotzebue1802:00501,773 абзацев с названием
+ekaterinburg,Екатеринбург,gazetteer,подтверждено,kotzebue1802:00898,595 абзацев с названием
 chelyabinsk,Челябинск,gazetteer,подтверждено,simpson1898:00171,22 абзацев с названием
 zlatoust,Златоуст,gazetteer,подтверждено,legras1899:00992,26 абзацев с названием
-ural,Уральские горы,gazetteer,подтверждено,cochrane1829:00442,1647 абзацев с названием
-tyumen,Тюмень,gazetteer,подтверждено,kotzebue1802:00536,691 абзацев с названием
-tobolsk,Тобольск,gazetteer,подтверждено,kotzebue1802:00038,1312 абзацев с названием
-omsk,Омск,gazetteer,подтверждено,cochrane1829:00494,1188 абзацев с названием
-tomsk,Томск,gazetteer,подтверждено,cochrane1829:00494,2127 абзацев с названием
-ishim,Ишим,gazetteer,подтверждено,cochrane1829:00532,165 абзацев с названием
-tara,Тара,gazetteer,подтверждено,cochrane1829:00494,89 абзацев с названием
-kainsk,Каинск (Куйбышев),gazetteer,подтверждено,cochrane1829:01561,83 абзацев с названием
+ural,Уральские горы,gazetteer,подтверждено,cochrane1829:00442,1684 абзацев с названием
+tyumen,Тюмень,gazetteer,подтверждено,kotzebue1802:00536,725 абзацев с названием
+tobolsk,Тобольск,gazetteer,подтверждено,kotzebue1802:00038,1359 абзацев с названием
+omsk,Омск,gazetteer,подтверждено,cochrane1829:00494,1279 абзацев с названием
+tomsk,Томск,gazetteer,подтверждено,cochrane1829:00494,2163 абзацев с названием
+ishim,Ишим,gazetteer,подтверждено,cochrane1829:00532,174 абзацев с названием
+tara,Тара,gazetteer,подтверждено,cochrane1829:00494,103 абзацев с названием
+kainsk,Каинск (Куйбышев),gazetteer,подтверждено,cochrane1829:01561,84 абзацев с названием
 kolyvan,Колывань,gazetteer,подтверждено,cochrane1829:00620,308 абзацев с названием
-barnaul,Барнаул,gazetteer,подтверждено,cochrane1829:00620,585 абзацев с названием
-biysk,Бийск,gazetteer,подтверждено,cottrell1842:00343,157 абзацев с названием
-narym,Нарым,gazetteer,подтверждено,cochrane1829:00600,205 абзацев с названием
+barnaul,Барнаул,gazetteer,подтверждено,cochrane1829:00620,588 абзацев с названием
+biysk,Бийск,gazetteer,подтверждено,cottrell1842:00343,161 абзацев с названием
+narym,Нарым,gazetteer,подтверждено,cochrane1829:00600,210 абзацев с названием
 tymskoye,Тымское,gazetteer,подтверждено,castren1856:01063,88 абзацев с названием
 berezov,Берёзово,gazetteer,подтверждено,felinska1854:00048,230 абзацев с названием
 surgut,Сургут,gazetteer,подтверждено,felinska1854:01616,137 абзацев с названием
 obdorsk,Обдорск (Салехард),gazetteer,подтверждено,erman1833:01427,394 абзацев с названием
-kurgan,Курган,gazetteer,подтверждено,kotzebue1802:00562,122 абзацев с названием
+kurgan,Курган,gazetteer,подтверждено,kotzebue1802:00562,162 абзацев с названием
 novonikolaevsk,Ново-Николаевск,gazetteer,подтверждено,debaye1898:00120,12 абзацев с названием
 mariinsk,Мариинск,gazetteer,подтверждено,lansdell1883:00516,90 абзацев с названием
-ob,р. Обь,gazetteer,подтверждено,cochrane1829:00494,2323 абзацев с названием
-irtysh,р. Иртыш,gazetteer,подтверждено,kotzebue1802:00545,1031 абзацев с названием
+ob,р. Обь,gazetteer,подтверждено,cochrane1829:00494,2330 абзацев с названием
+irtysh,р. Иртыш,gazetteer,подтверждено,kotzebue1802:00545,1141 абзацев с названием
 ket,р. Кеть,gazetteer,подтверждено,donner1915:00032,22 абзацев с названием
 karasea,Карское море,gazetteer,подтверждено,lansdell1883:00462,422 абзацев с названием
-semipalatinsk,Семипалатинск,gazetteer,подтверждено,cochrane1829:00568,203 абзацев с названием
-akmolinsk,Акмолинск,gazetteer,подтверждено,lansdell1883:00334,68 абзацев с названием
+semipalatinsk,Семипалатинск,gazetteer,подтверждено,cochrane1829:00568,204 абзацев с названием
+akmolinsk,Акмолинск,gazetteer,подтверждено,lansdell1883:00334,122 абзацев с названием
 petropavlovsk_kz,Петропавловск (Степной край),gazetteer,подтверждено,dewindt1889:00663,3 абзацев с названием
 om_colonies,финские колонии на р. Омь (Рыжково и др.),gazetteer,подтверждено,grano1893:00089,11 абзацев с названием
-krasnoyarsk,Красноярск,gazetteer,подтверждено,cochrane1829:00538,994 абзацев с названием
-yeniseisk,Енисейск,gazetteer,подтверждено,cochrane1829:00494,560 абзацев с названием
-yenisei,р. Енисей,gazetteer,подтверждено,cochrane1829:00773,2399 абзацев с названием
+krasnoyarsk,Красноярск,gazetteer,подтверждено,cochrane1829:00538,997 абзацев с названием
+yeniseisk,Енисейск,gazetteer,подтверждено,cochrane1829:00494,561 абзацев с названием
+yenisei,р. Енисей,gazetteer,подтверждено,cochrane1829:00773,2400 абзацев с названием
 achinsk,Ачинск,gazetteer,подтверждено,cochrane1829:00654,149 абзацев с названием
-kansk,Канск,gazetteer,подтверждено,cochrane1829:00665,163 абзацев с названием
+kansk,Канск,gazetteer,подтверждено,cochrane1829:00665,164 абзацев с названием
 minusinsk,Минусинск,gazetteer,подтверждено,latkinson1863:01240,21 абзацев с названием
 nizhneudinsk,Нижнеудинск,gazetteer,подтверждено,hill1854:01712,86 абзацев с названием
-irkutsk,Иркутск,gazetteer,подтверждено,cochrane1829:00089,2672 абзацев с названием
-baikal,оз. Байкал,gazetteer,подтверждено,holman1825:01815,1537 абзацев с названием
+irkutsk,Иркутск,gazetteer,подтверждено,cochrane1829:00089,2683 абзацев с названием
+baikal,оз. Байкал,gazetteer,подтверждено,holman1825:01815,1542 абзацев с названием
 angara,р. Ангара,gazetteer,подтверждено,cochrane1829:00673,491 абзацев с названием
 listvyanka,Листвянка,gazetteer,подтверждено,gowing1889:00747,28 абзацев с названием
-verkhneudinsk,Верхнеудинск (Улан-Удэ),gazetteer,подтверждено,cottrell1842:00971,96 абзацев с названием
-kiakhta,Кяхта,gazetteer,подтверждено,cochrane1829:00143,978 абзацев с названием
+verkhneudinsk,Верхнеудинск (Улан-Удэ),gazetteer,подтверждено,cottrell1842:00971,97 абзацев с названием
+kiakhta,Кяхта,gazetteer,подтверждено,cochrane1829:00143,987 абзацев с названием
 selenginsk,Селенгинск,gazetteer,подтверждено,cochrane1829:00690,98 абзацев с названием
-chita,Чита,gazetteer,подтверждено,atkinson1860:02106,299 абзацев с названием
-nerchinsk,Нерчинск,gazetteer,подтверждено,kotzebue1802:00513,435 абзацев с названием
+chita,Чита,gazetteer,подтверждено,atkinson1860:02106,301 абзацев с названием
+nerchinsk,Нерчинск,gazetteer,подтверждено,kotzebue1802:00513,436 абзацев с названием
 sretensk,Сретенск,gazetteer,подтверждено,lansdell1883:00323,236 абзацев с названием
 kirensk,Киренск,gazetteer,подтверждено,cochrane1829:00703,74 абзацев с названием
 kachug,Качуг,gazetteer,подтверждено,lansdell1883:00953,3 абзацев с названием
@@ -62,44 +62,44 @@ zhigalovo,Жигалово,gazetteer,подтверждено,cotteau1885:00697,
 vitim,Витим,gazetteer,подтверждено,dobell1830:01418,105 абзацев с названием
 lena,р. Лена,gazetteer,подтверждено,cochrane1829:00650,805 абзацев с названием
 olekminsk,Олёкминск,gazetteer,подтверждено,cochrane1829:00723,47 абзацев с названием
-yakutsk,Якутск,gazetteer,подтверждено,cochrane1829:00494,911 абзацев с названием
+yakutsk,Якутск,gazetteer,подтверждено,cochrane1829:00494,915 абзацев с названием
 verkhoyansk,Верхоянск,gazetteer,подтверждено,cottrell1842:00403,129 абзацев с названием
 srednekolymsk,Среднеколымск,gazetteer,подтверждено,dewindt1903:00031,60 абзацев с названием
 nizhnekolymsk,Нижнеколымск,gazetteer,подтверждено,dewindt1903:00061,19 абзацев с названием
 kolyma,р. Колыма,gazetteer,подтверждено,cochrane1829:00130,172 абзацев с названием
-blagoveshchensk,Благовещенск,gazetteer,подтверждено,atkinson1860:02301,403 абзацев с названием
+blagoveshchensk,Благовещенск,gazetteer,подтверждено,atkinson1860:02301,404 абзацев с названием
 khabarovsk,Хабаровск,gazetteer,подтверждено,lansdell1883:00338,358 абзацев с названием
 vladivostok,Владивосток,gazetteer,подтверждено,meignan1877:00929,1090 абзацев с названием
 nikolaevsk,Николаевск-на-Амуре,gazetteer,подтверждено,cotteau1885:00808,202 абзацев с названием
 okhotsk,Охотск,gazetteer,подтверждено,cochrane1829:00494,545 абзацев с названием
-sakhalin,о. Сахалин,gazetteer,подтверждено,cottrell1842:00319,699 абзацев с названием
-amur,р. Амур,gazetteer,подтверждено,cochrane1829:00519,2126 абзацев с названием
+sakhalin,о. Сахалин,gazetteer,подтверждено,cottrell1842:00319,700 абзацев с названием
+amur,р. Амур,gazetteer,подтверждено,cochrane1829:00519,2131 абзацев с названием
 ussuri,р. Уссури,gazetteer,подтверждено,cotteau1885:00039,78 абзацев с названием
 ayan,Аян,gazetteer,подтверждено,hill1854:02833,24 абзацев с названием
 gizhiga,Гижига,gazetteer,подтверждено,lansdell1883:01943,10 абзацев с названием
-petropavlovsk,Петропавловск-Камчатский,gazetteer,подтверждено,hill1854:03555,290 абзацев с названием
-kamchatka,Камчатка,gazetteer,подтверждено,kotzebue1802:00420,1185 абзацев с названием
+petropavlovsk,Петропавловск-Камчатский,gazetteer,подтверждено,hill1854:03555,304 абзацев с названием
+kamchatka,Камчатка,gazetteer,подтверждено,kotzebue1802:00420,1186 абзацев с названием
 tigil,Тигиль,gazetteer,подтверждено,dobell1830:00158,26 абзацев с названием
 anadyr,Анадырь,gazetteer,подтверждено,cochrane1829:00874,146 абзацев с названием
 markovo,Марково,gazetteer,подтверждено,lansdell1883:02407,9 абзацев с названием
 eastcape,мыс Дежнёва / Уэлен,gazetteer,подтверждено,cochrane1829:00880,57 абзацев с названием
 beringstrait,Берингов пролив,gazetteer,подтверждено,cochrane1829:00161,210 абзацев с названием
-urga,Урга (Улан-Батор),gazetteer,подтверждено,erman1833:04858,684 абзацев с названием
+urga,Урга (Улан-Батор),gazetteer,подтверждено,erman1833:04858,686 абзацев с названием
 maimachin,Маймачен,gazetteer,подтверждено,cochrane1829:00143,180 абзацев с названием
-gobi,пустыня Гоби,gazetteer,подтверждено,erman1833:04858,349 абзацев с названием
+gobi,пустыня Гоби,gazetteer,подтверждено,erman1833:04858,351 абзацев с названием
 kalgan,Калган (Чжанцзякоу),gazetteer,подтверждено,whyte1871:00038,414 абзацев с названием
-peking,Пекин,gazetteer,подтверждено,cochrane1829:00598,1654 абзацев с названием
+peking,Пекин,gazetteer,подтверждено,cochrane1829:00598,1665 абзацев с названием
 tientsin,Тяньцзинь,gazetteer,подтверждено,whyte1871:00107,227 абзацев с названием
 shanghai,Шанхай,gazetteer,подтверждено,tronson1859:00131,320 абзацев с названием
 taiyuan,Тайюань,gazetteer,подтверждено,gaunt1919:00062,25 абзацев с названием
 harbin,Харбин,gazetteer,подтверждено,holman1825:00556,421 абзацев с названием
 mukden,Мукден,gazetteer,подтверждено,boulangier1891:03080,191 абзацев с названием
 portarthur,Порт-Артур,gazetteer,подтверждено,jefferson1897:00381,280 абзацев с названием
-japan,Япония,gazetteer,подтверждено,kotzebue1802:01219,2810 абзацев с названием
-korea,Корея,gazetteer,подтверждено,cochrane1829:01858,576 абзацев с названием
+japan,Япония,gazetteer,подтверждено,kotzebue1802:01219,2815 абзацев с названием
+korea,Корея,gazetteer,подтверждено,cochrane1829:01858,577 абзацев с названием
 alaska,Аляска,gazetteer,подтверждено,tronson1859:02199,439 абзацев с названием
-sanfrancisco,Сан-Франциско,gazetteer,подтверждено,felinska1854:01002,99 абзацев с названием
-newyork,Нью-Йорк,gazetteer,подтверждено,lansdell1883:01778,119 абзацев с названием
+sanfrancisco,Сан-Франциско,gazetteer,подтверждено,felinska1854:01002,100 абзацев с названием
+newyork,Нью-Йорк,gazetteer,подтверждено,lansdell1883:01778,122 абзацев с названием
 route-bolgary,Болгары,route_stop,подтверждено,debaye1897:00030,название есть в подтверждающем абзаце
 route-elabuga,Елабуга,route_stop,подтверждено,debaye1897:00030,название есть в подтверждающем абзаце
 route-solikamsk,Соликамск,route_stop,подтверждено,debaye1897:00090,название есть в подтверждающем абзаце
@@ -4152,3 +4152,157 @@ route-zeya_river_bridge_site_above_blagoveshch,Зея (место строяще
 route-sergiopol_ayaguz,Сергиополь (Аягуз),route_stop,подтверждено,finsch1879:00671,название есть в подтверждающем абзаце
 route-narykary_2,Нарыкарские юрты (Нарыкары),route_stop,подтверждено,finsch1879:01738,название есть в подтверждающем абзаце
 route-europe_asia_boundary_obelisk_urals,Обелиск «Европа — Азия»,route_stop,подтверждено,michie1864:00747,название есть в подтверждающем абзаце
+route-saverne,Саверн (Цаберн),route_stop,подтверждено,ujfalvybourdon1880:00018,название есть в подтверждающем абзаце
+route-karlsruhe,Карлсруэ,route_stop,подтверждено,ujfalvybourdon1880:00019,название есть в подтверждающем абзаце
+route-semmering,Земмеринг,route_stop,подтверждено,ujfalvybourdon1880:00024,название есть в подтверждающем абзаце
+route-graz,Грац,route_stop,подтверждено,ujfalvybourdon1880:00026,название есть в подтверждающем абзаце
+route-ikan,Икан,route_stop,подтверждено,ujfalvybourdon1880:00332,название есть в подтверждающем абзаце
+route-old_chinaz,Старый Чиназ,route_stop,подтверждено,ujfalvybourdon1880:00401,название есть в подтверждающем абзаце
+route-malek_malekskaya_station,Малек,route_stop,подтверждено,ujfalvybourdon1880:00403,название есть в подтверждающем абзаце
+route-saraylyk,Сарайлык,route_stop,подтверждено,ujfalvybourdon1880:00419,название есть в подтверждающем абзаце
+route-dzhambay,Джамбай,route_stop,подтверждено,ujfalvybourdon1880:00426,название есть в подтверждающем абзаце
+route-malek,Малек,route_stop,подтверждено,ujfalvybourdon1880:00596,название есть в подтверждающем абзаце
+route-karakchikum,Каракчикум,route_stop,подтверждено,ujfalvybourdon1880:00639,название есть в подтверждающем абзаце
+route-makhram,Махрам,route_stop,подтверждено,ujfalvybourdon1880:00639,название есть в подтверждающем абзаце
+route-patar,Патар,route_stop,подтверждено,ujfalvybourdon1880:00641,название есть в подтверждающем абзаце
+route-besharyk,Бешарык,route_stop,подтверждено,ujfalvybourdon1880:00641,название есть в подтверждающем абзаце
+route-shakhimardan,Шахимардан,route_stop,подтверждено,ujfalvybourdon1880:00739,название есть в подтверждающем абзаце
+route-asaka,Ассаке,route_stop,подтверждено,ujfalvybourdon1880:00783,название есть в подтверждающем абзаце
+route-takht_i_suleiman_sulayman_mountain_osh,Тахт-и-Сулейман (гора в Оше),route_stop,подтверждено,ujfalvybourdon1880:00794,название есть в подтверждающем абзаце
+route-khodjaabad,Ходжаабад,route_stop,подтверждено,ujfalvybourdon1880:00812,название есть в подтверждающем абзаце
+route-balykchi,Балыкчи,route_stop,подтверждено,ujfalvybourdon1880:00832,название есть в подтверждающем абзаце
+route-namangan,Наманган,route_stop,подтверждено,ujfalvybourdon1880:00838,название есть в подтверждающем абзаце
+route-turakurgan,Туракурган,route_stop,подтверждено,ujfalvybourdon1880:00850,название есть в подтверждающем абзаце
+route-chust,Чуст (Тусс),route_stop,подтверждено,ujfalvybourdon1880:00864,название есть в подтверждающем абзаце
+route-mashat,Машат,route_stop,подтверждено,ujfalvybourdon1880:00908,название есть в подтверждающем абзаце
+route-chakpak,Чакпак,route_stop,подтверждено,ujfalvybourdon1880:00913,название есть в подтверждающем абзаце
+route-kuyuk,Куюк,route_stop,подтверждено,ujfalvybourdon1880:00914,название есть в подтверждающем абзаце
+route-aksu_2,Аксу,route_stop,подтверждено,ujfalvybourdon1880:00923,название есть в подтверждающем абзаце
+route-iliyskaya,Илийская (Илийский посёлок),route_stop,подтверждено,ujfalvybourdon1880:00935,название есть в подтверждающем абзаце
+route-chingildinskaya,Чингильдинская,route_stop,подтверждено,ujfalvybourdon1880:00938,название есть в подтверждающем абзаце
+route-arkarly_mountains_2,Аркарлы (горы),route_stop,подтверждено,ujfalvybourdon1880:00940,название есть в подтверждающем абзаце
+route-bashchinskaya,Башчинская,route_stop,подтверждено,ujfalvybourdon1880:00942,название есть в подтверждающем абзаце
+route-aina_bulak,Айна-Булак,route_stop,подтверждено,ujfalvybourdon1880:00942,название есть в подтверждающем абзаце
+route-konur_ulen,Конур-Улен,route_stop,подтверждено,ujfalvybourdon1880:00942,название есть в подтверждающем абзаце
+route-ak_kent,Ак-Кент,route_stop,подтверждено,ujfalvybourdon1880:00947,название есть в подтверждающем абзаце
+route-bayandai_ruins,Баяндай (развалины),route_stop,подтверждено,ujfalvybourdon1880:00959,название есть в подтверждающем абзаце
+route-abzelilovo,Абзелилово,route_stop,подтверждено,ujfalvybourdon1880:01097,название есть в подтверждающем абзаце
+route-itkulovo,Иткулово,route_stop,подтверждено,ujfalvybourdon1880:01104,название есть в подтверждающем абзаце
+route-preobrazhensk_preobrazhensky_zavod,Преображенск (Преображенский завод),route_stop,подтверждено,ujfalvybourdon1880:01107,название есть в подтверждающем абзаце
+route-mikhailovskaya_dacha,Михайловская дача,route_stop,подтверждено,lansdell1885:00757,название есть в подтверждающем абзаце
+route-mouth_of_the_tura_confluence_with_the_to,Устье Туры (слияние с Тоболом),route_stop,подтверждено,lansdell1885:00805,название есть в подтверждающем абзаце
+route-kartashevo,Карташево,route_stop,подтверждено,lansdell1885:00860,название есть в подтверждающем абзаце
+route-ust_zaostrovskaya,Усть-Заостровская,route_stop,подтверждено,lansdell1885:01392,название есть в подтверждающем абзаце
+route-pokrovskaya_2,Покровская,route_stop,подтверждено,lansdell1885:01392,название есть в подтверждающем абзаце
+route-solyanaya,Соляная,route_stop,подтверждено,lansdell1885:01392,название есть в подтверждающем абзаце
+route-cherlakskaya,Черлаковская,route_stop,подтверждено,lansdell1885:01392,название есть в подтверждающем абзаце
+route-tatarskaya,Татарская,route_stop,подтверждено,lansdell1885:01392,название есть в подтверждающем абзаце
+route-urlyutyupskaya,Урлютюпская,route_stop,подтверждено,lansdell1885:01392,название есть в подтверждающем абзаце
+route-zhelezinskaya,Железинская,route_stop,подтверждено,lansdell1885:01397,название есть в подтверждающем абзаце
+route-bobrovskaya,Бобровская,route_stop,подтверждено,lansdell1885:01397,название есть в подтверждающем абзаце
+route-osmoryzhskaya,Осморыжская,route_stop,подтверждено,lansdell1885:01397,название есть в подтверждающем абзаце
+route-peschanaya,Песчаная,route_stop,подтверждено,swayne1904:00451,название есть в подтверждающем абзаце
+route-presnaya,Пресная,route_stop,подтверждено,lansdell1885:01397,название есть в подтверждающем абзаце
+route-chernoyarskaya,Черноярская,route_stop,подтверждено,lansdell1885:01397,название есть в подтверждающем абзаце
+route-podstepnaya,Подстепная,route_stop,подтверждено,lansdell1885:01407,название есть в подтверждающем абзаце
+route-chernaya,Чёрная,route_stop,подтверждено,lansdell1885:01407,название есть в подтверждающем абзаце
+route-lebyazhya,Лебяжья,route_stop,подтверждено,lansdell1885:01419,название есть в подтверждающем абзаце
+route-krivinskaya,Кривинская,route_stop,подтверждено,lansdell1885:01419,название есть в подтверждающем абзаце
+route-semiyarskaya,Семиярская,route_stop,подтверждено,lansdell1885:01419,название есть в подтверждающем абзаце
+route-cheremukhovskaya,Черемуховская,route_stop,подтверждено,finsch1879:00514,название есть в подтверждающем абзаце
+route-dolonskaya,Долонская,route_stop,подтверждено,lansdell1885:01433,название есть в подтверждающем абзаце
+route-starosemipalatinskaya,Старо-Семипалатинская,route_stop,подтверждено,lansdell1885:01800,название есть в подтверждающем абзаце
+route-arkalykskaya,Аркалыкская,route_stop,подтверждено,lansdell1885:01830,название есть в подтверждающем абзаце
+route-ashchikulskaya,Ащикульская,route_stop,подтверждено,lansdell1885:01831,название есть в подтверждающем абзаце
+route-arkatskaya,Аркатская,route_stop,подтверждено,lansdell1885:01831,название есть в подтверждающем абзаце
+route-uzun_bulak,Узун-Булак,route_stop,подтверждено,finsch1879:01251,название есть в подтверждающем абзаце
+route-lepsinskaya,Лепсинская,route_stop,подтверждено,lansdell1885:02120,название есть в подтверждающем абзаце
+route-baskanskaya,Басканская,route_stop,подтверждено,lansdell1885:02125,название есть в подтверждающем абзаце
+route-aksuyskaya,Аксуйская,route_stop,подтверждено,lansdell1885:02125,название есть в подтверждающем абзаце
+route-abakumovskaya,Абакумовская,route_stop,подтверждено,lansdell1885:02126,название есть в подтверждающем абзаце
+route-ak_ichke,Ак-Ичке,route_stop,подтверждено,lansdell1885:02135,название есть в подтверждающем абзаце
+route-sary_bulak,Сары-Булак,route_stop,подтверждено,lansdell1885:02135,название есть в подтверждающем абзаце
+route-tsaritsynskaya,Царицынская,route_stop,подтверждено,lansdell1885:02135,название есть в подтверждающем абзаце
+route-kugalinskaya,Кугалинская,route_stop,подтверждено,lansdell1885:02135,название есть в подтверждающем абзаце
+route-bashchi,Башчи,route_stop,подтверждено,lansdell1885:02143,название есть в подтверждающем абзаце
+route-koibyn,Койбын,route_stop,подтверждено,lansdell1885:02164,название есть в подтверждающем абзаце
+route-dzharkent_ruins,Джаркент (развалины),route_stop,подтверждено,lansdell1885:02173,название есть в подтверждающем абзаце
+route-bayandai,Баяндай,route_stop,подтверждено,lansdell1885:02197,название есть в подтверждающем абзаце
+route-jarkend_zharkent,Джаркент,route_stop,подтверждено,lansdell1885:02447,название есть в подтверждающем абзаце
+route-kuyan_kuz,Куян-Куз,route_stop,подтверждено,lansdell1885:02453,название есть в подтверждающем абзаце
+route-karachekinsk,Карачекинская,route_stop,подтверждено,lansdell1885:02453,название есть в подтверждающем абзаце
+route-chingildinsk,Чингильдинская,route_stop,подтверждено,lansdell1885:02453,название есть в подтверждающем абзаце
+route-kara_su,Кара-Су,route_stop,подтверждено,etherton1911:00883,название есть в подтверждающем абзаце
+route-kaskelen,Каскеленская,route_stop,подтверждено,lansdell1885:02741,название есть в подтверждающем абзаце
+route-uzynagash,Узун-Агач,route_stop,подтверждено,lansdell1885:02741,название есть в подтверждающем абзаце
+route-samsy,Самсы,route_stop,подтверждено,lansdell1885:02766,название есть в подтверждающем абзаце
+route-targap,Таргап,route_stop,подтверждено,lansdell1885:02775,название есть в подтверждающем абзаце
+route-otar,Отар,route_stop,подтверждено,lansdell1885:02775,название есть в подтверждающем абзаце
+route-kurday,Курдай,route_stop,подтверждено,lansdell1885:02775,название есть в подтверждающем абзаце
+route-sokuluk,Сокулук,route_stop,подтверждено,lansdell1885:02794,название есть в подтверждающем абзаце
+route-ak_su,Ак-Су,route_stop,подтверждено,lansdell1885:02794,название есть в подтверждающем абзаце
+route-kara_balta,Кара-Балты,route_stop,подтверждено,lansdell1885:02794,название есть в подтверждающем абзаце
+route-chaldovar,Чалдовар,route_stop,подтверждено,lansdell1885:02794,название есть в подтверждающем абзаце
+route-munke,Мунке,route_stop,подтверждено,lansdell1885:02800,название есть в подтверждающем абзаце
+route-kumaryk,Кум-Арык,route_stop,подтверждено,lansdell1885:02800,название есть в подтверждающем абзаце
+route-akyrtobe,Акыр-Тюбе,route_stop,подтверждено,lansdell1885:02801,название есть в подтверждающем абзаце
+route-ak_chulak,Ак-Чулак,route_stop,подтверждено,lansdell1885:02801,название есть в подтверждающем абзаце
+route-uch_bulak,Уч-Булак,route_stop,подтверждено,lansdell1885:02801,название есть в подтверждающем абзаце
+route-ters,Терс,route_stop,подтверждено,lansdell1885:03570,название есть в подтверждающем абзаце
+route-sharapkhana,Шарапхана,route_stop,подтверждено,lansdell1885:03649,название есть в подтверждающем абзаце
+route-kaplan_bek,Каплан-Бек,route_stop,подтверждено,lansdell1885:03651,название есть в подтверждающем абзаце
+route-kara_su_2,Кара-Су,route_stop,подтверждено,lansdell1885:04307,название есть в подтверждающем абзаце
+route-nau,Нау,route_stop,подтверждено,lansdell1885:04575,название есть в подтверждающем абзаце
+route-savat,Сават,route_stop,подтверждено,lansdell1885:04581,название есть в подтверждающем абзаце
+route-ravat,Рават,route_stop,подтверждено,lansdell1885:04581,название есть в подтверждающем абзаце
+route-kara_tyube,Кара-Тюбе,route_stop,подтверждено,lansdell1885:05557,название есть в подтверждающем абзаце
+route-aman_kutan,Аман-Кутан,route_stop,подтверждено,lansdell1885:05563,название есть в подтверждающем абзаце
+route-kaynar_bulak,Кайнар-булак,route_stop,подтверждено,lansdell1885:05573,название есть в подтверждающем абзаце
+route-urus_kishlak,Урус-Кишлак,route_stop,подтверждено,lansdell1885:05577,название есть в подтверждающем абзаце
+route-kitab,Китаб,route_stop,подтверждено,lansdell1885:05580,название есть в подтверждающем абзаце
+route-shahrisabz_shahr,Шахр (Шахрисабз),route_stop,подтверждено,lansdell1885:05667,название есть в подтверждающем абзаце
+route-chirakchi,Чиракчи,route_stop,подтверждено,lansdell1885:05672,название есть в подтверждающем абзаце
+route-karabag,Карабаг,route_stop,подтверждено,lansdell1885:05677,название есть в подтверждающем абзаце
+route-chim,Чим (Шам),route_stop,подтверждено,lansdell1885:05677,название есть в подтверждающем абзаце
+route-karshi,Карши,route_stop,подтверждено,lansdell1885:05678,название есть в подтверждающем абзаце
+route-kasan,Касан,route_stop,подтверждено,lansdell1885:05734,название есть в подтверждающем абзаце
+route-maymanak_ruins,Развалины Майманака,route_stop,подтверждено,lansdell1885:05736,название есть в подтверждающем абзаце
+route-khodzha_mubarek,Ходжа-Мубарек,route_stop,подтверждено,lansdell1885:05737,название есть в подтверждающем абзаце
+route-karaul_bazar,Караул-Базар,route_stop,подтверждено,lansdell1885:05758,название есть в подтверждающем абзаце
+route-namazgah_mosque_bukhara,Мечеть Намазгах,route_stop,подтверждено,lansdell1885:05962,название есть в подтверждающем абзаце
+route-yakkatut,Якатут,route_stop,подтверждено,lansdell1885:06103,название есть в подтверждающем абзаце
+route-zarafshan_river_bridge_near_karakul,Зеравшан (мост у Каракуля),route_stop,подтверждено,lansdell1885:06109,название есть в подтверждающем абзаце
+route-karakul_qorako_l,Каракуль,route_stop,подтверждено,lansdell1885:06110,название есть в подтверждающем абзаце
+route-farap,Фараб,route_stop,подтверждено,lansdell1885:06238,название есть в подтверждающем абзаце
+route-dekhnau_danew,Дейнау,route_stop,подтверждено,lansdell1885:06248,название есть в подтверждающем абзаце
+route-ustyk,Устык,route_stop,подтверждено,lansdell1885:06249,название есть в подтверждающем абзаце
+route-ildzhik,Ильджик,route_stop,подтверждено,lansdell1885:06254,название есть в подтверждающем абзаце
+route-kabakly,Кабаклы,route_stop,подтверждено,lansdell1885:06262,название есть в подтверждающем абзаце
+route-kyz_kala_ruins,Кыз-кала (развалины),route_stop,подтверждено,lansdell1885:06275,название есть в подтверждающем абзаце
+route-dayakhatyn_daya_khatun,Даяхатын-кала (Дая-Хатын),route_stop,подтверждено,lansdell1885:06277,название есть в подтверждающем абзаце
+route-darganata,Дарган-Ата,route_stop,подтверждено,lansdell1885:06287,название есть в подтверждающем абзаце
+route-kyzyl_rabat_ruins,Кызыл-Рабат (развалины),route_stop,подтверждено,lansdell1885:06287,название есть в подтверждающем абзаце
+route-uch_uchak,Уч-Учак,route_stop,подтверждено,lansdell1885:06295,название есть в подтверждающем абзаце
+route-sadyvar_ruins,Садывар (развалины),route_stop,подтверждено,lansdell1885:06295,название есть в подтверждающем абзаце
+route-meshekli_ruins,Мешекли (развалины),route_stop,подтверждено,lansdell1885:06295,название есть в подтверждающем абзаце
+route-tuyamuyun_pitnyak_bend_of_the_amu_darya,Питнякская лука (Тюя-Муюн),route_stop,подтверждено,lansdell1885:06301,название есть в подтверждающем абзаце
+route-ak_kamysh,Ак-Камыш,route_stop,подтверждено,lansdell1885:06312,название есть в подтверждающем абзаце
+route-shurakhan,Шурахан,route_stop,подтверждено,lansdell1885:06313,название есть в подтверждающем абзаце
+route-petro_alexandrovsk_turtkul,Петро-Александровск,route_stop,подтверждено,lansdell1885:06374,название есть в подтверждающем абзаце
+route-khanka_xonqa,Ханки,route_stop,подтверждено,lansdell1885:06385,название есть в подтверждающем абзаце
+route-khiva,Хива,route_stop,подтверждено,lansdell1885:06395,название есть в подтверждающем абзаце
+route-koshkupyr,Кош-Купыр (Кошкупыр),route_stop,подтверждено,lansdell1885:06628,название есть в подтверждающем абзаце
+route-shavat,Шават (Шах-абад),route_stop,подтверждено,lansdell1885:06634,название есть в подтверждающем абзаце
+route-manak,Манак (усадьба бека),route_stop,подтверждено,lansdell1885:06677,название есть в подтверждающем абзаце
+route-tashauz,Ташауз,route_stop,подтверждено,lansdell1885:06684,название есть в подтверждающем абзаце
+route-ilyaly,Ильялы,route_stop,подтверждено,lansdell1885:06696,название есть в подтверждающем абзаце
+route-ak_tepe,Ак-тепе,route_stop,подтверждено,lansdell1885:06720,название есть в подтверждающем абзаце
+route-shakh_murat_canal,Шах-мурат (канал),route_stop,подтверждено,lansdell1885:06724,название есть в подтверждающем абзаце
+route-kunya_urgench_ruins,Куня-Ургенч (развалины),route_stop,подтверждено,lansdell1885:06726,название есть в подтверждающем абзаце
+route-kunya_urgench,Куня-Ургенч,route_stop,подтверждено,lansdell1885:06768,название есть в подтверждающем абзаце
+route-poti,Поти,route_stop,подтверждено,lansdell1885:07496,название есть в подтверждающем абзаце
+route-sukhum,Сухум,route_stop,подтверждено,lansdell1885:07498,название есть в подтверждающем абзаце
+route-kerch,Керчь,route_stop,подтверждено,lansdell1885:07499,название есть в подтверждающем абзаце
+route-sevastopol,Севастополь,route_stop,подтверждено,lansdell1885:07499,название есть в подтверждающем абзаце
+route-odessa,Одесса,route_stop,подтверждено,lansdell1885:07499,название есть в подтверждающем абзаце
+route-brody,Броды,route_stop,подтверждено,lansdell1885:05909,название есть в подтверждающем абзаце

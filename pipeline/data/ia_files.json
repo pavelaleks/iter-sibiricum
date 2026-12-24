@@ -260,6 +260,15 @@
 "title": "De Penza à Minoussinsk : souvenirs dʹune mission",
 "volume": null
 },
+"deparisasamarkand": {
+"contributor": null,
+"pdf": "De_Paris_à_Samarkand_le_[...]Ujfalvy-Bourdon_Marie_bpt6k6211638s.pdf",
+"pdf_format": "Text PDF",
+"pdf_size": 120916935,
+"rights": "",
+"title": "De Paris à Samarkand, le Ferghanah, le Kouldja et la Sibérie occidentale : impressions de voyage d'une parisienne",
+"volume": null
+},
 "deparispkinp00meiguoft": {
 "contributor": "Robarts - University of Toronto",
 "pdf": "deparispkinp00meiguoft.pdf",
@@ -718,6 +727,24 @@
 "rights": "",
 "title": "Round the world in a motor-car",
 "volume": null
+},
+"russiancentralas01lans": {
+"contributor": "Harold B. Lee Library",
+"pdf": "russiancentralas01lans.pdf",
+"pdf_format": "Text PDF",
+"pdf_size": 54114387,
+"rights": "",
+"title": "Russian Central Asia : including Kuldja, Bokhara, Khiva and Merv",
+"volume": "1"
+},
+"russiancentralas02lans": {
+"contributor": "Harold B. Lee Library",
+"pdf": "russiancentralas02lans.pdf",
+"pdf_format": "Text PDF",
+"pdf_size": 61205935,
+"rights": "",
+"title": "Russian Central Asia : including Kuldja, Bokhara, Khiva and Merv",
+"volume": "2"
 },
 "siberia_00pricuoft": {
 "contributor": "Robarts - University of Toronto",

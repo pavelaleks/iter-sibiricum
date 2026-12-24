@@ -48,7 +48,13 @@
   "venue": "Интерэкспо ГЕО-Сибирь : сб. материалов XXII Междунар. науч. конгр. Т. 5. Новосибирск : СГУГиТ",
   "pages": "С. 23–37",
   "doi": "10.33764/2618-981X-2026-5-23-37",
-  "title_en": "Images of the Kalmyks in English-language travelogues of the late 19th and early 20th centuries"
+  "title_en": "Images of the Kalmyks in English-language travelogues of the late 19th and early 20th centuries",
+  "works": [
+   "michie1864",
+   "lansdell1885",
+   "swayne1904",
+   "ronaldshay1904"
+  ]
  },
  {
   "type": "conference",
@@ -59,7 +65,10 @@
   "venue": "Интерэкспо ГЕО-Сибирь : сб. материалов XXII Междунар. науч. конгр. Т. 5. Новосибирск : СГУГиТ",
   "pages": "С. 45–64",
   "doi": "10.33764/2618-981X-2026-5-45-64",
-  "title_en": "The reception of interethnic relations in Siberia in M. Ujfalvy-Bourdon’s travelogue *De Paris à Samarkand* (1880)"
+  "title_en": "The reception of interethnic relations in Siberia in M. Ujfalvy-Bourdon’s travelogue *De Paris à Samarkand* (1880)",
+  "works": [
+   "ujfalvybourdon1880"
+  ]
  },
  {
   "type": "conference",

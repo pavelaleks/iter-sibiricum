@@ -14,7 +14,7 @@ atkinson1860,1860,1840,en,british,82418
 latkinson1863,1863,1840,en,british,62166
 tronson1859,1859,1850,en,british,21295
 whittingham1856,1856,1850,en,british,17085
-maynard1859,1859,1840,fr,french,37075
+maynard1859,1859,1850,fr,french,37075
 whyte1871,1871,1860,en,british,39159
 meignan1877,1877,1870,fr,french,30102
 kittlitz1858,1858,1820,de,german,85156
@@ -24,7 +24,7 @@ seebohm1882,1882,1870,en,british,16602
 cotteau1885,1885,1880,fr,french,67549
 gowing1889,1889,1880,en,british,49768
 guillemard1889,1889,1880,en,british,58483
-radloff1893,1893,1860,de,german,93980
+radloff1893,1893,1850,de,german,93980
 boulangier1891,1891,1880,fr,french,70915
 dewindt1892,1892,1890,en,british,45920
 dewindt1896,1896,1890,en,british,35566
@@ -45,8 +45,8 @@ reid1899,1899,1890,en,british,17668
 tytgat1901,1901,1900,fr,french,11026
 stadling1901,1901,1890,en,scandinavian,49621
 fraser1902,1902,1900,en,british,37690
-norman1902,1902,1900,en,british,12550
-sheepshanks1903,1903,1850,en,british,9407
+norman1902,1902,1890,en,british,12550
+sheepshanks1903,1903,1860,en,british,9407
 pistor1905,1905,1900,de,german,38117
 swayne1904,1904,1900,en,british,4816
 mpprice1912,1912,1910,en,british,47089
@@ -55,7 +55,7 @@ hawes1903,1903,1900,en,british,116414
 bordeaux1904,1904,1900,fr,french,51460
 fuchs1925,1925,1910,de,german,4155
 nansen1914,1914,1910,en,scandinavian,135989
-asselin1911,1911,1910,fr,french,2041
+asselin1911,1911,1900,fr,french,2041
 haviland1915,1915,1910,en,british,86306
 bergman1927,1927,1920,en,scandinavian,69555
 grondijs1922,1922,1910,fr,dutch,56780
@@ -95,9 +95,9 @@ carruthers1914,1914,1910,en,british,80575
 rabot1894,1894,1890,fr,french,20623
 lasies1920,1920,1910,fr,french,16508
 sommier1885,1885,1880,it,italian,140699
-cipolla1919,1919,1910,it,italian,14820
+cipolla1919,1924,1920,it,italian,14820
 muller1882,1882,1870,de,german,63698
-patursson1901,1901,1890,da,scandinavian,84354
+patursson1901,1901,1880,da,scandinavian,84354
 rosenberg1904,1904,1900,da,scandinavian,68536
 nansen1914_no,1914,1910,no,scandinavian,109642
 giller1866,1866,1850,pl,polish,2978
@@ -108,3 +108,5 @@ dwinger1930,1930,1910,en,german,30338
 ujfalvy1879,1879,1870,fr,central_european,4821
 rose1837,1837,1820,de,german,39703
 ledebour1829,1829,1820,de,german,75891
+ujfalvybourdon1880,1880,1870,fr,french,8359
+lansdell1885,1885,1880,en,british,84873

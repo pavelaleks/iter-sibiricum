@@ -1,44 +1,44 @@
 group_id,mentions,works,name_ru,category
-russian,2812,107,русские,settler
-cossack,2408,98,казаки,settler
-exiles,2126,91,ссыльные и каторжные,social
-khanty,2015,49,ханты,indigenous
-natives_generic,1764,79,"«туземцы», «инородцы» (обобщённо)",generic
+russian,2933,109,русские,settler
+cossack,2500,100,казаки,settler
+exiles,2151,92,ссыльные и каторжные,social
+khanty,2021,51,ханты,indigenous
+natives_generic,1797,81,"«туземцы», «инородцы» (обобщённо)",generic
+kazakh_kirghiz,1777,69,казахи («киргизы» XIX в.),indigenous
 samoyedic,1709,45,самодийские народы (без уточнения),indigenous
-kazakh_kirghiz,1561,67,казахи («киргизы» XIX в.),indigenous
-siberian_tatar,1361,85,татары (в т.ч. сибирские),indigenous
-evenki_even,1046,59,эвенки / эвены,indigenous
+siberian_tatar,1407,87,татары (в т.ч. сибирские),indigenous
+evenki_even,1048,60,эвенки / эвены,indigenous
+chinese,1041,87,китайцы,neighbour
 sakha,1012,45,якуты (саха),indigenous
-chinese,1002,85,китайцы,neighbour
-mongol,820,72,монголы,neighbour
-pereselentsy,759,76,переселенцы,settler
-buryat,603,57,буряты,indigenous
-nivkh,399,17,нивхи,indigenous
-political_exiles,387,49,политические ссыльные,social
+mongol,842,73,монголы,neighbour
+pereselentsy,799,77,переселенцы,settler
+buryat,606,58,буряты,indigenous
+nivkh,400,18,нивхи,indigenous
+altai_kalmyk,393,38,алтайцы / ойраты («калмыки»),indigenous
+political_exiles,388,50,политические ссыльные,social
 finn_estonian,361,22,финны и эстонцы,settler
-sibiriak,352,62,сибиряки / старожилы,settler
-altai_kalmyk,334,36,алтайцы / ойраты («калмыки»),indigenous
+sibiriak,353,63,сибиряки / старожилы,settler
 chukchi,281,31,чукчи,indigenous
 tuvan,267,6,тувинцы,indigenous
-jew,246,61,евреи,settler
+jew,254,62,евреи,settler
 koryak,239,17,коряки,indigenous
 german,209,45,немцы,settler
 japanese,206,44,японцы,foreign
-pole,182,53,поляки,settler
-manchu,171,26,маньчжуры,neighbour
+pole,184,54,поляки,settler
+manchu,178,27,маньчжуры,neighbour
 czech_slovak,168,7,чехи и словаки,foreign
 itelmen_kamchadal,163,18,ительмены / камчадалы,indigenous
 nenets,158,11,ненцы,indigenous
 nanai_amur,130,12,нанайцы и др. народы Амура,indigenous
 korean,130,20,корейцы,neighbour
+volga_peoples,117,20,народы Поволжья и Приуралья,settler
 tramps,108,18,бродяги,social
-volga_peoples,96,18,народы Поволжья и Приуралья,settler
 kamas,87,5,камасинцы,indigenous
 ket,82,4,кеты,indigenous
 ainu,76,15,айны,indigenous
-old_believer,42,12,старообрядцы,settler
+old_believer,45,14,старообрядцы,settler
 yukaghir,35,12,юкагиры,indigenous
+kyrgyz,31,6,киргизы (тянь-шаньские и памирские),neighbour
 selkup,25,3,селькупы,indigenous
-mansi,20,4,манси,indigenous
-ukrainian,17,10,украинцы («малороссы»),settler
-kyrgyz,15,5,киргизы (тянь-шаньские и памирские),neighbour
+mansi,23,5,манси,indigenous
+ukrainian,18,11,украинцы («малороссы»),settler
