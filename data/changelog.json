@@ -1,32 +1,152 @@
 [
-{"date": "2026-12-24", "ru": "40 книг прочитаны целиком, и их маршруты восстановлены заново: к опубликованным в этот же день 17 добавлены Китлиц, Эрман, Розе, Фелинская, Майнар, Коттрелл, Симпсон (1847), Томас и Люси Аткинсоны, Хупер, Уиттингем, Тронсон, Гиллер, Тилли, Радлов, Немоевский, Мичи, Шипшенкс, Уайт, Мюллер, Финш и Лансделл. Всего 6839 записей о ночёвках, остановках и местах, которые автор проехал. У каждой записи есть цитата и абзац. Чтение выполнено языковой моделью, часть книг проверена вторым независимым чтением; координаты подобраны по справочнику GeoNames и сверены с расстояниями, которые называют сами авторы, неточные отмечены ≈. Исправлены координаты Фыкалки, Кондуя и Горного Зерентуя.", "en": "40 books have been read in full and their routes rebuilt: Kittlitz, Erman, Rose, Felińska, Maynard, Cottrell, Simpson (1847), Thomas and Lucy Atkinson, Hooper, Whittingham, Tronson, Giller, Tilley, Radloff, Niemojowski, Michie, Sheepshanks, Whyte, Müller, Finsch and Lansdell join the 17 published earlier the same day. In all, 6,839 records of overnight stays, stops and places passed, each with a quotation and paragraph. The reading was done by a language model, and some of the books were checked by a second, independent reading; coordinates were matched with the GeoNames gazetteer and compared with the distances the authors give, and inexact ones are marked ≈. The coordinates of Fykalka, Kondui and Gorny Zerentui have been corrected."},
-{"date": "2026-12-24", "ru": "Маршруты: на карту возвращены 146 остановок, названных в книгах, но скрытых автоматической проверкой из-за непривычного написания (Yokohama, Kras-no-yarsk'); для каждой указано точное написание в тексте. Маршрут П. Нидика (1906) составлен заново по книге: через Нью-Йорк, Сиэтл и Японию на Камчатку, Чукотку и в Ном. Линия больше не проводится в обход неподтверждённых остановок.", "en": "Routes: 146 stops named in the books but hidden by the automatic check because of unfamiliar spellings (Yokohama, Kras-no-yarsk') are back on the map, each with the exact wording in the text. The route of P. Niedieck (1906) has been rebuilt from the book: via New York, Seattle and Japan to Kamchatka, Chukotka and Nome. Lines are no longer drawn past unconfirmed stops."},
-{"date": "2026-12-24", "ru": "Английская версия: выверены названия мест (исправлено около 200), введено единое правило — название времени поездок, современное в скобках. На атласе названия народов с карты 1914 г. даны по-английски, указан язык подписей старых карт, карта начинается выше на экране.", "en": "English version: place names revised (about 200 corrected) under a single rule: the name in use at the time of the journeys, with the present-day name in brackets. In the atlas, the names of peoples from the 1914 map are given in English, the language of the historical maps is stated, and the map starts higher on the screen."},
-{"date": "2026-12-23", "ru": "На страницах книг появился раздел «Отклики в печати»: рецензии, заметки и упоминания в русских и зарубежных журналах, газетах и книгах. Каждая ссылка ведёт на страницу скана с текстом отклика. Собрано 546 откликов на 86 книг; список неполный.", "en": "Book pages now have a section “Reception in the press”: reviews, notices and mentions in Russian and foreign periodicals and books. Each link leads to the scanned page with the text. 546 responses to 86 books have been collected; the list is not exhaustive."},
-{"date": "2026-12-22", "ru": "Общие отрывки (Аналитика, Связи): удалены 72 пары абзацев, где совпадал не текст авторов, а пометки библиотек и оцифровщиков или реклама издателя в конце книги. Осталось 325 пар; совпадений разных авторов без указания источника рядом — 140. Список удалённых пар — в репозитории.", "en": "Shared passages (Analytics, Links): removed 72 pairs in which the matching text was not the authors’ own but library and digitisation notices or publishers’ advertisements at the end of the book. 325 pairs of paragraphs remain; 140 matches between different authors have no source named nearby. The list of removed pairs is in the repository."},
-{"date": "2026-12-14", "ru": "Поиск по смыслу стал заметнее: строка поиска на главной предлагает подборки по темам и поиск по смыслу во всех текстах; на главной — блок «Поиск по смыслу»; на страницах народов — характерные мотивы и подборки; в конкордансе — переход от поиска по словам к поиску по смыслу и от народа к карте мотивов; в читалке — подсказка о «похожих у других авторов».", "en": "Search by meaning is now easier to find: the search box on the home page offers topic collections and search by meaning in all texts; a “Search by meaning” block on the home page; characteristic motifs and collections on the pages of peoples; links from word search to search by meaning and from a people to the map of motifs in the concordance; a tip about “similar passages by other authors” in the reader."},
-{"date": "2026-12-10", "ru": "Смысловой слой корпуса: поиск по смыслу на всех языках корпуса прямо в браузере (Конкорданс → «По смыслу»), «похожие у других авторов» к каждому абзацу (в читалке — номер абзаца → «Похожие») и карта мотивов — 40 тематических групп абзацев с распределением по периодам, странам авторов и народам (Аналитика → «Карта мотивов»). Векторы абзацев — модели BAAI/bge-m3 и multilingual-e5-small; кандидаты в заимствования через пересказ и перевод и слепая оценка поиска — в рабочем месте команды.", "en": "A semantic layer for the corpus: search by meaning across all languages of the corpus, right in the browser (Concordance → “By meaning”), “similar passages by other authors” for every paragraph (in the reader: paragraph number → “Similar”), and a map of motifs — 40 thematic groups of paragraphs with their distribution by period, author’s country and people (Analytics → “Map of motifs”). Paragraph vectors come from the BAAI/bge-m3 and multilingual-e5-small models; candidates for borrowing through paraphrase and translation and a blind evaluation of search are in the team workspace."},
-{"date": "2026-12-06", "ru": "Главная открывается быстрее: сначала загружаются только пример из источника и список книг, остальное догружается в фоне (на медленной мобильной сети первый экран появляется примерно на 3,5 с раньше). Под поиском — входы в основные разделы: Атлас, Народы, Библиотека, Данные.", "en": "The home page opens faster: only the source example and the list of books load first, everything else loads in the background (on a slow mobile network the first screen appears about 3.5 s sooner). Below the search box there are entry points to the main sections: Atlas, Peoples, Library, Data."},
-{"date": "2026-12-06", "ru": "Исправления по итогам дизайн-экспертизы: «Перейти к содержанию» больше не уводит на главную; «Цитировать» в читалке берёт абзац, к которому пришёл читатель; у графа связей появилась таблица связей; тепловые карты «Аналитики» читаются (контраст, подписи для экранного диктора, подсказки с клавиатуры); цвета периодов больше не совпадают с цветом маршрутов; в атласе карта поднята на первый экран, суша и море различимы; вкладки Библиотеки на телефоне прокручиваются.", "en": "Fixes after a design review: the skip link no longer jumps to the home page; Cite in the reader uses the paragraph the reader arrived at; the network graph has a table of links; the Analytics heatmaps are legible (contrast, screen-reader labels, keyboard tooltips); period colours no longer clash with the route colour; the atlas map is on the first screen with distinct land and sea; Library tabs scroll on phones."},
-{"date": "2026-12-04", "ru": "Три библиотеки объединены в один раздел «Библиотека» с вкладками: Травелоги, Статьи проекта, Исследования по теме. Поисковый запрос переносится между вкладками, у каждой видно, сколько найдено; старые адреса перенаправляются.", "en": "The three libraries are merged into one Library section with tabs: Travelogues, Project papers, Research on the topic. A search query carries across tabs with hit counts; old links redirect."},
- {"date": "2026-12-04", "ru": "«Исследования по теме» перестроены как библиотечный каталог: поиск и темы наверху, фильтры-флажки слева (народ, место, годы, книга корпуса, язык), компактный список справа; аннотация раскрывается по щелчку, отмеченные работы скачиваются в ГОСТ, APA или Chicago.", "en": "Research on the topic is rebuilt as a library catalogue: search and topics at the top, filter checkboxes on the left (people, place, years, corpus book, language), a compact list on the right; abstracts open on click, ticked works download in GOST, APA or Chicago."},
- {"date": "2026-12-03", "ru": "Общая научная литература собрана только в разделе «Исследования по теме»: на страницах книг, народов и в атласе показываются лишь статьи проекта.", "en": "General scholarship is gathered only in Research on the topic: book, people and atlas pages show project articles only."},
- {"date": "2026-12-03", "ru": "«Исследования по теме»: просмотрены все собранные работы, оставлены 139 о восприятии Сибири и её народов путешественниками, ссыльными и экспедициями; новые работы проходят ещё и обучаемый фильтр. Можно собрать подборку без регистрации и отправить её на почту, распечатать или скачать (BibTeX, RIS). Работы связаны с местами: фильтр в каталоге и блок «Исследования об этом месте» на карте атласа.", "en": "Research on the topic: all harvested works were reviewed, 139 on how travellers, exiles and expeditions perceived Siberia and its peoples were kept; new works also pass a trained filter. You can build a list without registering and e-mail, print or download it (BibTeX, RIS). Works are linked to places: a catalogue filter and a Research on this place block on the atlas map."},
- {"date": "2026-12-03", "ru": "Новый раздел «Исследования по теме»: научные работы с 2021 г. о путешественниках в Сибири, образах Сибири и её народов, экспедициях и ссылке. Собирается автоматически раз в неделю (OpenAlex, Semantic Scholar, Crossref), связан с книгами корпуса и страницами народов, есть ленты RSS.", "en": "New section, Research on the topic: scholarship since 2021 on travellers in Siberia, images of Siberia and its peoples, expeditions and exile. Compiled automatically every week (OpenAlex, Semantic Scholar, Crossref), linked to the books of the corpus and the pages of peoples, with RSS feeds."},
- {"date": "2026-12-02", "ru": "Новая главная страница: отрывок из источника со сканом страницы и переводом, указатель основных разделов, пример разметки одного абзаца, наблюдения по данным корпуса. Новая страница «О проекте»: коллектив, принципы работы, условия участия.", "en": "New home page: a passage from a source with its scanned page and a translation, a guide to the main sections, an example of how one paragraph is annotated, and observations from the corpus data. New About page: the team, working principles and terms of participation."},
- {"date": "2026-12-02", "ru": "Результаты автоматического определения тональности высказываний о народах исключены из открытых данных до экспертной проверки.", "en": "Results of the automatic classification of statements about peoples (positive, negative, etc.) have been withdrawn from the open data pending expert review."},
- {"date": "2026-12-02", "ru": "В список публикаций добавлена статья С. П. Алексеевой и Д. Н. Дюсекенева о травелоге С. Соммье «Un’estate in Siberia» (Bulletin of Shakarim University. Philology series. 2026. № 3 (7)).", "en": "An article by S. P. Alekseeva and D. N. Dyussekenev on S. Sommier’s travelogue Un’estate in Siberia (Bulletin of Shakarim University. Philology series, 2026, no. 3 (7)) has been added to the publications."},
- {"date": "2026-12-01", "ru": "Раздел «Свидетельства» переработан в «Конкорданс»: строки «ключевое слово в контексте» с сортировкой по году, книге и соседним словам; поиск по народам и местам (с учётом всех написаний) и новый поиск по словам и фразам во всех текстах корпуса; фильтры с числами; распределение по десятилетиям на 10 тыс. слов; сравнение двух групп книг. Новые «Выписки»: отмеченные контексты и абзацы читалки собираются в список с заметками и выгружаются с библиографическими ссылками (ГОСТ, Chicago, CSV, BibTeX).", "en": "The Evidence section has become the Concordance: key-word-in-context lines sortable by year, book and neighbouring words; search by people and place (covering all spellings) and new search for words and phrases across all texts of the corpus; filters with counts; distribution by decade per 10,000 words; comparison of two groups of books. New Excerpts: marked contexts and reader paragraphs are collected in a list with notes and exported with bibliographic references (GOST, Chicago, CSV, BibTeX)."},
- {"date": "2026-12-01", "ru": "Новая библиотека: подборки книг, вид карточками, таблицей и на шкале времени, фильтры по типу поездки, языку оригинала и автору-женщине. У каждой книги — своя страница: издание и PDF в Internet Archive, оглавление, народы, маршрут на карте, иллюстрации, статьи проекта. Новая читалка: оглавление, поиск по книге, настройки шрифта и фона, запоминание места чтения, меню абзаца со ссылкой и цитированием; служебный текст оцифровщиков скрыт, титульные листы и штампы свёрнуты.", "en": "New library: collections, card, table and timeline views, filters by type of journey, original language and women authors. Each book has its own page: the edition and PDF in the Internet Archive, contents, peoples, the route on a map, illustrations and the project’s articles. New reader: contents, search within the book, font and background settings, remembered reading position, a paragraph menu with link and citation; digitisers’ boilerplate is hidden, title pages and library stamps are folded."},
- {"date": "2026-11-28", "ru": "Новая вкладка «Связи»: у каждой связи между народами открываются предложения из книг со ссылками на абзацы, у ссылок на предшественников — абзацы, у заимствований — оба отрывка рядом. Сеть пересчитывается для периода, страны автора или одной книги; можно сравнить два периода и выгрузить сеть в CSV. Из сети ссылок исключены совпадения фамилий с людьми, ещё не известными к году книги.", "en": "New Networks tab: every link between peoples opens the sentences from the books with links to the paragraphs; references to predecessors open the paragraphs, text reuse shows both passages side by side. The network is recalculated for a period, an author’s country or a single book; two periods can be compared and the network downloaded as CSV. Surname matches with people not yet known by the year of the book are excluded from the reference network."},
- {"date": "2026-11-28", "ru": "Введена автоматическая сверка данных с текстами книг: на сайте показываются только места, остановки маршрутов, цитаты и ссылки, подтверждённые текстом источника. Ареалы народов даются только по «Этнографической карте Азиатской России» (1914).", "en": "Automatic checking of the data against the texts of the books: the site shows only places, route stops, quotations and references confirmed by the source text. Areas of peoples are shown only after the Ethnographic Map of Asiatic Russia (1914)."},
- {"date": "2026-11-28", "ru": "Редакция русских и английских текстов сайта; единый список рубрик народов.", "en": "Editing of the Russian and English texts of the site; a single list of headings for peoples."},
- {"date": "2026-11-27", "ru": "Статические страницы книг, народов и мест на двух языках для поисковых систем; описание наборов данных для Google Dataset Search.", "en": "Static pages for books, peoples and places in both languages for search engines; dataset description for Google Dataset Search."},
- {"date": "2026-11-27", "ru": "Газеттир проекта подготовлен для World Historical Gazetteer (Linked Places Format): исторические написания названий со ссылками на абзацы книг.", "en": "The project gazetteer prepared for the World Historical Gazetteer (Linked Places Format): historical spellings of place names with links to paragraphs of the books."},
- {"date": "2026-11-27", "ru": "Новый атлас на основе собственной картографической подложки: глобус, рельеф, шкала времени, коридоры маршрутов, две исторические карты (1822 и 1914) с привязкой.", "en": "A new atlas on a self-hosted base map: globe, relief, timeline, route corridors and two georeferenced historical maps (1822 and 1914)."},
- {"date": "2026-11-27", "ru": "Раздел «Свидетельства»: все абзацы о народе или месте с фильтрами, сравнением и выгрузкой; страница «Данные» с инструкциями для Python, R и QGIS.", "en": "The Evidence section: all paragraphs about a people or place with filters, comparison and export; the Data page with instructions for Python, R and QGIS."},
- {"date": "2026-11-26", "ru": "Английская версия сайта. Режим чтения со сканом страницы Internet Archive рядом с текстом.", "en": "English version of the site. Reading mode with the Internet Archive page scan next to the text."},
- {"date": "2026-11-26", "ru": "Иллюстрации из 88 книг: более 3000 изображений со ссылками на страницу издания и соседний абзац.", "en": "Illustrations from 88 books: over 3,000 images with links to the page of the edition and the neighbouring paragraph."},
- {"date": "2026-11-26", "ru": "Маршруты 94 книг восстановлены по тексту; координаты новых мест сверены с GeoNames и Wikidata.", "en": "Routes of 94 books reconstructed from the texts; coordinates of new places matched against GeoNames and Wikidata."},
- {"date": "2026-11-25", "ru": "Каталог изданий и атлас народов и мест опубликованы на Zenodo (версия 1.0.0). Первая версия сайта: библиотека, атлас, карточки народов, аналитика.", "en": "The catalogue of editions and the atlas of peoples and places published on Zenodo (version 1.0.0). First version of the site: library, atlas, profiles of peoples, analytics."}
+ {
+  "date": "2026-12-24",
+  "ru": "57 книг прочитаны целиком, и их маршруты восстановлены заново: к опубликованным раньше в этот же день 40 добавлены Соммье, Котто, Йёст, Гиймар, Гоуинг, Буланжье, де Виндт (1892 и 1896), Стадлинг, Марсден, Уэньон, Пил, де Бай (1897 и 1898), Дж. Я. Симпсон (1898) и Джефферсон (1896 и 1897). Всего 8573 записей о ночёвках, остановках и местах, которые автор проехал. У каждой записи есть цитата и абзац. Чтение выполнено языковой моделью, часть книг проверена вторым независимым чтением; координаты подобраны по справочнику GeoNames и сверены с расстояниями, которые называют сами авторы, неточные отмечены ≈. Исправлены координаты Фыкалки, Кондуя, Горного Зерентуя, Каинска, Кондинского и истока Ангары.",
+  "en": "57 books have been read in full and their routes rebuilt: Sommier, Cotteau, Joest, Guillemard, Gowing, Boulangier, De Windt (1892 and 1896), Stadling, Marsden, Wenyon, Peel, de Baye (1897 and 1898), J. Y. Simpson (1898) and Jefferson (1896 and 1897) join the 40 published earlier the same day. In all, 8,573 records of overnight stays, stops and places passed, each with a quotation and paragraph. The reading was done by a language model, and some of the books were checked by a second, independent reading; coordinates were matched with the GeoNames gazetteer and compared with the distances the authors give, and inexact ones are marked ≈. The coordinates of Fykalka, Kondui, Gorny Zerentui, Kainsk, Kondinskoye and the source of the Angara have been corrected."
+ },
+ {
+  "date": "2026-12-24",
+  "ru": "Маршруты: на карту возвращены 146 остановок, названных в книгах, но скрытых автоматической проверкой из-за непривычного написания (Yokohama, Kras-no-yarsk'); для каждой указано точное написание в тексте. Маршрут П. Нидика (1906) составлен заново по книге: через Нью-Йорк, Сиэтл и Японию на Камчатку, Чукотку и в Ном. Линия больше не проводится в обход неподтверждённых остановок.",
+  "en": "Routes: 146 stops named in the books but hidden by the automatic check because of unfamiliar spellings (Yokohama, Kras-no-yarsk') are back on the map, each with the exact wording in the text. The route of P. Niedieck (1906) has been rebuilt from the book: via New York, Seattle and Japan to Kamchatka, Chukotka and Nome. Lines are no longer drawn past unconfirmed stops."
+ },
+ {
+  "date": "2026-12-24",
+  "ru": "Английская версия: выверены названия мест (исправлено около 200), введено единое правило — название времени поездок, современное в скобках. На атласе названия народов с карты 1914 г. даны по-английски, указан язык подписей старых карт, карта начинается выше на экране.",
+  "en": "English version: place names revised (about 200 corrected) under a single rule: the name in use at the time of the journeys, with the present-day name in brackets. In the atlas, the names of peoples from the 1914 map are given in English, the language of the historical maps is stated, and the map starts higher on the screen."
+ },
+ {
+  "date": "2026-12-23",
+  "ru": "На страницах книг появился раздел «Отклики в печати»: рецензии, заметки и упоминания в русских и зарубежных журналах, газетах и книгах. Каждая ссылка ведёт на страницу скана с текстом отклика. Собрано 546 откликов на 86 книг; список неполный.",
+  "en": "Book pages now have a section “Reception in the press”: reviews, notices and mentions in Russian and foreign periodicals and books. Each link leads to the scanned page with the text. 546 responses to 86 books have been collected; the list is not exhaustive."
+ },
+ {
+  "date": "2026-12-22",
+  "ru": "Общие отрывки (Аналитика, Связи): удалены 72 пары абзацев, где совпадал не текст авторов, а пометки библиотек и оцифровщиков или реклама издателя в конце книги. Осталось 325 пар; совпадений разных авторов без указания источника рядом — 140. Список удалённых пар — в репозитории.",
+  "en": "Shared passages (Analytics, Links): removed 72 pairs in which the matching text was not the authors’ own but library and digitisation notices or publishers’ advertisements at the end of the book. 325 pairs of paragraphs remain; 140 matches between different authors have no source named nearby. The list of removed pairs is in the repository."
+ },
+ {
+  "date": "2026-12-14",
+  "ru": "Поиск по смыслу стал заметнее: строка поиска на главной предлагает подборки по темам и поиск по смыслу во всех текстах; на главной — блок «Поиск по смыслу»; на страницах народов — характерные мотивы и подборки; в конкордансе — переход от поиска по словам к поиску по смыслу и от народа к карте мотивов; в читалке — подсказка о «похожих у других авторов».",
+  "en": "Search by meaning is now easier to find: the search box on the home page offers topic collections and search by meaning in all texts; a “Search by meaning” block on the home page; characteristic motifs and collections on the pages of peoples; links from word search to search by meaning and from a people to the map of motifs in the concordance; a tip about “similar passages by other authors” in the reader."
+ },
+ {
+  "date": "2026-12-10",
+  "ru": "Смысловой слой корпуса: поиск по смыслу на всех языках корпуса прямо в браузере (Конкорданс → «По смыслу»), «похожие у других авторов» к каждому абзацу (в читалке — номер абзаца → «Похожие») и карта мотивов — 40 тематических групп абзацев с распределением по периодам, странам авторов и народам (Аналитика → «Карта мотивов»). Векторы абзацев — модели BAAI/bge-m3 и multilingual-e5-small; кандидаты в заимствования через пересказ и перевод и слепая оценка поиска — в рабочем месте команды.",
+  "en": "A semantic layer for the corpus: search by meaning across all languages of the corpus, right in the browser (Concordance → “By meaning”), “similar passages by other authors” for every paragraph (in the reader: paragraph number → “Similar”), and a map of motifs — 40 thematic groups of paragraphs with their distribution by period, author’s country and people (Analytics → “Map of motifs”). Paragraph vectors come from the BAAI/bge-m3 and multilingual-e5-small models; candidates for borrowing through paraphrase and translation and a blind evaluation of search are in the team workspace."
+ },
+ {
+  "date": "2026-12-06",
+  "ru": "Главная открывается быстрее: сначала загружаются только пример из источника и список книг, остальное догружается в фоне (на медленной мобильной сети первый экран появляется примерно на 3,5 с раньше). Под поиском — входы в основные разделы: Атлас, Народы, Библиотека, Данные.",
+  "en": "The home page opens faster: only the source example and the list of books load first, everything else loads in the background (on a slow mobile network the first screen appears about 3.5 s sooner). Below the search box there are entry points to the main sections: Atlas, Peoples, Library, Data."
+ },
+ {
+  "date": "2026-12-06",
+  "ru": "Исправления по итогам дизайн-экспертизы: «Перейти к содержанию» больше не уводит на главную; «Цитировать» в читалке берёт абзац, к которому пришёл читатель; у графа связей появилась таблица связей; тепловые карты «Аналитики» читаются (контраст, подписи для экранного диктора, подсказки с клавиатуры); цвета периодов больше не совпадают с цветом маршрутов; в атласе карта поднята на первый экран, суша и море различимы; вкладки Библиотеки на телефоне прокручиваются.",
+  "en": "Fixes after a design review: the skip link no longer jumps to the home page; Cite in the reader uses the paragraph the reader arrived at; the network graph has a table of links; the Analytics heatmaps are legible (contrast, screen-reader labels, keyboard tooltips); period colours no longer clash with the route colour; the atlas map is on the first screen with distinct land and sea; Library tabs scroll on phones."
+ },
+ {
+  "date": "2026-12-04",
+  "ru": "Три библиотеки объединены в один раздел «Библиотека» с вкладками: Травелоги, Статьи проекта, Исследования по теме. Поисковый запрос переносится между вкладками, у каждой видно, сколько найдено; старые адреса перенаправляются.",
+  "en": "The three libraries are merged into one Library section with tabs: Travelogues, Project papers, Research on the topic. A search query carries across tabs with hit counts; old links redirect."
+ },
+ {
+  "date": "2026-12-04",
+  "ru": "«Исследования по теме» перестроены как библиотечный каталог: поиск и темы наверху, фильтры-флажки слева (народ, место, годы, книга корпуса, язык), компактный список справа; аннотация раскрывается по щелчку, отмеченные работы скачиваются в ГОСТ, APA или Chicago.",
+  "en": "Research on the topic is rebuilt as a library catalogue: search and topics at the top, filter checkboxes on the left (people, place, years, corpus book, language), a compact list on the right; abstracts open on click, ticked works download in GOST, APA or Chicago."
+ },
+ {
+  "date": "2026-12-03",
+  "ru": "Общая научная литература собрана только в разделе «Исследования по теме»: на страницах книг, народов и в атласе показываются лишь статьи проекта.",
+  "en": "General scholarship is gathered only in Research on the topic: book, people and atlas pages show project articles only."
+ },
+ {
+  "date": "2026-12-03",
+  "ru": "«Исследования по теме»: просмотрены все собранные работы, оставлены 139 о восприятии Сибири и её народов путешественниками, ссыльными и экспедициями; новые работы проходят ещё и обучаемый фильтр. Можно собрать подборку без регистрации и отправить её на почту, распечатать или скачать (BibTeX, RIS). Работы связаны с местами: фильтр в каталоге и блок «Исследования об этом месте» на карте атласа.",
+  "en": "Research on the topic: all harvested works were reviewed, 139 on how travellers, exiles and expeditions perceived Siberia and its peoples were kept; new works also pass a trained filter. You can build a list without registering and e-mail, print or download it (BibTeX, RIS). Works are linked to places: a catalogue filter and a Research on this place block on the atlas map."
+ },
+ {
+  "date": "2026-12-03",
+  "ru": "Новый раздел «Исследования по теме»: научные работы с 2021 г. о путешественниках в Сибири, образах Сибири и её народов, экспедициях и ссылке. Собирается автоматически раз в неделю (OpenAlex, Semantic Scholar, Crossref), связан с книгами корпуса и страницами народов, есть ленты RSS.",
+  "en": "New section, Research on the topic: scholarship since 2021 on travellers in Siberia, images of Siberia and its peoples, expeditions and exile. Compiled automatically every week (OpenAlex, Semantic Scholar, Crossref), linked to the books of the corpus and the pages of peoples, with RSS feeds."
+ },
+ {
+  "date": "2026-12-02",
+  "ru": "Новая главная страница: отрывок из источника со сканом страницы и переводом, указатель основных разделов, пример разметки одного абзаца, наблюдения по данным корпуса. Новая страница «О проекте»: коллектив, принципы работы, условия участия.",
+  "en": "New home page: a passage from a source with its scanned page and a translation, a guide to the main sections, an example of how one paragraph is annotated, and observations from the corpus data. New About page: the team, working principles and terms of participation."
+ },
+ {
+  "date": "2026-12-02",
+  "ru": "Результаты автоматического определения тональности высказываний о народах исключены из открытых данных до экспертной проверки.",
+  "en": "Results of the automatic classification of statements about peoples (positive, negative, etc.) have been withdrawn from the open data pending expert review."
+ },
+ {
+  "date": "2026-12-02",
+  "ru": "В список публикаций добавлена статья С. П. Алексеевой и Д. Н. Дюсекенева о травелоге С. Соммье «Un’estate in Siberia» (Bulletin of Shakarim University. Philology series. 2026. № 3 (7)).",
+  "en": "An article by S. P. Alekseeva and D. N. Dyussekenev on S. Sommier’s travelogue Un’estate in Siberia (Bulletin of Shakarim University. Philology series, 2026, no. 3 (7)) has been added to the publications."
+ },
+ {
+  "date": "2026-12-01",
+  "ru": "Раздел «Свидетельства» переработан в «Конкорданс»: строки «ключевое слово в контексте» с сортировкой по году, книге и соседним словам; поиск по народам и местам (с учётом всех написаний) и новый поиск по словам и фразам во всех текстах корпуса; фильтры с числами; распределение по десятилетиям на 10 тыс. слов; сравнение двух групп книг. Новые «Выписки»: отмеченные контексты и абзацы читалки собираются в список с заметками и выгружаются с библиографическими ссылками (ГОСТ, Chicago, CSV, BibTeX).",
+  "en": "The Evidence section has become the Concordance: key-word-in-context lines sortable by year, book and neighbouring words; search by people and place (covering all spellings) and new search for words and phrases across all texts of the corpus; filters with counts; distribution by decade per 10,000 words; comparison of two groups of books. New Excerpts: marked contexts and reader paragraphs are collected in a list with notes and exported with bibliographic references (GOST, Chicago, CSV, BibTeX)."
+ },
+ {
+  "date": "2026-12-01",
+  "ru": "Новая библиотека: подборки книг, вид карточками, таблицей и на шкале времени, фильтры по типу поездки, языку оригинала и автору-женщине. У каждой книги — своя страница: издание и PDF в Internet Archive, оглавление, народы, маршрут на карте, иллюстрации, статьи проекта. Новая читалка: оглавление, поиск по книге, настройки шрифта и фона, запоминание места чтения, меню абзаца со ссылкой и цитированием; служебный текст оцифровщиков скрыт, титульные листы и штампы свёрнуты.",
+  "en": "New library: collections, card, table and timeline views, filters by type of journey, original language and women authors. Each book has its own page: the edition and PDF in the Internet Archive, contents, peoples, the route on a map, illustrations and the project’s articles. New reader: contents, search within the book, font and background settings, remembered reading position, a paragraph menu with link and citation; digitisers’ boilerplate is hidden, title pages and library stamps are folded."
+ },
+ {
+  "date": "2026-11-28",
+  "ru": "Новая вкладка «Связи»: у каждой связи между народами открываются предложения из книг со ссылками на абзацы, у ссылок на предшественников — абзацы, у заимствований — оба отрывка рядом. Сеть пересчитывается для периода, страны автора или одной книги; можно сравнить два периода и выгрузить сеть в CSV. Из сети ссылок исключены совпадения фамилий с людьми, ещё не известными к году книги.",
+  "en": "New Networks tab: every link between peoples opens the sentences from the books with links to the paragraphs; references to predecessors open the paragraphs, text reuse shows both passages side by side. The network is recalculated for a period, an author’s country or a single book; two periods can be compared and the network downloaded as CSV. Surname matches with people not yet known by the year of the book are excluded from the reference network."
+ },
+ {
+  "date": "2026-11-28",
+  "ru": "Введена автоматическая сверка данных с текстами книг: на сайте показываются только места, остановки маршрутов, цитаты и ссылки, подтверждённые текстом источника. Ареалы народов даются только по «Этнографической карте Азиатской России» (1914).",
+  "en": "Automatic checking of the data against the texts of the books: the site shows only places, route stops, quotations and references confirmed by the source text. Areas of peoples are shown only after the Ethnographic Map of Asiatic Russia (1914)."
+ },
+ {
+  "date": "2026-11-28",
+  "ru": "Редакция русских и английских текстов сайта; единый список рубрик народов.",
+  "en": "Editing of the Russian and English texts of the site; a single list of headings for peoples."
+ },
+ {
+  "date": "2026-11-27",
+  "ru": "Статические страницы книг, народов и мест на двух языках для поисковых систем; описание наборов данных для Google Dataset Search.",
+  "en": "Static pages for books, peoples and places in both languages for search engines; dataset description for Google Dataset Search."
+ },
+ {
+  "date": "2026-11-27",
+  "ru": "Газеттир проекта подготовлен для World Historical Gazetteer (Linked Places Format): исторические написания названий со ссылками на абзацы книг.",
+  "en": "The project gazetteer prepared for the World Historical Gazetteer (Linked Places Format): historical spellings of place names with links to paragraphs of the books."
+ },
+ {
+  "date": "2026-11-27",
+  "ru": "Новый атлас на основе собственной картографической подложки: глобус, рельеф, шкала времени, коридоры маршрутов, две исторические карты (1822 и 1914) с привязкой.",
+  "en": "A new atlas on a self-hosted base map: globe, relief, timeline, route corridors and two georeferenced historical maps (1822 and 1914)."
+ },
+ {
+  "date": "2026-11-27",
+  "ru": "Раздел «Свидетельства»: все абзацы о народе или месте с фильтрами, сравнением и выгрузкой; страница «Данные» с инструкциями для Python, R и QGIS.",
+  "en": "The Evidence section: all paragraphs about a people or place with filters, comparison and export; the Data page with instructions for Python, R and QGIS."
+ },
+ {
+  "date": "2026-11-26",
+  "ru": "Английская версия сайта. Режим чтения со сканом страницы Internet Archive рядом с текстом.",
+  "en": "English version of the site. Reading mode with the Internet Archive page scan next to the text."
+ },
+ {
+  "date": "2026-11-26",
+  "ru": "Иллюстрации из 88 книг: более 3000 изображений со ссылками на страницу издания и соседний абзац.",
+  "en": "Illustrations from 88 books: over 3,000 images with links to the page of the edition and the neighbouring paragraph."
+ },
+ {
+  "date": "2026-11-26",
+  "ru": "Маршруты 94 книг восстановлены по тексту; координаты новых мест сверены с GeoNames и Wikidata.",
+  "en": "Routes of 94 books reconstructed from the texts; coordinates of new places matched against GeoNames and Wikidata."
+ },
+ {
+  "date": "2026-11-25",
+  "ru": "Каталог изданий и атлас народов и мест опубликованы на Zenodo (версия 1.0.0). Первая версия сайта: библиотека, атлас, карточки народов, аналитика.",
+  "en": "The catalogue of editions and the atlas of peoples and places published on Zenodo (version 1.0.0). First version of the site: library, atlas, profiles of peoples, analytics."
+ }
 ]
