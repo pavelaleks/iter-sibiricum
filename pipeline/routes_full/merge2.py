@@ -86,7 +86,24 @@ def bou(P):   # вылазка из Екатеринбурга рассказа�
         o.append(r)
         if n_(r)==9: o+=x
     return o+P[1]+P[2]
-EDIT=dict(simpson1898=sim,boulangier1891=bou,gowing1889=jj({1:2,2:1},{1:2}),radloff1893=rad,niemojowski1883=nie,lansdell1883=lan,muller1882=mul,rose1837=rose,atkinson1858=atk,atkinson1860=jj({},{1:1},{1:4,2:5,3:6}),ujfalvy1879=ujf,castren1856=cas,vaydevaya1906=vay)
+def rng_(L,*ab):   # записи с номерами из промежутков (a,b) вместе с добавленными после них
+    o=[]
+    for a,b in ab:
+        on=False
+        for r in L:
+            if 'src' in r: on=a<=n_(r)<=b
+            if on: o.append(r)
+    return o
+def ler(P):
+    a,b,c=P; return a+rng_(c,(1,15))+rng_(b,(3,12))+rng_(c,(16,99))
+def col(P):
+    a,b=P; return rng_(a,(1,9))+rng_(b,(2,2))+rng_(a,(11,11))+rng_(b,(3,5))+rng_(a,(14,18))+rng_(b,(9,14))+rng_(a,(19,19))+rng_(b,(16,20))+rng_(a,(20,20))
+def rei(P): return rng_(P[0],(1,24))+rng_(P[1],(13,99))
+def ger(P):
+    a,b=P; return rng_(a,(1,8))+rng_(b,(1,4))+rng_(a,(9,9))+rng_(b,(5,5))+rng_(a,(10,11))+rng_(b,(6,6))+rng_(a,(12,12))+rng_(b,(8,99))+rng_(a,(15,15))
+def ros(P):   # часть 1 тематическая: подробный путь от Новониколаевска в части 2
+    a,b=P; return rng_(a,(1,15),(18,18))+rng_(b,(1,24))+rng_(a,(23,23))+rng_(b,(25,93))+rng_(a,(16,17))+rng_(b,(94,99))
+EDIT=dict(leroybeaulieu1900=ler,colquhoun1900=col,reid1899=rei,gerrare1903=ger,rosenberg1904=ros,norman1902=jj({},{}),bordeaux1904=jj({},{}),legras1899=jj({},{}),simpson1898=sim,boulangier1891=bou,gowing1889=jj({1:2,2:1},{1:2}),radloff1893=rad,niemojowski1883=nie,lansdell1883=lan,muller1882=mul,rose1837=rose,atkinson1858=atk,atkinson1860=jj({},{1:1},{1:4,2:5,3:6}),ujfalvy1879=ujf,castren1856=cas,vaydevaya1906=vay)
 def seam(R):
     out=[]
     for r in R:
