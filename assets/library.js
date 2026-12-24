@@ -251,7 +251,7 @@ window.LibInit = (X) => {
   function routeList(r) {
     const seq = (L) => L.map((s) => s[1]).filter((n, i, a) => n !== a[i - 1]).map(esc).join(' → '), L = r.stops, full = L.some((s) => s[9]);
     if (!full) return `<p class="small">${seq(L.filter(inBox))}</p>`;
-    const c = (k) => L.filter((s) => s[9] === k).length, li = (s) => `<li>${s[4] ? `<a href="#book-${toH(r.work)}-p${s[4].split('_p')[1]}">${esc(s[1])}</a>` : esc(s[1])}${s[10] ? ` <span class="mute">${esc(s[10])}</span>` : ''}${s[9] === 'passed' ? ` <span class="mute">· ${T('проездом', 'passed')}</span>` : ''}</li>`;
+    const c = (k) => L.filter((s) => s[9] === k).length, li = (s) => `<li>${s[4] ? `<a href="#book-${toH(r.work)}-p${s[4].split('_p')[1]}">${esc(s[1])}</a>` : esc(s[1])}${s[10] ? ` <span class="mute">${esc(s[10].replace('(ст. ст.)', T('(ст. ст.)', '(O.S.)')))}</span>` : ''}${s[9] === 'passed' ? ` <span class="mute">· ${T('проездом', 'passed')}</span>` : ''}</li>`;
     return `<p class="small">${T(`Книга прочитана целиком: ночёвок ${c('stay')}, остановок ${c('stop')}, проезжих мест ${c('passed')}.`, `Read in full: ${c('stay')} overnight stays, ${c('stop')} stops, ${c('passed')} places passed.`)}</p><details class="bk-stops"><summary>${T('Все места по порядку', 'All places in order')} (${L.length})</summary><ol class="small">${L.map(li).join('')}</ol></details>`;
   }
   async function bookPage(id) {

@@ -2,6 +2,7 @@
 python3 pipeline/routes_full/integrate.py <папка с *_final.json> <книга> …
 Меняет data/review/journeys_review.json, pipeline/data/places_new.csv, pipeline/i18n/places_en.tsv."""
 import csv, json, math, pathlib, re, sys, unicodedata, datetime
+sys.path.insert(0, str(pathlib.Path(__file__).parent)); from dates import norm as norm_date
 ROOT = pathlib.Path(__file__).resolve().parents[2]; SRC = pathlib.Path(sys.argv[1]); BOOKS = sys.argv[2:]
 R = ROOT / 'data/review/journeys_review.json'; D = json.loads(R.read_text(encoding='utf-8'))
 PL = json.loads((ROOT / 'data/places.json').read_text(encoding='utf-8'))
@@ -36,7 +37,7 @@ for w in BOOKS:
         if pid.startswith('new:') and pid not in byid and pos:
             byid[pid] = dict(zip(H, [pid, name, w, pos[0], pos[1], cs or 'estimate', ref or '', '', ''])); rows.append(byid[pid])
         s = dict(place=pid, name=name, lat=pos[0] if pos else None, lon=pos[1] if pos else None, pid=r['pid'], quote=r['quote'], journey=r['journey'], decision='visited', ok=True, issues=[],
-                 note='; '.join(x for x in (r.get('where'), r.get('note')) if x), kind=r['kind'], date=r.get('date') or '', sure=r['sure'], form=r['place_text'], form_pid=r['name_pid'], new_place=pid.startswith('new:'))
+                 note='; '.join(x for x in (r.get('where'), r.get('note')) if x), kind=r['kind'], date=norm_date(r.get('date')), sure=r['sure'], form=r['place_text'], form_pid=r['name_pid'], new_place=pid.startswith('new:'))
         if cs: s['coord_source'] = cs
         if ref: s['ref'] = ref
         out.append(s)
