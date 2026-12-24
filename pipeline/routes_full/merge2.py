@@ -43,12 +43,40 @@ def jj(*M):   # перенумерация поездок по частям
             for r in L: r['journey']=m.get(r['journey'],r['journey'])
         R=sum(P,[]); return sorted(R,key=lambda r:r['journey'])
     return f
+def key(r):
+    m=re.findall(r'\d{4}-\d\d-\d\d',r['date'] or ''); return m[0] if m else None
+def rad(P):   # дневник части 1 — основа поездок 1860 и 1861; из частей 2–4 добавляются только датированные места, которых в ней нет
+    R=list(P[0]); drop=[]
+    for r in P[1]+P[2]+P[3]:
+        J=[x for x in R if x['journey']==r['journey']]
+        if any(nm(x)==nm(r) for x in J): continue
+        if J:
+            k=key(r)
+            if not k: drop.append(r['place_ru']); continue
+            i=max([-1]+[i for i,x in enumerate(R) if x['journey']==r['journey'] and key(x) and key(x)<=k])
+            R.insert(i+1,r)
+        else: R.append(r)
+    print('  радлов: без даты, не перенесены',drop); 
+    for r in R: r['journey']=1 if r['journey']==11 else r['journey']+1   # поездка 1859 года первая
+    return sorted(R,key=lambda r:r['journey'])
+def nie(P):
+    P[0]=[r for r in P[0] if n_(r)==2]; a=[r for r in P[1] if n_(r)==1]; b=[r for r in P[1] if n_(r)>1]; return a+P[0]+b
+def lan(P):
+    P[2]=[r for r in P[2] if not (54<=n_(r)<=57)]; tam=[r for r in part('lansdell1883_3')[0] if n_(r)==57]; P[2]=[r for r in P[2] if n_(r)!=58]
+    o=[]
+    for r in P[3]:
+        o.append(r)
+        if r['place_ru'].startswith('Софийск') and tam: o+=tam; tam=[]
+    P[3]=o; return sum(P,[])
+def mul(P):
+    for r in P[1]: r['journey']=2
+    return sum(P,[])
 def atk(P):
     for r in P[0]:
         if 59<=n_(r)<=87:   # Южный Урал: по тексту скорее лето 1853 года, отдельная поездка
             r['journey']=6; r['date']='' if (r['date'] or '').startswith('1847') else r['date']
     return jj({},{},{1:3,2:4,3:5})(P)
-EDIT=dict(rose1837=rose,atkinson1858=atk,atkinson1860=jj({},{1:1},{1:4,2:5,3:6}),ujfalvy1879=ujf,castren1856=cas,vaydevaya1906=vay)
+EDIT=dict(radloff1893=rad,niemojowski1883=nie,lansdell1883=lan,muller1882=mul,rose1837=rose,atkinson1858=atk,atkinson1860=jj({},{1:1},{1:4,2:5,3:6}),ujfalvy1879=ujf,castren1856=cas,vaydevaya1906=vay)
 def seam(R):
     out=[]
     for r in R:
