@@ -7,12 +7,13 @@
 
 Выход: ../site/data/pages/{work}.json = {"v": [ia томов], "s": [[номер абзаца, том, страница n], …]} —
 только абзацы, с которых начинается новая страница (сжато); validation/page_index.json — доля уверенных привязок.
+Запуск: python3 analysis/08d_page_index.py [work_id …]   (без аргументов — все книги)
 Сайт показывает в библиотеке метки страниц и скан страницы рядом с текстом.
 """
 import csv, json, pathlib, re, collections, sys, importlib.util
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('a08', ROOT / 'analysis' / '08a_illustrations.py')
-A = importlib.util.module_from_spec(spec); sys.argv = [sys.argv[0]]; spec.loader.exec_module(A)
+A = importlib.util.module_from_spec(spec); ONLY = set(sys.argv[1:]); sys.argv = [sys.argv[0]]; spec.loader.exec_module(A)
 OUT = (ROOT.parent if (ROOT.parent / 'index.html').exists() else ROOT.parent / 'site') / 'data' / 'pages'
 
 def toks(t): return re.findall(r'[^\W\d_]{2,}', t.lower())
@@ -20,11 +21,11 @@ def grams(w, n=3): return {' '.join(w[i:i + n]) for i in range(max(0, len(w) - n
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    works = [w for w in csv.DictReader(open(ROOT / 'data' / 'works.csv', encoding='utf-8')) if w['ia_ids']]
+    works = [w for w in csv.DictReader(open(ROOT / 'data' / 'works.csv', encoding='utf-8')) if w['ia_ids'] and (not ONLY or w['work_id'] in ONLY)]
     paras = collections.defaultdict(list)
     for line in open(ROOT / 'corpus' / 'paragraphs.jsonl', encoding='utf-8'):
         q = json.loads(line); paras[q['work_id']].append((int(q['para_n']), q['text']))
-    stats = {}
+    F = ROOT / 'validation' / 'page_index.json'; stats = json.load(open(F, encoding='utf-8')) if ONLY and F.exists() else {}
     for w in works:
         vols = [x for x in w['ia_ids'].split(';') if x]
         seq = []  # (том, n, множество триграмм страницы)
@@ -60,7 +61,7 @@ def main():
         if stats[w['work_id']] >= 0.6: json.dump(dict(v=vols, s=out), open(f, 'w', encoding='utf-8'), separators=(',', ':'))
         else: f.unlink(missing_ok=True)  # текст корпуса и скан не совпадают — не публикуем
         print(w['work_id'], len(vols), 'том(а)', len(seq), 'стр.', 'уверенно:', stats[w['work_id']], flush=True)
-    json.dump(stats, open(ROOT / 'validation' / 'page_index.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump(stats, open(F, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 if __name__ == '__main__':
     main()

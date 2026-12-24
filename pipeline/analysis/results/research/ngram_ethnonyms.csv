@@ -1,17 +1,17 @@
 work_id,group_id,mentions,edition_year,jy,text_language,nat_group,period,words_siberia,decade,group
-asselin1911,chinese,1,1911,1910,fr,french,P4 1905–1917,2041,1910,китайцы
-asselin1911,cossack,1,1911,1910,fr,french,P4 1905–1917,2041,1910,казаки
-asselin1911,pereselentsy,2,1911,1910,fr,french,P4 1905–1917,2041,1910,переселенцы
-asselin1911,russian,1,1911,1910,fr,french,P4 1905–1917,2041,1910,русские
-atkinson1858,altai_kalmyk,36,1858,1848,en,british,P1 до 1855,72370,1840,алтайцы / ойраты («калмыки»)
-atkinson1858,buryat,1,1858,1848,en,british,P1 до 1855,72370,1840,буряты
-atkinson1858,cossack,148,1858,1848,en,british,P1 до 1855,72370,1840,казаки
-atkinson1858,exiles,4,1858,1848,en,british,P1 до 1855,72370,1840,ссыльные и каторжные
-atkinson1858,kazakh_kirghiz,170,1858,1848,en,british,P1 до 1855,72370,1840,казахи («киргизы» XIX в.)
-atkinson1858,mongol,1,1858,1848,en,british,P1 до 1855,72370,1840,монголы
-atkinson1858,natives_generic,1,1858,1848,en,british,P1 до 1855,72370,1840,"«туземцы», «инородцы» (обобщённо)"
-atkinson1858,russian,6,1858,1848,en,british,P1 до 1855,72370,1840,русские
-atkinson1858,siberian_tatar,12,1858,1848,en,british,P1 до 1855,72370,1840,татары (в т.ч. сибирские)
+asselin1911,chinese,1,1911,1906,fr,french,P4 1905–1917,2041,1900,китайцы
+asselin1911,cossack,1,1911,1906,fr,french,P4 1905–1917,2041,1900,казаки
+asselin1911,pereselentsy,2,1911,1906,fr,french,P4 1905–1917,2041,1900,переселенцы
+asselin1911,russian,1,1911,1906,fr,french,P4 1905–1917,2041,1900,русские
+atkinson1858,altai_kalmyk,36,1858,1847,en,british,P1 до 1855,72370,1840,алтайцы / ойраты («калмыки»)
+atkinson1858,buryat,1,1858,1847,en,british,P1 до 1855,72370,1840,буряты
+atkinson1858,cossack,148,1858,1847,en,british,P1 до 1855,72370,1840,казаки
+atkinson1858,exiles,4,1858,1847,en,british,P1 до 1855,72370,1840,ссыльные и каторжные
+atkinson1858,kazakh_kirghiz,170,1858,1847,en,british,P1 до 1855,72370,1840,казахи («киргизы» XIX в.)
+atkinson1858,mongol,1,1858,1847,en,british,P1 до 1855,72370,1840,монголы
+atkinson1858,natives_generic,1,1858,1847,en,british,P1 до 1855,72370,1840,"«туземцы», «инородцы» (обобщённо)"
+atkinson1858,russian,6,1858,1847,en,british,P1 до 1855,72370,1840,русские
+atkinson1858,siberian_tatar,12,1858,1847,en,british,P1 до 1855,72370,1840,татары (в т.ч. сибирские)
 atkinson1860,altai_kalmyk,24,1860,1848,en,british,P1 до 1855,82418,1840,алтайцы / ойраты («калмыки»)
 atkinson1860,buryat,9,1860,1848,en,british,P1 до 1855,82418,1840,буряты
 atkinson1860,chinese,35,1860,1848,en,british,P1 до 1855,82418,1840,китайцы
@@ -145,12 +145,12 @@ castren1856,siberian_tatar,134,1856,1845,de,finnish,P1 до 1855,115729,1840,т�
 castren1856,sibiriak,3,1856,1845,de,finnish,P1 до 1855,115729,1840,сибиряки / старожилы
 castren1856,tuvan,48,1856,1845,de,finnish,P1 до 1855,115729,1840,тувинцы
 castren1856,volga_peoples,26,1856,1845,de,finnish,P1 до 1855,115729,1840,народы Поволжья и Приуралья
-cipolla1919,exiles,2,1919,1918,it,italian,P5 1918–1930,14820,1910,ссыльные и каторжные
-cipolla1919,kazakh_kirghiz,7,1919,1918,it,italian,P5 1918–1930,14820,1910,казахи («киргизы» XIX в.)
-cipolla1919,mongol,4,1919,1918,it,italian,P5 1918–1930,14820,1910,монголы
-cipolla1919,russian,1,1919,1918,it,italian,P5 1918–1930,14820,1910,русские
-cipolla1919,samoyedic,1,1919,1918,it,italian,P5 1918–1930,14820,1910,самодийские народы (без уточнения)
-cipolla1919,siberian_tatar,1,1919,1918,it,italian,P5 1918–1930,14820,1910,татары (в т.ч. сибирские)
+cipolla1919,exiles,2,1924,1923,it,italian,P5 1918–1930,14820,1920,ссыльные и каторжные
+cipolla1919,kazakh_kirghiz,7,1924,1923,it,italian,P5 1918–1930,14820,1920,казахи («киргизы» XIX в.)
+cipolla1919,mongol,4,1924,1923,it,italian,P5 1918–1930,14820,1920,монголы
+cipolla1919,russian,1,1924,1923,it,italian,P5 1918–1930,14820,1920,русские
+cipolla1919,samoyedic,1,1924,1923,it,italian,P5 1918–1930,14820,1920,самодийские народы (без уточнения)
+cipolla1919,siberian_tatar,1,1924,1923,it,italian,P5 1918–1930,14820,1920,татары (в т.ч. сибирские)
 cochrane1829,altai_kalmyk,4,1829,1820,en,british,P1 до 1855,125972,1820,алтайцы / ойраты («калмыки»)
 cochrane1829,buryat,12,1829,1820,en,british,P1 до 1855,125972,1820,буряты
 cochrane1829,chinese,5,1829,1820,en,british,P1 до 1855,125972,1820,китайцы
@@ -175,30 +175,30 @@ cochrane1829,siberian_tatar,37,1829,1820,en,british,P1 до 1855,125972,1820,т�
 cochrane1829,sibiriak,2,1829,1820,en,british,P1 до 1855,125972,1820,сибиряки / старожилы
 cochrane1829,tramps,1,1829,1820,en,british,P1 до 1855,125972,1820,бродяги
 cochrane1829,yukaghir,11,1829,1820,en,british,P1 до 1855,125972,1820,юкагиры
-colquhoun1900,altai_kalmyk,1,1900,1899,en,british,P3 1881–1904,26127,1890,алтайцы / ойраты («калмыки»)
-colquhoun1900,buryat,6,1900,1899,en,british,P3 1881–1904,26127,1890,буряты
-colquhoun1900,chinese,10,1900,1899,en,british,P3 1881–1904,26127,1890,китайцы
-colquhoun1900,chukchi,1,1900,1899,en,british,P3 1881–1904,26127,1890,чукчи
-colquhoun1900,cossack,21,1900,1899,en,british,P3 1881–1904,26127,1890,казаки
-colquhoun1900,evenki_even,4,1900,1899,en,british,P3 1881–1904,26127,1890,эвенки / эвены
-colquhoun1900,exiles,5,1900,1899,en,british,P3 1881–1904,26127,1890,ссыльные и каторжные
-colquhoun1900,german,1,1900,1899,en,british,P3 1881–1904,26127,1890,немцы
-colquhoun1900,japanese,1,1900,1899,en,british,P3 1881–1904,26127,1890,японцы
-colquhoun1900,jew,1,1900,1899,en,british,P3 1881–1904,26127,1890,евреи
-colquhoun1900,kazakh_kirghiz,12,1900,1899,en,british,P3 1881–1904,26127,1890,казахи («киргизы» XIX в.)
-colquhoun1900,khanty,2,1900,1899,en,british,P3 1881–1904,26127,1890,ханты
-colquhoun1900,manchu,12,1900,1899,en,british,P3 1881–1904,26127,1890,маньчжуры
-colquhoun1900,mongol,12,1900,1899,en,british,P3 1881–1904,26127,1890,монголы
-colquhoun1900,nanai_amur,4,1900,1899,en,british,P3 1881–1904,26127,1890,нанайцы и др. народы Амура
-colquhoun1900,natives_generic,9,1900,1899,en,british,P3 1881–1904,26127,1890,"«туземцы», «инородцы» (обобщённо)"
-colquhoun1900,nivkh,1,1900,1899,en,british,P3 1881–1904,26127,1890,нивхи
-colquhoun1900,pereselentsy,14,1900,1899,en,british,P3 1881–1904,26127,1890,переселенцы
-colquhoun1900,political_exiles,1,1900,1899,en,british,P3 1881–1904,26127,1890,политические ссыльные
-colquhoun1900,russian,20,1900,1899,en,british,P3 1881–1904,26127,1890,русские
-colquhoun1900,sakha,4,1900,1899,en,british,P3 1881–1904,26127,1890,якуты (саха)
-colquhoun1900,samoyedic,3,1900,1899,en,british,P3 1881–1904,26127,1890,самодийские народы (без уточнения)
-colquhoun1900,siberian_tatar,4,1900,1899,en,british,P3 1881–1904,26127,1890,татары (в т.ч. сибирские)
-colquhoun1900,sibiriak,5,1900,1899,en,british,P3 1881–1904,26127,1890,сибиряки / старожилы
+colquhoun1900,altai_kalmyk,1,1900,1898,en,british,P3 1881–1904,26127,1890,алтайцы / ойраты («калмыки»)
+colquhoun1900,buryat,6,1900,1898,en,british,P3 1881–1904,26127,1890,буряты
+colquhoun1900,chinese,10,1900,1898,en,british,P3 1881–1904,26127,1890,китайцы
+colquhoun1900,chukchi,1,1900,1898,en,british,P3 1881–1904,26127,1890,чукчи
+colquhoun1900,cossack,21,1900,1898,en,british,P3 1881–1904,26127,1890,казаки
+colquhoun1900,evenki_even,4,1900,1898,en,british,P3 1881–1904,26127,1890,эвенки / эвены
+colquhoun1900,exiles,5,1900,1898,en,british,P3 1881–1904,26127,1890,ссыльные и каторжные
+colquhoun1900,german,1,1900,1898,en,british,P3 1881–1904,26127,1890,немцы
+colquhoun1900,japanese,1,1900,1898,en,british,P3 1881–1904,26127,1890,японцы
+colquhoun1900,jew,1,1900,1898,en,british,P3 1881–1904,26127,1890,евреи
+colquhoun1900,kazakh_kirghiz,12,1900,1898,en,british,P3 1881–1904,26127,1890,казахи («киргизы» XIX в.)
+colquhoun1900,khanty,2,1900,1898,en,british,P3 1881–1904,26127,1890,ханты
+colquhoun1900,manchu,12,1900,1898,en,british,P3 1881–1904,26127,1890,маньчжуры
+colquhoun1900,mongol,12,1900,1898,en,british,P3 1881–1904,26127,1890,монголы
+colquhoun1900,nanai_amur,4,1900,1898,en,british,P3 1881–1904,26127,1890,нанайцы и др. народы Амура
+colquhoun1900,natives_generic,9,1900,1898,en,british,P3 1881–1904,26127,1890,"«туземцы», «инородцы» (обобщённо)"
+colquhoun1900,nivkh,1,1900,1898,en,british,P3 1881–1904,26127,1890,нивхи
+colquhoun1900,pereselentsy,14,1900,1898,en,british,P3 1881–1904,26127,1890,переселенцы
+colquhoun1900,political_exiles,1,1900,1898,en,british,P3 1881–1904,26127,1890,политические ссыльные
+colquhoun1900,russian,20,1900,1898,en,british,P3 1881–1904,26127,1890,русские
+colquhoun1900,sakha,4,1900,1898,en,british,P3 1881–1904,26127,1890,якуты (саха)
+colquhoun1900,samoyedic,3,1900,1898,en,british,P3 1881–1904,26127,1890,самодийские народы (без уточнения)
+colquhoun1900,siberian_tatar,4,1900,1898,en,british,P3 1881–1904,26127,1890,татары (в т.ч. сибирские)
+colquhoun1900,sibiriak,5,1900,1898,en,british,P3 1881–1904,26127,1890,сибиряки / старожилы
 cotteau1885,buryat,13,1885,1881,fr,french,P3 1881–1904,67549,1880,буряты
 cotteau1885,chinese,32,1885,1881,fr,french,P3 1881–1904,67549,1880,китайцы
 cotteau1885,chukchi,2,1885,1881,fr,french,P3 1881–1904,67549,1880,чукчи
@@ -494,15 +494,15 @@ felinska1854,russian,4,1854,1839,en,polish,P1 до 1855,106647,1830,русски
 felinska1854,samoyedic,29,1854,1839,en,polish,P1 до 1855,106647,1830,самодийские народы (без уточнения)
 felinska1854,siberian_tatar,9,1854,1839,en,polish,P1 до 1855,106647,1830,татары (в т.ч. сибирские)
 felinska1854,sibiriak,8,1854,1839,en,polish,P1 до 1855,106647,1830,сибиряки / старожилы
-fell1916,altai_kalmyk,2,1916,1900,en,british,P3 1881–1904,32129,1900,алтайцы / ойраты («калмыки»)
-fell1916,cossack,13,1916,1900,en,british,P3 1881–1904,32129,1900,казаки
-fell1916,german,1,1916,1900,en,british,P3 1881–1904,32129,1900,немцы
-fell1916,jew,1,1916,1900,en,british,P3 1881–1904,32129,1900,евреи
-fell1916,kazakh_kirghiz,80,1916,1900,en,british,P3 1881–1904,32129,1900,казахи («киргизы» XIX в.)
-fell1916,pole,1,1916,1900,en,british,P3 1881–1904,32129,1900,поляки
-fell1916,russian,8,1916,1900,en,british,P3 1881–1904,32129,1900,русские
-fell1916,siberian_tatar,2,1916,1900,en,british,P3 1881–1904,32129,1900,татары (в т.ч. сибирские)
-fell1916,ukrainian,1,1916,1900,en,british,P3 1881–1904,32129,1900,украинцы («малороссы»)
+fell1916,altai_kalmyk,2,1916,1902,en,british,P3 1881–1904,32129,1900,алтайцы / ойраты («калмыки»)
+fell1916,cossack,13,1916,1902,en,british,P3 1881–1904,32129,1900,казаки
+fell1916,german,1,1916,1902,en,british,P3 1881–1904,32129,1900,немцы
+fell1916,jew,1,1916,1902,en,british,P3 1881–1904,32129,1900,евреи
+fell1916,kazakh_kirghiz,80,1916,1902,en,british,P3 1881–1904,32129,1900,казахи («киргизы» XIX в.)
+fell1916,pole,1,1916,1902,en,british,P3 1881–1904,32129,1900,поляки
+fell1916,russian,8,1916,1902,en,british,P3 1881–1904,32129,1900,русские
+fell1916,siberian_tatar,2,1916,1902,en,british,P3 1881–1904,32129,1900,татары (в т.ч. сибирские)
+fell1916,ukrainian,1,1916,1902,en,british,P3 1881–1904,32129,1900,украинцы («малороссы»)
 finsch1879,altai_kalmyk,23,1879,1876,de,german,P2 1856–1880,145498,1870,алтайцы / ойраты («калмыки»)
 finsch1879,chinese,11,1879,1876,de,german,P2 1856–1880,145498,1870,китайцы
 finsch1879,chukchi,1,1879,1876,de,german,P2 1856–1880,145498,1870,чукчи
@@ -568,37 +568,37 @@ gaunt1919,pole,2,1919,1913,en,british,P4 1905–1917,27972,1910,поляки
 gaunt1919,political_exiles,3,1919,1913,en,british,P4 1905–1917,27972,1910,политические ссыльные
 gaunt1919,russian,21,1919,1913,en,british,P4 1905–1917,27972,1910,русские
 gaunt1919,siberian_tatar,1,1919,1913,en,british,P4 1905–1917,27972,1910,татары (в т.ч. сибирские)
-gerrare1903,ainu,1,1903,1902,en,british,P3 1881–1904,46898,1900,айны
-gerrare1903,altai_kalmyk,1,1903,1902,en,british,P3 1881–1904,46898,1900,алтайцы / ойраты («калмыки»)
-gerrare1903,buryat,6,1903,1902,en,british,P3 1881–1904,46898,1900,буряты
-gerrare1903,chinese,36,1903,1902,en,british,P3 1881–1904,46898,1900,китайцы
-gerrare1903,chukchi,1,1903,1902,en,british,P3 1881–1904,46898,1900,чукчи
-gerrare1903,cossack,48,1903,1902,en,british,P3 1881–1904,46898,1900,казаки
-gerrare1903,evenki_even,3,1903,1902,en,british,P3 1881–1904,46898,1900,эвенки / эвены
-gerrare1903,exiles,23,1903,1902,en,british,P3 1881–1904,46898,1900,ссыльные и каторжные
-gerrare1903,german,1,1903,1902,en,british,P3 1881–1904,46898,1900,немцы
-gerrare1903,itelmen_kamchadal,1,1903,1902,en,british,P3 1881–1904,46898,1900,ительмены / камчадалы
-gerrare1903,japanese,5,1903,1902,en,british,P3 1881–1904,46898,1900,японцы
-gerrare1903,jew,2,1903,1902,en,british,P3 1881–1904,46898,1900,евреи
-gerrare1903,kazakh_kirghiz,3,1903,1902,en,british,P3 1881–1904,46898,1900,казахи («киргизы» XIX в.)
-gerrare1903,khanty,1,1903,1902,en,british,P3 1881–1904,46898,1900,ханты
-gerrare1903,korean,9,1903,1902,en,british,P3 1881–1904,46898,1900,корейцы
-gerrare1903,manchu,5,1903,1902,en,british,P3 1881–1904,46898,1900,маньчжуры
-gerrare1903,mongol,12,1903,1902,en,british,P3 1881–1904,46898,1900,монголы
-gerrare1903,nanai_amur,3,1903,1902,en,british,P3 1881–1904,46898,1900,нанайцы и др. народы Амура
-gerrare1903,natives_generic,19,1903,1902,en,british,P3 1881–1904,46898,1900,"«туземцы», «инородцы» (обобщённо)"
-gerrare1903,nivkh,3,1903,1902,en,british,P3 1881–1904,46898,1900,нивхи
-gerrare1903,old_believer,2,1903,1902,en,british,P3 1881–1904,46898,1900,старообрядцы
-gerrare1903,pereselentsy,81,1903,1902,en,british,P3 1881–1904,46898,1900,переселенцы
-gerrare1903,pole,1,1903,1902,en,british,P3 1881–1904,46898,1900,поляки
-gerrare1903,political_exiles,6,1903,1902,en,british,P3 1881–1904,46898,1900,политические ссыльные
-gerrare1903,russian,74,1903,1902,en,british,P3 1881–1904,46898,1900,русские
-gerrare1903,sakha,1,1903,1902,en,british,P3 1881–1904,46898,1900,якуты (саха)
-gerrare1903,samoyedic,1,1903,1902,en,british,P3 1881–1904,46898,1900,самодийские народы (без уточнения)
-gerrare1903,siberian_tatar,3,1903,1902,en,british,P3 1881–1904,46898,1900,татары (в т.ч. сибирские)
-gerrare1903,sibiriak,6,1903,1902,en,british,P3 1881–1904,46898,1900,сибиряки / старожилы
-gerrare1903,tramps,2,1903,1902,en,british,P3 1881–1904,46898,1900,бродяги
-gerrare1903,ukrainian,2,1903,1902,en,british,P3 1881–1904,46898,1900,украинцы («малороссы»)
+gerrare1903,ainu,1,1903,1901,en,british,P3 1881–1904,46898,1900,айны
+gerrare1903,altai_kalmyk,1,1903,1901,en,british,P3 1881–1904,46898,1900,алтайцы / ойраты («калмыки»)
+gerrare1903,buryat,6,1903,1901,en,british,P3 1881–1904,46898,1900,буряты
+gerrare1903,chinese,36,1903,1901,en,british,P3 1881–1904,46898,1900,китайцы
+gerrare1903,chukchi,1,1903,1901,en,british,P3 1881–1904,46898,1900,чукчи
+gerrare1903,cossack,48,1903,1901,en,british,P3 1881–1904,46898,1900,казаки
+gerrare1903,evenki_even,3,1903,1901,en,british,P3 1881–1904,46898,1900,эвенки / эвены
+gerrare1903,exiles,23,1903,1901,en,british,P3 1881–1904,46898,1900,ссыльные и каторжные
+gerrare1903,german,1,1903,1901,en,british,P3 1881–1904,46898,1900,немцы
+gerrare1903,itelmen_kamchadal,1,1903,1901,en,british,P3 1881–1904,46898,1900,ительмены / камчадалы
+gerrare1903,japanese,5,1903,1901,en,british,P3 1881–1904,46898,1900,японцы
+gerrare1903,jew,2,1903,1901,en,british,P3 1881–1904,46898,1900,евреи
+gerrare1903,kazakh_kirghiz,3,1903,1901,en,british,P3 1881–1904,46898,1900,казахи («киргизы» XIX в.)
+gerrare1903,khanty,1,1903,1901,en,british,P3 1881–1904,46898,1900,ханты
+gerrare1903,korean,9,1903,1901,en,british,P3 1881–1904,46898,1900,корейцы
+gerrare1903,manchu,5,1903,1901,en,british,P3 1881–1904,46898,1900,маньчжуры
+gerrare1903,mongol,12,1903,1901,en,british,P3 1881–1904,46898,1900,монголы
+gerrare1903,nanai_amur,3,1903,1901,en,british,P3 1881–1904,46898,1900,нанайцы и др. народы Амура
+gerrare1903,natives_generic,19,1903,1901,en,british,P3 1881–1904,46898,1900,"«туземцы», «инородцы» (обобщённо)"
+gerrare1903,nivkh,3,1903,1901,en,british,P3 1881–1904,46898,1900,нивхи
+gerrare1903,old_believer,2,1903,1901,en,british,P3 1881–1904,46898,1900,старообрядцы
+gerrare1903,pereselentsy,81,1903,1901,en,british,P3 1881–1904,46898,1900,переселенцы
+gerrare1903,pole,1,1903,1901,en,british,P3 1881–1904,46898,1900,поляки
+gerrare1903,political_exiles,6,1903,1901,en,british,P3 1881–1904,46898,1900,политические ссыльные
+gerrare1903,russian,74,1903,1901,en,british,P3 1881–1904,46898,1900,русские
+gerrare1903,sakha,1,1903,1901,en,british,P3 1881–1904,46898,1900,якуты (саха)
+gerrare1903,samoyedic,1,1903,1901,en,british,P3 1881–1904,46898,1900,самодийские народы (без уточнения)
+gerrare1903,siberian_tatar,3,1903,1901,en,british,P3 1881–1904,46898,1900,татары (в т.ч. сибирские)
+gerrare1903,sibiriak,6,1903,1901,en,british,P3 1881–1904,46898,1900,сибиряки / старожилы
+gerrare1903,tramps,2,1903,1901,en,british,P3 1881–1904,46898,1900,бродяги
+gerrare1903,ukrainian,2,1903,1901,en,british,P3 1881–1904,46898,1900,украинцы («малороссы»)
 giller1866,exiles,3,1866,1854,pl,polish,P1 до 1855,2978,1850,ссыльные и каторжные
 giller1866,pole,3,1866,1854,pl,polish,P1 до 1855,2978,1850,поляки
 giller1866,russian,4,1866,1854,pl,polish,P1 до 1855,2978,1850,русские
@@ -801,16 +801,16 @@ hill1854,sakha,88,1854,1847,en,british,P1 до 1855,140775,1840,якуты (са
 hill1854,siberian_tatar,11,1854,1847,en,british,P1 до 1855,140775,1840,татары (в т.ч. сибирские)
 hill1854,sibiriak,26,1854,1847,en,british,P1 до 1855,140775,1840,сибиряки / старожилы
 hill1854,tramps,1,1854,1847,en,british,P1 до 1855,140775,1840,бродяги
-holman1825,buryat,2,1825,1823,en,british,P1 до 1855,27827,1820,буряты
-holman1825,cossack,10,1825,1823,en,british,P1 до 1855,27827,1820,казаки
-holman1825,evenki_even,3,1825,1823,en,british,P1 до 1855,27827,1820,эвенки / эвены
-holman1825,exiles,10,1825,1823,en,british,P1 до 1855,27827,1820,ссыльные и каторжные
-holman1825,itelmen_kamchadal,1,1825,1823,en,british,P1 до 1855,27827,1820,ительмены / камчадалы
-holman1825,kazakh_kirghiz,5,1825,1823,en,british,P1 до 1855,27827,1820,казахи («киргизы» XIX в.)
-holman1825,pereselentsy,1,1825,1823,en,british,P1 до 1855,27827,1820,переселенцы
-holman1825,russian,6,1825,1823,en,british,P1 до 1855,27827,1820,русские
-holman1825,siberian_tatar,16,1825,1823,en,british,P1 до 1855,27827,1820,татары (в т.ч. сибирские)
-holman1825,volga_peoples,1,1825,1823,en,british,P1 до 1855,27827,1820,народы Поволжья и Приуралья
+holman1825,buryat,2,1825,1822,en,british,P1 до 1855,27827,1820,буряты
+holman1825,cossack,10,1825,1822,en,british,P1 до 1855,27827,1820,казаки
+holman1825,evenki_even,3,1825,1822,en,british,P1 до 1855,27827,1820,эвенки / эвены
+holman1825,exiles,10,1825,1822,en,british,P1 до 1855,27827,1820,ссыльные и каторжные
+holman1825,itelmen_kamchadal,1,1825,1822,en,british,P1 до 1855,27827,1820,ительмены / камчадалы
+holman1825,kazakh_kirghiz,5,1825,1822,en,british,P1 до 1855,27827,1820,казахи («киргизы» XIX в.)
+holman1825,pereselentsy,1,1825,1822,en,british,P1 до 1855,27827,1820,переселенцы
+holman1825,russian,6,1825,1822,en,british,P1 до 1855,27827,1820,русские
+holman1825,siberian_tatar,16,1825,1822,en,british,P1 до 1855,27827,1820,татары (в т.ч. сибирские)
+holman1825,volga_peoples,1,1825,1822,en,british,P1 до 1855,27827,1820,народы Поволжья и Приуралья
 hooper1853,chinese,2,1853,1848,en,british,P1 до 1855,31285,1840,китайцы
 hooper1853,chukchi,40,1853,1848,en,british,P1 до 1855,31285,1840,чукчи
 hooper1853,cossack,1,1853,1848,en,british,P1 до 1855,31285,1840,казаки
@@ -830,32 +830,32 @@ hprice1919,natives_generic,1,1919,1915,en,british,P4 1905–1917,30065,1910,"«�
 hprice1919,pole,3,1919,1915,en,british,P4 1905–1917,30065,1910,поляки
 hprice1919,russian,66,1919,1915,en,british,P4 1905–1917,30065,1910,русские
 hprice1919,siberian_tatar,2,1919,1915,en,british,P4 1905–1917,30065,1910,татары (в т.ч. сибирские)
-jefferson1896,buryat,5,1896,1895,en,british,P3 1881–1904,17614,1890,буряты
-jefferson1896,cossack,5,1896,1895,en,british,P3 1881–1904,17614,1890,казаки
-jefferson1896,evenki_even,1,1896,1895,en,british,P3 1881–1904,17614,1890,эвенки / эвены
-jefferson1896,exiles,20,1896,1895,en,british,P3 1881–1904,17614,1890,ссыльные и каторжные
-jefferson1896,kazakh_kirghiz,16,1896,1895,en,british,P3 1881–1904,17614,1890,казахи («киргизы» XIX в.)
-jefferson1896,korean,1,1896,1895,en,british,P3 1881–1904,17614,1890,корейцы
-jefferson1896,mongol,1,1896,1895,en,british,P3 1881–1904,17614,1890,монголы
-jefferson1896,pole,2,1896,1895,en,british,P3 1881–1904,17614,1890,поляки
-jefferson1896,political_exiles,1,1896,1895,en,british,P3 1881–1904,17614,1890,политические ссыльные
-jefferson1896,russian,19,1896,1895,en,british,P3 1881–1904,17614,1890,русские
-jefferson1896,siberian_tatar,5,1896,1895,en,british,P3 1881–1904,17614,1890,татары (в т.ч. сибирские)
-jefferson1896,sibiriak,4,1896,1895,en,british,P3 1881–1904,17614,1890,сибиряки / старожилы
-jefferson1896,tramps,1,1896,1895,en,british,P3 1881–1904,17614,1890,бродяги
-jefferson1897,buryat,3,1897,1896,en,british,P3 1881–1904,27715,1890,буряты
-jefferson1897,chinese,1,1897,1896,en,british,P3 1881–1904,27715,1890,китайцы
-jefferson1897,cossack,7,1897,1896,en,british,P3 1881–1904,27715,1890,казаки
-jefferson1897,exiles,10,1897,1896,en,british,P3 1881–1904,27715,1890,ссыльные и каторжные
-jefferson1897,jew,9,1897,1896,en,british,P3 1881–1904,27715,1890,евреи
-jefferson1897,kazakh_kirghiz,9,1897,1896,en,british,P3 1881–1904,27715,1890,казахи («киргизы» XIX в.)
-jefferson1897,natives_generic,1,1897,1896,en,british,P3 1881–1904,27715,1890,"«туземцы», «инородцы» (обобщённо)"
-jefferson1897,pereselentsy,5,1897,1896,en,british,P3 1881–1904,27715,1890,переселенцы
-jefferson1897,russian,17,1897,1896,en,british,P3 1881–1904,27715,1890,русские
-jefferson1897,samoyedic,1,1897,1896,en,british,P3 1881–1904,27715,1890,самодийские народы (без уточнения)
-jefferson1897,siberian_tatar,2,1897,1896,en,british,P3 1881–1904,27715,1890,татары (в т.ч. сибирские)
-jefferson1897,sibiriak,6,1897,1896,en,british,P3 1881–1904,27715,1890,сибиряки / старожилы
-jefferson1897,volga_peoples,1,1897,1896,en,british,P3 1881–1904,27715,1890,народы Поволжья и Приуралья
+jefferson1896,buryat,5,1896,1896,en,british,P3 1881–1904,17614,1890,буряты
+jefferson1896,cossack,5,1896,1896,en,british,P3 1881–1904,17614,1890,казаки
+jefferson1896,evenki_even,1,1896,1896,en,british,P3 1881–1904,17614,1890,эвенки / эвены
+jefferson1896,exiles,20,1896,1896,en,british,P3 1881–1904,17614,1890,ссыльные и каторжные
+jefferson1896,kazakh_kirghiz,16,1896,1896,en,british,P3 1881–1904,17614,1890,казахи («киргизы» XIX в.)
+jefferson1896,korean,1,1896,1896,en,british,P3 1881–1904,17614,1890,корейцы
+jefferson1896,mongol,1,1896,1896,en,british,P3 1881–1904,17614,1890,монголы
+jefferson1896,pole,2,1896,1896,en,british,P3 1881–1904,17614,1890,поляки
+jefferson1896,political_exiles,1,1896,1896,en,british,P3 1881–1904,17614,1890,политические ссыльные
+jefferson1896,russian,19,1896,1896,en,british,P3 1881–1904,17614,1890,русские
+jefferson1896,siberian_tatar,5,1896,1896,en,british,P3 1881–1904,17614,1890,татары (в т.ч. сибирские)
+jefferson1896,sibiriak,4,1896,1896,en,british,P3 1881–1904,17614,1890,сибиряки / старожилы
+jefferson1896,tramps,1,1896,1896,en,british,P3 1881–1904,17614,1890,бродяги
+jefferson1897,buryat,3,1897,1897,en,british,P3 1881–1904,27715,1890,буряты
+jefferson1897,chinese,1,1897,1897,en,british,P3 1881–1904,27715,1890,китайцы
+jefferson1897,cossack,7,1897,1897,en,british,P3 1881–1904,27715,1890,казаки
+jefferson1897,exiles,10,1897,1897,en,british,P3 1881–1904,27715,1890,ссыльные и каторжные
+jefferson1897,jew,9,1897,1897,en,british,P3 1881–1904,27715,1890,евреи
+jefferson1897,kazakh_kirghiz,9,1897,1897,en,british,P3 1881–1904,27715,1890,казахи («киргизы» XIX в.)
+jefferson1897,natives_generic,1,1897,1897,en,british,P3 1881–1904,27715,1890,"«туземцы», «инородцы» (обобщённо)"
+jefferson1897,pereselentsy,5,1897,1897,en,british,P3 1881–1904,27715,1890,переселенцы
+jefferson1897,russian,17,1897,1897,en,british,P3 1881–1904,27715,1890,русские
+jefferson1897,samoyedic,1,1897,1897,en,british,P3 1881–1904,27715,1890,самодийские народы (без уточнения)
+jefferson1897,siberian_tatar,2,1897,1897,en,british,P3 1881–1904,27715,1890,татары (в т.ч. сибирские)
+jefferson1897,sibiriak,6,1897,1897,en,british,P3 1881–1904,27715,1890,сибиряки / старожилы
+jefferson1897,volga_peoples,1,1897,1897,en,british,P3 1881–1904,27715,1890,народы Поволжья и Приуралья
 joest1883,ainu,1,1883,1881,de,german,P3 1881–1904,52062,1880,айны
 joest1883,altai_kalmyk,1,1883,1881,de,german,P3 1881–1904,52062,1880,алтайцы / ойраты («калмыки»)
 joest1883,chinese,16,1883,1881,de,german,P3 1881–1904,52062,1880,китайцы
@@ -957,6 +957,29 @@ lansdell1883,sibiriak,11,1883,1879,en,british,P2 1856–1880,164142,1870,сиб�
 lansdell1883,tramps,7,1883,1879,en,british,P2 1856–1880,164142,1870,бродяги
 lansdell1883,ukrainian,2,1883,1879,en,british,P2 1856–1880,164142,1870,украинцы («малороссы»)
 lansdell1883,yukaghir,6,1883,1879,en,british,P2 1856–1880,164142,1870,юкагиры
+lansdell1885,altai_kalmyk,58,1885,1882,en,british,P3 1881–1904,84873,1880,алтайцы / ойраты («калмыки»)
+lansdell1885,buryat,3,1885,1882,en,british,P3 1881–1904,84873,1880,буряты
+lansdell1885,chinese,32,1885,1882,en,british,P3 1881–1904,84873,1880,китайцы
+lansdell1885,cossack,89,1885,1882,en,british,P3 1881–1904,84873,1880,казаки
+lansdell1885,evenki_even,2,1885,1882,en,british,P3 1881–1904,84873,1880,эвенки / эвены
+lansdell1885,exiles,25,1885,1882,en,british,P3 1881–1904,84873,1880,ссыльные и каторжные
+lansdell1885,jew,8,1885,1882,en,british,P3 1881–1904,84873,1880,евреи
+lansdell1885,kazakh_kirghiz,199,1885,1882,en,british,P3 1881–1904,84873,1880,казахи («киргизы» XIX в.)
+lansdell1885,khanty,1,1885,1882,en,british,P3 1881–1904,84873,1880,ханты
+lansdell1885,kyrgyz,16,1885,1882,en,british,P3 1881–1904,84873,1880,киргизы (тянь-шаньские и памирские)
+lansdell1885,manchu,7,1885,1882,en,british,P3 1881–1904,84873,1880,маньчжуры
+lansdell1885,mongol,22,1885,1882,en,british,P3 1881–1904,84873,1880,монголы
+lansdell1885,natives_generic,32,1885,1882,en,british,P3 1881–1904,84873,1880,"«туземцы», «инородцы» (обобщённо)"
+lansdell1885,nivkh,1,1885,1882,en,british,P3 1881–1904,84873,1880,нивхи
+lansdell1885,old_believer,2,1885,1882,en,british,P3 1881–1904,84873,1880,старообрядцы
+lansdell1885,pereselentsy,40,1885,1882,en,british,P3 1881–1904,84873,1880,переселенцы
+lansdell1885,pole,2,1885,1882,en,british,P3 1881–1904,84873,1880,поляки
+lansdell1885,political_exiles,1,1885,1882,en,british,P3 1881–1904,84873,1880,политические ссыльные
+lansdell1885,russian,116,1885,1882,en,british,P3 1881–1904,84873,1880,русские
+lansdell1885,siberian_tatar,43,1885,1882,en,british,P3 1881–1904,84873,1880,татары (в т.ч. сибирские)
+lansdell1885,sibiriak,1,1885,1882,en,british,P3 1881–1904,84873,1880,сибиряки / старожилы
+lansdell1885,ukrainian,1,1885,1882,en,british,P3 1881–1904,84873,1880,украинцы («малороссы»)
+lansdell1885,volga_peoples,2,1885,1882,en,british,P3 1881–1904,84873,1880,народы Поволжья и Приуралья
 lasies1920,cossack,2,1920,1918,fr,french,P5 1918–1930,16508,1910,казаки
 lasies1920,czech_slovak,26,1920,1918,fr,french,P5 1918–1930,16508,1910,чехи и словаки
 lasies1920,exiles,2,1920,1918,fr,french,P5 1918–1930,16508,1910,ссыльные и каторжные
@@ -984,28 +1007,28 @@ ledebour1829,old_believer,4,1829,1826,de,german,P1 до 1855,75891,1820,стар
 ledebour1829,russian,1,1829,1826,de,german,P1 до 1855,75891,1820,русские
 ledebour1829,siberian_tatar,2,1829,1826,de,german,P1 до 1855,75891,1820,татары (в т.ч. сибирские)
 ledebour1829,sibiriak,1,1829,1826,de,german,P1 до 1855,75891,1820,сибиряки / старожилы
-legras1899,buryat,23,1899,1897,fr,french,P3 1881–1904,79795,1890,буряты
-legras1899,chinese,13,1899,1897,fr,french,P3 1881–1904,79795,1890,китайцы
-legras1899,cossack,16,1899,1897,fr,french,P3 1881–1904,79795,1890,казаки
-legras1899,evenki_even,8,1899,1897,fr,french,P3 1881–1904,79795,1890,эвенки / эвены
-legras1899,exiles,29,1899,1897,fr,french,P3 1881–1904,79795,1890,ссыльные и каторжные
-legras1899,german,4,1899,1897,fr,french,P3 1881–1904,79795,1890,немцы
-legras1899,japanese,4,1899,1897,fr,french,P3 1881–1904,79795,1890,японцы
-legras1899,jew,2,1899,1897,fr,french,P3 1881–1904,79795,1890,евреи
-legras1899,kazakh_kirghiz,5,1899,1897,fr,french,P3 1881–1904,79795,1890,казахи («киргизы» XIX в.)
-legras1899,khanty,6,1899,1897,fr,french,P3 1881–1904,79795,1890,ханты
-legras1899,korean,4,1899,1897,fr,french,P3 1881–1904,79795,1890,корейцы
-legras1899,mongol,5,1899,1897,fr,french,P3 1881–1904,79795,1890,монголы
-legras1899,natives_generic,8,1899,1897,fr,french,P3 1881–1904,79795,1890,"«туземцы», «инородцы» (обобщённо)"
-legras1899,nivkh,1,1899,1897,fr,french,P3 1881–1904,79795,1890,нивхи
-legras1899,pereselentsy,24,1899,1897,fr,french,P3 1881–1904,79795,1890,переселенцы
-legras1899,pole,3,1899,1897,fr,french,P3 1881–1904,79795,1890,поляки
-legras1899,political_exiles,9,1899,1897,fr,french,P3 1881–1904,79795,1890,политические ссыльные
-legras1899,russian,37,1899,1897,fr,french,P3 1881–1904,79795,1890,русские
-legras1899,sakha,1,1899,1897,fr,french,P3 1881–1904,79795,1890,якуты (саха)
-legras1899,siberian_tatar,1,1899,1897,fr,french,P3 1881–1904,79795,1890,татары (в т.ч. сибирские)
-legras1899,sibiriak,17,1899,1897,fr,french,P3 1881–1904,79795,1890,сибиряки / старожилы
-legras1899,volga_peoples,2,1899,1897,fr,french,P3 1881–1904,79795,1890,народы Поволжья и Приуралья
+legras1899,buryat,23,1899,1896,fr,french,P3 1881–1904,79795,1890,буряты
+legras1899,chinese,13,1899,1896,fr,french,P3 1881–1904,79795,1890,китайцы
+legras1899,cossack,16,1899,1896,fr,french,P3 1881–1904,79795,1890,казаки
+legras1899,evenki_even,8,1899,1896,fr,french,P3 1881–1904,79795,1890,эвенки / эвены
+legras1899,exiles,29,1899,1896,fr,french,P3 1881–1904,79795,1890,ссыльные и каторжные
+legras1899,german,4,1899,1896,fr,french,P3 1881–1904,79795,1890,немцы
+legras1899,japanese,4,1899,1896,fr,french,P3 1881–1904,79795,1890,японцы
+legras1899,jew,2,1899,1896,fr,french,P3 1881–1904,79795,1890,евреи
+legras1899,kazakh_kirghiz,5,1899,1896,fr,french,P3 1881–1904,79795,1890,казахи («киргизы» XIX в.)
+legras1899,khanty,6,1899,1896,fr,french,P3 1881–1904,79795,1890,ханты
+legras1899,korean,4,1899,1896,fr,french,P3 1881–1904,79795,1890,корейцы
+legras1899,mongol,5,1899,1896,fr,french,P3 1881–1904,79795,1890,монголы
+legras1899,natives_generic,8,1899,1896,fr,french,P3 1881–1904,79795,1890,"«туземцы», «инородцы» (обобщённо)"
+legras1899,nivkh,1,1899,1896,fr,french,P3 1881–1904,79795,1890,нивхи
+legras1899,pereselentsy,24,1899,1896,fr,french,P3 1881–1904,79795,1890,переселенцы
+legras1899,pole,3,1899,1896,fr,french,P3 1881–1904,79795,1890,поляки
+legras1899,political_exiles,9,1899,1896,fr,french,P3 1881–1904,79795,1890,политические ссыльные
+legras1899,russian,37,1899,1896,fr,french,P3 1881–1904,79795,1890,русские
+legras1899,sakha,1,1899,1896,fr,french,P3 1881–1904,79795,1890,якуты (саха)
+legras1899,siberian_tatar,1,1899,1896,fr,french,P3 1881–1904,79795,1890,татары (в т.ч. сибирские)
+legras1899,sibiriak,17,1899,1896,fr,french,P3 1881–1904,79795,1890,сибиряки / старожилы
+legras1899,volga_peoples,2,1899,1896,fr,french,P3 1881–1904,79795,1890,народы Поволжья и Приуралья
 leroybeaulieu1900,buryat,4,1900,1896,fr,french,P3 1881–1904,31871,1890,буряты
 leroybeaulieu1900,chinese,16,1900,1896,fr,french,P3 1881–1904,31871,1890,китайцы
 leroybeaulieu1900,cossack,6,1900,1896,fr,french,P3 1881–1904,31871,1890,казаки
@@ -1036,33 +1059,33 @@ lethbridge1915,pereselentsy,2,1915,1913,en,british,P4 1905–1917,12652,1910,п�
 lethbridge1915,political_exiles,2,1915,1913,en,british,P4 1905–1917,12652,1910,политические ссыльные
 lethbridge1915,russian,9,1915,1913,en,british,P4 1905–1917,12652,1910,русские
 lethbridge1915,siberian_tatar,4,1915,1913,en,british,P4 1905–1917,12652,1910,татары (в т.ч. сибирские)
-marsden1892,cossack,14,1892,1891,en,british,P3 1881–1904,51883,1890,казаки
-marsden1892,evenki_even,2,1892,1891,en,british,P3 1881–1904,51883,1890,эвенки / эвены
-marsden1892,exiles,12,1892,1891,en,british,P3 1881–1904,51883,1890,ссыльные и каторжные
-marsden1892,natives_generic,34,1892,1891,en,british,P3 1881–1904,51883,1890,"«туземцы», «инородцы» (обобщённо)"
-marsden1892,political_exiles,1,1892,1891,en,british,P3 1881–1904,51883,1890,политические ссыльные
-marsden1892,russian,2,1892,1891,en,british,P3 1881–1904,51883,1890,русские
-marsden1892,sakha,67,1892,1891,en,british,P3 1881–1904,51883,1890,якуты (саха)
-marsden1892,sibiriak,2,1892,1891,en,british,P3 1881–1904,51883,1890,сибиряки / старожилы
-marsden1892,yukaghir,1,1892,1891,en,british,P3 1881–1904,51883,1890,юкагиры
-maynard1859,chinese,7,1859,1840,fr,french,P1 до 1855,37075,1840,китайцы
-maynard1859,chukchi,6,1859,1840,fr,french,P1 до 1855,37075,1840,чукчи
-maynard1859,cossack,11,1859,1840,fr,french,P1 до 1855,37075,1840,казаки
-maynard1859,evenki_even,3,1859,1840,fr,french,P1 до 1855,37075,1840,эвенки / эвены
-maynard1859,exiles,12,1859,1840,fr,french,P1 до 1855,37075,1840,ссыльные и каторжные
-maynard1859,german,2,1859,1840,fr,french,P1 до 1855,37075,1840,немцы
-maynard1859,itelmen_kamchadal,1,1859,1840,fr,french,P1 до 1855,37075,1840,ительмены / камчадалы
-maynard1859,japanese,3,1859,1840,fr,french,P1 до 1855,37075,1840,японцы
-maynard1859,koryak,21,1859,1840,fr,french,P1 до 1855,37075,1840,коряки
-maynard1859,mongol,7,1859,1840,fr,french,P1 до 1855,37075,1840,монголы
-maynard1859,natives_generic,10,1859,1840,fr,french,P1 до 1855,37075,1840,"«туземцы», «инородцы» (обобщённо)"
-maynard1859,pereselentsy,2,1859,1840,fr,french,P1 до 1855,37075,1840,переселенцы
-maynard1859,political_exiles,3,1859,1840,fr,french,P1 до 1855,37075,1840,политические ссыльные
-maynard1859,russian,32,1859,1840,fr,french,P1 до 1855,37075,1840,русские
-maynard1859,sakha,2,1859,1840,fr,french,P1 до 1855,37075,1840,якуты (саха)
-maynard1859,samoyedic,1,1859,1840,fr,french,P1 до 1855,37075,1840,самодийские народы (без уточнения)
-maynard1859,sibiriak,1,1859,1840,fr,french,P1 до 1855,37075,1840,сибиряки / старожилы
-maynard1859,yukaghir,1,1859,1840,fr,french,P1 до 1855,37075,1840,юкагиры
+marsden1892,cossack,14,1892,1890,en,british,P3 1881–1904,51883,1890,казаки
+marsden1892,evenki_even,2,1892,1890,en,british,P3 1881–1904,51883,1890,эвенки / эвены
+marsden1892,exiles,12,1892,1890,en,british,P3 1881–1904,51883,1890,ссыльные и каторжные
+marsden1892,natives_generic,34,1892,1890,en,british,P3 1881–1904,51883,1890,"«туземцы», «инородцы» (обобщённо)"
+marsden1892,political_exiles,1,1892,1890,en,british,P3 1881–1904,51883,1890,политические ссыльные
+marsden1892,russian,2,1892,1890,en,british,P3 1881–1904,51883,1890,русские
+marsden1892,sakha,67,1892,1890,en,british,P3 1881–1904,51883,1890,якуты (саха)
+marsden1892,sibiriak,2,1892,1890,en,british,P3 1881–1904,51883,1890,сибиряки / старожилы
+marsden1892,yukaghir,1,1892,1890,en,british,P3 1881–1904,51883,1890,юкагиры
+maynard1859,chinese,7,1859,1852,fr,french,P1 до 1855,37075,1850,китайцы
+maynard1859,chukchi,6,1859,1852,fr,french,P1 до 1855,37075,1850,чукчи
+maynard1859,cossack,11,1859,1852,fr,french,P1 до 1855,37075,1850,казаки
+maynard1859,evenki_even,3,1859,1852,fr,french,P1 до 1855,37075,1850,эвенки / эвены
+maynard1859,exiles,12,1859,1852,fr,french,P1 до 1855,37075,1850,ссыльные и каторжные
+maynard1859,german,2,1859,1852,fr,french,P1 до 1855,37075,1850,немцы
+maynard1859,itelmen_kamchadal,1,1859,1852,fr,french,P1 до 1855,37075,1850,ительмены / камчадалы
+maynard1859,japanese,3,1859,1852,fr,french,P1 до 1855,37075,1850,японцы
+maynard1859,koryak,21,1859,1852,fr,french,P1 до 1855,37075,1850,коряки
+maynard1859,mongol,7,1859,1852,fr,french,P1 до 1855,37075,1850,монголы
+maynard1859,natives_generic,10,1859,1852,fr,french,P1 до 1855,37075,1850,"«туземцы», «инородцы» (обобщённо)"
+maynard1859,pereselentsy,2,1859,1852,fr,french,P1 до 1855,37075,1850,переселенцы
+maynard1859,political_exiles,3,1859,1852,fr,french,P1 до 1855,37075,1850,политические ссыльные
+maynard1859,russian,32,1859,1852,fr,french,P1 до 1855,37075,1850,русские
+maynard1859,sakha,2,1859,1852,fr,french,P1 до 1855,37075,1850,якуты (саха)
+maynard1859,samoyedic,1,1859,1852,fr,french,P1 до 1855,37075,1850,самодийские народы (без уточнения)
+maynard1859,sibiriak,1,1859,1852,fr,french,P1 до 1855,37075,1850,сибиряки / старожилы
+maynard1859,yukaghir,1,1859,1852,fr,french,P1 до 1855,37075,1850,юкагиры
 meakin1901,ainu,1,1901,1900,en,british,P3 1881–1904,39243,1900,айны
 meakin1901,buryat,3,1901,1900,en,british,P3 1881–1904,39243,1900,буряты
 meakin1901,chinese,14,1901,1900,en,british,P3 1881–1904,39243,1900,китайцы
@@ -1144,21 +1167,21 @@ mpprice1912,russian,24,1912,1910,en,british,P4 1905–1917,47089,1910,русск
 mpprice1912,samoyedic,6,1912,1910,en,british,P4 1905–1917,47089,1910,самодийские народы (без уточнения)
 mpprice1912,siberian_tatar,94,1912,1910,en,british,P4 1905–1917,47089,1910,татары (в т.ч. сибирские)
 mpprice1912,sibiriak,24,1912,1910,en,british,P4 1905–1917,47089,1910,сибиряки / старожилы
-muller1882,buryat,1,1882,1874,de,german,P2 1856–1880,63698,1870,буряты
-muller1882,chinese,1,1882,1874,de,german,P2 1856–1880,63698,1870,китайцы
-muller1882,chukchi,3,1882,1874,de,german,P2 1856–1880,63698,1870,чукчи
-muller1882,cossack,11,1882,1874,de,german,P2 1856–1880,63698,1870,казаки
-muller1882,evenki_even,110,1882,1874,de,german,P2 1856–1880,63698,1870,эвенки / эвены
-muller1882,exiles,4,1882,1874,de,german,P2 1856–1880,63698,1870,ссыльные и каторжные
-muller1882,khanty,1,1882,1874,de,german,P2 1856–1880,63698,1870,ханты
-muller1882,natives_generic,16,1882,1874,de,german,P2 1856–1880,63698,1870,"«туземцы», «инородцы» (обобщённо)"
-muller1882,pereselentsy,1,1882,1874,de,german,P2 1856–1880,63698,1870,переселенцы
-muller1882,pole,1,1882,1874,de,german,P2 1856–1880,63698,1870,поляки
-muller1882,russian,14,1882,1874,de,german,P2 1856–1880,63698,1870,русские
-muller1882,sakha,71,1882,1874,de,german,P2 1856–1880,63698,1870,якуты (саха)
-muller1882,samoyedic,1,1882,1874,de,german,P2 1856–1880,63698,1870,самодийские народы (без уточнения)
-muller1882,siberian_tatar,1,1882,1874,de,german,P2 1856–1880,63698,1870,татары (в т.ч. сибирские)
-muller1882,sibiriak,5,1882,1874,de,german,P2 1856–1880,63698,1870,сибиряки / старожилы
+muller1882,buryat,1,1882,1873,de,german,P2 1856–1880,63698,1870,буряты
+muller1882,chinese,1,1882,1873,de,german,P2 1856–1880,63698,1870,китайцы
+muller1882,chukchi,3,1882,1873,de,german,P2 1856–1880,63698,1870,чукчи
+muller1882,cossack,11,1882,1873,de,german,P2 1856–1880,63698,1870,казаки
+muller1882,evenki_even,110,1882,1873,de,german,P2 1856–1880,63698,1870,эвенки / эвены
+muller1882,exiles,4,1882,1873,de,german,P2 1856–1880,63698,1870,ссыльные и каторжные
+muller1882,khanty,1,1882,1873,de,german,P2 1856–1880,63698,1870,ханты
+muller1882,natives_generic,16,1882,1873,de,german,P2 1856–1880,63698,1870,"«туземцы», «инородцы» (обобщённо)"
+muller1882,pereselentsy,1,1882,1873,de,german,P2 1856–1880,63698,1870,переселенцы
+muller1882,pole,1,1882,1873,de,german,P2 1856–1880,63698,1870,поляки
+muller1882,russian,14,1882,1873,de,german,P2 1856–1880,63698,1870,русские
+muller1882,sakha,71,1882,1873,de,german,P2 1856–1880,63698,1870,якуты (саха)
+muller1882,samoyedic,1,1882,1873,de,german,P2 1856–1880,63698,1870,самодийские народы (без уточнения)
+muller1882,siberian_tatar,1,1882,1873,de,german,P2 1856–1880,63698,1870,татары (в т.ч. сибирские)
+muller1882,sibiriak,5,1882,1873,de,german,P2 1856–1880,63698,1870,сибиряки / старожилы
 nansen1914,ainu,1,1914,1913,en,scandinavian,P4 1905–1917,135989,1910,айны
 nansen1914,buryat,3,1914,1913,en,scandinavian,P4 1905–1917,135989,1910,буряты
 nansen1914,chinese,21,1914,1913,en,scandinavian,P4 1905–1917,135989,1910,китайцы
@@ -1205,13 +1228,13 @@ nansen1914_no,russian,68,1914,1913,no,scandinavian,P4 1905–1917,109642,1910,р
 nansen1914_no,sakha,5,1914,1913,no,scandinavian,P4 1905–1917,109642,1910,якуты (саха)
 nansen1914_no,samoyedic,134,1914,1913,no,scandinavian,P4 1905–1917,109642,1910,самодийские народы (без уточнения)
 nansen1914_no,siberian_tatar,7,1914,1913,no,scandinavian,P4 1905–1917,109642,1910,татары (в т.ч. сибирские)
-niedieck1909,chukchi,21,1909,1905,en,german,P4 1905–1917,17191,1900,чукчи
-niedieck1909,cossack,3,1909,1905,en,german,P4 1905–1917,17191,1900,казаки
-niedieck1909,japanese,1,1909,1905,en,german,P4 1905–1917,17191,1900,японцы
-niedieck1909,jew,1,1909,1905,en,german,P4 1905–1917,17191,1900,евреи
-niedieck1909,koryak,10,1909,1905,en,german,P4 1905–1917,17191,1900,коряки
-niedieck1909,natives_generic,11,1909,1905,en,german,P4 1905–1917,17191,1900,"«туземцы», «инородцы» (обобщённо)"
-niedieck1909,russian,12,1909,1905,en,german,P4 1905–1917,17191,1900,русские
+niedieck1909,chukchi,21,1909,1906,en,german,P4 1905–1917,17191,1900,чукчи
+niedieck1909,cossack,3,1909,1906,en,german,P4 1905–1917,17191,1900,казаки
+niedieck1909,japanese,1,1909,1906,en,german,P4 1905–1917,17191,1900,японцы
+niedieck1909,jew,1,1909,1906,en,german,P4 1905–1917,17191,1900,евреи
+niedieck1909,koryak,10,1909,1906,en,german,P4 1905–1917,17191,1900,коряки
+niedieck1909,natives_generic,11,1909,1906,en,german,P4 1905–1917,17191,1900,"«туземцы», «инородцы» (обобщённо)"
+niedieck1909,russian,12,1909,1906,en,german,P4 1905–1917,17191,1900,русские
 niemojowski1883,buryat,25,1883,1863,en,polish,P2 1856–1880,65960,1860,буряты
 niemojowski1883,chinese,4,1883,1863,en,polish,P2 1856–1880,65960,1860,китайцы
 niemojowski1883,chukchi,5,1883,1863,en,polish,P2 1856–1880,65960,1860,чукчи
@@ -1233,17 +1256,17 @@ niemojowski1883,sakha,27,1883,1863,en,polish,P2 1856–1880,65960,1860,якут�
 niemojowski1883,samoyedic,3,1883,1863,en,polish,P2 1856–1880,65960,1860,самодийские народы (без уточнения)
 niemojowski1883,siberian_tatar,61,1883,1863,en,polish,P2 1856–1880,65960,1860,татары (в т.ч. сибирские)
 niemojowski1883,sibiriak,11,1883,1863,en,polish,P2 1856–1880,65960,1860,сибиряки / старожилы
-norman1902,chinese,4,1902,1901,en,british,P3 1881–1904,12550,1900,китайцы
-norman1902,cossack,7,1902,1901,en,british,P3 1881–1904,12550,1900,казаки
-norman1902,exiles,17,1902,1901,en,british,P3 1881–1904,12550,1900,ссыльные и каторжные
-norman1902,german,1,1902,1901,en,british,P3 1881–1904,12550,1900,немцы
-norman1902,kazakh_kirghiz,1,1902,1901,en,british,P3 1881–1904,12550,1900,казахи («киргизы» XIX в.)
-norman1902,mongol,1,1902,1901,en,british,P3 1881–1904,12550,1900,монголы
-norman1902,natives_generic,1,1902,1901,en,british,P3 1881–1904,12550,1900,"«туземцы», «инородцы» (обобщённо)"
-norman1902,pereselentsy,3,1902,1901,en,british,P3 1881–1904,12550,1900,переселенцы
-norman1902,political_exiles,4,1902,1901,en,british,P3 1881–1904,12550,1900,политические ссыльные
-norman1902,russian,3,1902,1901,en,british,P3 1881–1904,12550,1900,русские
-norman1902,siberian_tatar,3,1902,1901,en,british,P3 1881–1904,12550,1900,татары (в т.ч. сибирские)
+norman1902,chinese,4,1902,1899,en,british,P3 1881–1904,12550,1890,китайцы
+norman1902,cossack,7,1902,1899,en,british,P3 1881–1904,12550,1890,казаки
+norman1902,exiles,17,1902,1899,en,british,P3 1881–1904,12550,1890,ссыльные и каторжные
+norman1902,german,1,1902,1899,en,british,P3 1881–1904,12550,1890,немцы
+norman1902,kazakh_kirghiz,1,1902,1899,en,british,P3 1881–1904,12550,1890,казахи («киргизы» XIX в.)
+norman1902,mongol,1,1902,1899,en,british,P3 1881–1904,12550,1890,монголы
+norman1902,natives_generic,1,1902,1899,en,british,P3 1881–1904,12550,1890,"«туземцы», «инородцы» (обобщённо)"
+norman1902,pereselentsy,3,1902,1899,en,british,P3 1881–1904,12550,1890,переселенцы
+norman1902,political_exiles,4,1902,1899,en,british,P3 1881–1904,12550,1890,политические ссыльные
+norman1902,russian,3,1902,1899,en,british,P3 1881–1904,12550,1890,русские
+norman1902,siberian_tatar,3,1902,1899,en,british,P3 1881–1904,12550,1890,татары (в т.ч. сибирские)
 ossendowski1922,altai_kalmyk,2,1922,1920,en,polish,P5 1918–1930,24026,1920,алтайцы / ойраты («калмыки»)
 ossendowski1922,buryat,1,1922,1920,en,polish,P5 1918–1930,24026,1920,буряты
 ossendowski1922,chinese,7,1922,1920,en,polish,P5 1918–1930,24026,1920,китайцы
@@ -1257,22 +1280,22 @@ ossendowski1922,pereselentsy,14,1922,1920,en,polish,P5 1918–1930,24026,1920,п
 ossendowski1922,russian,3,1922,1920,en,polish,P5 1918–1930,24026,1920,русские
 ossendowski1922,siberian_tatar,15,1922,1920,en,polish,P5 1918–1930,24026,1920,татары (в т.ч. сибирские)
 ossendowski1922,tuvan,29,1922,1920,en,polish,P5 1918–1930,24026,1920,тувинцы
-patursson1901,buryat,7,1901,1895,da,scandinavian,P3 1881–1904,84354,1890,буряты
-patursson1901,chinese,1,1901,1895,da,scandinavian,P3 1881–1904,84354,1890,китайцы
-patursson1901,cossack,29,1901,1895,da,scandinavian,P3 1881–1904,84354,1890,казаки
-patursson1901,evenki_even,16,1901,1895,da,scandinavian,P3 1881–1904,84354,1890,эвенки / эвены
-patursson1901,exiles,26,1901,1895,da,scandinavian,P3 1881–1904,84354,1890,ссыльные и каторжные
-patursson1901,jew,1,1901,1895,da,scandinavian,P3 1881–1904,84354,1890,евреи
-patursson1901,kazakh_kirghiz,7,1901,1895,da,scandinavian,P3 1881–1904,84354,1890,казахи («киргизы» XIX в.)
-patursson1901,khanty,29,1901,1895,da,scandinavian,P3 1881–1904,84354,1890,ханты
-patursson1901,natives_generic,137,1901,1895,da,scandinavian,P3 1881–1904,84354,1890,"«туземцы», «инородцы» (обобщённо)"
-patursson1901,nenets,39,1901,1895,da,scandinavian,P3 1881–1904,84354,1890,ненцы
-patursson1901,pereselentsy,6,1901,1895,da,scandinavian,P3 1881–1904,84354,1890,переселенцы
-patursson1901,pole,3,1901,1895,da,scandinavian,P3 1881–1904,84354,1890,поляки
-patursson1901,russian,71,1901,1895,da,scandinavian,P3 1881–1904,84354,1890,русские
-patursson1901,sakha,3,1901,1895,da,scandinavian,P3 1881–1904,84354,1890,якуты (саха)
-patursson1901,samoyedic,2,1901,1895,da,scandinavian,P3 1881–1904,84354,1890,самодийские народы (без уточнения)
-patursson1901,siberian_tatar,16,1901,1895,da,scandinavian,P3 1881–1904,84354,1890,татары (в т.ч. сибирские)
+patursson1901,buryat,7,1901,1889,da,scandinavian,P3 1881–1904,84354,1880,буряты
+patursson1901,chinese,1,1901,1889,da,scandinavian,P3 1881–1904,84354,1880,китайцы
+patursson1901,cossack,29,1901,1889,da,scandinavian,P3 1881–1904,84354,1880,казаки
+patursson1901,evenki_even,16,1901,1889,da,scandinavian,P3 1881–1904,84354,1880,эвенки / эвены
+patursson1901,exiles,26,1901,1889,da,scandinavian,P3 1881–1904,84354,1880,ссыльные и каторжные
+patursson1901,jew,1,1901,1889,da,scandinavian,P3 1881–1904,84354,1880,евреи
+patursson1901,kazakh_kirghiz,7,1901,1889,da,scandinavian,P3 1881–1904,84354,1880,казахи («киргизы» XIX в.)
+patursson1901,khanty,29,1901,1889,da,scandinavian,P3 1881–1904,84354,1880,ханты
+patursson1901,natives_generic,137,1901,1889,da,scandinavian,P3 1881–1904,84354,1880,"«туземцы», «инородцы» (обобщённо)"
+patursson1901,nenets,39,1901,1889,da,scandinavian,P3 1881–1904,84354,1880,ненцы
+patursson1901,pereselentsy,6,1901,1889,da,scandinavian,P3 1881–1904,84354,1880,переселенцы
+patursson1901,pole,3,1901,1889,da,scandinavian,P3 1881–1904,84354,1880,поляки
+patursson1901,russian,71,1901,1889,da,scandinavian,P3 1881–1904,84354,1880,русские
+patursson1901,sakha,3,1901,1889,da,scandinavian,P3 1881–1904,84354,1880,якуты (саха)
+patursson1901,samoyedic,2,1901,1889,da,scandinavian,P3 1881–1904,84354,1880,самодийские народы (без уточнения)
+patursson1901,siberian_tatar,16,1901,1889,da,scandinavian,P3 1881–1904,84354,1880,татары (в т.ч. сибирские)
 peel1894,exiles,1,1894,1893,en,british,P3 1881–1904,23816,1890,ссыльные и каторжные
 peel1894,mongol,1,1894,1893,en,british,P3 1881–1904,23816,1890,монголы
 peel1894,natives_generic,8,1894,1893,en,british,P3 1881–1904,23816,1890,"«туземцы», «инородцы» (обобщённо)"
@@ -1280,44 +1303,44 @@ peel1894,pereselentsy,4,1894,1893,en,british,P3 1881–1904,23816,1890,пере�
 peel1894,political_exiles,1,1894,1893,en,british,P3 1881–1904,23816,1890,политические ссыльные
 peel1894,russian,2,1894,1893,en,british,P3 1881–1904,23816,1890,русские
 peel1894,samoyedic,35,1894,1893,en,british,P3 1881–1904,23816,1890,самодийские народы (без уточнения)
-perryayscough1914,altai_kalmyk,12,1914,1912,en,british,P4 1905–1917,21289,1910,алтайцы / ойраты («калмыки»)
-perryayscough1914,buryat,1,1914,1912,en,british,P4 1905–1917,21289,1910,буряты
-perryayscough1914,chinese,27,1914,1912,en,british,P4 1905–1917,21289,1910,китайцы
-perryayscough1914,cossack,6,1914,1912,en,british,P4 1905–1917,21289,1910,казаки
-perryayscough1914,japanese,2,1914,1912,en,british,P4 1905–1917,21289,1910,японцы
-perryayscough1914,kazakh_kirghiz,7,1914,1912,en,british,P4 1905–1917,21289,1910,казахи («киргизы» XIX в.)
-perryayscough1914,mongol,77,1914,1912,en,british,P4 1905–1917,21289,1910,монголы
-perryayscough1914,pereselentsy,6,1914,1912,en,british,P4 1905–1917,21289,1910,переселенцы
-perryayscough1914,political_exiles,1,1914,1912,en,british,P4 1905–1917,21289,1910,политические ссыльные
-perryayscough1914,russian,11,1914,1912,en,british,P4 1905–1917,21289,1910,русские
-perryayscough1914,tuvan,2,1914,1912,en,british,P4 1905–1917,21289,1910,тувинцы
-piotrowski1863,cossack,8,1863,1844,en,polish,P1 до 1855,14031,1840,казаки
-piotrowski1863,exiles,29,1863,1844,en,polish,P1 до 1855,14031,1840,ссыльные и каторжные
-piotrowski1863,jew,1,1863,1844,en,polish,P1 до 1855,14031,1840,евреи
-piotrowski1863,kazakh_kirghiz,6,1863,1844,en,polish,P1 до 1855,14031,1840,казахи («киргизы» XIX в.)
-piotrowski1863,khanty,2,1863,1844,en,polish,P1 до 1855,14031,1840,ханты
-piotrowski1863,natives_generic,5,1863,1844,en,polish,P1 до 1855,14031,1840,"«туземцы», «инородцы» (обобщённо)"
-piotrowski1863,pole,9,1863,1844,en,polish,P1 до 1855,14031,1840,поляки
-piotrowski1863,political_exiles,7,1863,1844,en,polish,P1 до 1855,14031,1840,политические ссыльные
-piotrowski1863,russian,1,1863,1844,en,polish,P1 до 1855,14031,1840,русские
-piotrowski1863,sakha,1,1863,1844,en,polish,P1 до 1855,14031,1840,якуты (саха)
-piotrowski1863,siberian_tatar,3,1863,1844,en,polish,P1 до 1855,14031,1840,татары (в т.ч. сибирские)
-piotrowski1863,sibiriak,4,1863,1844,en,polish,P1 до 1855,14031,1840,сибиряки / старожилы
-pistor1905,buryat,1,1905,1902,de,german,P3 1881–1904,38117,1900,буряты
-pistor1905,chinese,24,1905,1902,de,german,P3 1881–1904,38117,1900,китайцы
-pistor1905,cossack,7,1905,1902,de,german,P3 1881–1904,38117,1900,казаки
-pistor1905,exiles,14,1905,1902,de,german,P3 1881–1904,38117,1900,ссыльные и каторжные
-pistor1905,finn_estonian,1,1905,1902,de,german,P3 1881–1904,38117,1900,финны и эстонцы
-pistor1905,japanese,2,1905,1902,de,german,P3 1881–1904,38117,1900,японцы
-pistor1905,jew,6,1905,1902,de,german,P3 1881–1904,38117,1900,евреи
-pistor1905,kazakh_kirghiz,1,1905,1902,de,german,P3 1881–1904,38117,1900,казахи («киргизы» XIX в.)
-pistor1905,korean,2,1905,1902,de,german,P3 1881–1904,38117,1900,корейцы
-pistor1905,mongol,7,1905,1902,de,german,P3 1881–1904,38117,1900,монголы
-pistor1905,old_believer,2,1905,1902,de,german,P3 1881–1904,38117,1900,старообрядцы
-pistor1905,pereselentsy,9,1905,1902,de,german,P3 1881–1904,38117,1900,переселенцы
-pistor1905,pole,1,1905,1902,de,german,P3 1881–1904,38117,1900,поляки
-pistor1905,russian,6,1905,1902,de,german,P3 1881–1904,38117,1900,русские
-pistor1905,siberian_tatar,1,1905,1902,de,german,P3 1881–1904,38117,1900,татары (в т.ч. сибирские)
+perryayscough1914,altai_kalmyk,12,1914,1911,en,british,P4 1905–1917,21289,1910,алтайцы / ойраты («калмыки»)
+perryayscough1914,buryat,1,1914,1911,en,british,P4 1905–1917,21289,1910,буряты
+perryayscough1914,chinese,27,1914,1911,en,british,P4 1905–1917,21289,1910,китайцы
+perryayscough1914,cossack,6,1914,1911,en,british,P4 1905–1917,21289,1910,казаки
+perryayscough1914,japanese,2,1914,1911,en,british,P4 1905–1917,21289,1910,японцы
+perryayscough1914,kazakh_kirghiz,7,1914,1911,en,british,P4 1905–1917,21289,1910,казахи («киргизы» XIX в.)
+perryayscough1914,mongol,77,1914,1911,en,british,P4 1905–1917,21289,1910,монголы
+perryayscough1914,pereselentsy,6,1914,1911,en,british,P4 1905–1917,21289,1910,переселенцы
+perryayscough1914,political_exiles,1,1914,1911,en,british,P4 1905–1917,21289,1910,политические ссыльные
+perryayscough1914,russian,11,1914,1911,en,british,P4 1905–1917,21289,1910,русские
+perryayscough1914,tuvan,2,1914,1911,en,british,P4 1905–1917,21289,1910,тувинцы
+piotrowski1863,cossack,8,1863,1843,en,polish,P1 до 1855,14031,1840,казаки
+piotrowski1863,exiles,29,1863,1843,en,polish,P1 до 1855,14031,1840,ссыльные и каторжные
+piotrowski1863,jew,1,1863,1843,en,polish,P1 до 1855,14031,1840,евреи
+piotrowski1863,kazakh_kirghiz,6,1863,1843,en,polish,P1 до 1855,14031,1840,казахи («киргизы» XIX в.)
+piotrowski1863,khanty,2,1863,1843,en,polish,P1 до 1855,14031,1840,ханты
+piotrowski1863,natives_generic,5,1863,1843,en,polish,P1 до 1855,14031,1840,"«туземцы», «инородцы» (обобщённо)"
+piotrowski1863,pole,9,1863,1843,en,polish,P1 до 1855,14031,1840,поляки
+piotrowski1863,political_exiles,7,1863,1843,en,polish,P1 до 1855,14031,1840,политические ссыльные
+piotrowski1863,russian,1,1863,1843,en,polish,P1 до 1855,14031,1840,русские
+piotrowski1863,sakha,1,1863,1843,en,polish,P1 до 1855,14031,1840,якуты (саха)
+piotrowski1863,siberian_tatar,3,1863,1843,en,polish,P1 до 1855,14031,1840,татары (в т.ч. сибирские)
+piotrowski1863,sibiriak,4,1863,1843,en,polish,P1 до 1855,14031,1840,сибиряки / старожилы
+pistor1905,buryat,1,1905,1901,de,german,P3 1881–1904,38117,1900,буряты
+pistor1905,chinese,24,1905,1901,de,german,P3 1881–1904,38117,1900,китайцы
+pistor1905,cossack,7,1905,1901,de,german,P3 1881–1904,38117,1900,казаки
+pistor1905,exiles,14,1905,1901,de,german,P3 1881–1904,38117,1900,ссыльные и каторжные
+pistor1905,finn_estonian,1,1905,1901,de,german,P3 1881–1904,38117,1900,финны и эстонцы
+pistor1905,japanese,2,1905,1901,de,german,P3 1881–1904,38117,1900,японцы
+pistor1905,jew,6,1905,1901,de,german,P3 1881–1904,38117,1900,евреи
+pistor1905,kazakh_kirghiz,1,1905,1901,de,german,P3 1881–1904,38117,1900,казахи («киргизы» XIX в.)
+pistor1905,korean,2,1905,1901,de,german,P3 1881–1904,38117,1900,корейцы
+pistor1905,mongol,7,1905,1901,de,german,P3 1881–1904,38117,1900,монголы
+pistor1905,old_believer,2,1905,1901,de,german,P3 1881–1904,38117,1900,старообрядцы
+pistor1905,pereselentsy,9,1905,1901,de,german,P3 1881–1904,38117,1900,переселенцы
+pistor1905,pole,1,1905,1901,de,german,P3 1881–1904,38117,1900,поляки
+pistor1905,russian,6,1905,1901,de,german,P3 1881–1904,38117,1900,русские
+pistor1905,siberian_tatar,1,1905,1901,de,german,P3 1881–1904,38117,1900,татары (в т.ч. сибирские)
 price1892,chinese,1,1892,1890,en,british,P3 1881–1904,42390,1890,китайцы
 price1892,cossack,12,1892,1890,en,british,P3 1881–1904,42390,1890,казаки
 price1892,exiles,21,1892,1890,en,british,P3 1881–1904,42390,1890,ссыльные и каторжные
@@ -1342,25 +1365,25 @@ rabot1894,samoyedic,4,1894,1890,fr,french,P3 1881–1904,20623,1890,самоди
 rabot1894,siberian_tatar,3,1894,1890,fr,french,P3 1881–1904,20623,1890,татары (в т.ч. сибирские)
 rabot1894,sibiriak,2,1894,1890,fr,french,P3 1881–1904,20623,1890,сибиряки / старожилы
 rabot1894,tramps,1,1894,1890,fr,french,P3 1881–1904,20623,1890,бродяги
-radloff1893,altai_kalmyk,51,1893,1860,de,german,P2 1856–1880,93980,1860,алтайцы / ойраты («калмыки»)
-radloff1893,buryat,6,1893,1860,de,german,P2 1856–1880,93980,1860,буряты
-radloff1893,chinese,65,1893,1860,de,german,P2 1856–1880,93980,1860,китайцы
-radloff1893,chukchi,1,1893,1860,de,german,P2 1856–1880,93980,1860,чукчи
-radloff1893,cossack,91,1893,1860,de,german,P2 1856–1880,93980,1860,казаки
-radloff1893,kamas,12,1893,1860,de,german,P2 1856–1880,93980,1860,камасинцы
-radloff1893,kazakh_kirghiz,368,1893,1860,de,german,P2 1856–1880,93980,1860,казахи («киргизы» XIX в.)
-radloff1893,ket,6,1893,1860,de,german,P2 1856–1880,93980,1860,кеты
-radloff1893,khanty,8,1893,1860,de,german,P2 1856–1880,93980,1860,ханты
-radloff1893,kyrgyz,7,1893,1860,de,german,P2 1856–1880,93980,1860,киргизы (тянь-шаньские и памирские)
-radloff1893,mongol,37,1893,1860,de,german,P2 1856–1880,93980,1860,монголы
-radloff1893,natives_generic,32,1893,1860,de,german,P2 1856–1880,93980,1860,"«туземцы», «инородцы» (обобщённо)"
-radloff1893,pereselentsy,9,1893,1860,de,german,P2 1856–1880,93980,1860,переселенцы
-radloff1893,russian,51,1893,1860,de,german,P2 1856–1880,93980,1860,русские
-radloff1893,sakha,3,1893,1860,de,german,P2 1856–1880,93980,1860,якуты (саха)
-radloff1893,samoyedic,14,1893,1860,de,german,P2 1856–1880,93980,1860,самодийские народы (без уточнения)
-radloff1893,siberian_tatar,213,1893,1860,de,german,P2 1856–1880,93980,1860,татары (в т.ч. сибирские)
-radloff1893,sibiriak,1,1893,1860,de,german,P2 1856–1880,93980,1860,сибиряки / старожилы
-radloff1893,tuvan,2,1893,1860,de,german,P2 1856–1880,93980,1860,тувинцы
+radloff1893,altai_kalmyk,51,1893,1859,de,german,P2 1856–1880,93980,1850,алтайцы / ойраты («калмыки»)
+radloff1893,buryat,6,1893,1859,de,german,P2 1856–1880,93980,1850,буряты
+radloff1893,chinese,65,1893,1859,de,german,P2 1856–1880,93980,1850,китайцы
+radloff1893,chukchi,1,1893,1859,de,german,P2 1856–1880,93980,1850,чукчи
+radloff1893,cossack,91,1893,1859,de,german,P2 1856–1880,93980,1850,казаки
+radloff1893,kamas,12,1893,1859,de,german,P2 1856–1880,93980,1850,камасинцы
+radloff1893,kazakh_kirghiz,368,1893,1859,de,german,P2 1856–1880,93980,1850,казахи («киргизы» XIX в.)
+radloff1893,ket,6,1893,1859,de,german,P2 1856–1880,93980,1850,кеты
+radloff1893,khanty,8,1893,1859,de,german,P2 1856–1880,93980,1850,ханты
+radloff1893,kyrgyz,7,1893,1859,de,german,P2 1856–1880,93980,1850,киргизы (тянь-шаньские и памирские)
+radloff1893,mongol,37,1893,1859,de,german,P2 1856–1880,93980,1850,монголы
+radloff1893,natives_generic,32,1893,1859,de,german,P2 1856–1880,93980,1850,"«туземцы», «инородцы» (обобщённо)"
+radloff1893,pereselentsy,9,1893,1859,de,german,P2 1856–1880,93980,1850,переселенцы
+radloff1893,russian,51,1893,1859,de,german,P2 1856–1880,93980,1850,русские
+radloff1893,sakha,3,1893,1859,de,german,P2 1856–1880,93980,1850,якуты (саха)
+radloff1893,samoyedic,14,1893,1859,de,german,P2 1856–1880,93980,1850,самодийские народы (без уточнения)
+radloff1893,siberian_tatar,213,1893,1859,de,german,P2 1856–1880,93980,1850,татары (в т.ч. сибирские)
+radloff1893,sibiriak,1,1893,1859,de,german,P2 1856–1880,93980,1850,сибиряки / старожилы
+radloff1893,tuvan,2,1893,1859,de,german,P2 1856–1880,93980,1850,тувинцы
 ready1904,buryat,2,1904,1903,en,british,P3 1881–1904,2212,1900,буряты
 ready1904,chinese,2,1904,1903,en,british,P3 1881–1904,2212,1900,китайцы
 ready1904,cossack,1,1904,1903,en,british,P3 1881–1904,2212,1900,казаки
@@ -1377,16 +1400,16 @@ reid1899,pereselentsy,4,1899,1898,en,british,P3 1881–1904,17668,1890,пере�
 reid1899,political_exiles,1,1899,1898,en,british,P3 1881–1904,17668,1890,политические ссыльные
 reid1899,russian,11,1899,1898,en,british,P3 1881–1904,17668,1890,русские
 reid1899,sibiriak,1,1899,1898,en,british,P3 1881–1904,17668,1890,сибиряки / старожилы
-ronaldshay1904,altai_kalmyk,10,1904,1903,en,british,P3 1881–1904,12073,1900,алтайцы / ойраты («калмыки»)
-ronaldshay1904,buryat,1,1904,1903,en,british,P3 1881–1904,12073,1900,буряты
-ronaldshay1904,chinese,1,1904,1903,en,british,P3 1881–1904,12073,1900,китайцы
-ronaldshay1904,cossack,3,1904,1903,en,british,P3 1881–1904,12073,1900,казаки
-ronaldshay1904,exiles,1,1904,1903,en,british,P3 1881–1904,12073,1900,ссыльные и каторжные
-ronaldshay1904,german,1,1904,1903,en,british,P3 1881–1904,12073,1900,немцы
-ronaldshay1904,mongol,2,1904,1903,en,british,P3 1881–1904,12073,1900,монголы
-ronaldshay1904,pereselentsy,7,1904,1903,en,british,P3 1881–1904,12073,1900,переселенцы
-ronaldshay1904,russian,1,1904,1903,en,british,P3 1881–1904,12073,1900,русские
-ronaldshay1904,siberian_tatar,1,1904,1903,en,british,P3 1881–1904,12073,1900,татары (в т.ч. сибирские)
+ronaldshay1904,altai_kalmyk,10,1904,1902,en,british,P3 1881–1904,12073,1900,алтайцы / ойраты («калмыки»)
+ronaldshay1904,buryat,1,1904,1902,en,british,P3 1881–1904,12073,1900,буряты
+ronaldshay1904,chinese,1,1904,1902,en,british,P3 1881–1904,12073,1900,китайцы
+ronaldshay1904,cossack,3,1904,1902,en,british,P3 1881–1904,12073,1900,казаки
+ronaldshay1904,exiles,1,1904,1902,en,british,P3 1881–1904,12073,1900,ссыльные и каторжные
+ronaldshay1904,german,1,1904,1902,en,british,P3 1881–1904,12073,1900,немцы
+ronaldshay1904,mongol,2,1904,1902,en,british,P3 1881–1904,12073,1900,монголы
+ronaldshay1904,pereselentsy,7,1904,1902,en,british,P3 1881–1904,12073,1900,переселенцы
+ronaldshay1904,russian,1,1904,1902,en,british,P3 1881–1904,12073,1900,русские
+ronaldshay1904,siberian_tatar,1,1904,1902,en,british,P3 1881–1904,12073,1900,татары (в т.ч. сибирские)
 rose1837,altai_kalmyk,3,1837,1829,de,german,P1 до 1855,39703,1820,алтайцы / ойраты («калмыки»)
 rose1837,chinese,4,1837,1829,de,german,P1 до 1855,39703,1820,китайцы
 rose1837,cossack,12,1837,1829,de,german,P1 до 1855,39703,1820,казаки
@@ -1434,18 +1457,18 @@ seebohm1882,pole,2,1882,1877,en,british,P2 1856–1880,16602,1870,поляки
 seebohm1882,political_exiles,2,1882,1877,en,british,P2 1856–1880,16602,1870,политические ссыльные
 seebohm1882,russian,1,1882,1877,en,british,P2 1856–1880,16602,1870,русские
 seebohm1882,siberian_tatar,4,1882,1877,en,british,P2 1856–1880,16602,1870,татары (в т.ч. сибирские)
-sheepshanks1903,altai_kalmyk,1,1903,1856,en,british,P2 1856–1880,9407,1850,алтайцы / ойраты («калмыки»)
-sheepshanks1903,buryat,16,1903,1856,en,british,P2 1856–1880,9407,1850,буряты
-sheepshanks1903,chinese,1,1903,1856,en,british,P2 1856–1880,9407,1850,китайцы
-sheepshanks1903,cossack,5,1903,1856,en,british,P2 1856–1880,9407,1850,казаки
-sheepshanks1903,evenki_even,2,1903,1856,en,british,P2 1856–1880,9407,1850,эвенки / эвены
-sheepshanks1903,german,1,1903,1856,en,british,P2 1856–1880,9407,1850,немцы
-sheepshanks1903,jew,1,1903,1856,en,british,P2 1856–1880,9407,1850,евреи
-sheepshanks1903,khanty,3,1903,1856,en,british,P2 1856–1880,9407,1850,ханты
-sheepshanks1903,mongol,9,1903,1856,en,british,P2 1856–1880,9407,1850,монголы
-sheepshanks1903,russian,4,1903,1856,en,british,P2 1856–1880,9407,1850,русские
-sheepshanks1903,samoyedic,2,1903,1856,en,british,P2 1856–1880,9407,1850,самодийские народы (без уточнения)
-sheepshanks1903,siberian_tatar,1,1903,1856,en,british,P2 1856–1880,9407,1850,татары (в т.ч. сибирские)
+sheepshanks1903,altai_kalmyk,1,1903,1867,en,british,P2 1856–1880,9407,1860,алтайцы / ойраты («калмыки»)
+sheepshanks1903,buryat,16,1903,1867,en,british,P2 1856–1880,9407,1860,буряты
+sheepshanks1903,chinese,1,1903,1867,en,british,P2 1856–1880,9407,1860,китайцы
+sheepshanks1903,cossack,5,1903,1867,en,british,P2 1856–1880,9407,1860,казаки
+sheepshanks1903,evenki_even,2,1903,1867,en,british,P2 1856–1880,9407,1860,эвенки / эвены
+sheepshanks1903,german,1,1903,1867,en,british,P2 1856–1880,9407,1860,немцы
+sheepshanks1903,jew,1,1903,1867,en,british,P2 1856–1880,9407,1860,евреи
+sheepshanks1903,khanty,3,1903,1867,en,british,P2 1856–1880,9407,1860,ханты
+sheepshanks1903,mongol,9,1903,1867,en,british,P2 1856–1880,9407,1860,монголы
+sheepshanks1903,russian,4,1903,1867,en,british,P2 1856–1880,9407,1860,русские
+sheepshanks1903,samoyedic,2,1903,1867,en,british,P2 1856–1880,9407,1860,самодийские народы (без уточнения)
+sheepshanks1903,siberian_tatar,1,1903,1867,en,british,P2 1856–1880,9407,1860,татары (в т.ч. сибирские)
 simpson1898,ainu,5,1898,1896,en,british,P3 1881–1904,74086,1890,айны
 simpson1898,buryat,8,1898,1896,en,british,P3 1881–1904,74086,1890,буряты
 simpson1898,chinese,4,1898,1896,en,british,P3 1881–1904,74086,1890,китайцы
@@ -1584,6 +1607,17 @@ ujfalvy1879,kyrgyz,3,1879,1876,fr,central_european,P2 1856–1880,4821,1870,ки
 ujfalvy1879,mansi,2,1879,1876,fr,central_european,P2 1856–1880,4821,1870,манси
 ujfalvy1879,samoyedic,1,1879,1876,fr,central_european,P2 1856–1880,4821,1870,самодийские народы (без уточнения)
 ujfalvy1879,siberian_tatar,2,1879,1876,fr,central_european,P2 1856–1880,4821,1870,татары (в т.ч. сибирские)
+ujfalvybourdon1880,altai_kalmyk,1,1880,1876,fr,french,P2 1856–1880,8359,1870,алтайцы / ойраты («калмыки»)
+ujfalvybourdon1880,chinese,7,1880,1876,fr,french,P2 1856–1880,8359,1870,китайцы
+ujfalvybourdon1880,cossack,3,1880,1876,fr,french,P2 1856–1880,8359,1870,казаки
+ujfalvybourdon1880,kazakh_kirghiz,17,1880,1876,fr,french,P2 1856–1880,8359,1870,казахи («киргизы» XIX в.)
+ujfalvybourdon1880,khanty,5,1880,1876,fr,french,P2 1856–1880,8359,1870,ханты
+ujfalvybourdon1880,mansi,3,1880,1876,fr,french,P2 1856–1880,8359,1870,манси
+ujfalvybourdon1880,natives_generic,1,1880,1876,fr,french,P2 1856–1880,8359,1870,"«туземцы», «инородцы» (обобщённо)"
+ujfalvybourdon1880,old_believer,1,1880,1876,fr,french,P2 1856–1880,8359,1870,старообрядцы
+ujfalvybourdon1880,russian,5,1880,1876,fr,french,P2 1856–1880,8359,1870,русские
+ujfalvybourdon1880,siberian_tatar,3,1880,1876,fr,french,P2 1856–1880,8359,1870,татары (в т.ч. сибирские)
+ujfalvybourdon1880,volga_peoples,19,1880,1876,fr,french,P2 1856–1880,8359,1870,народы Поволжья и Приуралья
 vaydevaya1906,altai_kalmyk,1,1906,1902,en,central_european,P3 1881–1904,6691,1900,алтайцы / ойраты («калмыки»)
 vaydevaya1906,buryat,3,1906,1902,en,central_european,P3 1881–1904,6691,1900,буряты
 vaydevaya1906,chinese,2,1906,1902,en,central_european,P3 1881–1904,6691,1900,китайцы
@@ -1637,23 +1671,23 @@ whittingham1856,pereselentsy,3,1856,1854,en,british,P1 до 1855,17085,1850,пе
 whittingham1856,russian,12,1856,1854,en,british,P1 до 1855,17085,1850,русские
 whittingham1856,sakha,1,1856,1854,en,british,P1 до 1855,17085,1850,якуты (саха)
 whittingham1856,siberian_tatar,9,1856,1854,en,british,P1 до 1855,17085,1850,татары (в т.ч. сибирские)
-whyte1871,buryat,2,1871,1868,en,british,P2 1856–1880,39159,1860,буряты
-whyte1871,chinese,6,1871,1868,en,british,P2 1856–1880,39159,1860,китайцы
-whyte1871,cossack,5,1871,1868,en,british,P2 1856–1880,39159,1860,казаки
-whyte1871,evenki_even,1,1871,1868,en,british,P2 1856–1880,39159,1860,эвенки / эвены
-whyte1871,exiles,3,1871,1868,en,british,P2 1856–1880,39159,1860,ссыльные и каторжные
-whyte1871,itelmen_kamchadal,1,1871,1868,en,british,P2 1856–1880,39159,1860,ительмены / камчадалы
-whyte1871,khanty,1,1871,1868,en,british,P2 1856–1880,39159,1860,ханты
-whyte1871,mongol,45,1871,1868,en,british,P2 1856–1880,39159,1860,монголы
-whyte1871,natives_generic,14,1871,1868,en,british,P2 1856–1880,39159,1860,"«туземцы», «инородцы» (обобщённо)"
-whyte1871,pole,7,1871,1868,en,british,P2 1856–1880,39159,1860,поляки
-whyte1871,political_exiles,2,1871,1868,en,british,P2 1856–1880,39159,1860,политические ссыльные
-whyte1871,russian,6,1871,1868,en,british,P2 1856–1880,39159,1860,русские
-whyte1871,siberian_tatar,9,1871,1868,en,british,P2 1856–1880,39159,1860,татары (в т.ч. сибирские)
-whyte1871,sibiriak,1,1871,1868,en,british,P2 1856–1880,39159,1860,сибиряки / старожилы
-wlad1918,chinese,14,1918,1915,de,german,P4 1905–1917,20712,1910,китайцы
-wlad1918,cossack,2,1918,1915,de,german,P4 1905–1917,20712,1910,казаки
-wlad1918,german,1,1918,1915,de,german,P4 1905–1917,20712,1910,немцы
-wlad1918,japanese,1,1918,1915,de,german,P4 1905–1917,20712,1910,японцы
-wlad1918,mongol,11,1918,1915,de,german,P4 1905–1917,20712,1910,монголы
-wlad1918,russian,11,1918,1915,de,german,P4 1905–1917,20712,1910,русские
+whyte1871,buryat,2,1871,1869,en,british,P2 1856–1880,39159,1860,буряты
+whyte1871,chinese,6,1871,1869,en,british,P2 1856–1880,39159,1860,китайцы
+whyte1871,cossack,5,1871,1869,en,british,P2 1856–1880,39159,1860,казаки
+whyte1871,evenki_even,1,1871,1869,en,british,P2 1856–1880,39159,1860,эвенки / эвены
+whyte1871,exiles,3,1871,1869,en,british,P2 1856–1880,39159,1860,ссыльные и каторжные
+whyte1871,itelmen_kamchadal,1,1871,1869,en,british,P2 1856–1880,39159,1860,ительмены / камчадалы
+whyte1871,khanty,1,1871,1869,en,british,P2 1856–1880,39159,1860,ханты
+whyte1871,mongol,45,1871,1869,en,british,P2 1856–1880,39159,1860,монголы
+whyte1871,natives_generic,14,1871,1869,en,british,P2 1856–1880,39159,1860,"«туземцы», «инородцы» (обобщённо)"
+whyte1871,pole,7,1871,1869,en,british,P2 1856–1880,39159,1860,поляки
+whyte1871,political_exiles,2,1871,1869,en,british,P2 1856–1880,39159,1860,политические ссыльные
+whyte1871,russian,6,1871,1869,en,british,P2 1856–1880,39159,1860,русские
+whyte1871,siberian_tatar,9,1871,1869,en,british,P2 1856–1880,39159,1860,татары (в т.ч. сибирские)
+whyte1871,sibiriak,1,1871,1869,en,british,P2 1856–1880,39159,1860,сибиряки / старожилы
+wlad1918,chinese,14,1918,1914,de,german,P4 1905–1917,20712,1910,китайцы
+wlad1918,cossack,2,1918,1914,de,german,P4 1905–1917,20712,1910,казаки
+wlad1918,german,1,1918,1914,de,german,P4 1905–1917,20712,1910,немцы
+wlad1918,japanese,1,1918,1914,de,german,P4 1905–1917,20712,1910,японцы
+wlad1918,mongol,11,1918,1914,de,german,P4 1905–1917,20712,1910,монголы
+wlad1918,russian,11,1918,1914,de,german,P4 1905–1917,20712,1910,русские

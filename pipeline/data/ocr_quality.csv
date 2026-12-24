@@ -72,7 +72,7 @@ gaunt1919,95907,0.493,0.0002,good,{},included
 ward1920,72374,0.463,0.0001,good,{},included
 grano1893,53128,0.18,0.0,usable,{},included
 donner1915,49940,0.172,0.0002,usable,{},included
-svinhufvud1928,50262,0.183,0.0019,usable,{},included
+svinhufvud1928,50140,0.183,0.002,usable,{},included
 lethbridge1915,89781,0.468,0.0009,good,"{""page_number"": 31, ""running_head"": 316, ""boilerplate_line"": 1, ""running_head_inline"": 44, ""dehyphenated"": 706, ""caption"": 129, ""page_join"": 196, ""page_join_hyphen"": 20}",included
 turner1905,99144,0.474,0.001,good,"{""boilerplate_line"": 1, ""running_head"": 295, ""running_head_inline"": 25, ""page_number"": 24, ""dehyphenated"": 683, ""caption"": 27, ""page_join"": 207, ""page_join_hyphen"": 10}",included
 fell1916,53188,0.462,0.0009,good,"{""running_head"": 238, ""boilerplate_line"": 1, ""running_head_inline"": 33, ""page_number"": 30, ""dehyphenated"": 642, ""caption"": 95, ""page_join_hyphen"": 15, ""page_join"": 127, ""ads_blocks_cut"": 170}",included
@@ -108,3 +108,5 @@ dwinger1930,95662,0.452,0.0015,good,"{""boilerplate_line"": 3, ""running_head"":
 ujfalvy1879,60440,0.351,0.0087,good,"{""boilerplate_line"": 1, ""page_number"": 1366, ""running_head"": 3910, ""running_head_inline"": 382, ""dehyphenated"": 769, ""caption"": 214, ""page_join_hyphen"": 39, ""page_join"": 135}",included
 rose1837,165394,0.399,0.0036,good,"{""running_head"": 54, ""page_number"": 491, ""running_head_inline"": 41, ""dehyphenated"": 5417, ""caption"": 165, ""page_join"": 463, ""page_join_hyphen"": 172}",included
 ledebour1829,110274,0.316,0.0037,good,"{""page_number"": 442, ""running_head"": 100, ""running_head_inline"": 38, ""dehyphenated"": 188, ""caption"": 94, ""page_join"": 288, ""page_join_hyphen"": 7}",included
+ujfalvybourdon1880,125767,0.391,0.001,good,"{""running_head"": 15, ""running_head_inline"": 1, ""dehyphenated"": 6, ""caption"": 3, ""page_join"": 2}",included
+lansdell1885,374188,0.46,0.002,good,"{""running_head"": 2252, ""running_head_inline"": 331, ""page_number"": 1315, ""boilerplate_line"": 1, ""dehyphenated"": 2241, ""caption"": 590, ""page_join"": 672, ""page_join_hyphen"": 43}",included

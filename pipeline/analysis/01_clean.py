@@ -7,7 +7,7 @@
 Тома одного произведения склеиваются по порядку ia_ids. Произведения со status=reject пропускаются.
 Выход: corpus/clean/<work_id>.txt, data/ocr_quality.csv, data/works.csv (паспорта для следующих шагов).
 """
-import os, re, csv, json, html, pathlib, sys
+import os, re, csv, gzip, json, html, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from ocr_clean import strip_google, clean as ocr_clean, quality
 
@@ -35,6 +35,12 @@ def gallica_text(path):
     h = re.sub(r'(?i)<br\s*/?>|</p>|<hr[^>]*>', '\n', h); h = re.sub(r'<[^>]+>', ' ', h)
     return html.unescape(h)
 
+# Хвост тома, который не входит в текст книги: списки видов, предметный указатель, отзывы печати (на скане они есть)
+CUT = {'russiancentralas01lans': r'THROUGH\s+SIBERIA\.\s*\n\s*By\s+HENRY\s+LANSDELL', 'russiancentralas02lans': r'APPENDIX\s+A\.\s*\n\s*\n?\s*THE\s+FAUNA'}
+def cut_back(t, ia):
+    m = [x.start() for x in re.finditer(CUT[ia], t) if x.start() > len(t) * .4] if ia in CUT else []
+    return t[:m[0]] if m else t
+
 OBS = lambda origin: 'europe_finland' if 'Finland' in origin else 'europe_poland' if origin.startswith('Poland') else 'europe_west'
 
 def main():
@@ -50,10 +56,11 @@ def main():
             t = pg_text(r['pg_id']); log, q = {}, quality(t or '', lang)
             if t is None: missing.append(wid); continue
         else:
-            parts = []
-            for ia in filter(None, r['ia_ids'].split(';')):
+            parts, own = [], ROOT/'data/ocr'/f'{wid}.txt.gz'   # распознано заново в проекте (tools/ocr_*.py) — вместо текста IA
+            if own.exists(): parts.append(gzip.decompress(own.read_bytes()).decode('utf-8'))
+            for ia in [] if parts else filter(None, r['ia_ids'].split(';')):
                 p = CORPUS_DIR/'ia'/f'{ia}_djvu.txt'
-                if p.exists(): parts.append(strip_google(p.read_text(encoding='utf-8', errors='replace'))[0])  # дисклеймер в каждом томе
+                if p.exists(): parts.append(cut_back(strip_google(p.read_text(encoding='utf-8', errors='replace'))[0], ia))  # дисклеймер в каждом томе
             for ark in filter(None, r['gallica_arks'].split(';')):
                 p = CORPUS_DIR/'gallica'/f"{ark.replace('/', '_')}.html"
                 if p.exists(): parts.append(gallica_text(p))

@@ -43,14 +43,14 @@ The resource was built in a two-year project funded by the Russian Science Found
 
 | | |
 |---|---|
-| Editions | 109 travel accounts, published 1802–1930 |
-| Languages | 9 (English 68, French 17, German 14, Finnish 3, Italian 2, Danish 2, Norwegian, Polish, Czech) |
-| Size | ≈ 11.3 million words; 165,365 numbered paragraphs |
-| Peoples | 41 groups (21 indigenous); 45,235 mentions, 25,984 of them in paragraphs about Siberia |
-| Places | 101 gazetteer places + 538 route stops = 639 places in the Linked Places export |
-| Routes | 129 journeys with 1,892 stops, each stop backed by a paragraph |
-| Networks | 41 groups and 423 co-mention edges; 272 citation links and 83 text-reuse links between books |
-| Illustrations | 3,029 images from 88 books |
+| Editions | 111 travel accounts, published 1802–1930 |
+| Languages | 9 (English 69, French 18, German 14, Finnish 3, Italian 2, Danish 2, Norwegian, Polish, Czech) |
+| Size | ≈ 11.7 million words; 172,066 numbered paragraphs |
+| Peoples | 42 groups (21 indigenous); 47,556 mentions, 26,752 of them in paragraphs about Siberia |
+| Places | 101 gazetteer places + 4,206 route stops = 4,307 places in the Linked Places export |
+| Routes | 141 journeys on the map; 13,144 records of nights, stops and places passed, each backed by a paragraph |
+| Networks | 42 groups and 434 co-mention edges; 280 citation links and 86 text-reuse links between books |
+| Illustrations | 3,296 images from 90 books |
 | Historical maps | *Charte vom Asiatischen Russland* (Weimar, 1822); *Ethnographic Map of Asiatic Russia* (1914), with 12 group areas vectorised |
 
 Source texts come from the open collections of the Internet Archive (OCR) and Project Gutenberg. All were published before 1931.
@@ -66,7 +66,7 @@ Source texts come from the open collections of the Internet Archive (OCR) and Pr
 | Links | `#links` | Co-mention network of peoples and the intertextual network of books (citations, shared passages). Shown as a 2D graph (d3) or a 3D graph (3d-force-graph); every edge opens its textual evidence. Exports CSV for Gephi |
 | Analytics | `#analytics` | The corpus on a timeline, peoples by decade, who writes about whom, Ngram, keyness, discourses, NMF topics and shared passages |
 | Semantic search | `#concordance/meaning`, `#analytics/motifs` | Paragraph embeddings (bge-m3): 48 ready-made thematic selections, "similar passages in other authors" and a map of 40 motifs. Also a beta free-text query (multilingual-e5-small, runs in the browser) |
-| Illustrations | `#illustrations` | 3,029 images from the books, filterable by book |
+| Illustrations | `#illustrations` | 3,296 images from the books, filterable by book |
 | Research | — | Project publications and a curated digest of new literature on the topic (Atom feeds per people, place, book and theme) |
 | Data | `#data` | Files, licences, code samples, citation formats and changelog |
 
@@ -78,7 +78,7 @@ Static pages for search engines and sharing are built for books (`/b/<id>/`), ro
 .
 ├── index.html, admin.html, 404.html   single-page site (no build step)
 ├── assets/                     JS modules (atlas2, library, concordance, links, analytics, semantic…) and vendored libraries
-├── texts/<book>.json           109 segmented and annotated texts (≈ 72 MB)
+├── texts/<book>.json           111 segmented and annotated texts (≈ 72 MB)
 ├── data/
 │   ├── works.json              catalogue of editions
 │   ├── groups.json             peoples: forms, counts, series, collocations, quotes
@@ -195,8 +195,8 @@ Both files are part of the atlas and are licensed CC BY-NC 4.0.
 
 | File | Format | Content |
 |---|---|---|
-| [`data/export/iter-sibiricum-routes.geojson`](data/export/iter-sibiricum-routes.geojson) | GeoJSON, EPSG:4326 | 129 journeys. Each journey is a `LineString`, or a `MultiLineString` where it crosses 180° |
-| [`data/export/iter-sibiricum-places.lpf.jsonld`](data/export/iter-sibiricum-places.lpf.jsonld) | [Linked Places Format v1.1](https://github.com/LinkedPasts/linked-places-format) (GeoJSON-LD) | 639 places named in at least one paragraph, with name forms as attested in the books |
+| [`data/export/iter-sibiricum-routes.geojson`](data/export/iter-sibiricum-routes.geojson) | GeoJSON, EPSG:4326 | 141 journeys. Each journey is a `LineString`, or a `MultiLineString` where it crosses 180° |
+| [`data/export/iter-sibiricum-places.lpf.jsonld`](data/export/iter-sibiricum-places.lpf.jsonld) | [Linked Places Format v1.1](https://github.com/LinkedPasts/linked-places-format) (GeoJSON-LD) | 4,307 places named in at least one paragraph, with name forms as attested in the books |
 
 The places file is also submitted to the [World Historical Gazetteer](https://whgazetteer.org) as dataset No. 1796.
 

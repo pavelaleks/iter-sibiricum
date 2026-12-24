@@ -127,6 +127,7 @@ def build():
             lat, lon, src = float(m[0]['lat']), float(m[0]['lon']), f"geonames_cities1000:{m[0]['name']}|{m[0]['admin1']}"
         else:
             lat, lon, src = geo[0], geo[1], 'manual (approximate; verify)' if typ not in ('river','lake','sea','region','country','peninsula','desert','mountains','island','strait','cape') else 'manual centroid (area feature)'
+        if pid == 'selenginsk': lat, lon, src = 51.1, 106.68333, 'geonames:2016066'   # старый Селенгинск (Новоселенгинск), сверено с GeoNames
         rows.append(dict(place_id=pid, label_ru=lab, pattern=rx or '', region=reg, in_siberia=reg in SIBERIA, type=typ,
                          lat=round(lat, 4), lon=round(lon, 4), coord_source=src))
     return rows

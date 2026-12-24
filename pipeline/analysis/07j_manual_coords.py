@@ -19,6 +19,7 @@ for i, r in T.iterrows():
 T.to_csv(ROOT / 'data/places_new.csv', index=False)
 R = json.load(open(REVF, encoding='utf-8')); k = 0
 for w, v in R.items():
+    if v.get('method') == 'full_reading_v1': continue   # маршруты сплошного чтения: место без точки там снято намеренно
     for s in v['stops'] + v.get('rejected', []):
         m = M.get(s['place'])
         if m and s.get('lat') is None:

@@ -1241,6 +1241,36 @@ lansdell1883,59,markovo,Марково,64.68,170.41,kamchatka_chukotka,True,2411
 lansdell1883,60,eastcape,мыс Дежнёва / Уэлен,66.16,-169.8,kamchatka_chukotka,True,2556.0,2,lansdell1883_p02194,auto_median_order,needs_verification
 lansdell1883,61,newyork,Нью-Йорк,40.71,-74.01,america,False,2558.5,6,lansdell1883_p02500,auto_median_order,needs_verification
 lansdell1883,62,london,Лондон,51.5085,-0.1257,europe,False,2678.0,87,lansdell1883_p02678,auto_median_order,needs_verification
+lansdell1885,1,perm,Пермь,58.0105,56.2502,urals,False,775.0,15,lansdell1885_p00775,auto_median_order,needs_verification
+lansdell1885,2,ekaterinburg,Екатеринбург,56.8519,60.6122,urals,False,797.0,6,lansdell1885_p00795,auto_median_order,needs_verification
+lansdell1885,3,tyumen,Тюмень,57.1522,65.5272,west_siberia,True,811.0,39,lansdell1885_p00811,auto_median_order,needs_verification
+lansdell1885,4,ishim,Ишим,56.1128,69.4901,west_siberia,True,898.0,8,lansdell1885_p00898,auto_median_order,needs_verification
+lansdell1885,5,akmolinsk,Акмолинск,51.18,71.45,kazakh_steppe,True,1331.0,57,lansdell1885_p01331,auto_median_order,needs_verification
+lansdell1885,6,petropavlovsk,Петропавловск-Камчатский,53.0444,158.6508,kamchatka_chukotka,True,1357.0,14,lansdell1885_p01311,auto_median_order,needs_verification
+lansdell1885,7,omsk,Омск,54.9924,73.3686,west_siberia,True,1391.0,81,lansdell1885_p01391,auto_median_order,needs_verification
+lansdell1885,8,biysk,Бийск,52.5364,85.2072,west_siberia,True,1554.5,4,lansdell1885_p01536,auto_median_order,needs_verification
+lansdell1885,9,tobolsk,Тобольск,58.198,68.254,west_siberia,True,1603.5,48,lansdell1885_p01438,auto_median_order,needs_verification
+lansdell1885,10,nizhny,Нижний Новгород,56.3287,44.002,european_russia,False,1604.5,2,lansdell1885_p00754,auto_median_order,needs_verification
+lansdell1885,11,tara,Тара,56.8944,74.371,west_siberia,True,1770.0,16,lansdell1885_p01769,auto_median_order,needs_verification
+lansdell1885,12,tomsk,Томск,56.4977,84.9744,west_siberia,True,1771.0,36,lansdell1885_p01771,auto_median_order,needs_verification
+lansdell1885,13,kainsk,Каинск (Куйбышев),55.4475,78.3218,west_siberia,True,1790.0,2,lansdell1885_p01784,auto_median_order,needs_verification
+lansdell1885,14,urga,Урга (Улан-Батор),47.9077,106.8832,mongolia,False,2248.5,2,lansdell1885_p02242,auto_median_order,needs_verification
+lansdell1885,15,kiakhta,Кяхта,50.3574,106.4503,east_siberia,True,2360.0,9,lansdell1885_p02360,auto_median_order,needs_verification
+lansdell1885,16,berlin,Берлин,52.5244,13.4105,europe,False,2439.0,3,lansdell1885_p02439,auto_median_order,needs_verification
+lansdell1885,17,paris,Париж,48.8534,2.3488,europe,False,2439.0,14,lansdell1885_p02439,auto_median_order,needs_verification
+lansdell1885,18,narym,Нарым,58.96,81.64,west_siberia,True,2574.0,6,lansdell1885_p02573,auto_median_order,needs_verification
+lansdell1885,19,peking,Пекин,39.9075,116.3972,china,False,2578.0,13,lansdell1885_p02578,auto_median_order,needs_verification
+lansdell1885,20,yakutsk,Якутск,62.0339,129.7331,yakutia_ne,True,2854.0,4,lansdell1885_p02832,auto_median_order,needs_verification
+lansdell1885,21,kazan,Казань,55.7887,49.1221,european_russia,False,3507.0,19,lansdell1885_p03507,auto_median_order,needs_verification
+lansdell1885,22,moscow,Москва,55.7522,37.6156,european_russia,False,4285.5,48,lansdell1885_p04226,auto_median_order,needs_verification
+lansdell1885,23,stpetersburg,Санкт-Петербург,59.9386,30.3141,european_russia,False,4362.0,97,lansdell1885_p04362,auto_median_order,needs_verification
+lansdell1885,24,london,Лондон,51.5085,-0.1257,europe,False,4725.5,68,lansdell1885_p04710,auto_median_order,needs_verification
+lansdell1885,25,kurgan,Курган,55.45,65.3333,west_siberia,True,4751.5,42,lansdell1885_p04749,auto_median_order,needs_verification
+lansdell1885,26,barnaul,Барнаул,53.3606,83.7636,west_siberia,True,4780.0,3,lansdell1885_p04780,auto_median_order,needs_verification
+lansdell1885,27,irkutsk,Иркутск,52.2978,104.2964,east_siberia,True,4780.0,11,lansdell1885_p04780,auto_median_order,needs_verification
+lansdell1885,28,chita,Чита,52.0317,113.5009,east_siberia,True,4780.5,2,lansdell1885_p04780,auto_median_order,needs_verification
+lansdell1885,29,krasnoyarsk,Красноярск,56.0184,92.8672,east_siberia,True,4781.0,3,lansdell1885_p04781,auto_median_order,needs_verification
+lansdell1885,30,newyork,Нью-Йорк,40.71,-74.01,america,False,6317.0,3,lansdell1885_p06317,auto_median_order,needs_verification
 lasies1920,1,newyork,Нью-Йорк,40.71,-74.01,america,False,141.0,5,lasies1920_p00141,auto_median_order,needs_verification
 lasies1920,2,moscow,Москва,55.7522,37.6156,european_russia,False,210.0,2,lasies1920_p00114,auto_median_order,needs_verification
 lasies1920,3,ekaterinburg,Екатеринбург,56.8519,60.6122,urals,False,547.0,31,lasies1920_p00547,auto_median_order,needs_verification
@@ -2088,6 +2118,12 @@ ujfalvy1879,4,paris,Париж,48.8534,2.3488,europe,False,884.0,27,ujfalvy1879_
 ujfalvy1879,5,semipalatinsk,Семипалатинск,50.411,80.227,kazakh_steppe,True,1328.5,12,ujfalvy1879_p01328,auto_median_order,needs_verification
 ujfalvy1879,6,omsk,Омск,54.9924,73.3686,west_siberia,True,1329.0,7,ujfalvy1879_p01329,auto_median_order,needs_verification
 ujfalvy1879,7,akmolinsk,Акмолинск,51.18,71.45,kazakh_steppe,True,2463.5,6,ujfalvy1879_p01335,auto_median_order,needs_verification
+ujfalvybourdon1880,1,helsinki,Хельсинки,60.1695,24.9354,europe,False,55.0,3,ujfalvybourdon1880_p00055,auto_median_order,needs_verification
+ujfalvybourdon1880,2,stpetersburg,Санкт-Петербург,59.9386,30.3141,european_russia,False,77.0,26,ujfalvybourdon1880_p00076,auto_median_order,needs_verification
+ujfalvybourdon1880,3,kazan,Казань,55.7887,49.1221,european_russia,False,78.0,2,ujfalvybourdon1880_p00068,auto_median_order,needs_verification
+ujfalvybourdon1880,4,moscow,Москва,55.7522,37.6156,european_russia,False,99.0,19,ujfalvybourdon1880_p00099,auto_median_order,needs_verification
+ujfalvybourdon1880,5,paris,Париж,48.8534,2.3488,europe,False,352.0,32,ujfalvybourdon1880_p00299,auto_median_order,needs_verification
+ujfalvybourdon1880,6,omsk,Омск,54.9924,73.3686,west_siberia,True,1048.0,13,ujfalvybourdon1880_p01048,auto_median_order,needs_verification
 vaydevaya1906,1,tobolsk,Тобольск,58.198,68.254,west_siberia,True,235.0,2,vaydevaya1906_p00158,auto_median_order,needs_verification
 vaydevaya1906,2,paris,Париж,48.8534,2.3488,europe,False,239.5,2,vaydevaya1906_p00145,auto_median_order,needs_verification
 vaydevaya1906,3,stpetersburg,Санкт-Петербург,59.9386,30.3141,european_russia,False,277.0,12,vaydevaya1906_p00277,auto_median_order,needs_verification

@@ -5,7 +5,7 @@
    data/pages/<id>.json (страницы сканов), data/geo/<id>.json (места в абзацах). */
 window.LibInit = (X) => {
   // общие функции app.js (он обёрнут в блок, поэтому они передаются сюда явно)
-  const {V, get, esc, toH, fmt, yr, PER, NAT, EN, C, getRoutes, inBox, ruOf, NAT_RU, ROLE_RU, crumbs, citeDialog, reportLinks, SITE_URL, pad5} = X;
+  const {V, get, esc, toH, fmt, yr, PER, NAT, EN, C, getRoutes, inBox, ruOf, femRu, NAT_RU, ROLE_RU, crumbs, citeDialog, reportLinks, SITE_URL, pad5} = X;
   const setDestroy = X.setDestroy;
   const T = (ru, en) => (EN ? en : ru);
   const LS = {get: (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
@@ -276,7 +276,7 @@ window.LibInit = (X) => {
         <div class="bk-info">
           <p class="bk-kick">${esc(w.label)}</p>
           <h1 class="bk-title" lang="${esc(w.lang)}" data-noi18n>${esc(w.title || w.label)}</h1>
-          <p class="bk-author"><b>${esc(w.author)}</b> <span class="mute">${esc(ruOf(NAT_RU, w.nationality || ''))}${w.role ? ' · ' + esc(ruOf(ROLE_RU, w.role)) : ''}</span></p>
+          <p class="bk-author"><b>${esc(w.author)}</b> <span class="mute">${esc(femRu(w, ruOf(NAT_RU, w.nationality || '')))}${w.role ? ' · ' + esc(femRu(w, ruOf(ROLE_RU, w.role))) : ''}</span></p>
           <dl class="bk-dl">
             <dt>${T('Издание', 'Edition')}</dt><dd><span data-noi18n>${esc(imprintTxt)}${bib.ed_year ? ', ' + bib.ed_year : T(', год не указан', ', undated')}${bib.edition ? ', ' + esc(bib.edition) : ''}${bib.part ? ', ' + esc(bib.part) : vols > 1 ? T(`, ${vols} тома`, `, ${vols} vols`) : ''}</span>${bib.note ? `<br><span class="small mute">${esc(T(bib.note, bib.note_en || bib.note))}</span>` : ''}</dd>
             ${bib.contrib ? `<dt>${/^(recueillis|compiled)/i.test(bib.contrib) ? T('Составитель', 'Compiler') : /translat|traduit|übers|překlad|edited|herausg|toimittanut/i.test(bib.contrib) ? T('Перевод, редакция', 'Translation, editing') : T('На титуле также', 'Also on the title page')}</dt><dd lang="${esc(w.lang)}" data-noi18n>${esc(bib.contrib.replace(/ ; /g, '; '))}</dd>` : ''}

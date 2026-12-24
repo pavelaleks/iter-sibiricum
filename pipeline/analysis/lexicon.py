@@ -32,7 +32,7 @@ add('ostyak','Ostyak / Ostiak','khanty','medium','en', r"\bOst[iy]a(?:c?k)s?\b|\
 add('ostyak','Ostiak / Ostiaque','khanty','medium','fr', r"\bOstia(?:k|que)s?\b")
 add('ostyak','Ostjake','khanty','medium','de', r"\bOstjak(?:en|e)\b")
 add('ostyak','ostjakki','khanty','medium','fi', r"\bostjak\w*", ci=True, note='in Narym/Tym region (Donner, Svinhufvud) likely Selkups')
-add('vogul','Vogul','mansi','high','en/fr/de', r"\b[VW]ogou?l(?:s|es|en)?\b")
+add('vogul','Vogul','mansi','high','en/fr/de', r"\b[VW]og(?:ou|u|o)l(?:s|es|en)?\b")
 add('vogul','voguli','mansi','high','fi', r"\bvogul\w*", ci=True)
 add('yurak','Yurak','nenets','high','en/de/fi', r"\bYuraks?\b|\bJuraken\b|\bjurakk\w*")
 add('samoyed','Samoyed','samoyedic','high','en/fr', r"\bSamo[iy][eè]d(?:e|es|s)?\b")
@@ -197,7 +197,7 @@ for eid, label, group, conf, pat in [
   ('tartar', 'Tatar/Tartar (все формы)', 'siberian_tatar', 'low', r"\bTatar(?:es|e|s|en|i|o|a|y|zy|ów|er|ere|erne|ové)?\b|(?<!cream of )(?<!crème de )\bTartar(?:es|e|s|i|en|o)?\b(?! emetic)"),
   ('yukaghir', 'Yukaghir (все формы)', 'yukaghir', 'high', r"\b[YJI][ou]u?k[ae]gh?ir(?:es|e|s|en|i)?\b"),
   ('yurak', 'Yurak (все формы)', 'nenets', 'high', r"\b[YJ]urak(?:s|en|ene|ens|er|erne|i|it)?\b"),
-  ('vogul', 'Vogul (все формы)', 'mansi', 'high', r"\b[VW]ogou?l(?:es|e|s|en|i|ka|ky|it)?\b"),
+  ('vogul', 'Vogul (все формы)', 'mansi', 'high', r"\b[VW]og(?:ou|u|o)l(?:es|e|s|en|i|ka|ky|it|ische\w*)?\b"),
 ]:
     add(eid, label, group, conf, 'all', pat, ci=True)
 

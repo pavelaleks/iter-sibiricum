@@ -33,40 +33,48 @@ ainu,sibiriak,coexistence_neighbourhood,1,['digby1928'],digby1928_p00117
 ainu,tramps,co_mention,1,['hawes1903'],hawes1903_p01774
 ainu,yukaghir,coexistence_neighbourhood,1,['digby1928'],digby1928_p00117
 altai_kalmyk,buryat,co_mention,3,"['cottrell1842', 'lansdell1883', 'michie1864']",cottrell1842_p00311
-altai_kalmyk,chinese,co_mention,3,"['finsch1879', 'radloff1893', 'rosenberg1904']",finsch1879_p00748
+altai_kalmyk,chinese,administration_tribute,1,['lansdell1885'],lansdell1885_p02235
+altai_kalmyk,chinese,co_mention,7,"['finsch1879', 'lansdell1885', 'radloff1893', 'rosenberg1904', 'ujfalvybourdon1880']",finsch1879_p00748
+altai_kalmyk,chinese,intermarriage_mixing,1,['lansdell1885'],lansdell1885_p01778
 altai_kalmyk,chinese,trade_exchange,1,['turner1905'],turner1905_p00518
 altai_kalmyk,cossack,co_mention,3,"['atkinson1858', 'atkinson1860', 'latkinson1863']",atkinson1858_p02263
+altai_kalmyk,cossack,coexistence_neighbourhood,1,['lansdell1885'],lansdell1885_p02547
 altai_kalmyk,cossack,conflict,2,"['finsch1879', 'gerrare1903']",finsch1879_p01091
 altai_kalmyk,cossack,intermarriage_mixing,1,['atkinson1860'],atkinson1860_p00300
-altai_kalmyk,cossack,religious_mission,1,['debaye1897'],debaye1897_p00168
+altai_kalmyk,cossack,religious_mission,2,"['debaye1897', 'lansdell1885']",debaye1897_p00168
 altai_kalmyk,cossack,trade_exchange,1,['gerrare1903'],gerrare1903_p00666
 altai_kalmyk,evenki_even,co_mention,1,['atkinson1860'],atkinson1860_p02405
 altai_kalmyk,evenki_even,trade_exchange,1,['atkinson1860'],atkinson1860_p02494
 altai_kalmyk,finn_estonian,co_mention,1,['grano1893'],grano1893_p00441
 altai_kalmyk,german,co_mention,1,['grano1893'],grano1893_p00441
-altai_kalmyk,jew,co_mention,1,['grano1893'],grano1893_p00441
-altai_kalmyk,kazakh_kirghiz,administration_tribute,4,"['cochrane1829', 'colquhoun1900', 'radloff1893']",cochrane1829_p00626
-altai_kalmyk,kazakh_kirghiz,co_mention,39,"['atkinson1858', 'atkinson1860', 'boulangier1891', 'carruthers1914', 'cochrane1829', 'cottrell1842', 'dobell1830', 'finsch1879', 'grano1893', 'grondijs1922', 'kotzebue1802', 'kubalski1856', 'lansdell1883', 'latkinson1863', 'perryayscough1914', 'radloff1893', 'rosenberg1904', 'vaydevaya1906']",atkinson1858_p02260
-altai_kalmyk,kazakh_kirghiz,coexistence_neighbourhood,1,['radloff1893'],radloff1893_p00880
-altai_kalmyk,kazakh_kirghiz,conflict,4,"['finsch1879', 'gerrare1903', 'radloff1893']",finsch1879_p00763
+altai_kalmyk,jew,co_mention,2,"['grano1893', 'lansdell1885']",grano1893_p00441
+altai_kalmyk,kazakh_kirghiz,administration_tribute,6,"['cochrane1829', 'colquhoun1900', 'lansdell1885', 'radloff1893']",cochrane1829_p00626
+altai_kalmyk,kazakh_kirghiz,co_mention,45,"['atkinson1858', 'atkinson1860', 'boulangier1891', 'carruthers1914', 'cochrane1829', 'cottrell1842', 'dobell1830', 'finsch1879', 'grano1893', 'grondijs1922', 'kotzebue1802', 'kubalski1856', 'lansdell1883', 'lansdell1885', 'latkinson1863', 'perryayscough1914', 'radloff1893', 'rosenberg1904', 'vaydevaya1906']",atkinson1858_p02260
+altai_kalmyk,kazakh_kirghiz,coexistence_neighbourhood,2,"['lansdell1885', 'radloff1893']",lansdell1885_p02547
+altai_kalmyk,kazakh_kirghiz,conflict,5,"['finsch1879', 'gerrare1903', 'lansdell1885', 'radloff1893']",finsch1879_p00763
+altai_kalmyk,kazakh_kirghiz,exploitation,1,['lansdell1885'],lansdell1885_p01782
 altai_kalmyk,kazakh_kirghiz,intermarriage_mixing,1,['atkinson1860'],atkinson1860_p00300
 altai_kalmyk,kazakh_kirghiz,religious_mission,1,['debaye1897'],debaye1897_p00168
 altai_kalmyk,kazakh_kirghiz,trade_exchange,3,"['atkinson1860', 'cochrane1829', 'gerrare1903']",atkinson1860_p01032
 altai_kalmyk,khanty,co_mention,1,['boulangier1891'],boulangier1891_p02244
 altai_kalmyk,kyrgyz,co_mention,1,['ujfalvy1879'],ujfalvy1879_p01297
-altai_kalmyk,manchu,co_mention,1,['finsch1879'],finsch1879_p01081
-altai_kalmyk,mongol,co_mention,10,"['carruthers1914', 'cottrell1842', 'dobell1830', 'grondijs1922', 'hansteen1857', 'joest1883', 'michie1864', 'radloff1893']",carruthers1914_p00792
+altai_kalmyk,manchu,co_mention,3,"['finsch1879', 'lansdell1885']",finsch1879_p01081
+altai_kalmyk,mongol,co_mention,11,"['carruthers1914', 'cottrell1842', 'dobell1830', 'grondijs1922', 'hansteen1857', 'joest1883', 'lansdell1885', 'michie1864', 'radloff1893']",carruthers1914_p00792
 altai_kalmyk,mongol,trade_exchange,2,"['michie1864', 'ronaldshay1904']",michie1864_p00714
 altai_kalmyk,natives_generic,co_mention,1,['rosenberg1904'],rosenberg1904_p01038
 altai_kalmyk,natives_generic,trade_exchange,1,['atkinson1860'],atkinson1860_p02494
-altai_kalmyk,russian,administration_tribute,1,['atkinson1858'],atkinson1858_p01677
-altai_kalmyk,russian,co_mention,9,"['atkinson1858', 'finsch1879', 'grano1893', 'hansteen1857', 'kotzebue1802', 'radloff1893', 'turner1905']",atkinson1858_p01674
-altai_kalmyk,russian,coexistence_neighbourhood,1,['radloff1893'],radloff1893_p00880
+altai_kalmyk,pereselentsy,administration_tribute,1,['lansdell1885'],lansdell1885_p02606
+altai_kalmyk,pereselentsy,religious_mission,1,['lansdell1885'],lansdell1885_p01916
+altai_kalmyk,russian,administration_tribute,2,"['atkinson1858', 'lansdell1885']",atkinson1858_p01677
+altai_kalmyk,russian,co_mention,14,"['atkinson1858', 'finsch1879', 'grano1893', 'hansteen1857', 'kotzebue1802', 'lansdell1885', 'radloff1893', 'turner1905']",atkinson1858_p01674
+altai_kalmyk,russian,coexistence_neighbourhood,2,"['lansdell1885', 'radloff1893']",lansdell1885_p01779
 altai_kalmyk,russian,conflict,1,['gerrare1903'],gerrare1903_p00666
-altai_kalmyk,russian,trade_exchange,1,['gerrare1903'],gerrare1903_p00666
+altai_kalmyk,russian,trade_exchange,3,"['gerrare1903', 'lansdell1885']",gerrare1903_p00666
 altai_kalmyk,sakha,co_mention,1,['lansdell1883'],lansdell1883_p00258
-altai_kalmyk,siberian_tatar,administration_tribute,1,['atkinson1858'],atkinson1858_p01491
-altai_kalmyk,siberian_tatar,co_mention,15,"['atkinson1858', 'atkinson1860', 'cochrane1829', 'cottrell1842', 'finsch1879', 'grano1893', 'kotzebue1802', 'kubalski1856', 'lansdell1883', 'michie1864', 'radloff1893']",atkinson1858_p01491
+altai_kalmyk,siberian_tatar,administration_tribute,2,"['atkinson1858', 'lansdell1885']",atkinson1858_p01491
+altai_kalmyk,siberian_tatar,co_mention,19,"['atkinson1858', 'atkinson1860', 'cochrane1829', 'cottrell1842', 'finsch1879', 'grano1893', 'kotzebue1802', 'kubalski1856', 'lansdell1883', 'lansdell1885', 'michie1864', 'radloff1893']",atkinson1858_p01491
+altai_kalmyk,siberian_tatar,conflict,1,['lansdell1885'],lansdell1885_p01782
+altai_kalmyk,siberian_tatar,exploitation,1,['lansdell1885'],lansdell1885_p01782
 altai_kalmyk,siberian_tatar,intermarriage_mixing,1,['atkinson1860'],atkinson1860_p00300
 altai_kalmyk,siberian_tatar,labour_service,2,"['cottrell1842', 'ossendowski1922']",cottrell1842_p00701
 altai_kalmyk,siberian_tatar,religious_mission,1,['debaye1897'],debaye1897_p00168
@@ -105,7 +113,7 @@ buryat,manchu,co_mention,5,"['digby1928', 'lansdell1883', 'meignan1877']",digby1
 buryat,manchu,coexistence_neighbourhood,1,['harrison1910'],harrison1910_p00255
 buryat,manchu,religious_mission,1,['hill1854'],hill1854_p02473
 buryat,mongol,administration_tribute,5,"['colquhoun1900', 'digby1928', 'gsimpson1847', 'harrison1910', 'michie1864']",colquhoun1900_p00095
-buryat,mongol,co_mention,37,"['boulangier1891', 'carruthers1914', 'castren1856', 'cottrell1842', 'dewindt1889', 'digby1928', 'erman1833', 'gerrare1903', 'hawes1903', 'heller1930', 'lansdell1883', 'leroybeaulieu1900', 'meignan1877', 'michie1864', 'mpprice1912', 'nansen1914', 'nansen1914_no', 'ossendowski1922', 'perryayscough1914', 'pistor1905', 'radloff1893', 'ready1904', 'wenyon1896', 'whyte1871']",boulangier1891_p00871
+buryat,mongol,co_mention,39,"['boulangier1891', 'carruthers1914', 'castren1856', 'cottrell1842', 'dewindt1889', 'digby1928', 'erman1833', 'gerrare1903', 'hawes1903', 'heller1930', 'lansdell1883', 'lansdell1885', 'leroybeaulieu1900', 'meignan1877', 'michie1864', 'mpprice1912', 'nansen1914', 'nansen1914_no', 'ossendowski1922', 'perryayscough1914', 'pistor1905', 'radloff1893', 'ready1904', 'wenyon1896', 'whyte1871']",boulangier1891_p00871
 buryat,mongol,coexistence_neighbourhood,6,"['castren1856', 'dewindt1889', 'gsimpson1847', 'harrison1910', 'michie1864', 'wenyon1896']",castren1856_p01669
 buryat,mongol,conflict,3,"['atkinson1860', 'gerrare1903', 'radloff1893']",atkinson1860_p02044
 buryat,mongol,exploitation,1,['legras1899'],legras1899_p00731
@@ -169,8 +177,9 @@ chinese,jew,conflict,1,['joest1883'],joest1883_p00730
 chinese,jew,labour_service,1,['debaye1897'],debaye1897_p00198
 chinese,jew,trade_exchange,2,"['joest1883', 'leroybeaulieu1900']",joest1883_p00730
 chinese,kamas,co_mention,1,['radloff1893'],radloff1893_p00910
-chinese,kazakh_kirghiz,co_mention,12,"['atkinson1860', 'finsch1879', 'heller1930', 'legras1899', 'meignan1877', 'nansen1914_no', 'radloff1893', 'scarfoglio1909', 'ujfalvy1879']",atkinson1860_p02447
+chinese,kazakh_kirghiz,co_mention,13,"['atkinson1860', 'finsch1879', 'heller1930', 'lansdell1885', 'legras1899', 'meignan1877', 'nansen1914_no', 'radloff1893', 'scarfoglio1909', 'ujfalvy1879']",atkinson1860_p02447
 chinese,kazakh_kirghiz,coexistence_neighbourhood,2,"['finsch1879', 'radloff1893']",finsch1879_p00688
+chinese,kazakh_kirghiz,trade_exchange,1,['lansdell1885'],lansdell1885_p02546
 chinese,ket,co_mention,1,['radloff1893'],radloff1893_p00551
 chinese,khanty,co_mention,2,"['heller1930', 'legras1899']",heller1930_p00424
 chinese,korean,administration_tribute,1,['fraser1902'],fraser1902_p01458
@@ -179,18 +188,20 @@ chinese,korean,coexistence_neighbourhood,1,['nansen1914'],nansen1914_p01656
 chinese,korean,labour_service,2,"['fraser1902', 'nansen1914']",fraser1902_p01458
 chinese,korean,trade_exchange,4,"['cotteau1885', 'dewindt1896', 'leroybeaulieu1900', 'wenyon1896']",cotteau1885_p01348
 chinese,koryak,co_mention,1,['maynard1859'],maynard1859_p00544
+chinese,kyrgyz,administration_tribute,1,['lansdell1885'],lansdell1885_p02606
 chinese,manchu,administration_tribute,1,['lansdell1883'],lansdell1883_p01866
-chinese,manchu,co_mention,10,"['colquhoun1900', 'hawes1903', 'lansdell1883', 'meignan1877', 'nansen1914']",colquhoun1900_p00600
+chinese,manchu,co_mention,11,"['colquhoun1900', 'hawes1903', 'lansdell1883', 'lansdell1885', 'meignan1877', 'nansen1914']",colquhoun1900_p00600
 chinese,manchu,labour_service,1,['hawes1903'],hawes1903_p01020
 chinese,manchu,trade_exchange,1,['lansdell1883'],lansdell1883_p02052
-chinese,mongol,administration_tribute,6,"['carruthers1914', 'mpprice1912', 'ossendowski1922', 'perryayscough1914']",carruthers1914_p02329
+chinese,mongol,administration_tribute,7,"['carruthers1914', 'lansdell1885', 'mpprice1912', 'ossendowski1922', 'perryayscough1914']",carruthers1914_p02329
 chinese,mongol,co_mention,26,"['boulangier1891', 'colquhoun1900', 'dewindt1889', 'digby1928', 'erman1833', 'gerrare1903', 'grondijs1922', 'heller1930', 'maynard1859', 'meignan1877', 'perryayscough1914', 'pistor1905', 'ready1904', 'scarfoglio1909', 'tilley1861', 'ward1920', 'whyte1871']",boulangier1891_p02218
 chinese,mongol,coexistence_neighbourhood,1,['sheepshanks1903'],sheepshanks1903_p00305
 chinese,mongol,conflict,5,"['castren1856', 'erman1833', 'gerrare1903', 'joest1883', 'perryayscough1914']",castren1856_p01816
 chinese,mongol,labour_service,5,"['cochrane1829', 'meignan1877', 'perryayscough1914']",cochrane1829_p01503
-chinese,mongol,religious_mission,1,['erman1833'],erman1833_p02178
+chinese,mongol,religious_mission,2,"['erman1833', 'lansdell1885']",erman1833_p02178
 chinese,mongol,trade_exchange,7,"['carruthers1914', 'castren1856', 'etherton1911', 'mpprice1912', 'perryayscough1914', 'whyte1871']",carruthers1914_p00970
 chinese,nanai_amur,co_mention,5,"['colquhoun1900', 'gaunt1919', 'hawes1903', 'lansdell1883']",colquhoun1900_p00267
+chinese,natives_generic,administration_tribute,1,['lansdell1885'],lansdell1885_p02425
 chinese,natives_generic,co_mention,5,"['drei1925', 'gaunt1919', 'gerrare1903', 'lansdell1883', 'leroybeaulieu1900']",drei1925_p01302
 chinese,natives_generic,coexistence_neighbourhood,1,['nansen1914'],nansen1914_p01590
 chinese,natives_generic,trade_exchange,2,"['gerrare1903', 'leroybeaulieu1900']",gerrare1903_p00945
@@ -200,14 +211,14 @@ chinese,pereselentsy,co_mention,8,"['boulangier1891', 'carruthers1914', 'nansen1
 chinese,pereselentsy,trade_exchange,1,['wenyon1896'],wenyon1896_p00289
 chinese,pole,administration_tribute,1,['michie1864'],michie1864_p00793
 chinese,pole,labour_service,1,['debaye1897'],debaye1897_p00198
-chinese,russian,administration_tribute,5,"['fraser1902', 'harrison1910', 'michie1864', 'ossendowski1922', 'perryayscough1914']",fraser1902_p01458
+chinese,russian,administration_tribute,6,"['fraser1902', 'harrison1910', 'lansdell1885', 'michie1864', 'ossendowski1922', 'perryayscough1914']",fraser1902_p01458
 chinese,russian,co_mention,67,"['atkinson1860', 'bergman1927', 'bordeaux1904', 'boulangier1891', 'cochrane1829', 'colquhoun1900', 'cotteau1885', 'cottrell1842', 'eden1879', 'erman1833', 'finsch1879', 'fraser1902', 'gaunt1919', 'gerrare1903', 'gsimpson1847', 'hansteen1857', 'harrison1910', 'heller1930', 'hill1854', 'joest1883', 'kubalski1856', 'lansdell1883', 'legras1899', 'leroybeaulieu1900', 'maynard1859', 'meignan1877', 'michie1864', 'nansen1914', 'nansen1914_no', 'ossendowski1922', 'perryayscough1914', 'rose1837', 'rosenberg1904', 'turner1905', 'tytgat1901', 'wenyon1896']",atkinson1860_p02226
 chinese,russian,coexistence_neighbourhood,3,"['hansteen1857', 'harrison1910', 'lansdell1883']",hansteen1857_p00667
 chinese,russian,conflict,8,"['bergman1927', 'cotteau1885', 'erman1833', 'gsimpson1847', 'hawes1903', 'joest1883', 'michie1864']",bergman1927_p00171
 chinese,russian,exploitation,2,['lansdell1883'],lansdell1883_p01194
 chinese,russian,labour_service,8,"['bergman1927', 'fraser1902', 'gaunt1919', 'gerrare1903', 'harrison1910', 'hawes1903', 'meakin1901']",bergman1927_p00171
 chinese,russian,religious_mission,1,['gerrare1903'],gerrare1903_p01040
-chinese,russian,trade_exchange,16,"['bergman1927', 'cottrell1842', 'dewindt1896', 'dobell1830', 'erman1833', 'gerrare1903', 'harrison1910', 'hill1854', 'lansdell1883', 'leroybeaulieu1900', 'mpprice1912', 'swayne1904']",bergman1927_p00171
+chinese,russian,trade_exchange,17,"['bergman1927', 'cottrell1842', 'dewindt1896', 'dobell1830', 'erman1833', 'gerrare1903', 'harrison1910', 'hill1854', 'lansdell1883', 'lansdell1885', 'leroybeaulieu1900', 'mpprice1912', 'swayne1904']",bergman1927_p00171
 chinese,sakha,co_mention,2,"['colquhoun1900', 'heller1930']",colquhoun1900_p00267
 chinese,samoyedic,co_mention,4,"['heller1930', 'meignan1877', 'radloff1893']",heller1930_p00061
 chinese,siberian_tatar,administration_tribute,1,['michie1864'],michie1864_p00793
@@ -271,27 +282,27 @@ cossack,evenki_even,administration_tribute,3,"['cochrane1829', 'cottrell1842', '
 cossack,evenki_even,co_mention,8,"['atkinson1860', 'boulangier1891', 'carruthers1914', 'cochrane1829', 'cottrell1842', 'gsimpson1847', 'mpprice1912']",atkinson1860_p02171
 cossack,evenki_even,coexistence_neighbourhood,1,['erman1833'],erman1833_p04996
 cossack,evenki_even,trade_exchange,2,"['atkinson1860', 'lansdell1883']",atkinson1860_p02186
-cossack,exiles,administration_tribute,4,"['dewindt1896', 'gerrare1903', 'jefferson1897', 'joest1883']",dewindt1896_p00433
-cossack,exiles,co_mention,29,"['atkinson1860', 'barzini1908', 'cotteau1885', 'dewindt1889', 'dewindt1892', 'dewindt1903', 'dobell1830', 'finsch1879', 'gsimpson1847', 'hansteen1857', 'jefferson1896', 'lansdell1883', 'michie1864', 'mpprice1912', 'nansen1914', 'nansen1914_no', 'niemojowski1883', 'rosenberg1904', 'svinhufvud1928']",atkinson1860_p02136
+cossack,exiles,administration_tribute,5,"['dewindt1896', 'gerrare1903', 'jefferson1897', 'joest1883', 'lansdell1885']",dewindt1896_p00433
+cossack,exiles,co_mention,31,"['atkinson1860', 'barzini1908', 'cotteau1885', 'dewindt1889', 'dewindt1892', 'dewindt1903', 'dobell1830', 'finsch1879', 'gsimpson1847', 'hansteen1857', 'jefferson1896', 'lansdell1883', 'lansdell1885', 'michie1864', 'mpprice1912', 'nansen1914', 'nansen1914_no', 'niemojowski1883', 'rosenberg1904', 'svinhufvud1928']",atkinson1860_p02136
 cossack,exiles,coexistence_neighbourhood,1,['dewindt1889'],dewindt1889_p00630
 cossack,exiles,conflict,5,"['barzini1908', 'gerrare1903', 'grondijs1922', 'jefferson1897', 'joest1883']",barzini1908_p01444
 cossack,exiles,exploitation,1,['holman1825'],holman1825_p02031
-cossack,exiles,labour_service,1,['michie1864'],michie1864_p00615
+cossack,exiles,labour_service,2,"['lansdell1885', 'michie1864']",lansdell1885_p01796
 cossack,exiles,trade_exchange,9,"['gerrare1903', 'gowing1889', 'hill1854', 'holman1825', 'joest1883', 'lansdell1883', 'meakin1901']",gerrare1903_p00649
 cossack,finn_estonian,intermarriage_mixing,2,"['mpprice1912', 'tronson1859']",mpprice1912_p00503
 cossack,japanese,co_mention,3,"['grondijs1922', 'joest1883']",grondijs1922_p02609
 cossack,japanese,conflict,1,['grondijs1922'],grondijs1922_p03126
 cossack,japanese,labour_service,1,['grondijs1922'],grondijs1922_p03126
 cossack,jew,co_mention,1,['felinska1854'],felinska1854_p00576
-cossack,kazakh_kirghiz,administration_tribute,4,"['atkinson1860', 'boulangier1891', 'finsch1879', 'jefferson1897']",atkinson1860_p05573
-cossack,kazakh_kirghiz,co_mention,68,"['atkinson1858', 'atkinson1860', 'castren1856', 'colquhoun1900', 'finsch1879', 'grondijs1922', 'hansteen1857', 'jefferson1896', 'jefferson1897', 'latkinson1863', 'lethbridge1915', 'piotrowski1863', 'radloff1893', 'rose1837', 'sommier1885', 'turner1905']",atkinson1858_p01163
-cossack,kazakh_kirghiz,coexistence_neighbourhood,2,"['jefferson1896', 'radloff1893']",jefferson1896_p00642
+cossack,kazakh_kirghiz,administration_tribute,6,"['atkinson1860', 'boulangier1891', 'finsch1879', 'jefferson1897', 'lansdell1885']",atkinson1860_p05573
+cossack,kazakh_kirghiz,co_mention,74,"['atkinson1858', 'atkinson1860', 'castren1856', 'colquhoun1900', 'finsch1879', 'grondijs1922', 'hansteen1857', 'jefferson1896', 'jefferson1897', 'lansdell1885', 'latkinson1863', 'lethbridge1915', 'piotrowski1863', 'radloff1893', 'rose1837', 'sommier1885', 'turner1905']",atkinson1858_p01163
+cossack,kazakh_kirghiz,coexistence_neighbourhood,4,"['jefferson1896', 'lansdell1885', 'radloff1893']",jefferson1896_p00642
 cossack,kazakh_kirghiz,conflict,17,"['atkinson1858', 'atkinson1860', 'cottrell1842', 'finsch1879', 'gerrare1903', 'jefferson1897', 'michie1864', 'mpprice1912', 'radloff1893']",atkinson1858_p01125
 cossack,kazakh_kirghiz,exploitation,1,['atkinson1858'],atkinson1858_p01125
 cossack,kazakh_kirghiz,intermarriage_mixing,4,"['atkinson1860', 'jefferson1896', 'piotrowski1863']",atkinson1860_p00300
-cossack,kazakh_kirghiz,labour_service,5,"['atkinson1858', 'finsch1879', 'hansteen1857']",atkinson1858_p01327
-cossack,kazakh_kirghiz,religious_mission,1,['debaye1897'],debaye1897_p00168
-cossack,kazakh_kirghiz,trade_exchange,9,"['atkinson1858', 'atkinson1860', 'boulangier1891', 'cottrell1842', 'gerrare1903', 'radloff1893', 'sommier1885']",atkinson1858_p01320
+cossack,kazakh_kirghiz,labour_service,6,"['atkinson1858', 'finsch1879', 'hansteen1857', 'lansdell1885']",atkinson1858_p01327
+cossack,kazakh_kirghiz,religious_mission,2,"['debaye1897', 'lansdell1885']",debaye1897_p00168
+cossack,kazakh_kirghiz,trade_exchange,15,"['atkinson1858', 'atkinson1860', 'boulangier1891', 'cottrell1842', 'gerrare1903', 'lansdell1885', 'radloff1893', 'sommier1885']",atkinson1858_p01320
 cossack,khanty,administration_tribute,3,['sommier1885'],sommier1885_p00615
 cossack,khanty,co_mention,25,"['castren1856', 'cottrell1842', 'felinska1854', 'radloff1893', 'sommier1885']",castren1856_p00544
 cossack,khanty,coexistence_neighbourhood,1,['eden1879'],eden1879_p00429
@@ -310,10 +321,10 @@ cossack,mongol,co_mention,12,"['boulangier1891', 'grondijs1922', 'hansteen1857',
 cossack,mongol,conflict,2,"['radloff1893', 'whyte1871']",radloff1893_p00743
 cossack,mongol,trade_exchange,2,"['dewindt1889', 'gerrare1903']",dewindt1889_p00408
 cossack,nanai_amur,co_mention,4,"['atkinson1860', 'dewindt1896']",atkinson1860_p02179
-cossack,natives_generic,administration_tribute,5,"['boulangier1891', 'cochrane1829', 'cottrell1842', 'leroybeaulieu1900', 'tronson1859']",boulangier1891_p00870
+cossack,natives_generic,administration_tribute,6,"['boulangier1891', 'cochrane1829', 'cottrell1842', 'lansdell1885', 'leroybeaulieu1900', 'tronson1859']",boulangier1891_p00870
 cossack,natives_generic,assimilation,1,['cottrell1842'],cottrell1842_p00322
-cossack,natives_generic,co_mention,18,"['cottrell1842', 'dewindt1903', 'dobell1830', 'lansdell1883', 'nansen1914', 'patursson1901', 'rabot1894', 'radloff1893', 'rosenberg1904', 'sommier1885']",cottrell1842_p00843
-cossack,natives_generic,coexistence_neighbourhood,1,['eden1879'],eden1879_p00219
+cossack,natives_generic,co_mention,20,"['cottrell1842', 'dewindt1903', 'dobell1830', 'lansdell1883', 'lansdell1885', 'nansen1914', 'patursson1901', 'rabot1894', 'radloff1893', 'rosenberg1904', 'sommier1885']",cottrell1842_p00843
+cossack,natives_generic,coexistence_neighbourhood,2,"['eden1879', 'lansdell1885']",eden1879_p00219
 cossack,natives_generic,conflict,1,['lansdell1883'],lansdell1883_p01674
 cossack,natives_generic,exploitation,2,"['boulangier1891', 'lansdell1883']",boulangier1891_p00870
 cossack,natives_generic,intermarriage_mixing,1,['mpprice1912'],mpprice1912_p00547
@@ -321,17 +332,19 @@ cossack,natives_generic,labour_service,3,"['eden1879', 'gsimpson1847', 'sommier1
 cossack,natives_generic,trade_exchange,2,"['meakin1901', 'sommier1885']",meakin1901_p00554
 cossack,old_believer,conflict,1,['joest1883'],joest1883_p00776
 cossack,old_believer,trade_exchange,1,['joest1883'],joest1883_p00776
-cossack,pereselentsy,administration_tribute,2,['gerrare1903'],gerrare1903_p00648
-cossack,pereselentsy,co_mention,35,"['barzini1908', 'bordeaux1904', 'boulangier1891', 'carruthers1914', 'colquhoun1900', 'cotteau1885', 'gerrare1903', 'grondijs1922', 'harrison1910', 'joest1883', 'lansdell1883', 'nansen1914', 'nansen1914_no', 'ossendowski1922', 'radloff1893', 'ronaldshay1904', 'rosenberg1904', 'stadling1901', 'tilley1861', 'turner1905']",barzini1908_p01607
+cossack,pereselentsy,administration_tribute,4,"['gerrare1903', 'lansdell1885']",gerrare1903_p00648
+cossack,pereselentsy,co_mention,36,"['barzini1908', 'bordeaux1904', 'boulangier1891', 'carruthers1914', 'colquhoun1900', 'cotteau1885', 'gerrare1903', 'grondijs1922', 'harrison1910', 'joest1883', 'lansdell1883', 'lansdell1885', 'nansen1914', 'nansen1914_no', 'ossendowski1922', 'radloff1893', 'ronaldshay1904', 'rosenberg1904', 'stadling1901', 'tilley1861', 'turner1905']",barzini1908_p01607
+cossack,pereselentsy,coexistence_neighbourhood,1,['lansdell1885'],lansdell1885_p02038
 cossack,pereselentsy,conflict,3,"['barzini1908', 'gerrare1903', 'ossendowski1922']",barzini1908_p01444
 cossack,pereselentsy,intermarriage_mixing,1,['mpprice1912'],mpprice1912_p00547
-cossack,pereselentsy,trade_exchange,3,"['joest1883', 'meakin1901', 'nansen1914_no']",joest1883_p00425
+cossack,pereselentsy,religious_mission,2,['lansdell1885'],lansdell1885_p01916
+cossack,pereselentsy,trade_exchange,4,"['joest1883', 'lansdell1885', 'meakin1901', 'nansen1914_no']",joest1883_p00425
 cossack,pole,co_mention,2,"['latkinson1863', 'patursson1901']",latkinson1863_p01470
 cossack,pole,intermarriage_mixing,1,['tronson1859'],tronson1859_p00625
 cossack,political_exiles,administration_tribute,1,['ward1920'],ward1920_p00324
 cossack,political_exiles,co_mention,3,"['dewindt1903', 'lansdell1883', 'nansen1914']",dewindt1903_p00153
 cossack,russian,administration_tribute,2,"['kubalski1856', 'sommier1885']",kubalski1856_p00052
-cossack,russian,co_mention,24,"['atkinson1860', 'barzini1908', 'bordeaux1904', 'castren1856', 'colquhoun1900', 'cottrell1842', 'eden1879', 'fraser1902', 'grondijs1922', 'hansteen1857', 'harrison1910', 'heller1930', 'hprice1919', 'joest1883', 'latkinson1863', 'lethbridge1915', 'nansen1914_no', 'patursson1901', 'rose1837', 'rosenberg1904', 'sommier1885', 'turner1905']",atkinson1860_p02508
+cossack,russian,co_mention,26,"['atkinson1860', 'barzini1908', 'bordeaux1904', 'castren1856', 'colquhoun1900', 'cottrell1842', 'eden1879', 'fraser1902', 'grondijs1922', 'hansteen1857', 'harrison1910', 'heller1930', 'hprice1919', 'joest1883', 'lansdell1885', 'latkinson1863', 'lethbridge1915', 'nansen1914_no', 'patursson1901', 'rose1837', 'rosenberg1904', 'sommier1885', 'turner1905']",atkinson1860_p02508
 cossack,russian,coexistence_neighbourhood,3,"['atkinson1858', 'eden1879', 'lansdell1883']",atkinson1858_p01491
 cossack,russian,conflict,6,"['colquhoun1900', 'dewindt1892', 'finsch1879', 'fraser1902', 'gerrare1903', 'pistor1905']",colquhoun1900_p00633
 cossack,russian,exploitation,1,['colquhoun1900'],colquhoun1900_p00633
@@ -396,7 +409,7 @@ evenki_even,koryak,co_mention,44,"['bergman1927', 'dewindt1889', 'digby1928', 'e
 evenki_even,koryak,conflict,1,['bergman1927'],bergman1927_p00681
 evenki_even,koryak,trade_exchange,2,['bergman1927'],bergman1927_p00436
 evenki_even,manchu,administration_tribute,1,['eden1879'],eden1879_p00080
-evenki_even,manchu,co_mention,15,"['castren1856', 'hawes1903', 'lansdell1883', 'meignan1877', 'mpprice1912', 'nansen1914', 'simpson1898']",castren1856_p00751
+evenki_even,manchu,co_mention,16,"['castren1856', 'hawes1903', 'lansdell1883', 'lansdell1885', 'meignan1877', 'mpprice1912', 'nansen1914', 'simpson1898']",castren1856_p00751
 evenki_even,manchu,exploitation,1,['lansdell1883'],lansdell1883_p02058
 evenki_even,manchu,religious_mission,1,['lansdell1883'],lansdell1883_p00723
 evenki_even,manchu,trade_exchange,1,['lansdell1883'],lansdell1883_p02052
@@ -481,7 +494,7 @@ exiles,jew,administration_tribute,1,['simpson1898'],simpson1898_p00787
 exiles,jew,co_mention,4,"['colquhoun1900', 'rosenberg1904', 'svinhufvud1928', 'wenyon1896']",colquhoun1900_p00311
 exiles,jew,labour_service,1,['debaye1897'],debaye1897_p00198
 exiles,jew,trade_exchange,2,['svinhufvud1928'],svinhufvud1928_p00489
-exiles,kazakh_kirghiz,administration_tribute,1,['jefferson1897'],jefferson1897_p00218
+exiles,kazakh_kirghiz,administration_tribute,2,"['jefferson1897', 'lansdell1885']",jefferson1897_p00218
 exiles,kazakh_kirghiz,co_mention,7,"['atkinson1858', 'atkinson1860', 'erman1833', 'harrison1910', 'jefferson1896', 'rosenberg1904']",atkinson1858_p02283
 exiles,kazakh_kirghiz,conflict,1,['jefferson1897'],jefferson1897_p00218
 exiles,kazakh_kirghiz,labour_service,1,['jefferson1896'],jefferson1896_p01023
@@ -503,7 +516,7 @@ exiles,natives_generic,trade_exchange,4,"['donner1915', 'meakin1901', 'piotrowsk
 exiles,nivkh,co_mention,3,"['hawes1903', 'lansdell1883']",hawes1903_p00036
 exiles,old_believer,co_mention,1,['finsch1879'],finsch1879_p01482
 exiles,pereselentsy,administration_tribute,7,"['dewindt1892', 'gerrare1903', 'lansdell1883', 'simpson1898']",dewindt1892_p00898
-exiles,pereselentsy,co_mention,39,"['barzini1908', 'bordeaux1904', 'colquhoun1900', 'cotteau1885', 'debaye1897', 'dewindt1896', 'erman1833', 'fraser1902', 'gaunt1919', 'gerrare1903', 'gsimpson1847', 'harrison1910', 'hawes1903', 'lansdell1883', 'mpprice1912', 'nansen1914', 'nansen1914_no', 'patursson1901', 'rosenberg1904', 'seebohm1882', 'simpson1898', 'svinhufvud1928', 'turner1905', 'wenyon1896']",barzini1908_p01607
+exiles,pereselentsy,co_mention,40,"['barzini1908', 'bordeaux1904', 'colquhoun1900', 'cotteau1885', 'debaye1897', 'dewindt1896', 'erman1833', 'fraser1902', 'gaunt1919', 'gerrare1903', 'gsimpson1847', 'harrison1910', 'hawes1903', 'lansdell1883', 'lansdell1885', 'mpprice1912', 'nansen1914', 'nansen1914_no', 'patursson1901', 'rosenberg1904', 'seebohm1882', 'simpson1898', 'svinhufvud1928', 'turner1905', 'wenyon1896']",barzini1908_p01607
 exiles,pereselentsy,coexistence_neighbourhood,3,"['gerrare1903', 'hill1854', 'simpson1898']",gerrare1903_p00648
 exiles,pereselentsy,conflict,3,"['barzini1908', 'gerrare1903', 'grano1893']",barzini1908_p01444
 exiles,pereselentsy,exploitation,1,['boulangier1891'],boulangier1891_p01200
@@ -640,27 +653,28 @@ japanese,russian,co_mention,11,"['bergman1927', 'gaunt1919', 'gerrare1903', 'haw
 japanese,russian,conflict,1,['bergman1927'],bergman1927_p00171
 japanese,russian,labour_service,2,"['bergman1927', 'meakin1901']",bergman1927_p00171
 japanese,russian,trade_exchange,2,"['bergman1927', 'leroybeaulieu1900']",bergman1927_p00171
-jew,kazakh_kirghiz,co_mention,5,"['barzini1908', 'castren1856', 'finsch1879', 'grano1893', 'heller1930']",barzini1908_p01686
+jew,kazakh_kirghiz,co_mention,7,"['barzini1908', 'castren1856', 'finsch1879', 'grano1893', 'heller1930', 'lansdell1885']",barzini1908_p01686
 jew,kazakh_kirghiz,trade_exchange,1,['piotrowski1863'],piotrowski1863_p00349
 jew,khanty,co_mention,1,['heller1930'],heller1930_p00424
 jew,korean,trade_exchange,1,['leroybeaulieu1900'],leroybeaulieu1900_p00435
-jew,mongol,co_mention,2,"['heller1930', 'leroybeaulieu1900']",heller1930_p00424
+jew,manchu,co_mention,1,['lansdell1885'],lansdell1885_p03254
+jew,mongol,co_mention,3,"['heller1930', 'lansdell1885', 'leroybeaulieu1900']",heller1930_p00424
 jew,natives_generic,co_mention,1,['leroybeaulieu1900'],leroybeaulieu1900_p00243
 jew,natives_generic,trade_exchange,1,['leroybeaulieu1900'],leroybeaulieu1900_p00435
-jew,old_believer,co_mention,1,['leroybeaulieu1900'],leroybeaulieu1900_p00243
+jew,old_believer,co_mention,2,"['lansdell1885', 'leroybeaulieu1900']",lansdell1885_p01680
 jew,pereselentsy,co_mention,1,['wenyon1896'],wenyon1896_p00384
-jew,pole,co_mention,4,"['fell1916', 'gsimpson1847', 'hprice1919', 'johnson1907']",fell1916_p00388
+jew,pole,co_mention,5,"['fell1916', 'gsimpson1847', 'hprice1919', 'johnson1907', 'lansdell1885']",fell1916_p00388
 jew,pole,labour_service,1,['debaye1897'],debaye1897_p00198
 jew,political_exiles,co_mention,5,"['haviland1915', 'lansdell1883', 'nansen1914', 'simpson1898', 'turner1905']",haviland1915_p00459
-jew,russian,co_mention,16,"['castren1856', 'cochrane1829', 'drei1925', 'erman1833', 'finsch1879', 'fraser1902', 'grano1893', 'grondijs1922', 'gsimpson1847', 'hprice1919', 'joest1883', 'johnson1907', 'lansdell1883', 'leroybeaulieu1900']",castren1856_p01000
+jew,russian,co_mention,18,"['castren1856', 'cochrane1829', 'drei1925', 'erman1833', 'finsch1879', 'fraser1902', 'grano1893', 'grondijs1922', 'gsimpson1847', 'hprice1919', 'joest1883', 'johnson1907', 'lansdell1883', 'lansdell1885', 'leroybeaulieu1900']",castren1856_p01000
 jew,russian,trade_exchange,3,"['dewindt1903', 'grano1893', 'leroybeaulieu1900']",dewindt1903_p00138
 jew,sakha,co_mention,1,['heller1930'],heller1930_p00424
 jew,sakha,trade_exchange,1,['dewindt1903'],dewindt1903_p00138
 jew,samoyedic,co_mention,1,['heller1930'],heller1930_p00424
-jew,siberian_tatar,co_mention,10,"['barzini1908', 'castren1856', 'drei1925', 'erman1833', 'finsch1879', 'grano1893', 'gsimpson1847', 'heller1930', 'johnson1907']",barzini1908_p01686
+jew,siberian_tatar,co_mention,13,"['barzini1908', 'castren1856', 'drei1925', 'erman1833', 'finsch1879', 'grano1893', 'gsimpson1847', 'heller1930', 'johnson1907', 'lansdell1885']",barzini1908_p01686
 jew,siberian_tatar,labour_service,1,['debaye1897'],debaye1897_p00198
 jew,siberian_tatar,trade_exchange,2,"['grano1893', 'piotrowski1863']",grano1893_p00441
-jew,volga_peoples,co_mention,1,['finsch1879'],finsch1879_p00305
+jew,volga_peoples,co_mention,2,"['finsch1879', 'lansdell1885']",finsch1879_p00305
 kamas,khanty,co_mention,2,"['nansen1914_no', 'radloff1893']",nansen1914_no_p00704
 kamas,russian,co_mention,4,"['castren1856', 'donner1915']",castren1856_p01620
 kamas,sakha,co_mention,2,"['nansen1914', 'nansen1914_no']",nansen1914_no_p00704
@@ -675,42 +689,46 @@ kazakh_kirghiz,khanty,co_mention,12,"['boulangier1891', 'castren1856', 'finsch18
 kazakh_kirghiz,khanty,trade_exchange,1,['erman1833'],erman1833_p02551
 kazakh_kirghiz,korean,co_mention,1,['harrison1910'],harrison1910_p00478
 kazakh_kirghiz,kyrgyz,administration_tribute,1,['carruthers1914'],carruthers1914_p01414
-kazakh_kirghiz,kyrgyz,co_mention,3,"['radloff1893', 'sommier1885', 'ujfalvy1879']",radloff1893_p03538
-kazakh_kirghiz,manchu,co_mention,1,['meignan1877'],meignan1877_p00646
+kazakh_kirghiz,kyrgyz,co_mention,6,"['lansdell1885', 'radloff1893', 'sommier1885', 'ujfalvy1879']",lansdell1885_p00889
+kazakh_kirghiz,manchu,co_mention,3,"['lansdell1885', 'meignan1877']",lansdell1885_p02202
 kazakh_kirghiz,manchu,conflict,1,['finsch1879'],finsch1879_p01289
 kazakh_kirghiz,mongol,administration_tribute,2,"['carruthers1914', 'radloff1893']",carruthers1914_p01567
-kazakh_kirghiz,mongol,co_mention,26,"['carruthers1914', 'castren1856', 'dobell1830', 'finsch1879', 'grondijs1922', 'heller1930', 'meignan1877', 'niemojowski1883', 'ossendowski1922', 'pistor1905', 'radloff1893', 'scarfoglio1909', 'sommier1885']",carruthers1914_p00385
+kazakh_kirghiz,mongol,co_mention,28,"['carruthers1914', 'castren1856', 'dobell1830', 'finsch1879', 'grondijs1922', 'heller1930', 'lansdell1885', 'meignan1877', 'niemojowski1883', 'ossendowski1922', 'pistor1905', 'radloff1893', 'scarfoglio1909', 'sommier1885']",carruthers1914_p00385
 kazakh_kirghiz,mongol,coexistence_neighbourhood,2,"['carruthers1914', 'gsimpson1847']",carruthers1914_p02733
 kazakh_kirghiz,mongol,conflict,4,"['castren1856', 'colquhoun1900', 'radloff1893']",castren1856_p01742
 kazakh_kirghiz,mongol,exploitation,1,['atkinson1858'],atkinson1858_p02227
 kazakh_kirghiz,mongol,trade_exchange,4,"['carruthers1914', 'castren1856', 'radloff1893']",carruthers1914_p01568
-kazakh_kirghiz,natives_generic,co_mention,4,"['meignan1877', 'piotrowski1863', 'radloff1893', 'rosenberg1904']",meignan1877_p00786
+kazakh_kirghiz,natives_generic,co_mention,6,"['lansdell1885', 'meignan1877', 'piotrowski1863', 'radloff1893', 'rosenberg1904']",lansdell1885_p02799
 kazakh_kirghiz,natives_generic,intermarriage_mixing,1,['colquhoun1900'],colquhoun1900_p00262
 kazakh_kirghiz,nenets,co_mention,1,['patursson1901'],patursson1901_p00320
 kazakh_kirghiz,nivkh,co_mention,1,['legras1899'],legras1899_p00731
+kazakh_kirghiz,nivkh,coexistence_neighbourhood,1,['lansdell1885'],lansdell1885_p06267
+kazakh_kirghiz,nivkh,conflict,1,['lansdell1885'],lansdell1885_p06267
 kazakh_kirghiz,pereselentsy,administration_tribute,1,['stadling1901'],stadling1901_p00163
-kazakh_kirghiz,pereselentsy,co_mention,8,"['grondijs1922', 'harrison1910', 'radloff1893', 'rosenberg1904', 'stadling1901']",grondijs1922_p02498
+kazakh_kirghiz,pereselentsy,co_mention,9,"['grondijs1922', 'harrison1910', 'lansdell1885', 'radloff1893', 'rosenberg1904', 'stadling1901']",grondijs1922_p02498
 kazakh_kirghiz,pereselentsy,labour_service,1,['legras1899'],legras1899_p00121
-kazakh_kirghiz,pereselentsy,trade_exchange,1,['holman1825'],holman1825_p02292
+kazakh_kirghiz,pereselentsy,trade_exchange,2,"['holman1825', 'lansdell1885']",holman1825_p02292
 kazakh_kirghiz,pole,co_mention,1,['harrison1910'],harrison1910_p00478
 kazakh_kirghiz,pole,labour_service,1,['jefferson1896'],jefferson1896_p01023
 kazakh_kirghiz,pole,trade_exchange,1,['jefferson1896'],jefferson1896_p01023
-kazakh_kirghiz,russian,administration_tribute,2,['radloff1893'],radloff1893_p00877
-kazakh_kirghiz,russian,co_mention,44,"['barzini1908', 'carruthers1914', 'castren1856', 'cottrell1842', 'etherton1911', 'fell1916', 'finsch1879', 'grano1893', 'hansteen1857', 'harrison1910', 'heller1930', 'jefferson1896', 'kotzebue1802', 'lansdell1883', 'legras1899', 'michie1864', 'radloff1893', 'rosenberg1904', 'sommier1885', 'turner1905']",barzini1908_p00050
-kazakh_kirghiz,russian,coexistence_neighbourhood,6,"['cottrell1842', 'erman1833', 'hansteen1857', 'lansdell1883', 'radloff1893']",cottrell1842_p00297
-kazakh_kirghiz,russian,conflict,3,"['erman1833', 'gerrare1903', 'sommier1885']",erman1833_p02241
+kazakh_kirghiz,russian,administration_tribute,5,"['lansdell1885', 'radloff1893']",lansdell1885_p01789
+kazakh_kirghiz,russian,co_mention,53,"['barzini1908', 'carruthers1914', 'castren1856', 'cottrell1842', 'etherton1911', 'fell1916', 'finsch1879', 'grano1893', 'hansteen1857', 'harrison1910', 'heller1930', 'jefferson1896', 'kotzebue1802', 'lansdell1883', 'lansdell1885', 'legras1899', 'michie1864', 'radloff1893', 'rosenberg1904', 'sommier1885', 'turner1905']",barzini1908_p00050
+kazakh_kirghiz,russian,coexistence_neighbourhood,7,"['cottrell1842', 'erman1833', 'hansteen1857', 'lansdell1883', 'lansdell1885', 'radloff1893']",cottrell1842_p00297
+kazakh_kirghiz,russian,conflict,8,"['erman1833', 'gerrare1903', 'lansdell1885', 'sommier1885']",erman1833_p02241
 kazakh_kirghiz,russian,exploitation,1,['erman1833'],erman1833_p02241
 kazakh_kirghiz,russian,intermarriage_mixing,1,['colquhoun1900'],colquhoun1900_p00262
 kazakh_kirghiz,russian,labour_service,2,"['hansteen1857', 'jefferson1896']",hansteen1857_p00662
 kazakh_kirghiz,russian,religious_mission,1,['lansdell1883'],lansdell1883_p01781
-kazakh_kirghiz,russian,trade_exchange,3,"['gerrare1903', 'hansteen1857', 'jefferson1896']",gerrare1903_p00666
+kazakh_kirghiz,russian,trade_exchange,6,"['gerrare1903', 'hansteen1857', 'jefferson1896', 'lansdell1885']",gerrare1903_p00666
 kazakh_kirghiz,sakha,co_mention,4,"['gsimpson1847', 'heller1930', 'lansdell1883', 'radloff1893']",gsimpson1847_p00969
 kazakh_kirghiz,samoyedic,co_mention,9,"['castren1856', 'heller1930', 'jefferson1897', 'lansdell1883', 'meignan1877', 'mpprice1912', 'rosenberg1904', 'sommier1885']",castren1856_p01557
+kazakh_kirghiz,siberian_tatar,administration_tribute,1,['lansdell1885'],lansdell1885_p01782
 kazakh_kirghiz,siberian_tatar,assimilation,1,['castren1856'],castren1856_p01471
-kazakh_kirghiz,siberian_tatar,co_mention,74,"['atkinson1860', 'barzini1908', 'castren1856', 'cipolla1919', 'cochrane1829', 'cottrell1842', 'digby1928', 'drei1925', 'erman1833', 'finsch1879', 'grano1893', 'grondijs1922', 'gsimpson1847', 'hansteen1857', 'harrison1910', 'heller1930', 'holman1825', 'jefferson1896', 'kotzebue1802', 'kubalski1856', 'lansdell1883', 'legras1899', 'michie1864', 'mpprice1912', 'nansen1914', 'nansen1914_no', 'niemojowski1883', 'patursson1901', 'pistor1905', 'radloff1893', 'sommier1885', 'turner1905', 'ward1920']",atkinson1860_p00504
-kazakh_kirghiz,siberian_tatar,coexistence_neighbourhood,2,"['niemojowski1883', 'radloff1893']",niemojowski1883_p00228
-kazakh_kirghiz,siberian_tatar,conflict,2,"['mpprice1912', 'sommier1885']",mpprice1912_p00488
-kazakh_kirghiz,siberian_tatar,intermarriage_mixing,4,"['atkinson1860', 'piotrowski1863', 'sommier1885']",atkinson1860_p00300
+kazakh_kirghiz,siberian_tatar,co_mention,81,"['atkinson1860', 'barzini1908', 'castren1856', 'cipolla1919', 'cochrane1829', 'cottrell1842', 'digby1928', 'drei1925', 'erman1833', 'finsch1879', 'grano1893', 'grondijs1922', 'gsimpson1847', 'hansteen1857', 'harrison1910', 'heller1930', 'holman1825', 'jefferson1896', 'kotzebue1802', 'kubalski1856', 'lansdell1883', 'lansdell1885', 'legras1899', 'michie1864', 'mpprice1912', 'nansen1914', 'nansen1914_no', 'niemojowski1883', 'patursson1901', 'pistor1905', 'radloff1893', 'sommier1885', 'turner1905', 'ward1920']",atkinson1860_p00504
+kazakh_kirghiz,siberian_tatar,coexistence_neighbourhood,3,"['lansdell1885', 'niemojowski1883', 'radloff1893']",lansdell1885_p01747
+kazakh_kirghiz,siberian_tatar,conflict,3,"['lansdell1885', 'mpprice1912', 'sommier1885']",lansdell1885_p01782
+kazakh_kirghiz,siberian_tatar,exploitation,1,['lansdell1885'],lansdell1885_p01782
+kazakh_kirghiz,siberian_tatar,intermarriage_mixing,5,"['atkinson1860', 'lansdell1885', 'piotrowski1863', 'sommier1885']",atkinson1860_p00300
 kazakh_kirghiz,siberian_tatar,labour_service,1,['holman1825'],holman1825_p02295
 kazakh_kirghiz,siberian_tatar,religious_mission,1,['debaye1897'],debaye1897_p00168
 kazakh_kirghiz,siberian_tatar,trade_exchange,7,"['atkinson1860', 'piotrowski1863', 'radloff1893', 'sommier1885']",atkinson1860_p01557
@@ -719,7 +737,9 @@ kazakh_kirghiz,sibiriak,co_mention,3,"['barzini1908', 'scarfoglio1909', 'turner1
 kazakh_kirghiz,sibiriak,trade_exchange,1,['erman1833'],erman1833_p02110
 kazakh_kirghiz,tuvan,co_mention,2,['carruthers1914'],carruthers1914_p00385
 kazakh_kirghiz,tuvan,coexistence_neighbourhood,1,['carruthers1914'],carruthers1914_p02733
-kazakh_kirghiz,volga_peoples,co_mention,10,"['boulangier1891', 'debaye1898', 'erman1833', 'finsch1879', 'grondijs1922', 'hansteen1857', 'jefferson1897', 'vaydevaya1906']",boulangier1891_p02244
+kazakh_kirghiz,volga_peoples,co_mention,12,"['boulangier1891', 'debaye1898', 'erman1833', 'finsch1879', 'grondijs1922', 'hansteen1857', 'jefferson1897', 'ujfalvybourdon1880', 'vaydevaya1906']",boulangier1891_p02244
+kazakh_kirghiz,volga_peoples,coexistence_neighbourhood,1,['ujfalvybourdon1880'],ujfalvybourdon1880_p01086
+kazakh_kirghiz,volga_peoples,trade_exchange,2,['ujfalvybourdon1880'],ujfalvybourdon1880_p01086
 ket,khanty,co_mention,4,"['castren1856', 'nansen1914']",castren1856_p00820
 ket,khanty,conflict,1,['radloff1893'],radloff1893_p00904
 ket,khanty,intermarriage_mixing,1,['nansen1914'],nansen1914_p01222
@@ -739,7 +759,7 @@ ket,tuvan,conflict,1,['castren1856'],castren1856_p01304
 ket,yukaghir,coexistence_neighbourhood,1,['digby1928'],digby1928_p00117
 khanty,koryak,co_mention,2,['erman1833'],erman1833_p02552
 khanty,mansi,administration_tribute,1,['rabot1894'],rabot1894_p00970
-khanty,mansi,co_mention,10,"['cochrane1829', 'rabot1894']",cochrane1829_p00511
+khanty,mansi,co_mention,12,"['cochrane1829', 'rabot1894', 'ujfalvybourdon1880']",cochrane1829_p00511
 khanty,mansi,coexistence_neighbourhood,1,['svinhufvud1928'],svinhufvud1928_p00522
 khanty,mansi,trade_exchange,1,['svinhufvud1928'],svinhufvud1928_p00522
 khanty,mongol,co_mention,5,"['castren1856', 'heller1930', 'rabot1894', 'sommier1885']",castren1856_p00247
@@ -789,6 +809,7 @@ khanty,siberian_tatar,assimilation,2,"['finsch1879', 'niemojowski1883']",finsch1
 khanty,siberian_tatar,co_mention,40,"['boulangier1891', 'castren1856', 'cottrell1842', 'dewindt1889', 'drei1925', 'erman1833', 'felinska1854', 'heller1930', 'kubalski1856', 'lansdell1883', 'mpprice1912', 'patursson1901', 'radloff1893', 'rosenberg1904', 'sommier1885', 'whyte1871']",boulangier1891_p00682
 khanty,siberian_tatar,coexistence_neighbourhood,2,"['carruthers1914', 'finsch1879']",carruthers1914_p00304
 khanty,siberian_tatar,conflict,2,"['donner1915', 'sommier1885']",donner1915_p00124
+khanty,siberian_tatar,exploitation,1,['lansdell1885'],lansdell1885_p01772
 khanty,siberian_tatar,religious_mission,1,['kubalski1856'],kubalski1856_p00091
 khanty,sibiriak,trade_exchange,1,['erman1833'],erman1833_p01374
 khanty,tuvan,co_mention,2,['castren1856'],castren1856_p01197
@@ -836,7 +857,11 @@ koryak,sibiriak,coexistence_neighbourhood,1,['digby1928'],digby1928_p00117
 koryak,yukaghir,co_mention,2,"['cochrane1829', 'simpson1898']",cochrane1829_p00720
 koryak,yukaghir,coexistence_neighbourhood,1,['digby1928'],digby1928_p00117
 koryak,yukaghir,labour_service,1,['maynard1859'],maynard1859_p00470
+kyrgyz,mongol,co_mention,1,['lansdell1885'],lansdell1885_p02590
+kyrgyz,natives_generic,co_mention,2,['lansdell1885'],lansdell1885_p03258
+kyrgyz,pereselentsy,co_mention,1,['lansdell1885'],lansdell1885_p04325
 kyrgyz,russian,co_mention,1,['sommier1885'],sommier1885_p03059
+kyrgyz,siberian_tatar,co_mention,2,['lansdell1885'],lansdell1885_p02590
 manchu,mongol,administration_tribute,3,"['colquhoun1900', 'harrison1910']",colquhoun1900_p00095
 manchu,mongol,co_mention,10,"['castren1856', 'digby1928', 'gerrare1903', 'hawes1903', 'lansdell1883', 'meignan1877', 'nansen1914']",castren1856_p00751
 manchu,mongol,coexistence_neighbourhood,1,['harrison1910'],harrison1910_p00255
@@ -851,12 +876,12 @@ manchu,natives_generic,conflict,1,['lansdell1883'],lansdell1883_p01675
 manchu,nivkh,co_mention,3,"['hawes1903', 'lansdell1883']",hawes1903_p01265
 manchu,nivkh,exploitation,2,['lansdell1883'],lansdell1883_p02053
 manchu,russian,administration_tribute,2,"['colquhoun1900', 'eden1879']",colquhoun1900_p00095
-manchu,russian,co_mention,10,"['colquhoun1900', 'gerrare1903', 'harrison1910', 'hawes1903', 'lansdell1883', 'meakin1901', 'michie1864']",colquhoun1900_p00555
+manchu,russian,co_mention,11,"['colquhoun1900', 'gerrare1903', 'harrison1910', 'hawes1903', 'lansdell1883', 'lansdell1885', 'meakin1901', 'michie1864']",colquhoun1900_p00555
 manchu,russian,conflict,1,['harrison1910'],harrison1910_p00255
 manchu,russian,trade_exchange,2,['lansdell1883'],lansdell1883_p01872
 manchu,samoyedic,co_mention,2,"['meignan1877', 'nansen1914']",meignan1877_p00646
 manchu,siberian_tatar,administration_tribute,1,['eden1879'],eden1879_p00080
-manchu,siberian_tatar,co_mention,7,"['colquhoun1900', 'eden1879', 'lansdell1883', 'nansen1914', 'whittingham1856']",colquhoun1900_p00568
+manchu,siberian_tatar,co_mention,8,"['colquhoun1900', 'eden1879', 'lansdell1883', 'lansdell1885', 'nansen1914', 'whittingham1856']",colquhoun1900_p00568
 manchu,siberian_tatar,conflict,1,['lansdell1883'],lansdell1883_p01883
 manchu,siberian_tatar,trade_exchange,1,['gerrare1903'],gerrare1903_p00947
 manchu,sibiriak,administration_tribute,1,['colquhoun1900'],colquhoun1900_p00095
@@ -876,9 +901,11 @@ mongol,pereselentsy,co_mention,5,"['boulangier1891', 'erman1833', 'grondijs1922'
 mongol,pereselentsy,coexistence_neighbourhood,1,['wenyon1896'],wenyon1896_p00478
 mongol,pereselentsy,labour_service,1,['boulangier1891'],boulangier1891_p02937
 mongol,pole,administration_tribute,1,['gerrare1903'],gerrare1903_p00171
+mongol,pole,co_mention,1,['lansdell1885'],lansdell1885_p01408
 mongol,political_exiles,co_mention,1,['stadling1901'],stadling1901_p00410
 mongol,russian,administration_tribute,9,"['carruthers1914', 'colquhoun1900', 'gerrare1903', 'michie1864', 'ossendowski1922', 'perryayscough1914', 'radloff1893', 'sommier1885']",carruthers1914_p00827
-mongol,russian,co_mention,12,"['carruthers1914', 'castren1856', 'eden1879', 'gerrare1903', 'harrison1910', 'heller1930', 'joest1883', 'leroybeaulieu1900', 'maynard1859', 'michie1864', 'perryayscough1914']",carruthers1914_p02310
+mongol,russian,co_mention,14,"['carruthers1914', 'castren1856', 'eden1879', 'gerrare1903', 'harrison1910', 'heller1930', 'joest1883', 'lansdell1885', 'leroybeaulieu1900', 'maynard1859', 'michie1864', 'perryayscough1914']",carruthers1914_p02310
+mongol,russian,coexistence_neighbourhood,2,['lansdell1885'],lansdell1885_p01779
 mongol,russian,conflict,3,"['erman1833', 'joest1883', 'sommier1885']",erman1833_p05143
 mongol,russian,labour_service,2,"['carruthers1914', 'sheepshanks1903']",carruthers1914_p00827
 mongol,russian,trade_exchange,4,"['carruthers1914', 'debaye1897', 'perryayscough1914', 'whyte1871']",carruthers1914_p00827
@@ -888,13 +915,13 @@ mongol,sakha,conflict,1,['erman1833'],erman1833_p05454
 mongol,sakha,labour_service,1,['maynard1859'],maynard1859_p00470
 mongol,sakha,trade_exchange,1,['erman1833'],erman1833_p05454
 mongol,samoyedic,co_mention,10,"['castren1856', 'cipolla1919', 'heller1930', 'meignan1877', 'nansen1914', 'nansen1914_no', 'turner1905']",castren1856_p00799
-mongol,siberian_tatar,administration_tribute,2,"['michie1864', 'sommier1885']",michie1864_p00533
-mongol,siberian_tatar,co_mention,39,"['carruthers1914', 'castren1856', 'cochrane1829', 'cotteau1885', 'debaye1897', 'dewindt1889', 'digby1928', 'dobell1830', 'gerrare1903', 'grondijs1922', 'heller1930', 'kubalski1856', 'lansdell1883', 'michie1864', 'mpprice1912', 'nansen1914', 'nansen1914_no', 'niemojowski1883', 'ossendowski1922', 'pistor1905', 'radloff1893', 'sommier1885', 'ward1920', 'wenyon1896']",carruthers1914_p00351
+mongol,siberian_tatar,administration_tribute,3,"['lansdell1885', 'michie1864', 'sommier1885']",lansdell1885_p01443
+mongol,siberian_tatar,co_mention,42,"['carruthers1914', 'castren1856', 'cochrane1829', 'cotteau1885', 'debaye1897', 'dewindt1889', 'digby1928', 'dobell1830', 'gerrare1903', 'grondijs1922', 'heller1930', 'kubalski1856', 'lansdell1883', 'lansdell1885', 'michie1864', 'mpprice1912', 'nansen1914', 'nansen1914_no', 'niemojowski1883', 'ossendowski1922', 'pistor1905', 'radloff1893', 'sommier1885', 'ward1920', 'wenyon1896']",carruthers1914_p00351
 mongol,siberian_tatar,conflict,1,['sommier1885'],sommier1885_p03035
 mongol,siberian_tatar,exploitation,1,['wenyon1896'],wenyon1896_p00460
 mongol,siberian_tatar,intermarriage_mixing,1,['mpprice1912'],mpprice1912_p00429
 mongol,siberian_tatar,labour_service,1,['carruthers1914'],carruthers1914_p00678
-mongol,siberian_tatar,trade_exchange,2,"['carruthers1914', 'mpprice1912']",carruthers1914_p00678
+mongol,siberian_tatar,trade_exchange,3,"['carruthers1914', 'lansdell1885', 'mpprice1912']",carruthers1914_p00678
 mongol,sibiriak,administration_tribute,1,['colquhoun1900'],colquhoun1900_p00095
 mongol,sibiriak,co_mention,3,"['atkinson1860', 'mpprice1912', 'scarfoglio1909']",atkinson1860_p02022
 mongol,sibiriak,trade_exchange,1,['lansdell1883'],lansdell1883_p01120
@@ -903,7 +930,7 @@ mongol,tuvan,co_mention,15,"['carruthers1914', 'castren1856', 'ossendowski1922',
 mongol,tuvan,coexistence_neighbourhood,3,['carruthers1914'],carruthers1914_p00781
 mongol,tuvan,labour_service,3,['carruthers1914'],carruthers1914_p00678
 mongol,tuvan,trade_exchange,3,['carruthers1914'],carruthers1914_p00678
-mongol,volga_peoples,co_mention,3,['grondijs1922'],grondijs1922_p02451
+mongol,volga_peoples,co_mention,4,"['grondijs1922', 'lansdell1885']",grondijs1922_p02451
 mongol,yukaghir,labour_service,1,['maynard1859'],maynard1859_p00470
 nanai_amur,natives_generic,co_mention,6,"['lansdell1883', 'nansen1914', 'wenyon1896']",lansdell1883_p02025
 nanai_amur,nivkh,administration_tribute,1,['hawes1903'],hawes1903_p01398
@@ -924,18 +951,19 @@ natives_generic,nivkh,exploitation,1,['lansdell1883'],lansdell1883_p02055
 natives_generic,nivkh,labour_service,1,['hawes1903'],hawes1903_p01532
 natives_generic,nivkh,trade_exchange,1,['lansdell1883'],lansdell1883_p02055
 natives_generic,old_believer,co_mention,1,['leroybeaulieu1900'],leroybeaulieu1900_p00243
-natives_generic,pereselentsy,administration_tribute,1,['dewindt1903'],dewindt1903_p00239
-natives_generic,pereselentsy,co_mention,15,"['dewindt1903', 'drei1925', 'gerrare1903', 'haviland1915', 'hawes1903', 'leroybeaulieu1900', 'patursson1901', 'radloff1893', 'rosenberg1904', 'wenyon1896']",dewindt1903_p00113
+natives_generic,pereselentsy,administration_tribute,2,"['dewindt1903', 'lansdell1885']",dewindt1903_p00239
+natives_generic,pereselentsy,co_mention,18,"['dewindt1903', 'drei1925', 'gerrare1903', 'haviland1915', 'hawes1903', 'lansdell1885', 'leroybeaulieu1900', 'patursson1901', 'radloff1893', 'rosenberg1904', 'wenyon1896']",dewindt1903_p00113
+natives_generic,pereselentsy,coexistence_neighbourhood,1,['lansdell1885'],lansdell1885_p02038
 natives_generic,pereselentsy,conflict,2,"['radloff1893', 'stadling1901']",radloff1893_p01034
 natives_generic,pereselentsy,intermarriage_mixing,2,"['mpprice1912', 'turner1905']",mpprice1912_p00547
 natives_generic,pereselentsy,trade_exchange,3,"['drei1925', 'gerrare1903', 'meakin1901']",drei1925_p00100
 natives_generic,political_exiles,administration_tribute,1,['stadling1901'],stadling1901_p00383
 natives_generic,political_exiles,co_mention,1,['stadling1901'],stadling1901_p00384
-natives_generic,russian,administration_tribute,5,"['donner1915', 'jefferson1897', 'patursson1901', 'sommier1885', 'stadling1901']",donner1915_p00124
+natives_generic,russian,administration_tribute,6,"['donner1915', 'jefferson1897', 'lansdell1885', 'patursson1901', 'sommier1885', 'stadling1901']",donner1915_p00124
 natives_generic,russian,assimilation,2,"['patursson1901', 'sommier1885']",patursson1901_p00308
-natives_generic,russian,co_mention,86,"['boulangier1891', 'carruthers1914', 'castren1856', 'cochrane1829', 'cottrell1842', 'dobell1830', 'donner1915', 'drei1925', 'gerrare1903', 'gsimpson1847', 'guillemard1889', 'haviland1915', 'hawes1903', 'hill1854', 'lansdell1883', 'leroybeaulieu1900', 'maynard1859', 'meignan1877', 'nansen1914', 'niemojowski1883', 'patursson1901', 'rabot1894', 'radloff1893', 'rosenberg1904', 'sommier1885', 'stadling1901', 'svinhufvud1928', 'tronson1859']",boulangier1891_p00986
+natives_generic,russian,co_mention,92,"['boulangier1891', 'carruthers1914', 'castren1856', 'cochrane1829', 'cottrell1842', 'dobell1830', 'donner1915', 'drei1925', 'gerrare1903', 'gsimpson1847', 'guillemard1889', 'haviland1915', 'hawes1903', 'hill1854', 'lansdell1883', 'lansdell1885', 'leroybeaulieu1900', 'maynard1859', 'meignan1877', 'nansen1914', 'niemojowski1883', 'patursson1901', 'rabot1894', 'radloff1893', 'rosenberg1904', 'sommier1885', 'stadling1901', 'svinhufvud1928', 'tronson1859']",boulangier1891_p00986
 natives_generic,russian,coexistence_neighbourhood,3,"['bergman1927', 'donner1915', 'tronson1859']",bergman1927_p00837
-natives_generic,russian,conflict,1,['cochrane1829'],cochrane1829_p01228
+natives_generic,russian,conflict,2,"['cochrane1829', 'lansdell1885']",cochrane1829_p01228
 natives_generic,russian,exploitation,1,['lansdell1883'],lansdell1883_p02053
 natives_generic,russian,intermarriage_mixing,1,['colquhoun1900'],colquhoun1900_p00262
 natives_generic,russian,labour_service,1,['donner1915'],donner1915_p00054
@@ -965,6 +993,7 @@ natives_generic,sibiriak,trade_exchange,2,"['carruthers1914', 'mpprice1912']",ca
 natives_generic,tramps,co_mention,3,['hawes1903'],hawes1903_p00828
 natives_generic,tuvan,co_mention,2,['carruthers1914'],carruthers1914_p00694
 natives_generic,ukrainian,co_mention,1,['cottrell1842'],cottrell1842_p00398
+natives_generic,volga_peoples,co_mention,1,['ujfalvybourdon1880'],ujfalvybourdon1880_p01063
 natives_generic,volga_peoples,trade_exchange,1,['finsch1879'],finsch1879_p02112
 natives_generic,yukaghir,co_mention,1,['lansdell1883'],lansdell1883_p00979
 nenets,russian,administration_tribute,1,['nansen1914'],nansen1914_p00708
@@ -994,7 +1023,7 @@ pereselentsy,political_exiles,administration_tribute,1,['dewindt1903'],dewindt19
 pereselentsy,political_exiles,co_mention,6,"['colquhoun1900', 'fraser1902', 'gerrare1903', 'mpprice1912']",colquhoun1900_p00295
 pereselentsy,russian,administration_tribute,3,"['fraser1902', 'harrison1910', 'perryayscough1914']",fraser1902_p00451
 pereselentsy,russian,assimilation,1,['harrison1910'],harrison1910_p01245
-pereselentsy,russian,co_mention,16,"['carruthers1914', 'dewindt1896', 'erman1833', 'gerrare1903', 'harrison1910', 'heller1930', 'joest1883', 'leroybeaulieu1900', 'nansen1914', 'nansen1914_no', 'patursson1901', 'reid1899', 'stadling1901', 'whittingham1856']",carruthers1914_p00683
+pereselentsy,russian,co_mention,17,"['carruthers1914', 'dewindt1896', 'erman1833', 'gerrare1903', 'harrison1910', 'heller1930', 'joest1883', 'lansdell1885', 'leroybeaulieu1900', 'nansen1914', 'nansen1914_no', 'patursson1901', 'reid1899', 'stadling1901', 'whittingham1856']",carruthers1914_p00683
 pereselentsy,russian,labour_service,2,"['bordeaux1904', 'nansen1914']",bordeaux1904_p00655
 pereselentsy,russian,trade_exchange,4,"['carruthers1914', 'harrison1910', 'patursson1901', 'stadling1901']",carruthers1914_p00680
 pereselentsy,sakha,administration_tribute,2,['dewindt1903'],dewindt1903_p00177
@@ -1008,24 +1037,25 @@ pereselentsy,tuvan,administration_tribute,1,['carruthers1914'],carruthers1914_p0
 pereselentsy,tuvan,co_mention,2,['carruthers1914'],carruthers1914_p00683
 pereselentsy,tuvan,labour_service,1,['carruthers1914'],carruthers1914_p00827
 pereselentsy,tuvan,trade_exchange,2,"['carruthers1914', 'perryayscough1914']",carruthers1914_p00704
-pereselentsy,ukrainian,co_mention,2,"['debaye1898', 'harrison1910']",debaye1898_p00075
+pereselentsy,ukrainian,co_mention,3,"['debaye1898', 'harrison1910', 'lansdell1885']",debaye1898_p00075
 pereselentsy,ukrainian,trade_exchange,1,['gerrare1903'],gerrare1903_p00651
 pereselentsy,volga_peoples,co_mention,2,"['debaye1898', 'grondijs1922']",debaye1898_p00075
 pole,political_exiles,administration_tribute,1,['lansdell1883'],lansdell1883_p01604
 pole,political_exiles,co_mention,6,"['dewindt1889', 'finsch1879', 'lansdell1883', 'piotrowski1863', 'seebohm1882']",dewindt1889_p00628
 pole,political_exiles,coexistence_neighbourhood,1,['haviland1915'],haviland1915_p00474
 pole,russian,administration_tribute,2,"['gerrare1903', 'lansdell1883']",gerrare1903_p00171
-pole,russian,co_mention,14,"['bordeaux1904', 'gaunt1919', 'gsimpson1847', 'harrison1910', 'johnson1907', 'lansdell1883', 'latkinson1863', 'meignan1877', 'michie1864', 'mpprice1912']",bordeaux1904_p00427
+pole,russian,co_mention,15,"['bordeaux1904', 'gaunt1919', 'gsimpson1847', 'harrison1910', 'johnson1907', 'lansdell1883', 'lansdell1885', 'latkinson1863', 'meignan1877', 'michie1864', 'mpprice1912']",bordeaux1904_p00427
 pole,russian,coexistence_neighbourhood,1,['svinhufvud1928'],svinhufvud1928_p00485
 pole,russian,conflict,1,['whyte1871'],whyte1871_p00617
 pole,russian,intermarriage_mixing,1,['tronson1859'],tronson1859_p00625
 pole,russian,labour_service,1,['jefferson1896'],jefferson1896_p01023
 pole,russian,trade_exchange,2,"['jefferson1896', 'lansdell1883']",jefferson1896_p01023
 pole,siberian_tatar,administration_tribute,1,['michie1864'],michie1864_p00793
-pole,siberian_tatar,co_mention,6,"['gsimpson1847', 'harrison1910', 'johnson1907', 'mpprice1912', 'patursson1901']",gsimpson1847_p01404
+pole,siberian_tatar,co_mention,7,"['gsimpson1847', 'harrison1910', 'johnson1907', 'lansdell1885', 'mpprice1912', 'patursson1901']",gsimpson1847_p01404
 pole,siberian_tatar,conflict,1,['finsch1879'],finsch1879_p01713
 pole,siberian_tatar,labour_service,1,['debaye1897'],debaye1897_p00198
 pole,sibiriak,co_mention,2,"['meignan1877', 'mpprice1912']",meignan1877_p00819
+pole,volga_peoples,co_mention,1,['lansdell1885'],lansdell1885_p01408
 political_exiles,russian,co_mention,2,['lansdell1883'],lansdell1883_p00300
 political_exiles,russian,conflict,1,['lansdell1883'],lansdell1883_p01260
 political_exiles,russian,trade_exchange,1,['lansdell1883'],lansdell1883_p01260
@@ -1052,12 +1082,12 @@ russian,selkup,administration_tribute,1,['nansen1914'],nansen1914_p00708
 russian,selkup,co_mention,1,['donner1915'],donner1915_p00378
 russian,siberian_tatar,administration_tribute,7,"['eden1879', 'fraser1902', 'michie1864', 'mpprice1912', 'sommier1885']",eden1879_p00080
 russian,siberian_tatar,assimilation,2,"['castren1856', 'mpprice1912']",castren1856_p01420
-russian,siberian_tatar,co_mention,86,"['bergman1927', 'boulangier1891', 'carruthers1914', 'castren1856', 'cochrane1829', 'cotteau1885', 'cottrell1842', 'dewindt1889', 'dewindt1892', 'dobell1830', 'donner1915', 'drei1925', 'eden1879', 'erman1833', 'finsch1879', 'fraser1902', 'gerrare1903', 'grano1893', 'gsimpson1847', 'hansteen1857', 'harrison1910', 'haviland1915', 'hill1854', 'hprice1919', 'jefferson1896', 'johnson1907', 'kotzebue1802', 'kubalski1856', 'lansdell1883', 'michie1864', 'mpprice1912', 'radloff1893', 'rosenberg1904', 'sommier1885', 'turner1905']",bergman1927_p00541
+russian,siberian_tatar,co_mention,91,"['bergman1927', 'boulangier1891', 'carruthers1914', 'castren1856', 'cochrane1829', 'cotteau1885', 'cottrell1842', 'dewindt1889', 'dewindt1892', 'dobell1830', 'donner1915', 'drei1925', 'eden1879', 'erman1833', 'finsch1879', 'fraser1902', 'gerrare1903', 'grano1893', 'gsimpson1847', 'hansteen1857', 'harrison1910', 'haviland1915', 'hill1854', 'hprice1919', 'jefferson1896', 'johnson1907', 'kotzebue1802', 'kubalski1856', 'lansdell1883', 'lansdell1885', 'michie1864', 'mpprice1912', 'radloff1893', 'rosenberg1904', 'sommier1885', 'turner1905']",bergman1927_p00541
 russian,siberian_tatar,coexistence_neighbourhood,1,['atkinson1858'],atkinson1858_p01491
 russian,siberian_tatar,conflict,11,"['carruthers1914', 'dewindt1892', 'drei1925', 'heller1930', 'leroybeaulieu1900', 'mpprice1912', 'radloff1893', 'sommier1885']",carruthers1914_p00304
 russian,siberian_tatar,exploitation,2,['sommier1885'],sommier1885_p00422
 russian,siberian_tatar,intermarriage_mixing,1,['mpprice1912'],mpprice1912_p00503
-russian,siberian_tatar,labour_service,2,"['castren1856', 'radloff1893']",castren1856_p01423
+russian,siberian_tatar,labour_service,3,"['castren1856', 'lansdell1885', 'radloff1893']",castren1856_p01423
 russian,siberian_tatar,religious_mission,2,"['castren1856', 'grano1893']",castren1856_p01423
 russian,siberian_tatar,trade_exchange,7,"['donner1915', 'drei1925', 'fell1916', 'grano1893', 'sommier1885']",donner1915_p00373
 russian,sibiriak,administration_tribute,3,"['colquhoun1900', 'hill1854', 'niemojowski1883']",colquhoun1900_p00095
@@ -1070,7 +1100,7 @@ russian,tuvan,administration_tribute,2,"['carruthers1914', 'ossendowski1922']",c
 russian,tuvan,co_mention,3,"['carruthers1914', 'perryayscough1914']",carruthers1914_p00683
 russian,tuvan,labour_service,2,['carruthers1914'],carruthers1914_p00827
 russian,tuvan,trade_exchange,2,['carruthers1914'],carruthers1914_p00803
-russian,volga_peoples,co_mention,3,"['finsch1879', 'svinhufvud1928']",finsch1879_p00305
+russian,volga_peoples,co_mention,4,"['finsch1879', 'lansdell1885', 'svinhufvud1928']",finsch1879_p00305
 russian,volga_peoples,conflict,2,['finsch1879'],finsch1879_p02292
 russian,volga_peoples,trade_exchange,1,['finsch1879'],finsch1879_p02112
 russian,yukaghir,co_mention,3,"['cochrane1829', 'dewindt1889']",cochrane1829_p00727
@@ -1115,7 +1145,7 @@ siberian_tatar,tuvan,conflict,5,"['castren1856', 'ossendowski1922']",castren1856
 siberian_tatar,tuvan,labour_service,1,['carruthers1914'],carruthers1914_p00678
 siberian_tatar,tuvan,trade_exchange,3,"['carruthers1914', 'castren1856']",carruthers1914_p00678
 siberian_tatar,ukrainian,labour_service,1,['bordeaux1904'],bordeaux1904_p00358
-siberian_tatar,volga_peoples,co_mention,4,"['finsch1879', 'grondijs1922', 'hansteen1857']",finsch1879_p00305
+siberian_tatar,volga_peoples,co_mention,5,"['finsch1879', 'grondijs1922', 'hansteen1857', 'lansdell1885']",finsch1879_p00305
 siberian_tatar,yukaghir,co_mention,1,['cochrane1829'],cochrane1829_p00874
 sibiriak,tuvan,trade_exchange,1,['carruthers1914'],carruthers1914_p00803
 sibiriak,ukrainian,labour_service,1,['bordeaux1904'],bordeaux1904_p00358
