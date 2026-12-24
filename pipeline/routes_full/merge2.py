@@ -1,0 +1,50 @@
+"""Склейка частей: python3 merge2.py <книги…>. Правки сверки (ver/), стыки частей, ручной порядок (EDIT)."""
+import json,os,sys,glob,collections,re
+nm=lambda r:re.sub(r'\s*\(.*?\)','',r['place_ru'].lower().replace('ё','е')).strip()
+def part(p):
+    L=[json.loads(l) for l in open(f'out/{p}.jsonl') if l.strip()]; O=[]
+    if os.path.exists(f'ver/{p}.jsonl'): O=[json.loads(l) for l in open(f'ver/{p}.jsonl') if l.strip()]
+    D=dict(enumerate(L,1)); order=list(D); C=collections.Counter(o['op'] for o in O)
+    for o in O:
+        if o['op']=='fix': D[o['n']].update(o['set']); D[o['n']]['fixed']=o.get('why','')
+    for o in O:
+        if o['op']=='move': order.remove(o['n']); order.insert(order.index(o['after'])+1 if o['after'] else 0,o['n'])
+    A=collections.defaultdict(list)
+    for o in O:
+        if o['op']=='add': o['rec']['added']=o.get('why',''); A[o['after']].append(o['rec'])
+    rej={o['n'] for o in O if o['op']=='reject'}; res=list(A[0])
+    for k in order:
+        if k not in rej: D[k]['src']=f'{p}#{k}'; res.append(D[k])
+        res+=A[k]
+    return res,C
+def ujf(P):
+    a,b=P; s=lambda r:int(r.get('src','#0').split('#')[1]); g=lambda L,x,y:cut(L,x,y)
+    def cut(L,x,y):   # записи от номера x до y вместе с добавленными после них
+        o=[];on=x==1
+        for r in L:
+            if 'src' in r: on=x<=s(r)<=y
+            if on:o.append(r)
+        return o
+    a37=[r for r in cut(a,38,38)]; return cut(a,1,30)+cut(b,1,13)+cut(a,31,36)+cut(b,14,17)+a37+cut(b,18,999)
+def cas(P):
+    P[2]=[r for r in P[2] if not re.search(r'#[1-8]$',r.get('src',''))]; return sum(P,[])
+def vay(P):
+    P[1]=[r for r in P[1] if not re.search(r'#1[1-6]$',r.get('src',''))]; return sum(P,[])   # общий обзор плаваний без дат и порядка
+EDIT=dict(ujfalvy1879=ujf,castren1856=cas,vaydevaya1906=vay)
+def seam(R):
+    out=[]
+    for r in R:
+        if out and nm(out[-1])==nm(r) and out[-1]['journey']==r['journey'] and out[-1].get('src','').split('#')[0]!=r.get('src','').split('#')[0]:
+            q=out[-1]; a=[x for x in (q['date'],r['date']) if x]
+            if q['kind']!='stay' and r['kind']=='stay': r={**r,'date':r['date'] or q['date']}; out[-1]=r; q=r
+            if len(a)==2 and '≈' not in a[0]+a[1]:
+                D=sorted(set(re.findall(r'\d{4}(?:-\d\d){0,2}',' '.join(a)))); D=[x for x in D if not any(y!=x and y.startswith(x) for y in D)] or D
+                q['date']=(D[0] if len(D)==1 else D[0]+' – '+D[-1])+(' (ст. ст.)' if 'ст. ст.' in a[0]+a[1] else '')
+            q['note']=(q.get('note') or '')+' [стык частей]'; continue
+        out.append(r)
+    return out
+if __name__=='__main__':
+    for w in sys.argv[1:]:
+        ps=sorted((os.path.basename(f)[:-6] for f in glob.glob(f'out/{w}_*.jsonl')),key=lambda p:int(p.rsplit('_',1)[1])); X=[part(p) for p in ps]
+        R=EDIT.get(w,lambda P:sum(P,[]))([x[0] for x in X]); n=len(R); R=seam(R); C=sum((x[1] for x in X),collections.Counter())
+        open(f'fin/{w}.jsonl','w').write('\n'.join(json.dumps(r,ensure_ascii=False) for r in R)+'\n'); print(w,'записей',len(R),'стыков',n-len(R),dict(collections.Counter(r['kind'] for r in R)),dict(C))

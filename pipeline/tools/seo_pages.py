@@ -207,7 +207,7 @@ for wid, rs in ROUTES.items():
         jl = []
         for r in rs:
             li = ''.join(
-                f'<li><a href="{{UP}}{{Q}}{e(s_["paragraph"].split(BASE, 1)[-1].lstrip("/"))}">{e(tr(s_["name"]) if en else s_["name"])}</a>{" ≈" if s_.get("approx") else ""}</li>'
+                f'<li><a href="{{UP}}{{Q}}{e(s_["paragraph"].split(BASE, 1)[-1].lstrip("/"))}">{e(tr(s_["name"]) if en else s_["name"])}</a>{" ≈" if s_.get("approx") else ""}{(", passed" if en else ", проездом") if s_.get("kind") == "passed" else ""}</li>'
                 for s_ in r['stops'])
             head = f'<h2>{"Journey" if en else "Поездка"} {r["journey"]} · {e(r["years"])}</h2>' if len(rs) > 1 else f'<h2>{"Stops" if en else "Остановки"}</h2>'
             jl.append(f'{head}<ol>{li}</ol>')

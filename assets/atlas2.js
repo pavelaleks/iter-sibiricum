@@ -106,7 +106,7 @@ window.Atlas2 = (() => {
 
     V.innerHTML = `<section class="band a2"><div class="wrap">
       <div class="a2-head"><h1>Атлас путешествий</h1>
-      <details class="a2-about" data-noi18n><summary>${T('Как читать карту: маршруты, цвета, проверка остановок', 'How to read the map: routes, colours, checked stops')}</summary><p class="lede" data-noi18n>${EN ? `The map shows ${nMan} routes reconstructed automatically from the texts; each stop is linked to a paragraph in which the author reports being there (checked automatically; expert review of the routes continues)${nNF ? ` (${nNF} stops were not found in the text and are shown as hollow circles)` : ''}. Line colour indicates the period of the journey; a dashed line marks a stretch of more than ${GAP} km on which the author names no places. Sharper circles indicate more precisely located places. Place names are given in the form in use at the time of the journeys, with the present-day name in brackets where the place has since been renamed: Vyatka (Kirov), Mukden (Shenyang). Names with an established English form use it. Quotations keep the spelling of the book.` : `На карте показаны маршруты, восстановленные по текстам автоматически (${nMan}); для каждой остановки указан абзац, где автор сообщает о пребывании в этом месте (соответствие проверено автоматически, экспертная проверка маршрутов продолжается)${nNF ? ` (${nNF} ${plural(nNF, 'остановка', 'остановки', 'остановок')} в тексте не ${nNF === 1 ? 'найдена' : 'найдены'} и ${nNF === 1 ? 'показана' : 'показаны'} незалитыми кружками)` : ''}. Цвет линии обозначает период поездки; пунктиром отмечены перегоны длиннее ${GAP} км, на которых автор не называет ни одного места. Чем точнее определено местоположение, тем чётче контур круга. Цитаты сохраняют написание источника.`}</p></details></div>
+      <details class="a2-about" data-noi18n><summary>${T('Как читать карту: маршруты, цвета, проверка остановок', 'How to read the map: routes, colours, checked stops')}</summary><p class="lede" data-noi18n>${EN ? `The map shows ${nMan} routes reconstructed automatically from the texts; each stop is linked to a paragraph in which the author reports being there (checked automatically; expert review of the routes continues)${nNF ? ` (${nNF} stops were not found in the text and are shown as hollow circles)` : ''}. Line colour indicates the period of the journey; a dashed line marks a stretch of more than ${GAP} km on which the author names no places, or one with places that could not be located. For books read in full, overnight stays, stops and places passed without stopping are shown separately. Sharper circles indicate more precisely located places. Place names are given in the form in use at the time of the journeys, with the present-day name in brackets where the place has since been renamed: Vyatka (Kirov), Mukden (Shenyang). Names with an established English form use it. Quotations keep the spelling of the book.` : `На карте показаны маршруты, восстановленные по текстам автоматически (${nMan}); для каждой остановки указан абзац, где автор сообщает о пребывании в этом месте (соответствие проверено автоматически, экспертная проверка маршрутов продолжается)${nNF ? ` (${nNF} ${plural(nNF, 'остановка', 'остановки', 'остановок')} в тексте не ${nNF === 1 ? 'найдена' : 'найдены'} и ${nNF === 1 ? 'показана' : 'показаны'} незалитыми кружками)` : ''}. Цвет линии обозначает период поездки; пунктиром отмечены перегоны длиннее ${GAP} км, на которых автор не называет ни одного места, и участки, где названные места не удалось найти на карте. У книг, прочитанных целиком, отдельно показаны ночёвки, остановки и места, которые автор проехал без остановки. Чем точнее определено местоположение, тем чётче контур круга. Цитаты сохраняют написание источника.`}</p></details></div>
       <div class="ctl a2-ctl">
         <label>Книга <select id="fWork"><option value="">все</option>${opt(works.slice().sort((a, b) => a.year - b.year).map((w) => [w.id, w.label + (RT[w.id] ? '' : ' (' + T('без маршрута', 'no route') + ')')]), st.work)}</select></label>
         <label>Народ <select id="fGr"><option value="">—</option>${opt(ind.map((g) => [g.id, g.name]), st.group)}</select></label>
@@ -148,7 +148,8 @@ window.Atlas2 = (() => {
         <div class="a2-lg">
           <div class="a2-per"><b>${T('Цвет линии — период поездки', 'Line colour: period of the journey')}</b>${PERK.map((k, i) => `<span><i style="background:var(${PERV[i]})"></i>${esc(EN && I18N.tr ? I18N.tr(PER[k]) || PER[k] : PER[k])}</span>`).join('')}</div>
           <div class="a2-unc"><b>${T('Круг — место; чем больше, тем чаще упоминается', 'Circle: a place; the larger, the more often mentioned')}</b><span><i class="u0"></i>${T('координаты точные', 'exact coordinates')}</span><span><i class="u1"></i>${T('приблизительные', 'approximate')}</span><span><i class="u2"></i>${T('центр реки, озера, области', 'centre of a river, lake or region')}</span></div>
-          <div class="a2-unc"><span><i class="gap"></i>${T('перегон без названных мест', 'stretch with no places named')}</span><span><i class="nf"></i>${T('остановка не найдена в тексте', 'stop not found in the text')}</span><span><i class="ar"></i>${T('ареал народа по этнографической карте 1914 г.', 'area of a people after the 1914 ethnographic map')}</span></div>
+          <div class="a2-unc"><span><i class="gap"></i>${T('перегон без названных мест или с местами без координат', 'stretch with no places named, or with places that could not be located')}</span><span><i class="nf"></i>${T('остановка не найдена в тексте', 'stop not found in the text')}</span><span><i class="ar"></i>${T('ареал народа по этнографической карте 1914 г.', 'area of a people after the 1914 ethnographic map')}</span></div>
+          <div class="a2-unc a2-lk" hidden><span><i class="k2"></i>${T('ночёвка', 'overnight stay')}</span><span><i class="k1"></i>${T('остановка', 'stop')}</span><span><i class="k0"></i>${T('проезжал без остановки', 'passed without stopping')}</span></div>
           <div class="a2-unc a2-lc"><span><i class="cr"></i>${T('коридор: толщина — число книг, чьи авторы проехали этот перегон', 'corridor: width = number of books whose authors travelled this stretch')}</span></div>
           <div class="a2-unc a2-lh"><span><i class="ht"></i>${T('плотность упоминаний мест (в выборке)', 'density of place mentions (in the selection)')}</span></div>
           <div class="a2-src a2-oldsrc"></div>
@@ -202,14 +203,15 @@ window.Atlas2 = (() => {
       for (const r of routes) {
         if (r.method !== 'manual' || !filt(W[r.work])) continue;
         if (forExport && st.work && r.work !== st.work) continue;
-        const N = normStops(r), segs = []; let cur = [], jj = null;
+        const N = normStops(r), segs = [], near = [], far = []; let cur = [], jj = null, miss = false;
         r.stops.forEach((s, i) => {
-          // разрыв: смена поездки или остановка без координат; условный центр реки или области вершиной не служит — линия идёт мимо
-          if (!N[i] || (s[6] || 1) !== jj) { if (cur.length > 1) segs.push(cur); cur = []; }
-          jj = s[6] || 1; if (!N[i] || stopQ(s) === 2) return; cur.push(N[i]);
+          // разрыв — смена поездки; через остановки без координат линия идёт пунктиром; условный центр реки или области вершиной не служит
+          if ((s[6] || 1) !== jj) { if (cur.length > 1) segs.push(cur); cur = []; miss = false; }
+          jj = s[6] || 1; if (!N[i]) { miss = true; return; } if (stopQ(s) === 2) return;
+          if (miss && cur.length) { const a = cur[cur.length - 1]; if (cur.length > 1) segs.push(cur); if (km(a, N[i]) > 1) far.push([a, N[i]]); cur = []; }
+          miss = false; cur.push(N[i]);
         });
         if (cur.length > 1) segs.push(cur);
-        const near = [], far = [];
         for (const sg of segs) { let run = [sg[0]]; for (let i = 1; i < sg.length; i++) { if (km(sg[i - 1], sg[i]) > GAP) { if (run.length > 1) near.push(run); far.push([sg[i - 1], sg[i]]); run = [sg[i]]; } else run.push(sg[i]); } if (run.length > 1) near.push(run); }
         const pr = {work: r.work, per: per(r.work), focus: r.work === st.work ? 1 : 0, grp: GW ? (GW[r.work] ? 1 : 0) : 1, j0: j0(W[r.work]), j1: j1(W[r.work])};
         if (near.length) F.push({type: 'Feature', properties: {...pr, gap: 0}, geometry: {type: 'MultiLineString', coordinates: near}});
@@ -237,7 +239,8 @@ window.Atlas2 = (() => {
     }
     function stopPoints() {
       const F = []; const r = RT[st.work];
-      if (r) { const N = normStops(r); r.stops.forEach((s, i) => { if (N[i]) F.push({type: 'Feature', properties: {i: i + 1, k: i, name: s[1], flag: s[5], q: r.method === 'draft' ? 3 : stopQ(s), per: per(r.work)}, geometry: {type: 'Point', coordinates: N[i]}}); }); }
+      if (r) { const N = normStops(r); r.stops.forEach((s, i) => { if (N[i]) F.push({type: 'Feature', properties: {i: i + 1, k: i, name: s[1], flag: s[5], q: r.method === 'draft' ? 3 : stopQ(s), kd: s[9] || 'stop', full: s[9] ? 1 : 0, per: per(r.work)}, geometry: {type: 'Point', coordinates: N[i]}}); });
+        F.sort((a, b) => (a.properties.kd === 'passed' ? 0 : 1) - (b.properties.kd === 'passed' ? 0 : 1)); }   // проезжие места — под остановками
       if (on('d')) for (const d of routes) {
         if (d.method !== 'draft' || d.work === st.work || !filt(W[d.work])) continue;
         d.stops.forEach((s, i) => { if (s[2] != null) F.push({type: 'Feature', properties: {i: i + 1, k: 10000 + F.length, name: s[1], work: d.work, flag: s[5], q: 3, per: per(d.work)}, geometry: {type: 'Point', coordinates: [ulon(s[2]), s[3]]}}); });
@@ -312,9 +315,9 @@ window.Atlas2 = (() => {
         'circle-stroke-color': C.ink, 'circle-stroke-opacity': ['case', ['==', ['get', 'q'], 0], .85, .35],
         'circle-stroke-width': ['case', ['boolean', ['feature-state', 'hover'], false], 2.2, ['==', ['get', 'q'], 0], 1.1, .6],
         'circle-radius': ['interpolate', ['linear'], ['zoom'], 2, ['+', 1.8, ['*', 12, ['get', 'r']]], 7, ['+', 3, ['*', 22, ['get', 'r']]]]},
-      'stops-unc': {'circle-color': PC(), 'circle-blur': .85, 'circle-opacity': .25, 'circle-radius': kmQ()},
-      'stops': {'circle-color': ['case', ['==', ['get', 'flag'], 'not_found_in_text'], C.paper, PC()], 'circle-radius': ['case', ['boolean', ['feature-state', 'hover'], false], 6.5, 4.6],
-        'circle-stroke-color': ['case', ['==', ['get', 'flag'], 'not_found_in_text'], PC(), C.paper], 'circle-stroke-width': ['case', ['==', ['get', 'flag'], 'not_found_in_text'], 1.8, 1.2]},
+      'stops-unc': {'circle-color': PC(), 'circle-blur': .85, 'circle-opacity': ['case', ['==', ['get', 'full'], 1], .07, .25], 'circle-radius': kmQ()},
+      'stops': {'circle-color': ['case', ['any', ['==', ['get', 'flag'], 'not_found_in_text'], ['==', ['get', 'kd'], 'passed']], C.paper, PC()], 'circle-radius': ['case', ['boolean', ['feature-state', 'hover'], false], 6.5, ['==', ['get', 'kd'], 'passed'], 2.4, ['==', ['get', 'kd'], 'stay'], 5.4, 4.2],
+        'circle-stroke-color': ['case', ['any', ['==', ['get', 'flag'], 'not_found_in_text'], ['==', ['get', 'kd'], 'passed']], PC(), C.paper], 'circle-stroke-width': ['case', ['==', ['get', 'flag'], 'not_found_in_text'], 1.8, 1.2]},
     });
     function addLayers() {
       map.addImage('hatch', hatch(), {pixelRatio: 1});
@@ -363,7 +366,7 @@ window.Atlas2 = (() => {
       const out = [];
       if (st.work && RT[st.work]) {
         const r = RT[st.work], N = normStops(r);
-        r.stops.forEach((s, i) => { if (N[i]) out.push({ll: N[i], t: r.method === 'draft' ? `${i + 1}` : nm(s[1]), w: 1000 - i, cls: r.method === 'draft' ? 'num' : stopQ(s) === 2 ? 'reg' : 'stop', dx: r.method === 'draft' ? 0 : 8}); });
+        r.stops.forEach((s, i) => { if (N[i]) out.push({ll: N[i], t: r.method === 'draft' ? `${i + 1}` : nm(s[1]), w: 3000 - i - (s[9] === 'passed' ? 1000 : s[9] === 'stop' ? 500 : 0), cls: r.method === 'draft' ? 'num' : stopQ(s) === 2 ? 'reg' : s[9] === 'passed' ? 'pl' : 'stop', dx: r.method === 'draft' ? 0 : 8}); });
       }
       if (on('p') || st.work) placePoints().features.slice(0, 70).forEach((f, i) => { const p = PL[f.properties.id]; out.push({ll: f.geometry.coordinates, t: nm(p.name), w: 200 - i, cls: f.properties.q === 2 ? 'reg' : 'pl', dx: 6 + 12 * f.properties.r}); });
       return out;
@@ -416,7 +419,7 @@ window.Atlas2 = (() => {
         h += `<h3><a href="#book-${toH(w.id)}">${esc(w.label)}</a></h3><p class="small mute">${esc(w.author)} · ${esc(nm(w.nat_ru))} · ${esc(nm(w.stay_ru))} · ${T('поездка', 'journey')} ${jour(w)}</p>`;
         h += r ? `<p><span class="status${r.method === 'manual' ? ' rec' : ''}">${stTxt(r)}</span></p>` : `<p class="small">${T('Маршрут по этой книге не восстановлен. На карте показаны места, упомянутые в книге; размер круга соответствует числу упоминаний.', 'No route has been reconstructed for this book. The map shows the places it mentions; circle size reflects the number of mentions.')}</p>`;
         if (r && r.summary && !EN) h += `<p class="small">${esc(r.summary)}</p>`;
-        if (r) h += `<ol class="small a2-stops">${r.stops.map((s, i) => `<li><button class="lnk" data-stop="${i}"${s[2] == null ? ' disabled' : ''}>${esc(nm(s[1]))}</button>${s[4] ? ` <a class="mute" href="#book-${toH(st.work)}-p${pad5(s[4])}">${T('абзац', 'para.')} ${pnum(s[4])}</a>` : ''}${s[2] == null ? ` <span class="mute">${T('без координат', 'no coordinates')}</span>` : stopQ(s) === 2 ? ` <span class="mute">${T('в районе объекта', 'approximate location')}</span>` : stopQ(s) ? ' <span class="mute">≈</span>' : ''}${s[5] === 'not_found_in_text' ? ` <span class="mute">${T('в тексте не найдено', 'not found in the text')}</span>` : ''}</li>`).join('')}</ol>`;
+        if (r) h += `<ol class="small a2-stops">${r.stops.map((s, i) => `<li${s[9] ? ` class="k-${s[9]}"` : ''}><button class="lnk" data-stop="${i}"${s[2] == null ? ' disabled' : ''}>${esc(nm(s[1]))}</button>${s[4] ? ` <a class="mute" href="#book-${toH(st.work)}-p${pad5(s[4])}">${T('абзац', 'para.')} ${pnum(s[4])}</a>` : ''}${s[9] === 'passed' ? ` <span class="mute">${T('проездом', 'passed')}</span>` : ''}${s[2] == null ? ` <span class="mute">${T('без координат', 'no coordinates')}</span>` : stopQ(s) === 2 ? ` <span class="mute">${T('в районе объекта', 'approximate location')}</span>` : stopQ(s) ? ' <span class="mute">≈</span>' : ''}${s[5] === 'not_found_in_text' ? ` <span class="mute">${T('в тексте не найдено', 'not found in the text')}</span>` : ''}</li>`).join('')}</ol>`;
         if (r && window.__reportLinks) h += `<p class="small">${window.__reportLinks(`${T('Маршрут', 'Route')}: ${w.label}`, [`${T('Книга', 'Book')}: ${w.label} (${w.id})`, location.href])}</p>`;
         h += `<p class="small"><a href="#" data-clear="work">${T('← все маршруты', '← all routes')}</a></p>`;
         body.innerHTML = h; return;
@@ -486,7 +489,7 @@ window.Atlas2 = (() => {
       map.getSource('routes').setData(routeLines()); map.getSource('corr').setData(corridors()); map.getSource('stops').setData(stopPoints()); map.getSource('places').setData(placePoints()); map.getSource('areas').setData(areaPolys());
       for (const [id, pp] of Object.entries(paint())) if (/^routes/.test(id)) for (const [k, v] of Object.entries(pp)) map.setPaintProperty(id, k, v);
       vis(); labels(); url();
-      V.querySelector('.a2-lc').hidden = !on('c'); V.querySelector('.a2-lh').hidden = !on('h');
+      V.querySelector('.a2-lk').hidden = !(st.work && RT[st.work] && RT[st.work].stops.some((s) => s[9])); V.querySelector('.a2-lc').hidden = !on('c'); V.querySelector('.a2-lh').hidden = !on('h');
     }
     const fitTo = (coords, mz = 6) => {
       if (!coords.length) return; const lo = coords.map((c) => c[0]), la = coords.map((c) => c[1]);
@@ -501,7 +504,8 @@ window.Atlas2 = (() => {
     // наведение и щелчок выбирают один и тот же объект: ближайший к курсору, точки важнее линий
     const HOV = {};
     const hl = (src, id) => { if (dead || !map.getSource(src)) return; if (HOV[src] != null && HOV[src] !== id) map.setFeatureState({source: src, id: HOV[src]}, {hover: false}); HOV[src] = id; if (id != null) map.setFeatureState({source: src, id}, {hover: true}); };
-    const stopTip = (s, q) => `<b>${esc(nm(s[1]))}</b>${s[5] === 'not_found_in_text' ? T('в тексте не найдено', 'not found in the text') : s[4] ? T('абзац ', 'paragraph ') + pnum(s[4]) + T(' — щёлкните, чтобы открыть', ' — click to open') : ''}<br><span class="mute">${qTxt(q)}</span>${quote(s)}`;
+    const KIND = {stay: T('ночёвка или более долгое пребывание', 'overnight or longer stay'), stop: T('остановка', 'stop'), passed: T('проезжал без остановки', 'passed without stopping')};
+    const stopTip = (s, q) => `<b>${esc(nm(s[1]))}</b>${s[9] ? KIND[s[9]] + '<br>' : ''}${s[5] === 'not_found_in_text' ? T('в тексте не найдено', 'not found in the text') : s[4] ? T('абзац ', 'paragraph ') + pnum(s[4]) + T(' — щёлкните, чтобы открыть', ' — click to open') : ''}<br><span class="mute">${qTxt(q)}</span>${quote(s)}`;
     const routeTip = (f) => { const w = W[f.properties.work] || {}; return `<b>${esc(w.label)}</b>${esc(w.author || '')}<br>${T('поездка', 'journey')} ${jour(w)} · ${esc(nm(w.stay_ru || ''))}<br>${stTxt(RT[w.id] || {})}${f.properties.gap ? '<br><span class="mute">' + T('пунктир: между этими остановками автор не называет мест', 'dashed: the author names no places between these stops') + '</span>' : ''}`; };
     const placeTip = (f) => { const p = PL[f.properties.id]; return `<b>${esc(nm(p.name))}</b>${f.properties.book ? ment(f.properties.v) + ' ' + T('в этой книге', 'in this book') : st.group ? T(`${f.properties.v} ${plural(f.properties.v, 'абзац', 'абзаца', 'абзацев')} с упоминанием этого народа`, `${f.properties.v} paragraph${f.properties.v === 1 ? '' : 's'} mentioning this people`) : defaultF() ? ment(p.mentions) + ' ' + T('в', 'in') + ' ' + books(p.works) : ment(f.properties.v) + ' ' + T('в выборке', 'in the selection')}<br><span class="mute">${qTxt(f.properties.q)}</span>`; };
     function pick(pt) {
@@ -683,7 +687,7 @@ window.Atlas2 = (() => {
     // нормализованные координаты остановок (Чукотка — за 180°)
     let prev = null; const N = r ? r.stops.map((s) => { if (s[2] == null || s[3] == null) return null; let lo = ulon(s[2]); if (prev != null) { while (lo - prev > 180) lo -= 360; while (prev - lo > 180) lo += 360; } prev = lo; return [lo, s[3]]; }) : [];
     const vert = (i) => N[i] && !isArea(PL[r.stops[i][0]]);
-    const lineTo = (k) => { const segs = []; let cur = [], jj = null; for (let i = 0; i <= k && r && i < r.stops.length; i++) { const s = r.stops[i]; if (!N[i] || (s[6] || 1) !== jj) { if (cur.length > 1) segs.push(cur); cur = []; } jj = s[6] || 1; if (vert(i)) cur.push(N[i]); } if (cur.length > 1) segs.push(cur); return {type: 'Feature', properties: {}, geometry: {type: 'MultiLineString', coordinates: segs}}; };
+    const lineTo = (k) => { const segs = []; let cur = [], jj = null; for (let i = 0; i <= k && r && i < r.stops.length; i++) { const s = r.stops[i]; if ((s[6] || 1) !== jj) { if (cur.length > 1) segs.push(cur); cur = []; } jj = s[6] || 1; if (vert(i)) cur.push(N[i]); } if (cur.length > 1) segs.push(cur); return {type: 'Feature', properties: {}, geometry: {type: 'MultiLineString', coordinates: segs}}; };
     el.innerHTML = `<div class="bm-bar"><b>${T('Карта книги', 'Map of the book')}</b><label class="small"><input type="checkbox" id="bmF" checked> ${T('следовать за текстом', 'follow the text')}</label><a class="small" href="#atlas?work=${esc(o.work)}">${T('в атласе', 'in the atlas')}</a><button class="bm-x" aria-label="${T('Закрыть карту', 'Close the map')}">×</button></div>
       <div class="bm-map"></div><div class="a2-labels" aria-hidden="true"></div><div class="tip" hidden></div>
       <p class="bm-cap small mute" aria-live="polite"></p>`;
@@ -789,12 +793,12 @@ window.Atlas2 = (() => {
     for (const r of o.routes) {
       if (r.method !== 'manual') continue;
       // как в атласе: перегон длиннее GAP км без названных мест не выбрасывается, а рисуется пунктиром (gap: 1)
-      let prev = null, cur = [], jj = null; const segs = [], far = [];
+      let prev = null, cur = [], jj = null, miss = false; const segs = [], far = [];
       r.stops.forEach((s) => {
-        if (s[2] == null || s[3] == null || (s[6] || 1) !== jj) { if (cur.length > 1) segs.push(cur); cur = []; prev = null; }
-        jj = s[6] || 1; if (s[2] == null || s[3] == null) return;
+        if ((s[6] || 1) !== jj) { if (cur.length > 1) segs.push(cur); cur = []; prev = null; miss = false; }
+        jj = s[6] || 1; if (s[2] == null || s[3] == null) { miss = true; return; }
         let lo = ulon(s[2]); if (prev != null) { while (lo - prev > 180) lo -= 360; while (prev - lo > 180) lo += 360; } prev = lo;
-        const p = [lo, s[3]]; if (cur.length && km(cur[cur.length - 1], p) > GAP) { far.push([cur[cur.length - 1], p]); if (cur.length > 1) segs.push(cur); cur = []; } cur.push(p);
+        const p = [lo, s[3]]; if (cur.length && (miss || km(cur[cur.length - 1], p) > GAP)) { far.push([cur[cur.length - 1], p]); if (cur.length > 1) segs.push(cur); cur = []; } miss = false; cur.push(p);
       });
       if (cur.length > 1) segs.push(cur);
             if (segs.length) lines.push({type: 'Feature', id: lines.length + 1, properties: {work: r.work, per: per(r.work), gap: 0}, geometry: {type: 'MultiLineString', coordinates: segs}});

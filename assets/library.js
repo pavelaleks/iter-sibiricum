@@ -247,6 +247,13 @@ window.LibInit = (X) => {
       <p class="small mute">${T('Рецензии, заметки и упоминания', 'Reviews, notices and mentions')}, ${y0}${y1 !== y0 ? '–' + y1 : ''}. ${T('Ссылка открывает страницу издания с откликом; список неполный.', 'Each link opens the page with the text; the list is not exhaustive.')}</p>
       ${ru.length ? `<h3 style="font-size:15px;margin:14px 0 6px">${T('В России', 'In Russia')} <span class="mute small">${ru.length}</span></h3>${list(ru)}` : ''}${ab.length ? `${ru.length ? `<h3 style="font-size:15px;margin:14px 0 6px">${T('За рубежом', 'Outside Russia')} <span class="mute small">${ab.length}</span></h3>` : ''}${list(ab)}` : ''}`;
   }
+  // перечень остановок: длинный (книга прочитана целиком) свёрнут, на виду — ночёвки; соседние повторы сливаются
+  function routeList(r) {
+    const seq = (L) => L.map((s) => s[1]).filter((n, i, a) => n !== a[i - 1]).map(esc).join(' → '), L = r.stops, full = L.some((s) => s[9]);
+    if (!full) return `<p class="small">${seq(L.filter(inBox))}</p>`;
+    const c = (k) => L.filter((s) => s[9] === k).length, li = (s) => `<li>${s[4] ? `<a href="#book-${toH(r.work)}-p${s[4].split('_p')[1]}">${esc(s[1])}</a>` : esc(s[1])}${s[10] ? ` <span class="mute">${esc(s[10].replace('(ст. ст.)', T('(ст. ст.)', '(O.S.)')))}</span>` : ''}${s[9] === 'passed' ? ` <span class="mute">· ${T('проездом', 'passed')}</span>` : ''}</li>`;
+    return `<p class="small">${T(`Книга прочитана целиком: ночёвок ${c('stay')}, остановок ${c('stop')}, проезжих мест ${c('passed')}.`, `Read in full: ${c('stay')} overnight stays, ${c('stop')} stops, ${c('passed')} places passed.`)}</p><details class="bk-stops"><summary>${T('Все места по порядку', 'All places in order')} (${L.length})</summary><ol class="small">${L.map(li).join('')}</ol></details>`;
+  }
   async function bookPage(id) {
     const [works, B, routes, SN, pubs, ill, groups, REC] = await Promise.all([get('works.json'), get('books.json').catch(() => ({})), getRoutes(), get('source_notes.json').catch(() => ({})),
       get('publications.json').catch(() => []), get('illustrations.json').catch(() => ({items: []})), get('groups.json'), get('reception.json').catch(() => ({}))]);
@@ -303,7 +310,7 @@ window.LibInit = (X) => {
           <p class="small mute">${fmt(w.mentions)} ${T('упоминаний', 'mentions')} · ${fmt(w.per10k, 1)} ${T('на 10 тыс. слов', 'per 10,000 words')}</p>
           <div class="chips">${w.top_groups.map((g) => { const G = GID[g[0]]; return G ? `<a class="chip" href="#concordance?g=${esc(G.id)}&w=${esc(id)}">${esc(EN ? G.name_en : G.name)} · ${g[1]}</a>` : `<span class="chip">${esc(g[0])} · ${g[1]}</span>`; }).join('')}</div>
           <h2>${T('Маршрут', 'Route')}</h2>
-          ${r ? `<div class="bk-map" id="bkMap"></div><p class="small">${r.stops.map((s) => esc(s[1])).join(' → ')}</p>` : ''}
+          ${r ? `<div class="bk-map" id="bkMap"></div>${routeList(r0)}` : ''}
           <p class="small"><a href="#atlas?work=${esc(id)}">${r ? T('Открыть в атласе →', 'Open in the atlas →') : T('География книги в атласе →', 'Geography of the book in the atlas →')}</a></p>
           ${myPubs.length ? `<h2>${T('Статьи проекта об этой книге', 'Project articles on this book')}</h2><ul class="bk-pubs">${myPubs.map((p) => `<li>${esc(p.authors)} ${EN && p.title_en ? esc(p.title_en).replace(/\*([^*]+)\*/g, '<i>$1</i>') : esc(p.title)} // ${esc(p.venue)}${p.year ? '. ' + p.year : ''}${p.pages ? '. ' + (EN ? esc(p.pages).replace(/Т\./g, 'Vol.').replace(/№\s*/g, 'no. ').replace(/С\./g, 'pp.') : esc(p.pages)) : ''}. ${p.doi ? `<a href="https://doi.org/${esc(p.doi)}">DOI ${esc(p.doi)}</a>` : `<span class="mute">${p.status === 'accepted' ? T('принята к печати', 'accepted for publication') : ''}</span>`}</li>`).join('')}</ul>` : ''}
           ${SN[id] ? `<h2>${T('Критика источника', 'Source criticism')}</h2><p class="small src-note" data-noi18n>${esc(typeof SN[id] === 'string' ? SN[id] : T(SN[id].ru, SN[id].en))}</p>` : ''}
@@ -318,11 +325,11 @@ window.LibInit = (X) => {
     if (startBtn) startBtn.setAttribute('href', `#book-${toH(id)}-read`);
     if (r && r.stops.length > 1) {
       const el = document.getElementById('bkMap');
-      const xs = r.stops.map((s) => (s[2] < -100 ? s[2] + 360 : s[2])), ys = r.stops.map((s) => s[3]);
+      const B0 = r.stops.filter((s) => s[2] != null), xs = B0.map((s) => (s[2] < -100 ? s[2] + 360 : s[2])), ys = B0.map((s) => s[3]);
       const pad = (a, b, k) => [Math.min(...a) - k, Math.max(...a) + k];
       const [lx0, lx1] = pad(xs, xs, 4), [ly0, ly1] = pad(ys, ys, 3);
       try {
-        if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=108'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+        if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=109'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
         if (!el.isConnected) return;
         const pv = await window.Atlas2.preview(el, {routes: [r0], works, ind: [], areaGeo: null, bounds: [[lx0, ly0], [lx1, ly1]], onWork: () => { location.hash = 'atlas?work=' + id; }});
         setDestroy(() => pv.destroy());
@@ -508,7 +515,7 @@ window.LibInit = (X) => {
       if (a) a.scrollIntoView({block: 'center'});
       if (!on) { if (RD) { RD.destroy(); RD = null; } if (curP) { curP.classList.remove('cur'); curP = null; } watchMap(); return; }
       if (scanOn) toggleScan(false);
-      if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=108'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+      if (!window.Atlas2) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/atlas2.js?v=109'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
       if (!mapOn) return;
       RD = await window.Atlas2.reader(mapEl, {work: id, route: r0, PL: Object.fromEntries((await get('places.json')).map((p) => [p.id, p])), bookgeo: (await get('bookgeo.json'))[id], period: w.period,
         onClose: () => toggleMap(false),
