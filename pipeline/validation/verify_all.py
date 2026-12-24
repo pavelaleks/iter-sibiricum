@@ -10,7 +10,8 @@ data/verification.json: сайт показывает элемент, тольк
   citations      ссылки на предшественников: фамилия есть в абзаце; самоупоминания исключены
                  (автор книги не «цитирует» сам себя); список «чаще всего упоминаются» строится отсюда;
   route_stops    остановки маршрутов: абзац существует, цитата дословно есть в абзаце, место названо
-                 в цитате (формы названия, транслитерация, фонетическая основа — как в check_places.py);
+                 в цитате (формы названия, транслитерация, фонетическая основа — как в check_places.py)
+                 или написание указано вручную в pipeline/data/stops_confirmed.csv и стоит в названном абзаце;
   summaries      краткие описания поездок: каждое имя собственное в описании — остановка маршрута,
                  место, упомянутое в книге, или имя автора; каждый год лежит в пределах поездки (±1);
   group_quotes   цитаты на карточках народов: текст дословно есть в указанном абзаце;
@@ -151,6 +152,11 @@ def in_book(word, P):
     if len(k) < 2: return True
     if len(k) == 2: return ('=' + k) in P or any(('=' + k + c) in P for c in 'aeiouy')
     return k[:9] in P or (len(k) > 4 and k[:-1][:9] in P)  # окончание падежа даёт лишнюю согласную
+# Остановки, где автоматическое сопоставление не узнаёт написание (Yokohama — Иокогама, Kras-no-yarsk', ошибки OCR) или место названо
+# в соседнем абзаце: человек указал точное написание и абзац, скрипт проверяет, что оно там действительно стоит.
+CONF = {f"{r['work']}:{r['pid']}:{r['place']}": (r['evidence_pid'], r['form_in_text']) for r in csv.DictReader(open(ROOT / 'pipeline/data/stops_confirmed.csv', encoding='utf-8'))}
+def confirmed(w, k):
+    c = CONF.get(k); return bool(c and c[1] in (para(w, c[0]) or ''))
 for w, v in REV.items():
     good_names = set()
     for s in v.get('stops', []):
@@ -160,7 +166,7 @@ for w, v in REV.items():
         forms = {s.get('name', '')} | ({PLC[s['place']]['name']} if s.get('place') in PLC else set())
         forms |= {conv(f) for f in list(forms) if f}
         forms |= {x for f in list(forms) for x in TOPO.get(fold(f).split(' (')[0], ())}   # написания из книг корпуса (Peking, Ourga, Kiachta)
-        if t and q and fold(q)[:60] in fold(t) and (named(q, forms) or named(t, forms)):
+        if t and q and fold(q)[:60] in fold(t) and (named(q, forms) or named(t, forms) or confirmed(w, k)):
             stops_ok.append(k); good_names |= {x for f in forms for x in re.findall(r'[А-ЯЁ][а-яё\-]+', f)}
         else: stops_bad.append(k)
     sm = v.get('summary') or ''

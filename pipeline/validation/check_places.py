@@ -86,6 +86,7 @@ def main():
     for w, v in REV.items():
         for s in v.get('stops', []):
             STOPS[str(s['place'])].append((w, s))
+    CONF = {f"{r['work']}:{r['pid']}:{r['place']}": (r['evidence_pid'], r['form_in_text']) for r in csv.DictReader(open(ROOT / 'pipeline/data/stops_confirmed.csv', encoding='utf-8'))}
     rows = []; keep = []
     for f in L['features']:
         fid = f['@id'].split('#', 1)[1]; src = f['properties']['src']; title = f['properties']['title']
@@ -111,7 +112,8 @@ def main():
                 t = para(w, p)
                 if t is None: why = f'абзац {w}:{p} не найден в тексте'; continue
                 if q and fold(q)[:60] not in fold(t): why = f'цитата не найдена в абзаце {w}:{p}'; continue
-                if named(q or t, forms2) or named(t, forms2):
+                c = CONF.get(f'{w}:{p}:{pid_place}')   # написание указано вручную (stops_confirmed.csv) и стоит в названном абзаце
+                if named(q or t, forms2) or named(t, forms2) or (c and c[1] in (para(w, c[0]) or '')):
                     st, ev, why = 'подтверждено', f'{w}:{p}', 'название есть в подтверждающем абзаце'; break
                 why = f'в абзаце {w}:{p} название не опознано автоматически'
         rows.append(dict(place=fid, title=title, src=src, status=st, evidence=ev, reason=why))
