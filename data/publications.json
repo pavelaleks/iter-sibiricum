@@ -28,6 +28,18 @@
   ]
  },
  {
+  "type": "article",
+  "status": "published",
+  "year": 2026,
+  "authors": "Алексеев П. В., Шарыпова В. С.",
+  "title": "Mediators of Encounter: Language, Guides, and Access to the Other in John Sheepshanks’ My Life in Mongolia and Siberia (1903)",
+  "venue": "Вестник КазНПУ им. Абая. Серия «Филологические науки»",
+  "pages": "№ 3 (97). С. 63–71",
+  "works": [
+   "sheepshanks1903"
+  ]
+ },
+ {
   "type": "conference",
   "status": "published",
   "year": 2026,
@@ -61,6 +73,19 @@
   "title_en": "Ethnic images of Siberia in P. T. Etherton’s travelogue *Across the Roof of the World*",
   "works": [
    "etherton1911"
+  ]
+ },
+ {
+  "type": "article",
+  "status": "published",
+  "year": 2025,
+  "authors": "Алексеев П. В.",
+  "title": "The Image of the Kazakh Steppe in Annette Meakin’s A Ribbon of Iron (1901)",
+  "venue": "Вестник КазНПУ им. Абая. Серия «Филологические науки»",
+  "pages": "№ 3 (93). С. 56–65",
+  "doi": "10.51889/2959-5657.2025.93.3.007",
+  "works": [
+   "meakin1901"
   ]
  },
  {
