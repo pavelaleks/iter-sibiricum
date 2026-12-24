@@ -9,7 +9,7 @@
 Вход: data/places.csv, data/place_mentions.csv, data/places_new.csv, data/works.csv,
 ../site/data/review/journeys_review.json. Выход в ../site/data/export/.
 """
-import csv, json, pathlib, collections, datetime
+import csv, json, pathlib, collections, datetime, itertools
 import pandas as pd
 import reverse_geocoder as rg
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -126,11 +126,15 @@ def am_split(C):
 for w, v in REV.items():
     if v.get('status') not in ('checked', 'verified') or not v['stops']: continue
     by = collections.defaultdict(list)
+    hid = 0; part = {}   # скрытая остановка разрывает линию, как на сайте
     for s in v['stops']:
-        if s.get('lat') is not None and f"{w}:{s.get('pid')}:{s.get('place')}" in VOK: by[s.get('journey', 1)].append(s)
+        if f"{w}:{s.get('pid')}:{s.get('place')}" not in VOK: hid += 1; continue
+        if s.get('lat') is not None: by[s.get('journey', 1)].append(s); part[id(s)] = hid
     for j, S in by.items():
         if len(S) < 2: continue
-        parts = am_split([[round(s['lon'], 4), round(s['lat'], 4)] for s in S])
+        runs = [list(g) for _, g in itertools.groupby(S, key=lambda s: part[id(s)])]
+        parts = [p for r in runs if len(r) > 1 for p in am_split([[round(s['lon'], 4), round(s['lat'], 4)] for s in r])]
+        if not parts: continue
         geom = dict(type='LineString', coordinates=parts[0]) if len(parts) == 1 else dict(type='MultiLineString', coordinates=parts)
         rf.append(dict(type='Feature', geometry=geom,
                        properties=dict(work=w, author=W.get(w, {}).get('author', ''), edition_year=W.get(w, {}).get('edition_year', ''), journey=j,

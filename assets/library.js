@@ -318,7 +318,7 @@ window.LibInit = (X) => {
     if (startBtn) startBtn.setAttribute('href', `#book-${toH(id)}-read`);
     if (r && r.stops.length > 1) {
       const el = document.getElementById('bkMap');
-      const xs = r.stops.map((s) => s[2]), ys = r.stops.map((s) => s[3]);
+      const xs = r.stops.map((s) => (s[2] < -100 ? s[2] + 360 : s[2])), ys = r.stops.map((s) => s[3]);
       const pad = (a, b, k) => [Math.min(...a) - k, Math.max(...a) + k];
       const [lx0, lx1] = pad(xs, xs, 4), [ly0, ly1] = pad(ys, ys, 3);
       try {
