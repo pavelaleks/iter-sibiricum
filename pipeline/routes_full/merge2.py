@@ -103,7 +103,19 @@ def ger(P):
     a,b=P; return rng_(a,(1,8))+rng_(b,(1,4))+rng_(a,(9,9))+rng_(b,(5,5))+rng_(a,(10,11))+rng_(b,(6,6))+rng_(a,(12,12))+rng_(b,(8,99))+rng_(a,(15,15))
 def ros(P):   # часть 1 тематическая: подробный путь от Новониколаевска в части 2
     a,b=P; return rng_(a,(1,15),(18,18))+rng_(b,(1,24))+rng_(a,(23,23))+rng_(b,(25,93))+rng_(a,(16,17))+rng_(b,(94,99))
-EDIT=dict(leroybeaulieu1900=ler,colquhoun1900=col,reid1899=rei,gerrare1903=ger,rosenberg1904=ros,norman1902=jj({},{}),bordeaux1904=jj({},{}),legras1899=jj({},{}),simpson1898=sim,boulangier1891=bou,gowing1889=jj({1:2,2:1},{1:2}),radloff1893=rad,niemojowski1883=nie,lansdell1883=lan,muller1882=mul,rose1837=rose,atkinson1858=atk,atkinson1860=jj({},{1:1},{1:4,2:5,3:6}),ujfalvy1879=ujf,castren1856=cas,vaydevaya1906=vay)
+def har(P):   # Сеул 1908 года — отдельная ранняя поездка; часть 2 по времени раньше части 1
+    a,b,c=P
+    for r in a+b+c: r['journey']=2
+    s=rng_(c,(1,1)); s[0]['journey']=1; return s+rng_(c,(2,2))+b+a
+def dre(P):
+    a,b=P; R=rng_(a,(1,27))+rng_(b,(1,9))+rng_(a,(31,33))+rng_(b,(10,99)); R=[r for r in R if r['journey']!=2]
+    for r in R: r['journey']={1:1,3:2,4:3}[r['journey']]
+    return R
+def per(P):
+    a,b=P; return rng_(a,(1,19))+rng_(b,(1,28))+rng_(a,(21,21))+rng_(b,(29,999))
+def car(P):
+    P[1]=[r for r in P[1] if n_(r)!=1]; return sum(P,[])
+EDIT=dict(harrison1910=har,drei1925=dre,perryayscough1914=per,carruthers1914=car,leroybeaulieu1900=ler,colquhoun1900=col,reid1899=rei,gerrare1903=ger,rosenberg1904=ros,norman1902=jj({},{}),bordeaux1904=jj({},{}),legras1899=jj({},{}),simpson1898=sim,boulangier1891=bou,gowing1889=jj({1:2,2:1},{1:2}),radloff1893=rad,niemojowski1883=nie,lansdell1883=lan,muller1882=mul,rose1837=rose,atkinson1858=atk,atkinson1860=jj({},{1:1},{1:4,2:5,3:6}),ujfalvy1879=ujf,castren1856=cas,vaydevaya1906=vay)
 def seam(R):
     out=[]
     for r in R:
@@ -118,6 +130,6 @@ def seam(R):
     return out
 if __name__=='__main__':
     for w in sys.argv[1:]:
-        ps=sorted((os.path.basename(f)[:-6] for f in glob.glob(f'out/{w}_*.jsonl')),key=lambda p:int(p.rsplit('_',1)[1])); X=[part(p) for p in ps]
+        ps=sorted((os.path.basename(f)[:-6] for f in glob.glob(f'out/{w}_[0-9]*.jsonl')),key=lambda p:int(p.rsplit('_',1)[1])); X=[part(p) for p in ps]
         R=EDIT.get(w,lambda P:sum(P,[]))([x[0] for x in X]); n=len(R); R=seam(R); C=sum((x[1] for x in X),collections.Counter())
         open(f'fin/{w}.jsonl','w').write('\n'.join(json.dumps(r,ensure_ascii=False) for r in R)+'\n'); print(w,'записей',len(R),'стыков',n-len(R),dict(collections.Counter(r['kind'] for r in R)),dict(C))
