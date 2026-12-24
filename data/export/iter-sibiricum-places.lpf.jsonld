@@ -20960,13 +20960,13 @@
    "properties": {
     "title": "Фыкалка",
     "src": "route_stop",
-    "coord_source": "estimate_manual",
-    "precision": "approx",
+    "coord_source": "geonames",
+    "precision": "",
     "fclasses": [
      "P"
     ],
     "ccodes": [
-     "KZ"
+     "RU"
     ]
    },
    "types": [
@@ -21013,12 +21013,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     84.05,
-     49.65
+     85.5836,
+     49.35643
     ],
-    "certainty": "less-certain"
+    "certainty": "certain"
    },
-   "links": []
+   "links": [
+    {
+     "type": "closeMatch",
+     "identifier": "gn:1524263"
+    }
+   ]
   },
   {
    "type": "Feature",
@@ -68176,60 +68181,6 @@
   },
   {
    "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-loktevka_river",
-   "properties": {
-    "title": "Локтевка",
-    "src": "route_stop",
-    "coord_source": "estimate",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1829"
-      },
-      "end": {
-       "latest": "1829"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Локтевка",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Carl Friedrich von Ledebour, 1829: «jewfa, und fünf Werft von Kolywan auch die Loftewfa auf Brüden»",
-       "@id": "https://iter-sibiricum.ru/#book-ledebour1829-p00173"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     81.47,
-     50.99
-    ],
-    "certainty": "less-certain"
-   },
-   "links": []
-  },
-  {
-   "type": "Feature",
    "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-suyota_stream",
    "properties": {
     "title": "Суёта (ручей), перевал через Гляден",
@@ -69394,65 +69345,6 @@
   },
   {
    "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-chesnokovka_mountain",
-   "properties": {
-    "title": "Чесноковка (гора)",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "P"
-    ],
-    "ccodes": [
-     "KZ"
-    ]
-   },
-   "types": [
-    {
-     "label": "населённый пункт"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1829"
-      },
-      "end": {
-       "latest": "1829"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Чесноковка (гора)",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Carl Friedrich von Ledebour, 1829: «denn ich fand diefen Berg nur 3615 Par. Fuß hoch»",
-       "@id": "https://iter-sibiricum.ru/#book-ledebour1829-p00291"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     83.73256,
-     49.8056
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:12433159"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
    "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-kryukovsky_mine",
    "properties": {
     "title": "Крюковский рудник",
@@ -69738,15 +69630,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     83.89431,
-     50.35844
+     83.81667,
+     50.4
     ],
     "certainty": "less-certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:12431662"
+     "identifier": "gn:1524927"
     }
    ]
   },
@@ -71759,65 +71651,6 @@
   },
   {
    "type": "Feature",
-   "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-korgon_mountains_northern_edge_of_the_pl",
-   "properties": {
-    "title": "Коргонские белки, северный край плато",
-    "src": "route_stop",
-    "coord_source": "geonames_ctx",
-    "precision": "",
-    "fclasses": [
-     "L"
-    ],
-    "ccodes": [
-     "RU"
-    ]
-   },
-   "types": [
-    {
-     "label": "местность / область"
-    }
-   ],
-   "when": {
-    "timespans": [
-     {
-      "start": {
-       "earliest": "1829"
-      },
-      "end": {
-       "latest": "1829"
-      }
-     }
-    ]
-   },
-   "names": [
-    {
-     "toponym": "Коргонские белки, северный край плато",
-     "lang": "ru",
-     "citations": [
-      {
-       "label": "Carl Friedrich von Ledebour, 1829: «Als ich diefe Höhe hinanritt, mar ich ganz ficher»",
-       "@id": "https://iter-sibiricum.ru/#book-ledebour1829-p00531"
-      }
-     ]
-    }
-   ],
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     84.4677,
-     50.7695
-    ],
-    "certainty": "less-certain"
-   },
-   "links": [
-    {
-     "type": "closeMatch",
-     "identifier": "gn:1502540"
-    }
-   ]
-  },
-  {
-   "type": "Feature",
    "@id": "https://iter-sibiricum.ru/data/export/iter-sibiricum-places.lpf.jsonld#route-southern_edge_of_the_korgon_plateau",
    "properties": {
     "title": "Южный край Коргонского плато",
@@ -72107,15 +71940,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     83.89431,
-     50.35844
+     83.58636,
+     50.33054
     ],
     "certainty": "less-certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:12431662"
+     "identifier": "gn:1524929"
     }
    ]
   },
@@ -72606,7 +72439,7 @@
      "T"
     ],
     "ccodes": [
-     "KZ"
+     "RU"
     ]
    },
    "types": [
@@ -72641,15 +72474,15 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     84.15398,
-     49.49995
+     85.76341,
+     49.57302
     ],
     "certainty": "less-certain"
    },
    "links": [
     {
      "type": "closeMatch",
-     "identifier": "gn:1534644"
+     "identifier": "gn:1521313"
     }
    ]
   },
