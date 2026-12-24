@@ -233,8 +233,30 @@ for wid, rs in ROUTES.items():
 def alt(u):
     rel = u.replace(BASE + 'en/', '').replace(BASE, '')
     return f'<xhtml:link rel="alternate" hreflang="ru" href="{BASE}{rel}"/><xhtml:link rel="alternate" hreflang="en" href="{BASE}en/{rel}"/>'
+# ---------- английская главная (/en/): читается без JavaScript; /en/#atlas… по-прежнему ведёт в приложение ----------
+_np = sum(len(v) for v in ROUTES.values())
+_langs = len({w['lang'] for w in works})
+_t = 'Siberia through the eyes of European travellers, 1800–1930'
+_d = f'Full texts of {len(works)} European travel books about Siberia (1800–1930) in {_langs} languages, an interactive atlas of their routes, profiles of the peoples they describe, and open data.'
+_sec = [('atlas', 'Atlas', f'routes of {len(ROUTES)} books and {_np} journeys, with a link from every stop to the paragraph that names it; maps of 1822 and 1914 can be laid underneath'),
+        ('peoples', 'Peoples', f'{len(groups)} peoples and groups: the names used in the sources, who describes them and where'),
+        ('library', 'Library', f'{len(works)} books to read online, with a permanent address for every paragraph'),
+        ('concordance', 'Concordance', 'search by word, people, place or meaning in all the texts'),
+        ('illustrations', 'Illustrations', 'engravings and photographs from the books'),
+        ('links', 'Networks', 'peoples mentioned together and books that rely on one another'),
+        ('analytics', 'Analytics', 'periods, themes and shared passages in the corpus'),
+        ('data', 'Data', 'datasets, licences and how to cite')]
+_b = f'<h1>{_t}</h1>\n<p>{e(_d)}</p>\n<a class="go" href="{{UP}}?lang=en">Open Iter Sibiricum</a>\n<h2>Sections</h2><ul>' \
+     + ''.join(f'<li><a href="{{UP}}?lang=en#{h}">{n}</a>: {e(x)}</li>' for h, n, x in _sec) + '</ul>\n<h2>Peoples</h2><p>' \
+     + ' · '.join(f'<a href="{{UP}}en/p/{toH(g["id"])}/">{e(gname(g, True))}</a>' for g in sorted(groups, key=lambda g: gname(g, True))) + '</p>\n<h2>Books</h2><ul>' \
+     + ''.join(f'<li><a href="{{UP}}en/b/{toH(w["id"])}/">{e(w["author"])}, {w["year"]}</a>: <i>{e(w.get("title_short") or w.get("title") or w["label"])}</i></li>' for w in sorted(works, key=lambda w: (w['year'], w['author']))) + '</ul>'
+_u = page('', True, _t, _d, _b, {'@context': 'https://schema.org', '@type': 'WebPage', 'name': _t, 'description': _d, 'url': BASE + 'en/', 'inLanguage': 'en', 'isPartOf': ISPART}, '')
+_f = ROOT / 'en/index.html'
+_f.write_text(_f.read_text(encoding='utf-8').replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<script>if (location.hash.length > 1) location.replace(\'../?lang=en\' + location.hash);</script>', 1), encoding='utf-8')
+
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
-      f'<url><loc>{BASE}</loc><lastmod>{TODAY}</lastmod><xhtml:link rel="alternate" hreflang="ru" href="{BASE}?lang=ru"/><xhtml:link rel="alternate" hreflang="en" href="{BASE}?lang=en"/><priority>1.0</priority></url>']
+      f'<url><loc>{BASE}</loc><lastmod>{TODAY}</lastmod><xhtml:link rel="alternate" hreflang="ru" href="{BASE}"/><xhtml:link rel="alternate" hreflang="en" href="{BASE}en/"/><priority>1.0</priority></url>',
+      f'<url><loc>{BASE}en/</loc><lastmod>{TODAY}</lastmod><xhtml:link rel="alternate" hreflang="ru" href="{BASE}"/><xhtml:link rel="alternate" hreflang="en" href="{BASE}en/"/></url>']
 sm += [f'<url><loc>{u}</loc><lastmod>{TODAY}</lastmod>{alt(u)}</url>' for u in urls]
 sm.append('</urlset>')
 (ROOT / 'sitemap.xml').write_text('\n'.join(sm) + '\n', encoding='utf-8')

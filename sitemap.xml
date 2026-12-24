@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-<url><loc>https://iter-sibiricum.ru/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://iter-sibiricum.ru/?lang=ru"/><xhtml:link rel="alternate" hreflang="en" href="https://iter-sibiricum.ru/?lang=en"/><priority>1.0</priority></url>
+<url><loc>https://iter-sibiricum.ru/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://iter-sibiricum.ru/"/><xhtml:link rel="alternate" hreflang="en" href="https://iter-sibiricum.ru/en/"/><priority>1.0</priority></url>
+<url><loc>https://iter-sibiricum.ru/en/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://iter-sibiricum.ru/"/><xhtml:link rel="alternate" hreflang="en" href="https://iter-sibiricum.ru/en/"/></url>
 <url><loc>https://iter-sibiricum.ru/b/kotzebue1802/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://iter-sibiricum.ru/b/kotzebue1802/"/><xhtml:link rel="alternate" hreflang="en" href="https://iter-sibiricum.ru/en/b/kotzebue1802/"/></url>
 <url><loc>https://iter-sibiricum.ru/en/b/kotzebue1802/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://iter-sibiricum.ru/b/kotzebue1802/"/><xhtml:link rel="alternate" hreflang="en" href="https://iter-sibiricum.ru/en/b/kotzebue1802/"/></url>
 <url><loc>https://iter-sibiricum.ru/b/cochrane1829/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://iter-sibiricum.ru/b/cochrane1829/"/><xhtml:link rel="alternate" hreflang="en" href="https://iter-sibiricum.ru/en/b/cochrane1829/"/></url>
