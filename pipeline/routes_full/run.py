@@ -8,6 +8,7 @@ for w,v in d.items():
     for s in v['stops']:
         if s['lat'] is not None: KN[stem(s['name'])].append((s['lat'],s['lon'],'site',s['name'],w,s.get('coord_source') or ''))
 for p in json.load(open(S+'data/places.json')): KN[stem(p['name'])].append((p['lat'],p['lon'],'site',p['name'],'',p['coord']))
+US={'niedieck1909','meakin1901'}
 POP={'P':0,'H':1,'T':1,'S':2,'L':2}
 def cands(w,r):
     C={}
@@ -23,19 +24,22 @@ def cands(w,r):
         for i in I.get(k,())[:4000]:
             g=rows[i]
             if g[6]=='US' and g[2]<51 and g[5]<100000: continue
-            if w!='niedieck1909' and g[6] in('US','CA'): continue
+            if w not in US and g[6] in('US','CA'): continue
             if '(historical)' in g[1]: continue
             nm=r['place_ru'].lower(); water=bool(re.match(r'(р\.|река|оз|озеро)',nm)); 
             pen=10+t*15
             if g[4]=='P': pen+= (60 if water else 0) - min(30,(len(str(g[5]))-1)*6 if g[5] else 0)
+            if g[4]=='P' and g[5]>=50000 and core(g[1]).replace(' ','') and any(stem(x)==k for x in (r['place_ru'],r['place_en'])) : pen-=110
+            elif g[4]=='P': pass
             elif g[4]=='H': pen+= 0 if water else 45
             else: pen+=35
             key=(round(g[2],3),round(g[3],3)); v=(pen,f'geonames:{g[0]}|{g[1]}|{g[4]}',g[2],g[3])
             if key not in C or v<C[key]: C[key]=v
     return sorted(C.values())[:1500]
 RIV=re.compile(r'(^|[ ,(])(р\.|река|переправ|перевоз|брод)|^(Обь|Иртыш|Кама|Волга|Лена|Енисей|Ангара|Томь|Кан|Алдан|Амга|Анга|Омь|Кута|Тобол|Тура|Чарыш|Талица|Уба|Ока)(,| \(|$)',re.I)
+AREA=re.compile(r'(^|[ ,(])(степь|степи|море|хребет|пролив|губа|лиман|пустыня|архипелаг|острова|истоки|водораздел|полуостров|протока|граница|берег)([ ,)]|$)|Уральск(ие|ий) (горы|хребет|перевал)|через Урал|^Урал$|^Ямал|^(озеро )?Байкал( \((?!стан)|$)|Онежское озеро|Курляндия|Жмудь|Каттегат|Темз|лагерь|^земля ',re.I)
 def solve(w,R,ban):
-    CC=[[] if any(r['place_ru'].startswith(b) for b in ban) or (RIV.search(r['place_ru']) and not re.match('усть',r['place_ru'].lower())) else cands(w,r) for r in R]; SK={'high':230,'medium':190,'low':150}
+    CC=[[] if any(r['place_ru'].startswith(b) for b in ban) or AREA.search(r['place_ru']) or (RIV.search(r['place_ru']) and not re.match('усть',r['place_ru'].lower())) else cands(w,r) for r in R]; SK={'high':230,'medium':190,'low':150}
     # DP: выбрать кандидата или пропуск; цена = расстояние между соседними выбранными *a + штраф
     import numpy as np
     prev=[(0,None,None,None)]  # (cost,lat,lon,back)
@@ -60,11 +64,12 @@ def solve(w,R,ban):
     s=min(live,key=lambda s:s['c']); out=[]
     while s['back'] is not None: out.append(s['pick']); s=s['back']
     return out[::-1],CC
+EXTRA=json.load(open('extra_ban.json')) if __import__('os').path.exists('extra_ban.json') else {}
 if __name__=='__main__':
     for w in sys.argv[1:]:
         R=[json.loads(l) for l in open(f'../fin/{w}.jsonl')]
         BAN={'hill1854':['Невьянск (','Наплавной мост'],'ledebour1829':[],'cochrane1829':['Гульбен'],'niedieck1909':['Медвежье','Онгар','Клерк'],'seebohm1882':['Ермак','Васильев']}
-        pk,CC=solve(w,R,BAN[w]); last=None; n=0
+        pk,CC=solve(w,R,BAN.get(w,[])+EXTRA.get(w,[])); last=None; n=0
         for r,p,C in zip(R,pk,CC):
             r['lat'],r['lon'],r['geo']=(round(p[2],5),round(p[3],5),p[1]) if p else (None,None,'')
             r['ncand']=len(C); r['exact']=False

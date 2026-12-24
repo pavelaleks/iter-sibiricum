@@ -4,6 +4,7 @@ ROOT=pathlib.Path(__file__).resolve().parents[2]
 F=[('ledebour1829','00173','Локтевка',None),('ledebour1829','00198','Убинск',None),('ledebour1829','00291','Чесноковка',None),('ledebour1829','00531','Коргонские',None),
 ('ledebour1829','00317','Быструха (Уб',(50.4,83.81667,1524927,'geonames_ctx')),('ledebour1829','00546','Быструха',(50.33054,83.58636,1524929,'geonames_ctx')),
 ('ledebour1829','00614','Хребет Листвяга',(49.57302,85.76341,1521313,'geonames_ctx')),
+('ledebour1829','00480','Крестовая гора',(50.29559,83.74274,12199992,'geonames_ctx')),('ledebour1829','00482','Крестовая гора',(50.29559,83.74274,12199992,'geonames_ctx')),('ledebour1829','00552','Крестовая гора',(50.29559,83.74274,12199992,'geonames_ctx')),
 ('ledebour1829',None,'Фыкалка',(49.35643,85.5836,1524263,'geonames')),('radloff1893',None,'Фыкалка',(49.35643,85.5836,1524263,'geonames'))]
 R=ROOT/'data/review/journeys_review.json'; D=json.loads(R.read_text()); ch={}
 for w,pid,n,c in F:
@@ -15,6 +16,8 @@ for w,pid,n,c in F:
             if c: s['coord_source']=c[3]; s['ref']=f'geonames:{c[2]}'
             ch[s['place']]=c
     print(w,n,k)
+for v in D.values():   # записи с низкой уверенностью на сайте не показываем
+    v['stops']=[s for s in v['stops'] if s.get('sure')!='low']
 R.write_text(json.dumps(D,ensure_ascii=False,separators=(',',':')))
 live={s['place'] for v in D.values() for s in v['stops'] if s.get('lat') is not None}
 P=ROOT/'pipeline/data/places_new.csv'; rows=list(csv.DictReader(open(P,encoding='utf-8'))); H=list(rows[0]); print(H); out=[]
