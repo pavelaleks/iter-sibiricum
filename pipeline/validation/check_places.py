@@ -112,8 +112,8 @@ def main():
                 t = para(w, p)
                 if t is None: why = f'абзац {w}:{p} не найден в тексте'; continue
                 if q and fold(q)[:60] not in fold(t): why = f'цитата не найдена в абзаце {w}:{p}'; continue
-                c = CONF.get(f'{w}:{p}:{pid_place}')   # написание указано вручную (stops_confirmed.csv) и стоит в названном абзаце
-                if named(q or t, forms2) or named(t, forms2) or (c and c[1] in (para(w, c[0]) or '')):
+                c = CONF.get(f'{w}:{p}:{pid_place}') or (s.get('form_pid'), s.get('form') or '\0')   # написание указано вручную (stops_confirmed.csv) и стоит в названном абзаце
+                if named(q or t, forms2) or named(t, forms2) or (c and re.sub(r'\s+', ' ', c[1]) in re.sub(r'\s+', ' ', para(w, c[0]) or '')):
                     st, ev, why = 'подтверждено', f'{w}:{p}', 'название есть в подтверждающем абзаце'; break
                 why = f'в абзаце {w}:{p} название не опознано автоматически'
         rows.append(dict(place=fid, title=title, src=src, status=st, evidence=ev, reason=why))

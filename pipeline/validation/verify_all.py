@@ -155,8 +155,11 @@ def in_book(word, P):
 # Остановки, где автоматическое сопоставление не узнаёт написание (Yokohama — Иокогама, Kras-no-yarsk', ошибки OCR) или место названо
 # в соседнем абзаце: человек указал точное написание и абзац, скрипт проверяет, что оно там действительно стоит.
 CONF = {f"{r['work']}:{r['pid']}:{r['place']}": (r['evidence_pid'], r['form_in_text']) for r in csv.DictReader(open(ROOT / 'pipeline/data/stops_confirmed.csv', encoding='utf-8'))}
+# сплошное чтение (pipeline/routes_full): написание в книге и его абзац записаны у самой остановки
+FORM = {f"{w}:{s['pid']}:{s['place']}": (s['form_pid'], s['form']) for w, v in REV.items() for s in v.get('stops', []) if s.get('form')}
+sp = lambda t: re.sub(r'\s+', ' ', t)
 def confirmed(w, k):
-    c = CONF.get(k); return bool(c and c[1] in (para(w, c[0]) or ''))
+    c = CONF.get(k) or FORM.get(k); return bool(c and c[1] and sp(c[1]) in sp(para(w, c[0]) or ''))
 for w, v in REV.items():
     good_names = set()
     for s in v.get('stops', []):

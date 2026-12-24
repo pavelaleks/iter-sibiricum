@@ -142,7 +142,7 @@ for w, v in REV.items():
                                        status_ru='подтверждён экспертом' if v['status'] == 'verified' else 'восстановлен автоматически, остановки сверены с текстом автоматически',
                                        status_en='verified by an expert' if v['status'] == 'verified' else 'reconstructed automatically; stops checked against the text automatically',
                                        stops=[dict(name=s['name'], place=s['place'], paragraph=f"{BASE}#book-{w.replace('_', '-')}-p{s['pid']}" if s.get('pid') else None,
-                                                   approx=str(s.get('coord_source', '')).startswith('estimate')) for s in S])))
+                                                   approx=str(s.get('coord_source', '')).startswith('estimate') or str(s.get('coord_source', '')).endswith('_ctx'), **({'kind': s['kind'], 'date': s.get('date', '')} if s.get('kind') else {})) for s in S])))
 json.dump(dict(type='FeatureCollection', name='Iter Sibiricum: маршруты травелогов', license='CC BY-NC 4.0', features=rf),
           open(OUT / 'iter-sibiricum-routes.geojson', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('мест:', len(feats), '| из них газеттир', len(PL), '| маршрутов (поездок):', len(rf))

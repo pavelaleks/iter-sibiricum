@@ -67,6 +67,10 @@ if __name__=='__main__':
         pk,CC=solve(w,R,BAN[w]); last=None; n=0
         for r,p,C in zip(R,pk,CC):
             r['lat'],r['lon'],r['geo']=(round(p[2],5),round(p[3],5),p[1]) if p else (None,None,'')
-            r['ncand']=len(C)
+            r['ncand']=len(C); r['exact']=False
+            if p and p[1].startswith('geonames:'):
+                names={core(x) for x in (r['place_ru'],r.get('modern') or '',r['place_en']) if x}
+                i=int(p[1].split(':')[1].split('|')[0]); near=[c for c in C if c[1].startswith('geonames') and '|P' in c[1] and km((c[2],c[3]),(p[2],p[3]))<150 and c[1]!=p[1]]
+                r['exact']=(core(p[1].split('|')[1]) in names or any(stem(x)==stem(p[1].split('|')[1]) for x in (r['place_en'],))) and '|P' in p[1] and not near
         json.dump(R,open(f'../fin/{w}_geo.json','w'),ensure_ascii=False,indent=0)
         print(w,len(R),'с координатами',sum(r['lat'] is not None for r in R),'без',sum(r['lat'] is None for r in R))

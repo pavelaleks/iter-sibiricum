@@ -1314,3 +1314,6 @@ nav.menu .ico-nav{margin-right:4px;width:16px;height:16px;vertical-align:-3px}
 .a2-time{margin:6px 0 0}.a2-stage{margin-top:8px}
 @media (min-width:861px){.a2-ctl select{max-width:230px}.a2-ctl select,.a2-ctl button,.a2-row2 button,.a2-play{min-height:36px;padding-block:5px}}
 .a2-about .lede{font-size:16.5px;line-height:1.5;max-width:78ch}
+.a2-unc .k2,.a2-unc .k1,.a2-unc .k0{background:var(--ink)}.a2-unc .k1{width:8px;height:8px}.a2-unc .k0{width:6px;height:6px;background:var(--paper);box-shadow:0 0 0 1.2px var(--ink)}
+.a2-stops .k-passed .lnk{color:var(--mute)}.a2-stops .k-stay .lnk{font-weight:600}
+.bk-stops summary{cursor:pointer;font-size:14px;color:var(--acc2)}.bk-stops ol{max-height:420px;overflow:auto;padding-left:3em}
