@@ -1,6 +1,6 @@
 # Проверка данных сайта по текстам
 
-Дата: 2026-12-23. Скрипт: `pipeline/validation/verify_all.py`. Белый список: `data/verification.json`.
+Дата: 2026-12-24. Скрипт: `pipeline/validation/verify_all.py`. Белый список: `data/verification.json`.
 
 | проверка | итог | примечание |
 |---|---|---|
