@@ -154,21 +154,17 @@ route-samara,Самара,route_stop,подтверждено,tytgat1901:00198,�
 route-pokrovka,Покровка (на Амуре),route_stop,подтверждено,tytgat1901:00480,название есть в подтверждающем абзаце
 route-aigun,Айгунь,route_stop,подтверждено,tytgat1901:00538,название есть в подтверждающем абзаце
 route-kamen_rybolov,Камень-Рыболов (оз. Ханка),route_stop,подтверждено,wenyon1896:00239,название есть в подтверждающем абзаце
-route-hakodate,Хакодате,route_stop,подтверждено,bergman1927:00114,название есть в подтверждающем абзаце
-route-kamchatka_south_coast,южный берег Камчатки (место крушения),route_stop,подтверждено,bergman1927:00130,название есть в подтверждающем абзаце
+route-hakodate,Хакодате,route_stop,подтверждено,bergman1927:00123,название есть в подтверждающем абзаце
 route-semlyachik,Семлячик (рыбалка),route_stop,подтверждено,bergman1927:00207,название есть в подтверждающем абзаце
-route-ust_kamchatsk,Усть-Камчатск,route_stop,подтверждено,bergman1927:00222,название есть в подтверждающем абзаце
-route-nizhnekamchatsk,Нижнекамчатск,route_stop,подтверждено,bergman1927:00310,название есть в подтверждающем абзаце
+route-ust_kamchatsk,Усть-Камчатск,route_stop,подтверждено,bergman1927:00218,название есть в подтверждающем абзаце
+route-nizhnekamchatsk,Нижнекамчатск,route_stop,подтверждено,bergman1927:00307,название есть в подтверждающем абзаце
 route-kamaki,Камаки,route_stop,подтверждено,bergman1927:00338,название есть в подтверждающем абзаце
-route-chapino,Чапино,route_stop,подтверждено,bergman1927:00472,название есть в подтверждающем абзаце
 route-kirganik,Кирганик,route_stop,подтверждено,bergman1927:00477,название есть в подтверждающем абзаце
 route-koryaki,Коряки,route_stop,подтверждено,kittlitz1858:00926,название есть в подтверждающем абзаце
-route-savoiko,Савойко,route_stop,подтверждено,bergman1927:00514,название есть в подтверждающем абзаце
-route-tolbachik,Толбачик,route_stop,подтверждено,bergman1927:00585,название есть в подтверждающем абзаце
-route-lamut_camps,ламутские стойбища в горах к западу от Козыревска,route_stop,подтверждено,bergman1927:00626,название есть в подтверждающем абзаце
+route-tolbachik,Толбачик,route_stop,подтверждено,bergman1927:00464,название есть в подтверждающем абзаце
 route-kresti,Кресты,route_stop,подтверждено,kittlitz1858:01101,название есть в подтверждающем абзаце
 route-elovka,Еловка,route_stop,подтверждено,bergman1927:00804,название есть в подтверждающем абзаце
-route-sedanka,Седанка,route_stop,подтверждено,bergman1927:00825,название есть в подтверждающем абзаце
+route-sedanka,Седанка,route_stop,подтверждено,bergman1927:00831,название есть в подтверждающем абзаце
 route-belogolovoe,Белоголовое,route_stop,подтверждено,bergman1927:00914,название есть в подтверждающем абзаце
 route-monomakhovo,Мономахово,route_stop,подтверждено,bergman1927:00926,название есть в подтверждающем абзаце
 route-dorpat,Дерпт (Тарту),route_stop,подтверждено,ledebour1829:00115,название есть в подтверждающем абзаце
@@ -218,7 +214,6 @@ route-kamenskoe,Каменское (Kammina),route_stop,подтверждено
 route-tauisk,Тауйск,route_stop,подтверждено,dobell1830:00761,название есть в подтверждающем абзаце
 route-telma,Тельминская фабрика,route_stop,подтверждено,dobell1830:01799,название есть в подтверждающем абзаце
 route-kungur,Кунгур,route_stop,подтверждено,dobell1830:01860,название есть в подтверждающем абзаце
-route-tannu_ola,хребет Танну-Ола,route_stop,подтверждено,ossendowski1922:00298,название есть в подтверждающем абзаце
 route-sharasume,"Шара-Сумэ (Алтай, Китай)",route_stop,подтверждено,carruthers1914:01555,название есть в подтверждающем абзаце
 route-chuguchak,Чугучак,route_stop,подтверждено,carruthers1914:01586,название есть в подтверждающем абзаце
 route-dzungarian_gate,Джунгарские ворота,route_stop,подтверждено,carruthers1914:01600,название есть в подтверждающем абзаце
@@ -258,16 +253,16 @@ route-ude,"Удэ (телеграфная станция, Гоби)",route_stop,
 route-tuerin,Туэрин (телеграфная станция),route_stop,подтверждено,perryayscough1914:00463,название есть в подтверждающем абзаце
 route-uliastai,Улясутай,route_stop,подтверждено,perryayscough1914:00836,название есть в подтверждающем абзаце
 route-altaiskoe,Алтайское,route_stop,подтверждено,radloff1893:00175,название есть в подтверждающем абзаце
-route-kamenets_podolsk,Каменец-Подольский,route_stop,подтверждено,grondijs1922:00956,название есть в подтверждающем абзаце
+route-kamenets_podolsk,Каменец-Подольский,route_stop,подтверждено,grondijs1922:00575,название есть в подтверждающем абзаце
 route-kupiansk,Купянск,route_stop,подтверждено,grondijs1922:01122,название есть в подтверждающем абзаце
-route-sterlitamak,Стерлитамак,route_stop,подтверждено,grondijs1922:02053,название есть в подтверждающем абзаце
-route-iglino,Иглино,route_stop,подтверждено,grondijs1922:02129,название есть в подтверждающем абзаце
-route-chishmy_chakcha,ст. Шакша,route_stop,подтверждено,grondijs1922:02223,название есть в подтверждающем абзаце
-route-krasnoufimsk,Красноуфимск,route_stop,подтверждено,grondijs1922:02296,название есть в подтверждающем абзаце
-route-bisert,Бисерть,route_stop,подтверждено,grondijs1922:02416,название есть в подтверждающем абзаце
+route-sterlitamak,Стерлитамак,route_stop,подтверждено,grondijs1922:02070,название есть в подтверждающем абзаце
+route-iglino,Иглино,route_stop,подтверждено,grondijs1922:02135,название есть в подтверждающем абзаце
+route-krasnoufimsk,Красноуфимск,route_stop,подтверждено,grondijs1922:02288,название есть в подтверждающем абзаце
+route-bisert,Бисерть,route_stop,подтверждено,rose1837:00564,название есть в подтверждающем абзаце
 route-kalmanka,Калманка,route_stop,подтверждено,ledebour1829:00146,название есть в подтверждающем абзаце
 route-shilka_river,р. Шилка,route_stop,подтверждено,tytgat1901:00422,название есть в подтверждающем абзаце
-route-zilovo,Зилово,route_stop,подтверждено,grondijs1922:02743,название есть в подтверждающем абзаце
+route-zilovo,Зилово,route_stop,подтверждено,grondijs1922:02740,название есть в подтверждающем абзаце
+route-sinuiju,"Синыйджу (New Wiju), Корея",route_stop,подтверждено,cipolla1919:00463,название есть в подтверждающем абзаце
 route-andong,Аньдун (Antung),route_stop,подтверждено,harrison1910:00903,название есть в подтверждающем абзаце
 route-changchun,Чанчунь,route_stop,подтверждено,perryayscough1914:00769,название есть в подтверждающем абзаце
 route-bestyakh,Бестях (Bestach),route_stop,подтверждено,gsimpson1847:00987,название есть в подтверждающем абзаце
@@ -313,33 +308,23 @@ route-khatanga,Хатангское (Katangskoie),route_stop,подтвержд�
 route-dudinka,Дудинка,route_stop,подтверждено,stadling1901:00682,название есть в подтверждающем абзаце
 route-yasnaya,Ясная Поляна,route_stop,подтверждено,stadling1901:00715,название есть в подтверждающем абзаце
 route-stariy_ostrog,Старый Острог,route_stop,подтверждено,kittlitz1858:00919,название есть в подтверждающем абзаце
-route-magerøya,о. Магерёйа / Нордкап (Норвегия),route_stop,подтверждено,heller1930:00035,название есть в подтверждающем абзаце
-route-vaygach,о. Вайгач (бухта Варнека),route_stop,подтверждено,heller1930:00479,название есть в подтверждающем абзаце
-route-igarka,Игарка,route_stop,подтверждено,heller1930:00277,название есть в подтверждающем абзаце
-route-podkamennaya,устье Подкаменной Тунгуски,route_stop,подтверждено,heller1930:00510,название есть в подтверждающем абзаце
+route-igarka,Игарка,route_stop,подтверждено,heller1930:00220,название есть в подтверждающем абзаце
+route-podkamennaya,устье Подкаменной Тунгуски,route_stop,подтверждено,seebohm1882:01015,название есть в подтверждающем абзаце
 route-nome,Ном (Аляска),route_stop,подтверждено,niedieck1909:00668,название есть в подтверждающем абзаце
 route-tsuruga,Цуруга,route_stop,подтверждено,scarfoglio1909:00771,название есть в подтверждающем абзаце
 route-qiqihar,Цицикар,route_stop,подтверждено,bordeaux1904:00765,название есть в подтверждающем абзаце
 route-okhansk,Оханск,route_stop,подтверждено,joest1883:01413,название есть в подтверждающем абзаце
+route-karatuz,Каратуз,route_stop,подтверждено,ossendowski1922:00194,название есть в подтверждающем абзаце
 route-tatar_strait,Татарский пролив,route_stop,подтверждено,tronson1859:00970,название есть в подтверждающем абзаце
 route-sea_okhotsk,Охотское море,route_stop,подтверждено,hill1854:03489,название есть в подтверждающем абзаце
-route-sifkova,Сифкова (тайга на Енисее),route_stop,подтверждено,ossendowski1922:00168,название есть в подтверждающем абзаце
 route-minusinsk_steppe,Минусинские степи,route_stop,подтверждено,jefferson1897:00472,название есть в подтверждающем абзаце
-route-tuba,устье р. Тубы,route_stop,подтверждено,ossendowski1922:00188,название есть в подтверждающем абзаце
-route-sayan_algiak,"перевал через Саян, р. Алгияк",route_stop,подтверждено,ossendowski1922:00224,название есть в подтверждающем абзаце
-route-seybi,р. Сейба (Урянхай),route_stop,подтверждено,ossendowski1922:00271,название есть в подтверждающем абзаце
-route-soyot_prince,ставка сойотского князя,route_stop,подтверждено,ossendowski1922:00350,название есть в подтверждающем абзаце
-route-teri_nor,оз. Тери-Нур,route_stop,подтверждено,ossendowski1922:00355,название есть в подтверждающем абзаце
-route-khatgal,Хатгал (у Косогола),route_stop,подтверждено,ossendowski1922:00387,название есть в подтверждающем абзаце
-route-muren,Мурэн,route_stop,подтверждено,ossendowski1922:00652,название есть в подтверждающем абзаце
-route-narabanchi,монастырь Нарабанчи,route_stop,подтверждено,ossendowski1922:00712,название есть в подтверждающем абзаце
-route-zain_shabi,Заин-Шаби,route_stop,подтверждено,ossendowski1922:00831,название есть в подтверждающем абзаце
-route-vereshchagino,Верещагино (штаб Пепеляева),route_stop,подтверждено,lasies1920:00437,название есть в подтверждающем абзаце
+route-narabanchi,монастырь Нарабанчи,route_stop,подтверждено,ossendowski1922:00409,название есть в подтверждающем абзаце
+route-vereshchagino,Верещагино (штаб Пепеляева),route_stop,подтверждено,lasies1920:00874,название есть в подтверждающем абзаце
 route-shebalino,Шебалино,route_stop,подтверждено,radloff1893:00187,название есть в подтверждающем абзаце
 route-chibit,Чибит,route_stop,подтверждено,perryayscough1914:00971,название есть в подтверждающем абзаце
 route-kurai,Курай (обратный путь),route_stop,подтверждено,perryayscough1914:00964,название есть в подтверждающем абзаце
 route-valdai,Валдай,route_stop,подтверждено,hansteen1857:00131,название есть в подтверждающем абзаце
-route-rostov,Ростов-на-Дону,route_stop,подтверждено,fuchs1925:00158,название есть в подтверждающем абзаце
+route-rostov,Ростов-на-Дону,route_stop,подтверждено,grondijs1922:01144,название есть в подтверждающем абзаце
 route-tiflis,Тифлис,route_stop,подтверждено,fuchs1925:00165,название есть в подтверждающем абзаце
 route-julfa,Джульфа,route_stop,подтверждено,fuchs1925:00168,название есть в подтверждающем абзаце
 route-tabriz,Тебриз,route_stop,подтверждено,fuchs1925:00171,название есть в подтверждающем абзаце
@@ -375,8 +360,8 @@ route-penza,Пенза,route_stop,подтверждено,hansteen1857:00853,н
 route-manchuria_st,станция Маньчжурия,route_stop,подтверждено,ronaldshay1904:01231,название есть в подтверждающем абзаце
 route-tokyo,Токио,route_stop,подтверждено,tytgat1901:01454,название есть в подтверждающем абзаце
 route-tromso,Тромсё,route_stop,подтверждено,lethbridge1915:01000,название есть в подтверждающем абзаце
-route-honningsvag,Хоннингсвог,route_stop,подтверждено,nansen1914_no:00252,название есть в подтверждающем абзаце
-route-karaulnoe,Караульное,route_stop,подтверждено,nansen1914_no:00888,название есть в подтверждающем абзаце
+route-honningsvag,Хоннингсвог,route_stop,подтверждено,heller1930:00035,название есть в подтверждающем абзаце
+route-karaulnoe,Караульное,route_stop,подтверждено,heller1930:00224,название есть в подтверждающем абзаце
 route-kureika,Курейка,route_stop,подтверждено,nansen1914_no:01061,название есть в подтверждающем абзаце
 route-pogranichny,Пограничная,route_stop,подтверждено,fraser1902:01502,название есть в подтверждающем абзаце
 route-taldan,ст. Талдан,route_stop,подтверждено,nansen1914_no:01826,название есть в подтверждающем абзаце
@@ -417,7 +402,7 @@ route-sybille_bay,бухта Сибилл (Приморье),route_stop,подт
 route-cape_elizabeth,мыс Елизаветы (север Сахалина),route_stop,подтверждено,whittingham1856:00533,название есть в подтверждающем абзаце
 route-vilyuisk,Вилюйск,route_stop,подтверждено,marsden1892:00511,название есть в подтверждающем абзаце
 route-srednevilyuisk,Средневилюйск,route_stop,подтверждено,marsden1892:00607,название есть в подтверждающем абзаце
-route-golchikha,Гольчиха,route_stop,подтверждено,seebohm1882:00821,название есть в подтверждающем абзаце
+route-golchikha,Гольчиха,route_stop,подтверждено,heller1930:00217,название есть в подтверждающем абзаце
 route-pest,Пешт,route_stop,подтверждено,piotrowski1863:00100,название есть в подтверждающем абзаце
 route-pavda,Павда,route_stop,подтверждено,piotrowski1863:00474,название есть в подтверждающем абзаце
 route-kargopol,Каргополь,route_stop,подтверждено,piotrowski1863:00581,название есть в подтверждающем абзаце
@@ -425,8 +410,8 @@ route-vytegra,Вытегра,route_stop,подтверждено,piotrowski1863:
 route-instow,Инстоу/Эпплдор (Девон),route_stop,подтверждено,peel1894:00136,название есть в подтверждающем абзаце
 route-hammerfest,Хаммерфест,route_stop,подтверждено,peel1894:00174,название есть в подтверждающем абзаце
 route-vardo,Вардё,route_stop,подтверждено,peel1894:00188,название есть в подтверждающем абзаце
-route-yugorstrait,Югорский Шар (у о. Вайгач),route_stop,подтверждено,patursson1901:00844,название есть в подтверждающем абзаце
-route-khabarova,Хабарово (Югорский Шар),route_stop,подтверждено,peel1894:00252,название есть в подтверждающем абзаце
+route-yugorstrait,Югорский Шар (у о. Вайгач),route_stop,подтверждено,heller1930:00039,название есть в подтверждающем абзаце
+route-khabarova,Хабарово (Югорский Шар),route_stop,подтверждено,heller1930:00046,название есть в подтверждающем абзаце
 route-solombala,Соломбала (Архангельск),route_stop,подтверждено,lethbridge1915:00281,название есть в подтверждающем абзаце
 route-dundee,Данди,route_stop,подтверждено,peel1894:00552,название есть в подтверждающем абзаце
 route-srinagar,Сринагар,route_stop,подтверждено,etherton1911:00265,название есть в подтверждающем абзаце
@@ -436,7 +421,7 @@ route-yarkand,Яркенд,route_stop,подтверждено,carruthers1914:02
 route-kashgar,Кашгар,route_stop,подтверждено,carruthers1914:02141,название есть в подтверждающем абзаце
 route-aksu,Аксу,route_stop,подтверждено,carruthers1914:02141,название есть в подтверждающем абзаце
 route-kuchar,Куча,route_stop,подтверждено,etherton1911:00884,название есть в подтверждающем абзаце
-route-peschanka,лагерь военнопленных Песчанка (под Читой),route_stop,подтверждено,wlad1918:00333,название есть в подтверждающем абзаце
+route-peschanka,лагерь военнопленных Песчанка (под Читой),route_stop,подтверждено,wlad1918:00313,название есть в подтверждающем абзаце
 route-honolulu,Гонолулу,route_stop,подтверждено,gsimpson1847:00077,название есть в подтверждающем абзаце
 route-emma_harbour,"бухта Эммы (бухта Провидения), зимовка «Plover»",route_stop,подтверждено,hooper1853:00178,название есть в подтверждающем абзаце
 route-kaygwan,Кайгван (чукотское селение),route_stop,подтверждено,hooper1853:00269,название есть в подтверждающем абзаце
@@ -454,10 +439,7 @@ route-Aleksandrovsk_Sakh,Александровский пост (Сахалин
 route-Derbinskoe,Дербинское (Сахалин),route_stop,подтверждено,hawes1903:01178,название есть в подтверждающем абзаце
 route-Rykovskoe,Рыковское (Сахалин),route_stop,подтверждено,hawes1903:01878,название есть в подтверждающем абзаце
 route-Due,Дуэ (Сахалин),route_stop,подтверждено,bordeaux1904:00659,название есть в подтверждающем абзаце
-route-Manchuria_station,станция Маньчжурия,route_stop,подтверждено,cipolla1919:00224,название есть в подтверждающем абзаце
-route-Karymskaya,Карымская,route_stop,подтверждено,cipolla1919:00201,название есть в подтверждающем абзаце
 route-Syzran,Сызрань,route_stop,подтверждено,hawes1903:02330,название есть в подтверждающем абзаце
-route-Riga,Рига,route_stop,подтверждено,cipolla1919:00040,название есть в подтверждающем абзаце
 route-Posolskoe,Посольское (Байкал),route_stop,подтверждено,atkinson1860:02043,название есть в подтверждающем абзаце
 route-Makovskoe,Маковское,route_stop,подтверждено,castren1856:00943,название есть в подтверждающем абзаце
 route-Shusha,Шуша (Шушенское),route_stop,подтверждено,castren1856:01514,название есть в подтверждающем абзаце
@@ -465,9 +447,8 @@ route-NerchinskyZavod,Нерчинский завод,route_stop,подтвер�
 route-Kureika,устье Курейки,route_stop,подтверждено,seebohm1882:00352,название есть в подтверждающем абзаце
 route-Monastyrskoe,Свято-Троицкий монастырь (Монастырское/Туруханск),route_stop,подтверждено,nansen1914:01101,название есть в подтверждающем абзаце
 route-Sumarokovo,Сумароково,route_stop,подтверждено,hansteen1857:00636,название есть в подтверждающем абзаце
-route-Vorogovo,Ворогово,route_stop,подтверждено,nansen1914_no:01290,название есть в подтверждающем абзаце
+route-Vorogovo,Ворогово,route_stop,подтверждено,heller1930:00512,название есть в подтверждающем абзаце
 route-Nazimovo,Назимово,route_stop,подтверждено,nansen1914_no:01329,название есть в подтверждающем абзаце
-route-Vyatka,Вятка,route_stop,подтверждено,cipolla1919:00121,название есть в подтверждающем абзаце
 route-Murom,Муром,route_stop,подтверждено,hansteen1857:00162,название есть в подтверждающем абзаце
 route-Kamyshlov,Камышлов,route_stop,подтверждено,gsimpson1847:01469,название есть в подтверждающем абзаце
 route-Brest,Брест-Литовск,route_stop,подтверждено,holman1825:02546,название есть в подтверждающем абзаце
@@ -489,7 +470,7 @@ route-Avamskoe,Авамское (Таймыр),route_stop,подтвержден
 route-Strelka,Стрелка (устье Ангары),route_stop,подтверждено,patursson1901:00742,название есть в подтверждающем абзаце
 route-Karaul,Караул,route_stop,подтверждено,patursson1901:00777,название есть в подтверждающем абзаце
 route-Pustoe,Пустое (станция),route_stop,подтверждено,patursson1901:00815,название есть в подтверждающем абзаце
-route-Newcastle,Ньюкасл,route_stop,подтверждено,patursson1901:00877,название есть в подтверждающем абзаце
+route-Newcastle,Ньюкасл,route_stop,подтверждено,wlad1918:00888,название есть в подтверждающем абзаце
 route-Verkhneimbatsk,Верхнеимбатск,route_stop,подтверждено,castren1856:01045,название есть в подтверждающем абзаце
 route-Staroturukhansk,Старый Туруханск,route_stop,подтверждено,haviland1915:00178,название есть в подтверждающем абзаце
 route-Korsakovsk,Корсаковский пост (Сахалин),route_stop,подтверждено,dewindt1896:00177,название есть в подтверждающем абзаце
@@ -499,7 +480,6 @@ route-Busse,Буссе (Уссури),route_stop,подтверждено,dewind
 route-Albazin,Албазин,route_stop,подтверждено,lansdell1883:01758,название есть в подтверждающем абзаце
 route-NizhneTambovsk,Нижнетамбовское,route_stop,подтверждено,dewindt1896:00621,название есть в подтверждающем абзаце
 route-Taiga,Тайга (станция),route_stop,подтверждено,debaye1897:00179,название есть в подтверждающем абзаце
-route-Changchun,Чанчунь,route_stop,подтверждено,cipolla1919:00237,название есть в подтверждающем абзаце
 route-Balakhta,Балахта,route_stop,подтверждено,niemojowski1883:01884,название есть в подтверждающем абзаце
 route-CapeLazarev,мыс Лазарева (пролив Невельского),route_stop,подтверждено,tilley1861:00755,название есть в подтверждающем абзаце
 route-CapePronge,мыс Пронге (гиляцкое селение),route_stop,подтверждено,tilley1861:00776,название есть в подтверждающем абзаце
@@ -515,10 +495,8 @@ route-Arsk,Арск,route_stop,подтверждено,gsimpson1847:01535,на�
 route-Malmyzh,Малмыж,route_stop,подтверждено,hansteen1857:00221,название есть в подтверждающем абзаце
 route-Bilimbay,Билимбай,route_stop,подтверждено,finsch1879:00266,название есть в подтверждающем абзаце
 route-Posolsky_monastery,Посольский монастырь (Байкал),route_stop,подтверждено,sheepshanks1903:00293,название есть в подтверждающем абзаце
-route-Mitau,Митава (Елгава),route_stop,подтверждено,dwinger1930:00072,название есть в подтверждающем абзаце
 route-Totskoye,Тоцкое (лагерь военнопленных),route_stop,подтверждено,dwinger1930:00635,название есть в подтверждающем абзаце
-route-Samara,Самара,route_stop,подтверждено,dwinger1930:00938,название есть в подтверждающем абзаце
-route-washington,Вашингтон,route_stop,подтверждено,niedieck1909:00308,название есть в подтверждающем абзаце
+route-washington,Вашингтон,route_stop,подтверждено,grondijs1922:01828,название есть в подтверждающем абзаце
 route-seattle,Сиэтл,route_stop,подтверждено,niedieck1909:00310,название есть в подтверждающем абзаце
 route-vancouver,Ванкувер,route_stop,подтверждено,tytgat1901:01460,название есть в подтверждающем абзаце
 route-aomori,Аомори,route_stop,подтверждено,niedieck1909:00347,название есть в подтверждающем абзаце
@@ -558,7 +536,7 @@ route-gotha,Гота,route_stop,подтверждено,scarfoglio1909:01444,н
 route-erfurt,Эрфурт,route_stop,подтверждено,scarfoglio1909:01444,название есть в подтверждающем абзаце
 route-naumburg,Наумбург,route_stop,подтверждено,scarfoglio1909:01437,название есть в подтверждающем абзаце
 route-lutzen,Лютцен,route_stop,подтверждено,cochrane1829:00225,название есть в подтверждающем абзаце
-route-leipzig,Лейпциг,route_stop,подтверждено,cochrane1829:00227,название есть в подтверждающем абзаце
+route-leipzig,Лейпциг,route_stop,подтверждено,fuchs1925:00426,название есть в подтверждающем абзаце
 route-duben,Дюбен,route_stop,подтверждено,cochrane1829:00228,название есть в подтверждающем абзаце
 route-wittenberg,Виттенберг,route_stop,подтверждено,cochrane1829:00230,название есть в подтверждающем абзаце
 route-treuenbrietzen,Тройенбрицен,route_stop,подтверждено,cochrane1829:00230,название есть в подтверждающем абзаце
@@ -689,17 +667,17 @@ route-kol,Кол (Кольский острог),route_stop,подтвержде
 route-vorovskaya,Воровская,route_stop,подтверждено,cochrane1829:01148,название есть в подтверждающем абзаце
 route-kolpakovo,Колпаково,route_stop,подтверждено,cochrane1829:01150,название есть в подтверждающем абзаце
 route-krutogorovo,Крутогорово,route_stop,подтверждено,cochrane1829:01150,название есть в подтверждающем абзаце
-route-icha,Ича,route_stop,подтверждено,cochrane1829:01150,название есть в подтверждающем абзаце
-route-sopochnoye,Сопочное,route_stop,подтверждено,cochrane1829:01150,название есть в подтверждающем абзаце
-route-moroshechnoye,Морошечное,route_stop,подтверждено,cochrane1829:01152,название есть в подтверждающем абзаце
-route-khayryuzovo,Хайрюзово,route_stop,подтверждено,cochrane1829:01152,название есть в подтверждающем абзаце
+route-icha,Ича,route_stop,подтверждено,bergman1927:00915,название есть в подтверждающем абзаце
+route-sopochnoye,Сопочное,route_stop,подтверждено,bergman1927:00915,название есть в подтверждающем абзаце
+route-moroshechnoye,Морошечное,route_stop,подтверждено,bergman1927:00914,название есть в подтверждающем абзаце
+route-khayryuzovo,Хайрюзово,route_stop,подтверждено,bergman1927:00859,название есть в подтверждающем абзаце
 route-kovran,Ковран,route_stop,подтверждено,cochrane1829:01152,название есть в подтверждающем абзаце
 route-utkholok,Утхолок,route_stop,подтверждено,cochrane1829:01154,название есть в подтверждающем абзаце
-route-napana,Напана,route_stop,подтверждено,cochrane1829:01157,название есть в подтверждающем абзаце
+route-napana,Напана,route_stop,подтверждено,bergman1927:00845,название есть в подтверждающем абзаце
 route-tigil_haven,Тигильская гавань,route_stop,подтверждено,cochrane1829:01159,название есть в подтверждающем абзаце
-route-shchapino,Щапино,route_stop,подтверждено,dobell1830:00142,название есть в подтверждающем абзаце
+route-shchapino,Щапино,route_stop,подтверждено,bergman1927:00471,название есть в подтверждающем абзаце
 route-sharomy_2,Шаромы,route_stop,подтверждено,guillemard1889:00702,название есть в подтверждающем абзаце
-route-cape_lopatka,Мыс Лопатка,route_stop,подтверждено,niedieck1909:00370,название есть в подтверждающем абзаце
+route-cape_lopatka,Мыс Лопатка,route_stop,подтверждено,bergman1927:00142,название есть в подтверждающем абзаце
 route-third_kuril_island,Третий Курильский остров,route_stop,подтверждено,cochrane1829:01280,название есть в подтверждающем абзаце
 route-bulgin,Булгин,route_stop,подтверждено,cochrane1829:01291,название есть в подтверждающем абзаце
 route-allakh_yun,Аллах-Юнь,route_stop,подтверждено,dobell1830:01187,название есть в подтверждающем абзаце
@@ -908,10 +886,10 @@ route-kureika_village,деревня Курейка,route_stop,подтверж�
 route-plakhino,Плахино,route_stop,подтверждено,seebohm1882:00769,название есть в подтверждающем абзаце
 route-dried_up_dudinka_sukhaya_dudinka,Сухая Дудинка,route_stop,подтверждено,seebohm1882:00780,название есть в подтверждающем абзаце
 route-mouth_of_the_bolshaya_kheta_river,устье реки Хеты (Большая Хета),route_stop,подтверждено,seebohm1882:00787,название есть в подтверждающем абзаце
-route-tolsty_nos,Толстый Нос,route_stop,подтверждено,nansen1914_no:00887,название есть в подтверждающем абзаце
+route-tolsty_nos,Толстый Нос,route_stop,подтверждено,heller1930:00224,название есть в подтверждающем абзаце
 route-maly_brekhovsky_island,Малый Бреховский остров,route_stop,подтверждено,seebohm1882:00805,название есть в подтверждающем абзаце
 route-vershinskoye,Вершининское (Вершинское),route_stop,подтверждено,seebohm1882:00957,название есть в подтверждающем абзаце
-route-verkhneimbatskoye,Верхнеимбатское,route_stop,подтверждено,nansen1914_no:01183,название есть в подтверждающем абзаце
+route-verkhneimbatskoye,Верхнеимбатское,route_stop,подтверждено,heller1930:00501,название есть в подтверждающем абзаце
 route-mouth_of_the_kas_river,устье реки Кас,route_stop,подтверждено,seebohm1882:01027,название есть в подтверждающем абзаце
 route-muroran,Муроран,route_stop,подтверждено,niedieck1909:00366,название есть в подтверждающем абзаце
 route-simushir,Симушир,route_stop,подтверждено,niedieck1909:00368,название есть в подтверждающем абзаце
@@ -952,7 +930,7 @@ route-juneau,Джуно,route_stop,подтверждено,niedieck1909:01020,�
 route-kirkjubur,Чиркьюбёвур,route_stop,подтверждено,patursson1901:00016,название есть в подтверждающем абзаце
 route-torshavn,Торсхавн,route_stop,подтверждено,patursson1901:00019,название есть в подтверждающем абзаце
 route-leith,Лит,route_stop,подтверждено,patursson1901:00020,название есть в подтверждающем абзаце
-route-edinburgh,Эдинбург,route_stop,подтверждено,patursson1901:00020,название есть в подтверждающем абзаце
+route-edinburgh,Эдинбург,route_stop,подтверждено,wlad1918:00883,название есть в подтверждающем абзаце
 route-kristiansand,Кристиансанн,route_stop,подтверждено,patursson1901:00020,название есть в подтверждающем абзаце
 route-copenhagen,Копенгаген,route_stop,подтверждено,patursson1901:00020,название есть в подтверждающем абзаце
 route-malmo,Мальмё,route_stop,подтверждено,patursson1901:00020,название есть в подтверждающем абзаце
@@ -964,7 +942,7 @@ route-yamburg_island,Ямбург (остров),route_stop,подтвержде
 route-nakhodka_island,Находка (остров),route_stop,подтверждено,patursson1901:00177,название есть в подтверждающем абзаце
 route-nakhodka_island_northeast_side,"Находка (остров), северо-восточная сторона",route_stop,подтверждено,patursson1901:00240,название есть в подтверждающем абзаце
 route-cape_povorotny_2,мыс Поворотный,route_stop,подтверждено,patursson1901:00241,название есть в подтверждающем абзаце
-route-bely_island,Белый остров,route_stop,подтверждено,nansen1914_no:00542,название есть в подтверждающем абзаце
+route-bely_island,Белый остров,route_stop,подтверждено,heller1930:00188,название есть в подтверждающем абзаце
 route-tundrino,Тундрина (Тундрино),route_stop,подтверждено,patursson1901:00406,название есть в подтверждающем абзаце
 route-andreyevskoye_lake,Андреевское озеро,route_stop,подтверждено,patursson1901:00453,название есть в подтверждающем абзаце
 route-chernaya_rechka_estate_and_factory,Чёрная Речка (имение и фабрика),route_stop,подтверждено,rosenberg1904:00550,название есть в подтверждающем абзаце
@@ -974,13 +952,13 @@ route-basandayka,Басандайка,route_stop,подтверждено,paturs
 route-khaldeyeva,Халдеева,route_stop,подтверждено,patursson1901:00654,название есть в подтверждающем абзаце
 route-yenisei_rapids_probably_kazachinsky,"Енисейский порог (вероятно, Казачинский)",route_stop,подтверждено,patursson1901:00748,название есть в подтверждающем абзаце
 route-vorontsova,Воронцова,route_stop,подтверждено,dobell1830:01577,название есть в подтверждающем абзаце
-route-dikson_island,остров Диксон,route_stop,подтверждено,nansen1914_no:00571,название есть в подтверждающем абзаце
+route-dikson_island,остров Диксон,route_stop,подтверждено,heller1930:00215,название есть в подтверждающем абзаце
 route-alesund,Олесунн,route_stop,подтверждено,patursson1901:00877,название есть в подтверждающем абзаце
 route-strasbourg,Страсбург,route_stop,подтверждено,piotrowski1863:00098,название есть в подтверждающем абзаце
 route-stuttgart,Штутгарт,route_stop,подтверждено,piotrowski1863:00098,название есть в подтверждающем абзаце
 route-munich,Мюнхен,route_stop,подтверждено,piotrowski1863:00098,название есть в подтверждающем абзаце
 route-salzburg,Зальцбург,route_stop,подтверждено,piotrowski1863:00098,название есть в подтверждающем абзаце
-route-vienna,Вена,route_stop,подтверждено,pistor1905:00136,название есть в подтверждающем абзаце
+route-vienna,Вена,route_stop,подтверждено,fuchs1925:00423,название есть в подтверждающем абзаце
 route-carpathian_mountains,Карпаты,route_stop,подтверждено,piotrowski1863:00100,название есть в подтверждающем абзаце
 route-galicia,Галиция,route_stop,подтверждено,piotrowski1863:00100,название есть в подтверждающем абзаце
 route-boyany,Бояны,route_stop,подтверждено,piotrowski1863:00100,название есть в подтверждающем абзаце
@@ -1136,7 +1114,7 @@ route-kitayskiy_razyezd,Китайский разъезд,route_stop,подтв�
 route-yablonovaya_station,Яблоновая (станция),route_stop,подтверждено,nansen1914_no:01544,название есть в подтверждающем абзаце
 route-khilok_river,Хилок,route_stop,подтверждено,bordeaux1904:00459,название есть в подтверждающем абзаце
 route-baikal_station_port_baikal,"Байкал (станция, порт)",route_stop,подтверждено,bordeaux1904:00405,название есть в подтверждающем абзаце
-route-saint_petersburg,Санкт-Петербург,route_stop,подтверждено,hawes1903:02292,название есть в подтверждающем абзаце
+route-saint_petersburg,Санкт-Петербург,route_stop,подтверждено,fuchs1925:00095,название есть в подтверждающем абзаце
 route-glazov_district,Глазовский уезд,route_stop,подтверждено,castren1856:00233,название есть в подтверждающем абзаце
 route-okhansk_district,Оханский уезд,route_stop,подтверждено,castren1856:00233,название есть в подтверждающем абзаце
 route-karbin_yurts,Карбинские юрты,route_stop,подтверждено,castren1856:00274,название есть в подтверждающем абзаце
@@ -1615,7 +1593,7 @@ route-maly_volkhov_volkhovets,Малый Волхов (Волховец),route_s
 route-msta_river,Мста,route_stop,подтверждено,cotteau1885:00103,название есть в подтверждающем абзаце
 route-bronnitsa,Бронница,route_stop,подтверждено,rose1837:00417,название есть в подтверждающем абзаце
 route-zimogorye,Зимогорье,route_stop,подтверждено,rose1837:00419,название есть в подтверждающем абзаце
-route-lake_valday,Валдайское озеро,route_stop,подтверждено,rose1837:00420,название есть в подтверждающем абзаце
+route-lake_valday,Валдайское озеро,route_stop,подтверждено,fuchs1925:00142,название есть в подтверждающем абзаце
 route-petrovsky_palace,Петровский дворец,route_stop,подтверждено,rose1837:00427,название есть в подтверждающем абзаце
 route-klyazma_river,Клязьма,route_stop,подтверждено,rose1837:00468,название есть в подтверждающем абзаце
 route-spassk,Спасск,route_stop,подтверждено,rose1837:00532,название есть в подтверждающем абзаце
@@ -2037,7 +2015,7 @@ route-chongming_island,остров Чунмин,route_stop,подтвержде
 route-gutzlaff_island_dajishan,остров Гуцлаф,route_stop,подтверждено,tilley1861:00276,название есть в подтверждающем абзаце
 route-cape_goto_goto_islands,мыс Гото,route_stop,подтверждено,tilley1861:00276,название есть в подтверждающем абзаце
 route-kanagawa_bay,залив Канагава,route_stop,подтверждено,tilley1861:00536,название есть в подтверждающем абзаце
-route-kanagawa,Канагава,route_stop,подтверждено,tilley1861:00555,название есть в подтверждающем абзаце
+route-kanagawa,Канагава,route_stop,подтверждено,cipolla1919:00516,название есть в подтверждающем абзаце
 route-edo_tokyo,Эдо (Токио),route_stop,подтверждено,tilley1861:00604,название есть в подтверждающем абзаце
 route-oji_edo,Одзи,route_stop,подтверждено,tilley1861:00668,название есть в подтверждающем абзаце
 route-cape_osaki,мыс Осаки,route_stop,подтверждено,tilley1861:00724,название есть в подтверждающем абзаце
@@ -2193,7 +2171,7 @@ route-ursul_river,Урсул,route_stop,подтверждено,radloff1893:000
 route-bichiktu_kaya,Бичикту-Кая,route_stop,подтверждено,radloff1893:00249,название есть в подтверждающем абзаце
 route-opposite_the_chagan_river_mouth_chagan_b,"Чаган-Белтир, напротив устья Чагана",route_stop,подтверждено,radloff1893:00265,название есть в подтверждающем абзаце
 route-suok_chinese_frontier_picket,Пикет Суок,route_stop,подтверждено,radloff1893:00072,название есть в подтверждающем абзаце
-route-sayan_mountains,Саяны,route_stop,подтверждено,mpprice1912:00429,название есть в подтверждающем абзаце
+route-sayan_mountains,Саяны,route_stop,подтверждено,ossendowski1922:00224,название есть в подтверждающем абзаце
 route-yangtze_river_estuary,Янцзы (устье),route_stop,подтверждено,tytgat1901:01146,название есть в подтверждающем абзаце
 route-shandong_promontory,Шаньдунский мыс,route_stop,подтверждено,tytgat1901:00990,название есть в подтверждающем абзаце
 route-chefoo_yantai,Чифу,route_stop,подтверждено,michie1864:00123,название есть в подтверждающем абзаце
@@ -2554,7 +2532,7 @@ route-komisang_kume_island,Кумисан (Кумэдзима),route_stop,под
 route-napha_kiang_naha,Напха-кианг (Наха),route_stop,подтверждено,guillemard1889:00369,название есть в подтверждающем абзаце
 route-shimoda_harbour,Гавань Симода,route_stop,подтверждено,guillemard1889:00479,название есть в подтверждающем абзаце
 route-cape_erimo,мыс Эримо,route_stop,подтверждено,guillemard1889:00488,название есть в подтверждающем абзаце
-route-shchapina_river_landing,Щапина (пристань),route_stop,подтверждено,guillemard1889:00744,название есть в подтверждающем абзаце
+route-shchapina_river_landing,Щапина (пристань),route_stop,подтверждено,bergman1927:00557,название есть в подтверждающем абзаце
 route-mouth_of_the_tolbachik_river,устье реки Толбачик,route_stop,подтверждено,guillemard1889:00766,название есть в подтверждающем абзаце
 route-mouth_of_the_kozyrevka_river,устье реки Козыревки,route_stop,подтверждено,guillemard1889:00792,название есть в подтверждающем абзаце
 route-krestovsky_kresty,Крестовский (Кресты),route_stop,подтверждено,guillemard1889:00802,название есть в подтверждающем абзаце
@@ -2744,7 +2722,7 @@ route-bideford,Бидефорд,route_stop,подтверждено,peel1894:001
 route-appledore,Эпплдор,route_stop,подтверждено,peel1894:00126,название есть в подтверждающем абзаце
 route-holyhead,Холихед,route_stop,подтверждено,peel1894:00149,название есть в подтверждающем абзаце
 route-cape_wrath,мыс Рат,route_stop,подтверждено,peel1894:00151,название есть в подтверждающем абзаце
-route-vestfjorden,Вест-фьорд,route_stop,подтверждено,peel1894:00154,название есть в подтверждающем абзаце
+route-vestfjorden,Вест-фьорд,route_stop,подтверждено,heller1930:00029,название есть в подтверждающем абзаце
 route-hornoya,остров Хорнёйа,route_stop,подтверждено,peel1894:00211,название есть в подтверждающем абзаце
 route-vaygach_island,остров Вайгач,route_stop,подтверждено,peel1894:00231,название есть в подтверждающем абзаце
 route-port_dickson,Порт-Диксон (остров Диксон),route_stop,подтверждено,peel1894:00763,название есть в подтверждающем абзаце
@@ -2940,7 +2918,7 @@ route-ashgabat,Асхабад,route_stop,подтверждено,ronaldshay1904
 route-batumi,Батум,route_stop,подтверждено,norman1902:01304,название есть в подтверждающем абзаце
 route-novorossiysk,Новороссийск,route_stop,подтверждено,norman1902:01304,название есть в подтверждающем абзаце
 route-khartsyzk,Харцызск,route_stop,подтверждено,norman1902:01304,название есть в подтверждающем абзаце
-route-yasynuvata,Ясиноватая,route_stop,подтверждено,norman1902:01304,название есть в подтверждающем абзаце
+route-yasynuvata,Ясиноватая,route_stop,подтверждено,grondijs1922:01121,название есть в подтверждающем абзаце
 route-yuzovka_hughesovka,Юзовка,route_stop,подтверждено,norman1902:01304,название есть в подтверждающем абзаце
 route-terijoki,Териоки,route_stop,подтверждено,norman1902:00373,название есть в подтверждающем абзаце
 route-helsinki_helsingfors,Гельсингфорс,route_stop,подтверждено,norman1902:00382,название есть в подтверждающем абзаце
@@ -3182,7 +3160,7 @@ route-tsaohokou,Цаохэкоу,route_stop,подтверждено,harrison191
 route-lienshankuan,Ляньшаньгуань,route_stop,подтверждено,harrison1910:00906,название есть в подтверждающем абзаце
 route-chiaotou,Цяотоу,route_stop,подтверждено,harrison1910:00906,название есть в подтверждающем абзаце
 route-kwangchentzu,Куаньчэнцзы,route_stop,подтверждено,harrison1910:00914,название есть в подтверждающем абзаце
-route-chasovinskaya_chasovaya,Часовинская (Часовая),route_stop,подтверждено,harrison1910:00378,название есть в подтверждающем абзаце
+route-chasovinskaya_chasovaya,Часовинская (Часовая),route_stop,подтверждено,grondijs1922:02634,название есть в подтверждающем абзаце
 route-modane,Модан,route_stop,подтверждено,scarfoglio1909:00159,название есть в подтверждающем абзаце
 route-mantes,Мант,route_stop,подтверждено,scarfoglio1909:00176,название есть в подтверждающем абзаце
 route-le_havre,Гавр,route_stop,подтверждено,kittlitz1858:01683,название есть в подтверждающем абзаце
@@ -3294,8 +3272,8 @@ route-muncheberg,Мюнхеберг,route_stop,подтверждено,scarfogl
 route-halle,Галле,route_stop,подтверждено,scarfoglio1909:01438,название есть в подтверждающем абзаце
 route-apolda,Апольда,route_stop,подтверждено,scarfoglio1909:01441,название есть в подтверждающем абзаце
 route-eisenach,Эйзенах,route_stop,подтверждено,scarfoglio1909:01444,название есть в подтверждающем абзаце
-route-verdun,Верден,route_stop,подтверждено,scarfoglio1909:01463,название есть в подтверждающем абзаце
-route-chalons_sur_marne,Шалон-сюр-Марн,route_stop,подтверждено,scarfoglio1909:01463,название есть в подтверждающем абзаце
+route-verdun,Верден,route_stop,подтверждено,grondijs1922:00439,название есть в подтверждающем абзаце
+route-chalons_sur_marne,Шалон-сюр-Марн,route_stop,подтверждено,grondijs1922:00438,название есть в подтверждающем абзаце
 route-bergeres_les_vertus,Бержер-ле-Вертю,route_stop,подтверждено,scarfoglio1909:01463,название есть в подтверждающем абзаце
 route-joinville_le_pont,Жуэнвиль,route_stop,подтверждено,scarfoglio1909:01468,название есть в подтверждающем абзаце
 route-lansdowne,Лансдаун,route_stop,подтверждено,etherton1911:00242,название есть в подтверждающем абзаце
@@ -3444,7 +3422,7 @@ route-levinsky_pesok,Левинский Песок,route_stop,подтвержд
 route-potapovskoye,Потаповское,route_stop,подтверждено,nansen1914_no:01007,название есть в подтверждающем абзаце
 route-cape_karmakul,мыс Кармакул,route_stop,подтверждено,nansen1914_no:01021,название есть в подтверждающем абзаце
 route-sushkovo,Сушково,route_stop,подтверждено,nansen1914_no:01024,название есть в подтверждающем абзаце
-route-miroyedikha,Мироедиха,route_stop,подтверждено,nansen1914_no:01143,название есть в подтверждающем абзаце
+route-miroyedikha,Мироедиха,route_stop,подтверждено,heller1930:00499,название есть в подтверждающем абзаце
 route-mirnoye,Мирное,route_stop,подтверждено,nansen1914_no:01197,название есть в подтверждающем абзаце
 route-monastyrskiy_island,Монастырский остров,route_stop,подтверждено,nansen1914_no:01276,название есть в подтверждающем абзаце
 route-sergeyevo,Сергеево,route_stop,подтверждено,nansen1914_no:01316,название есть в подтверждающем абзаце
@@ -3478,7 +3456,7 @@ route-arteushka,Артеушка,route_stop,подтверждено,nansen1914_
 route-chyorny_uryum_river,Чёрный Урюм,route_stop,подтверждено,nansen1914_no:01853,название есть в подтверждающем абзаце
 route-sbega,Сбега,route_stop,подтверждено,nansen1914_no:01854,название есть в подтверждающем абзаце
 route-bely_uryum_river,Белый Урюм,route_stop,подтверждено,nansen1914_no:01854,название есть в подтверждающем абзаце
-route-uryum,Урюм,route_stop,подтверждено,nansen1914_no:01859,название есть в подтверждающем абзаце
+route-uryum,Урюм,route_stop,подтверждено,grondijs1922:02923,название есть в подтверждающем абзаце
 route-marre_sale,мыс Марре-Сале,route_stop,подтверждено,nansen1914:00378,название есть в подтверждающем абзаце
 route-dikson_harbour,Гавань Диксон,route_stop,подтверждено,nansen1914:00603,название есть в подтверждающем абзаце
 route-verkhneimbatsk,Верхне-Имбатское,route_stop,подтверждено,nansen1914:01186,название есть в подтверждающем абзаце
@@ -3504,17 +3482,229 @@ route-arteushka_station,Артеушка (станция),route_stop,подтв�
 route-ksenyevskaya_station,Ксеньевская (станция),route_stop,подтверждено,nansen1914:01833,название есть в подтверждающем абзаце
 route-zbega_station,Сбега (станция),route_stop,подтверждено,nansen1914:01833,название есть в подтверждающем абзаце
 route-uryum_station,Урюм (станция),route_stop,подтверждено,nansen1914:01834,название есть в подтверждающем абзаце
-route-flushing_vlissingen,Флиссинген,route_stop,подтверждено,haviland1915:00109,название есть в подтверждающем абзаце
+route-flushing_vlissingen,Флиссинген,route_stop,подтверждено,wlad1918:01024,название есть в подтверждающем абзаце
 route-aleksandrow_border_station,Александров (пограничная станция),route_stop,подтверждено,haviland1915:00111,название есть в подтверждающем абзаце
-route-angara_river_mouth,устье Ангары,route_stop,подтверждено,haviland1915:00131,название есть в подтверждающем абзаце
+route-angara_river_mouth,устье Ангары,route_stop,подтверждено,heller1930:00521,название есть в подтверждающем абзаце
 route-markovo,Марково,route_stop,подтверждено,haviland1915:00169,название есть в подтверждающем абзаце
 route-oshmarino,Ошмарино,route_stop,подтверждено,haviland1915:00285,название есть в подтверждающем абзаце
 route-kurya_2,Курья,route_stop,подтверждено,haviland1915:00486,название есть в подтверждающем абзаце
 route-zverevskoye,Зверевское,route_stop,подтверждено,haviland1915:00584,название есть в подтверждающем абзаце
 route-novaya_zemlya,Новая Земля,route_stop,подтверждено,haviland1915:00744,название есть в подтверждающем абзаце
-route-bergen,Берген,route_stop,подтверждено,haviland1915:00777,название есть в подтверждающем абзаце
+route-bergen,Берген,route_stop,подтверждено,heller1930:00028,название есть в подтверждающем абзаце
 route-berwick_upon_tweed,Берик-апон-Туид,route_stop,подтверждено,haviland1915:00779,название есть в подтверждающем абзаце
 route-newcastle_upon_tyne,Ньюкасл-апон-Тайн,route_stop,подтверждено,haviland1915:00782,название есть в подтверждающем абзаце
 route-uspenskiy_mine,Успенский рудник,route_stop,подтверждено,fell1916:00951,название есть в подтверждающем абзаце
 route-spasskiy_zavod,Спасский завод,route_stop,подтверждено,fell1916:00983,название есть в подтверждающем абзаце
 route-bayanaul,Баянаул,route_stop,подтверждено,fell1916:00157,название есть в подтверждающем абзаце
+route-buchach,Бучач,route_stop,подтверждено,grondijs1922:00784,название есть в подтверждающем абзаце
+route-terebovlia,Теребовля,route_stop,подтверждено,fuchs1925:00036,название есть в подтверждающем абзаце
+route-kopychyntsi,Копычинцы,route_stop,подтверждено,grondijs1922:00841,название есть в подтверждающем абзаце
+route-husiatyn,Гусятин,route_stop,подтверждено,fuchs1925:00037,название есть в подтверждающем абзаце
+route-yarmolyntsi,Ярмолинцы,route_stop,подтверждено,fuchs1925:00038,название есть в подтверждающем абзаце
+route-proskuriv,Проскуров,route_stop,подтверждено,fuchs1925:00038,название есть в подтверждающем абзаце
+route-darnytsia,Дарница,route_stop,подтверждено,fuchs1925:00043,название есть в подтверждающем абзаце
+route-konotop,Конотоп,route_stop,подтверждено,fuchs1925:00052,название есть в подтверждающем абзаце
+route-artakovo,Артаково,route_stop,подтверждено,fuchs1925:00052,название есть в подтверждающем абзаце
+route-kursk,Курск,route_stop,подтверждено,fuchs1925:00053,название есть в подтверждающем абзаце
+route-kozlov,Козлов,route_stop,подтверждено,fuchs1925:00053,название есть в подтверждающем абзаце
+route-skopin,Скопин,route_stop,подтверждено,fuchs1925:00053,название есть в подтверждающем абзаце
+route-ryazan,Рязань,route_stop,подтверждено,fuchs1925:00053,название есть в подтверждающем абзаце
+route-liski,Лиски,route_stop,подтверждено,grondijs1922:01124,название есть в подтверждающем абзаце
+route-hajigabul,Аджикабул,route_stop,подтверждено,fuchs1925:00160,название есть в подтверждающем абзаце
+route-yelisavetpol,Елисаветполь,route_stop,подтверждено,fuchs1925:00164,название есть в подтверждающем абзаце
+route-alexandropol,Александрополь,route_stop,подтверждено,fuchs1925:00168,название есть в подтверждающем абзаце
+route-erivan,Эривань,route_stop,подтверждено,fuchs1925:00168,название есть в подтверждающем абзаце
+route-persian_julfa,Персидская Джульфа,route_stop,подтверждено,fuchs1925:00168,название есть в подтверждающем абзаце
+route-sardrud,Сердруд,route_stop,подтверждено,fuchs1925:00266,название есть в подтверждающем абзаце
+route-gogan,Гоган,route_stop,подтверждено,fuchs1925:00266,название есть в подтверждающем абзаце
+route-ajabshir,Аджабшир,route_stop,подтверждено,fuchs1925:00267,название есть в подтверждающем абзаце
+route-maragheh,Марага,route_stop,подтверждено,fuchs1925:00269,название есть в подтверждающем абзаце
+route-miandoab,Миандоаб,route_stop,подтверждено,fuchs1925:00274,название есть в подтверждающем абзаце
+route-sauj_bulagh,Соуджбулак,route_stop,подтверждено,fuchs1925:00274,название есть в подтверждающем абзаце
+route-rayat,Райят,route_stop,подтверждено,fuchs1925:00350,название есть в подтверждающем абзаце
+route-erbil,Эрбиль,route_stop,подтверждено,fuchs1925:00377,название есть в подтверждающем абзаце
+route-nusaybin,Нисибин,route_stop,подтверждено,fuchs1925:00413,название есть в подтверждающем абзаце
+route-tell_halaf,Телль-Халаф,route_stop,подтверждено,fuchs1925:00415,название есть в подтверждающем абзаце
+route-jarabulus,Джераблус,route_stop,подтверждено,fuchs1925:00416,название есть в подтверждающем абзаце
+route-haidarpasha,Хайдарпаша,route_stop,подтверждено,fuchs1925:00419,название есть в подтверждающем абзаце
+route-kuleli_burgas,Кулели-Бургас,route_stop,подтверждено,fuchs1925:00423,название есть в подтверждающем абзаце
+route-sofia,София,route_stop,подтверждено,fuchs1925:00423,название есть в подтверждающем абзаце
+route-tsaribrod,Цариброд,route_stop,подтверждено,fuchs1925:00423,название есть в подтверждающем абзаце
+route-nis,Ниш,route_stop,подтверждено,fuchs1925:00423,название есть в подтверждающем абзаце
+route-budapest,Будапешт,route_stop,подтверждено,fuchs1925:00423,название есть в подтверждающем абзаце
+route-rodelheim,Рёдельхайм,route_stop,подтверждено,fuchs1925:00429,название есть в подтверждающем абзаце
+route-darmstadt,Дармштадт,route_stop,подтверждено,fuchs1925:00429,название есть в подтверждающем абзаце
+route-kremenets,Кременец,route_stop,подтверждено,wlad1918:00147,название есть в подтверждающем абзаце
+route-dubno,Дубно,route_stop,подтверждено,wlad1918:00158,название есть в подтверждающем абзаце
+route-berdychiv,Бердичев,route_stop,подтверждено,grondijs1922:00100,название есть в подтверждающем абзаце
+route-kharkiv,Харьков,route_stop,подтверждено,wlad1918:00171,название есть в подтверждающем абзаце
+route-taganrog,Таганрог,route_stop,подтверждено,wlad1918:00180,название есть в подтверждающем абзаце
+route-don_river_bridge,Дон (мост),route_stop,подтверждено,wlad1918:00183,название есть в подтверждающем абзаце
+route-balashov,Балашов,route_stop,подтверждено,wlad1918:00208,название есть в подтверждающем абзаце
+route-glazov,Глазов,route_stop,подтверждено,wlad1918:00254,название есть в подтверждающем абзаце
+route-innokentyevskaya,Иннокентьевская,route_stop,подтверждено,wlad1918:00291,название есть в подтверждающем абзаце
+route-antipikha,Антипиха,route_stop,подтверждено,wlad1918:00336,название есть в подтверждающем абзаце
+route-borzya,Борзя,route_stop,подтверждено,wlad1918:00519,название есть в подтверждающем абзаце
+route-dalainor_zhalainuoer,Далайнор,route_stop,подтверждено,wlad1918:00560,название есть в подтверждающем абзаце
+route-station_z_probably_tsagan,"станция на «Ц» (вероятно, Цаган)",route_stop,подтверждено,wlad1918:00627,название есть в подтверждающем абзаце
+route-fujiadian,Фуцзядянь,route_stop,подтверждено,wlad1918:00666,название есть в подтверждающем абзаце
+route-duiqingshan,Дуйциншань,route_stop,подтверждено,wlad1918:00718,название есть в подтверждающем абзаце
+route-wuzhan,Учжань,route_stop,подтверждено,wlad1918:00719,название есть в подтверждающем абзаце
+route-bodune,Бодунэ,route_stop,подтверждено,wlad1918:00727,название есть в подтверждающем абзаце
+route-changling_probably,"Чанчуньлин (вероятно, Чанлин)",route_stop,подтверждено,wlad1918:00734,название есть в подтверждающем абзаце
+route-fakumen,Факумынь,route_stop,подтверждено,wlad1918:00742,название есть в подтверждающем абзаце
+route-xinmintun,Синьминьтин,route_stop,подтверждено,wlad1918:00747,название есть в подтверждающем абзаце
+route-jinan,Цзинань,route_stop,подтверждено,wlad1918:00772,название есть в подтверждающем абзаце
+route-pukou_and_nanjing,Пукоу — Нанкин,route_stop,подтверждено,wlad1918:00772,название есть в подтверждающем абзаце
+route-oahu_honolulu,остров Оаху (Гонолулу),route_stop,подтверждено,wlad1918:00811,название есть в подтверждающем абзаце
+route-oakland,Окленд,route_stop,подтверждено,wlad1918:00823,название есть в подтверждающем абзаце
+route-grand_canyon,Гранд-Каньон,route_stop,подтверждено,lasies1920:00147,название есть в подтверждающем абзаце
+route-kansas_city,Канзас-Сити,route_stop,подтверждено,wlad1918:00827,название есть в подтверждающем абзаце
+route-st_louis,Сент-Луис,route_stop,подтверждено,wlad1918:00827,название есть в подтверждающем абзаце
+route-hoboken,Хобокен,route_stop,подтверждено,wlad1918:00833,название есть в подтверждающем абзаце
+route-kirkwall,Керкуолл,route_stop,подтверждено,wlad1918:00876,название есть в подтверждающем абзаце
+route-stobs,Стобс,route_stop,подтверждено,wlad1918:00910,название есть в подтверждающем абзаце
+route-london_st_pancras,"Лондон, вокзал Сент-Панкрас",route_stop,подтверждено,wlad1918:00934,название есть в подтверждающем абзаце
+route-alexandra_palace,Александра-палас,route_stop,подтверждено,wlad1918:00935,название есть в подтверждающем абзаце
+route-maidenhead,Мейденхед,route_stop,подтверждено,wlad1918:00948,название есть в подтверждающем абзаце
+route-holyport,Холипорт,route_stop,подтверждено,wlad1918:00952,название есть в подтверждающем абзаце
+route-dartford,Дартфорд,route_stop,подтверждено,wlad1918:00980,название есть в подтверждающем абзаце
+route-netley,Нетли,route_stop,подтверждено,wlad1918:01000,название есть в подтверждающем абзаце
+route-tilbury,Тилбери,route_stop,подтверждено,wlad1918:01021,название есть в подтверждающем абзаце
+route-essen_belgium,Эссен (бельгийский),route_stop,подтверждено,wlad1918:01026,название есть в подтверждающем абзаце
+route-liege,Льеж,route_stop,подтверждено,wlad1918:01026,название есть в подтверждающем абзаце
+route-bonn,Бонн,route_stop,подтверждено,hprice1919:00048,название есть в подтверждающем абзаце
+route-kassel,Кассель,route_stop,подтверждено,hprice1919:00138,название есть в подтверждающем абзаце
+route-breslau_wroclaw,Бреслау,route_stop,подтверждено,hprice1919:00218,название есть в подтверждающем абзаце
+route-kattowitz_katowice,Каттовиц,route_stop,подтверждено,hprice1919:00218,название есть в подтверждающем абзаце
+route-jaroslaw,Ярослав,route_stop,подтверждено,hprice1919:00225,название есть в подтверждающем абзаце
+route-rava_ruska,Рава-Русская,route_stop,подтверждено,hprice1919:00225,название есть в подтверждающем абзаце
+route-chelm,Холм,route_stop,подтверждено,hprice1919:00231,название есть в подтверждающем абзаце
+route-wlodawa,Влодава,route_stop,подтверждено,hprice1919:00228,название есть в подтверждающем абзаце
+route-kobryn,Кобрин,route_stop,подтверждено,hprice1919:00228,название есть в подтверждающем абзаце
+route-auce_autz,Ауц (Ауце),route_stop,подтверждено,dwinger1930:00069,название есть в подтверждающем абзаце
+route-ugreshskaya,Угрешская,route_stop,подтверждено,dwinger1930:00452,название есть в подтверждающем абзаце
+route-rivne,Ровно,route_stop,подтверждено,grondijs1922:00532,название есть в подтверждающем абзаце
+route-matveyki,Матвейки,route_stop,подтверждено,grondijs1922:00154,название есть в подтверждающем абзаце
+route-chartorysk,Чарторыйск,route_stop,подтверждено,grondijs1922:00272,название есть в подтверждающем абзаце
+route-bolshaya_osnitsa,Большая Осница,route_stop,подтверждено,grondijs1922:00284,название есть в подтверждающем абзаце
+route-osova,Осова,route_stop,подтверждено,grondijs1922:00302,название есть в подтверждающем абзаце
+route-ternopil,Тарнополь,route_stop,подтверждено,grondijs1922:00371,название есть в подтверждающем абзаце
+route-nastasiv,Настасов,route_stop,подтверждено,grondijs1922:00383,название есть в подтверждающем абзаце
+route-four_de_paris_argonne,Фур-де-Пари (Аргонны),route_stop,подтверждено,grondijs1922:00588,название есть в подтверждающем абзаце
+route-fort_de_souville,Форт Сувиль,route_stop,подтверждено,grondijs1922:00440,название есть в подтверждающем абзаце
+route-fleury_devant_douaumont,Флёри,route_stop,подтверждено,grondijs1922:00440,название есть в подтверждающем абзаце
+route-stanislau_ivano_frankivsk,Станислав,route_stop,подтверждено,grondijs1922:00727,название есть в подтверждающем абзаце
+route-mykytyntsi,Микитинцы,route_stop,подтверждено,grondijs1922:00744,название есть в подтверждающем абзаце
+route-klubivtsi,Клубовцы,route_stop,подтверждено,grondijs1922:00749,название есть в подтверждающем абзаце
+route-nyzhniv,Нижнев,route_stop,подтверждено,grondijs1922:00756,название есть в подтверждающем абзаце
+route-trybukhivtsi,Трибуховцы,route_stop,подтверждено,grondijs1922:00785,название есть в подтверждающем абзаце
+route-bilobozhnytsia,Белобожница,route_stop,подтверждено,grondijs1922:00796,название есть в подтверждающем абзаце
+route-chortkiv,Чортков,route_stop,подтверждено,grondijs1922:00801,название есть в подтверждающем абзаце
+route-khorostkiv,Хоростков,route_stop,подтверждено,grondijs1922:00846,название есть в подтверждающем абзаце
+route-kliuvyntsi,Клювинцы,route_stop,подтверждено,grondijs1922:00848,название есть в подтверждающем абзаце
+route-tovste_touste,Товстое (Тоусте),route_stop,подтверждено,grondijs1922:00866,название есть в подтверждающем абзаце
+route-martynkivtsi,Мартынковцы,route_stop,подтверждено,grondijs1922:00872,название есть в подтверждающем абзаце
+route-stare_porichchia,Старое Поречье,route_stop,подтверждено,grondijs1922:00921,название есть в подтверждающем абзаце
+route-berdychiv_berdichev,Бердичев,route_stop,подтверждено,grondijs1922:00952,название есть в подтверждающем абзаце
+route-marasesti,Мэрэшешти,route_stop,подтверждено,grondijs1922:00964,название есть в подтверждающем абзаце
+route-iasi_jassy,Яссы,route_stop,подтверждено,grondijs1922:00968,название есть в подтверждающем абзаце
+route-znamenka_znamianka,Знаменка,route_stop,подтверждено,grondijs1922:01028,название есть в подтверждающем абзаце
+route-dolgintsevo,Долгинцево,route_stop,подтверждено,grondijs1922:01041,название есть в подтверждающем абзаце
+route-nikopol,Никополь,route_stop,подтверждено,grondijs1922:01042,название есть в подтверждающем абзаце
+route-khortitsa,Хортица,route_stop,подтверждено,grondijs1922:01057,название есть в подтверждающем абзаце
+route-aleksandrovsk_zaporizhzhia,Александровск,route_stop,подтверждено,grondijs1922:01061,название есть в подтверждающем абзаце
+route-sinelnikovo_synelnykove,Синельниково,route_stop,подтверждено,grondijs1922:01121,название есть в подтверждающем абзаце
+route-krinichnaya,Криничная,route_stop,подтверждено,grondijs1922:01121,название есть в подтверждающем абзаце
+route-khartsyzsk,Харцызская,route_stop,подтверждено,grondijs1922:01121,название есть в подтверждающем абзаце
+route-povorino,Поворино,route_stop,подтверждено,grondijs1922:01125,название есть в подтверждающем абзаце
+route-filonovo,Филоново,route_stop,подтверждено,grondijs1922:01128,название есть в подтверждающем абзаце
+route-torgovaya,Торговая,route_stop,подтверждено,grondijs1922:01143,название есть в подтверждающем абзаце
+route-tikhoretskaya,Тихорецкая,route_stop,подтверждено,grondijs1922:01144,название есть в подтверждающем абзаце
+route-don_river_crossing_at_rostov,Дон (переезд у Ростова),route_stop,подтверждено,grondijs1922:01144,название есть в подтверждающем абзаце
+route-khapry,Хапры,route_stop,подтверждено,grondijs1922:01207,название есть в подтверждающем абзаце
+route-novocherkassk,Новочеркасск,route_stop,подтверждено,grondijs1922:01275,название есть в подтверждающем абзаце
+route-persianovka,Персиановка,route_stop,подтверждено,grondijs1922:01305,название есть в подтверждающем абзаце
+route-kamenolomnya,Каменоломня,route_stop,подтверждено,grondijs1922:01316,название есть в подтверждающем абзаце
+route-aksay,Аксайская (Аксай),route_stop,подтверждено,grondijs1922:01353,название есть в подтверждающем абзаце
+route-olginskaya,Ольгинская,route_stop,подтверждено,grondijs1922:01373,название есть в подтверждающем абзаце
+route-khomutovskaya,Хомутовская,route_stop,подтверждено,grondijs1922:01393,название есть в подтверждающем абзаце
+route-lezhanka_sredny_yegorlyk,Лежанка (Средний Егорлык),route_stop,подтверждено,grondijs1922:01492,название есть в подтверждающем абзаце
+route-belaya_glina,Белая Глина,route_stop,подтверждено,grondijs1922:01538,название есть в подтверждающем абзаце
+route-poroshinskaya,Порошинская,route_stop,подтверждено,grondijs1922:01575,название есть в подтверждающем абзаце
+route-leushkovskaya,Леушковская,route_stop,подтверждено,grondijs1922:01589,название есть в подтверждающем абзаце
+route-velikoknyazheskaya,Великокняжеская,route_stop,подтверждено,grondijs1922:01645,название есть в подтверждающем абзаце
+route-yekaterinodar,Екатеринодар,route_stop,подтверждено,grondijs1922:01718,название есть в подтверждающем абзаце
+route-murmansk,Мурманск (Мурман),route_stop,подтверждено,grondijs1922:01810,название есть в подтверждающем абзаце
+route-oyster_bay,Ойстер-Бей,route_stop,подтверждено,grondijs1922:01828,название есть в подтверждающем абзаце
+route-kamyshly,Камышлы,route_stop,подтверждено,grondijs1922:01985,название есть в подтверждающем абзаце
+route-beketovo,Бекетово,route_stop,подтверждено,grondijs1922:02002,название есть в подтверждающем абзаце
+route-buzovyazy,Бузовьязы,route_stop,подтверждено,grondijs1922:02011,название есть в подтверждающем абзаце
+route-tolbazy,Толбазы,route_stop,подтверждено,grondijs1922:02039,название есть в подтверждающем абзаце
+route-dyoma,Дёма,route_stop,подтверждено,grondijs1922:02107,название есть в подтверждающем абзаце
+route-asha_balashovskaya,Аша-Балашовская,route_stop,подтверждено,grondijs1922:02110,название есть в подтверждающем абзаце
+route-tavtimanovo,Тавтиманово,route_stop,подтверждено,grondijs1922:02130,название есть в подтверждающем абзаце
+route-shaksha,Шакша,route_stop,подтверждено,grondijs1922:02139,название есть в подтверждающем абзаце
+route-novye_turbasly,Новые Турбаслы,route_stop,подтверждено,grondijs1922:02142,название есть в подтверждающем абзаце
+route-stepanovka,Степановка,route_stop,подтверждено,grondijs1922:02201,название есть в подтверждающем абзаце
+route-maksimovka,Максимовка,route_stop,подтверждено,grondijs1922:02218,название есть в подтверждающем абзаце
+route-achitskoye,Ачитское,route_stop,подтверждено,grondijs1922:02327,название есть в подтверждающем абзаце
+route-yalym_2,Ялым,route_stop,подтверждено,grondijs1922:02353,название есть в подтверждающем абзаце
+route-bisertsky_zavod,Бисертский Завод,route_stop,подтверждено,grondijs1922:02416,название есть в подтверждающем абзаце
+route-druzhinino,Дружинино,route_stop,подтверждено,grondijs1922:02422,название есть в подтверждающем абзаце
+route-shilovo,Шилово,route_stop,подтверждено,grondijs1922:02502,название есть в подтверждающем абзаце
+route-taptugary,Таптугары,route_stop,подтверждено,grondijs1922:02644,название есть в подтверждающем абзаце
+route-ukurey,Укурей,route_stop,подтверждено,grondijs1922:02664,название есть в подтверждающем абзаце
+route-bushuley,Бушулей,route_stop,подтверждено,grondijs1922:02687,название есть в подтверждающем абзаце
+route-bordeaux,Бордо,route_stop,подтверждено,lasies1920:00128,название есть в подтверждающем абзаце
+route-lake_nerpichye,озеро Нерпичье,route_stop,подтверждено,bergman1927:00247,название есть в подтверждающем абзаце
+route-chyorny_yar,Чёрный Яр,route_stop,подтверждено,bergman1927:00292,название есть в подтверждающем абзаце
+route-zavoyko,Завойко,route_stop,подтверждено,bergman1927:00517,название есть в подтверждающем абзаце
+route-malki,Малки,route_stop,подтверждено,bergman1927:00538,название есть в подтверждающем абзаце
+route-verkhne_kamchatsk,Верхне-Камчатск,route_stop,подтверждено,bergman1927:00546,название есть в подтверждающем абзаце
+route-baga_nuur,озеро Бага-Нур,route_stop,подтверждено,ossendowski1922:00479,название есть в подтверждающем абзаце
+route-khatgal_khathyl,Хатхыл,route_stop,подтверждено,ossendowski1922:00631,название есть в подтверждающем абзаце
+route-moron_muren_kure,Мурэн-Курэ,route_stop,подтверждено,ossendowski1922:00652,название есть в подтверждающем абзаце
+route-narobanchin_monastery_narabanchi_kure,Нарабанчи (монастырь Наробанчин),route_stop,подтверждено,ossendowski1922:00712,название есть в подтверждающем абзаце
+route-zain_shabi_tsetserleg,Дзаин-Шаби (Дзаин-Хурэ),route_stop,подтверждено,ossendowski1922:00777,название есть в подтверждающем абзаце
+route-erdene_zuu_monastery,Эрдэни-Дзу,route_stop,подтверждено,ossendowski1922:00793,название есть в подтверждающем абзаце
+route-karakorum,Каракорум,route_stop,подтверждено,ossendowski1922:00805,название есть в подтверждающем абзаце
+route-khoshoo_tsaidam,Хушо-Цайдам,route_stop,подтверждено,ossendowski1922:00793,название есть в подтверждающем абзаце
+route-khar_balgas_ordu_baliq,Хара-Балгасун,route_stop,подтверждено,ossendowski1922:00793,название есть в подтверждающем абзаце
+route-van_kure_bulgan,Ван-Хурэ,route_stop,подтверждено,ossendowski1922:00862,название есть в подтверждающем абзаце
+route-velikiye_luki,Великие Луки,route_stop,подтверждено,cipolla1919:00040,название есть в подтверждающем абзаце
+route-novyy_iyerusalim,Новый Иерусалим,route_stop,подтверждено,cipolla1919:00046,название есть в подтверждающем абзаце
+route-biyun_temple_pien_zo,Биюньсы (храм Лазурных облаков),route_stop,подтверждено,cipolla1919:00354,название есть в подтверждающем абзаце
+route-ming_tombs,Гробницы Мин,route_stop,подтверждено,leroybeaulieu1900:01022,название есть в подтверждающем абзаце
+route-qufu,Цюйфу,route_stop,подтверждено,cipolla1919:00446,название есть в подтверждающем абзаце
+route-yalu_river,Ялу,route_stop,подтверждено,harrison1910:00903,название есть в подтверждающем абзаце
+route-chongju,Чонджу,route_stop,подтверждено,cipolla1919:00463,название есть в подтверждающем абзаце
+route-sinanju,Синанджу,route_stop,подтверждено,cipolla1919:00463,название есть в подтверждающем абзаце
+route-wonsan,Вонсан,route_stop,подтверждено,cipolla1919:00490,название есть в подтверждающем абзаце
+route-mount_kumgang_kongo_san,Кымгансан (Алмазные горы),route_stop,подтверждено,cipolla1919:00495,название есть в подтверждающем абзаце
+route-shimonoseki,Симоносеки,route_stop,подтверждено,cipolla1919:00704,название есть в подтверждающем абзаце
+route-numazu,Нумадзу,route_stop,подтверждено,cipolla1919:00507,название есть в подтверждающем абзаце
+route-yamakita,Ямакита,route_stop,подтверждено,cipolla1919:00507,название есть в подтверждающем абзаце
+route-ninomiya,Ниномия,route_stop,подтверждено,cipolla1919:00516,название есть в подтверждающем абзаце
+route-kamakura,Камакура,route_stop,подтверждено,cipolla1919:00516,название есть в подтверждающем абзаце
+route-ofuna,Офуна,route_stop,подтверждено,cipolla1919:00516,название есть в подтверждающем абзаце
+route-umagaeshi,Умагаэси,route_stop,подтверждено,cipolla1919:00672,название есть в подтверждающем абзаце
+route-omiya,Омия,route_stop,подтверждено,cipolla1919:00698,название есть в подтверждающем абзаце
+route-shinonoi,Синонои,route_stop,подтверждено,cipolla1919:00698,название есть в подтверждающем абзаце
+route-miyajima,Миядзима,route_stop,подтверждено,cipolla1919:00720,название есть в подтверждающем абзаце
+route-huangpu_river,Хуанпу,route_stop,подтверждено,cipolla1919:00787,название есть в подтверждающем абзаце
+route-victoria_peak,Пик Виктория,route_stop,подтверждено,cipolla1919:00835,название есть в подтверждающем абзаце
+route-repulse_bay,Рипалс-Бей,route_stop,подтверждено,cipolla1919:00839,название есть в подтверждающем абзаце
+route-leningrad,Ленинград,route_stop,подтверждено,heller1930:00026,название есть в подтверждающем абзаце
+route-kiel_bay,Кильская бухта,route_stop,подтверждено,heller1930:00026,название есть в подтверждающем абзаце
+route-lofoten_islands,Лофотены,route_stop,подтверждено,heller1930:00029,название есть в подтверждающем абзаце
+route-harstad,Харстад,route_stop,подтверждено,heller1930:00029,название есть в подтверждающем абзаце
+route-porsangerfjorden,Порсангер-фьорд,route_stop,подтверждено,heller1930:00035,название есть в подтверждающем абзаце
+route-varnek_bay_vaygach_island,бухта Варнека,route_stop,подтверждено,heller1930:00193,название есть в подтверждающем абзаце
+route-ust_yeniseysky_port,Усть-Енисейский Порт,route_stop,подтверждено,heller1930:00226,название есть в подтверждающем абзаце
+route-samoyedsky_island,остров Самоедский,route_stop,подтверждено,heller1930:00383,название есть в подтверждающем абзаце
+route-tatarskoye,Татарское,route_stop,подтверждено,heller1930:00500,название есть в подтверждающем абзаце
+route-vereshchagino_2,Верещагино,route_stop,подтверждено,heller1930:00500,название есть в подтверждающем абзаце
+route-maklakovo,Маклаково,route_stop,подтверждено,heller1930:00521,название есть в подтверждающем абзаце
+route-kazachinskoye,Казачинское,route_stop,подтверждено,heller1930:00521,название есть в подтверждающем абзаце
+route-porogi,Пороги,route_stop,подтверждено,heller1930:00523,название есть в подтверждающем абзаце

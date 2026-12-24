@@ -115,7 +115,9 @@ def per(P):
     a,b=P; return rng_(a,(1,19))+rng_(b,(1,28))+rng_(a,(21,21))+rng_(b,(29,999))
 def car(P):
     P[1]=[r for r in P[1] if n_(r)!=1]; return sum(P,[])
-EDIT=dict(harrison1910=har,drei1925=dre,perryayscough1914=per,carruthers1914=car,leroybeaulieu1900=ler,colquhoun1900=col,reid1899=rei,gerrare1903=ger,rosenberg1904=ros,norman1902=jj({},{}),bordeaux1904=jj({},{}),legras1899=jj({},{}),simpson1898=sim,boulangier1891=bou,gowing1889=jj({1:2,2:1},{1:2}),radloff1893=rad,niemojowski1883=nie,lansdell1883=lan,muller1882=mul,rose1837=rose,atkinson1858=atk,atkinson1860=jj({},{1:1},{1:4,2:5,3:6}),ujfalvy1879=ujf,castren1856=cas,vaydevaya1906=vay)
+def oss(P):   # Цаган-Лук рассказан задним числом: дорога на юг, к Тибету
+    a,b=P; return rng_(a,(1,34))+rng_(b,(1,1))+rng_(a,(35,999))+rng_(b,(2,999))
+EDIT=dict(ossendowski1922=oss,grondijs1922=jj({},{1:2,2:3},{},{}),bergman1927=jj({},{1:2}),harrison1910=har,drei1925=dre,perryayscough1914=per,carruthers1914=car,leroybeaulieu1900=ler,colquhoun1900=col,reid1899=rei,gerrare1903=ger,rosenberg1904=ros,norman1902=jj({},{}),bordeaux1904=jj({},{}),legras1899=jj({},{}),simpson1898=sim,boulangier1891=bou,gowing1889=jj({1:2,2:1},{1:2}),radloff1893=rad,niemojowski1883=nie,lansdell1883=lan,muller1882=mul,rose1837=rose,atkinson1858=atk,atkinson1860=jj({},{1:1},{1:4,2:5,3:6}),ujfalvy1879=ujf,castren1856=cas,vaydevaya1906=vay)
 def seam(R):
     out=[]
     for r in R:
