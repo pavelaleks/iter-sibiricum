@@ -30,7 +30,25 @@ def cas(P):
     P[2]=[r for r in P[2] if not re.search(r'#[1-8]$',r.get('src',''))]; return sum(P,[])
 def vay(P):
     P[1]=[r for r in P[1] if not re.search(r'#1[1-6]$',r.get('src',''))]; return sum(P,[])   # общий обзор плаваний без дат и порядка
-EDIT=dict(ujfalvy1879=ujf,castren1856=cas,vaydevaya1906=vay)
+n_=lambda r:int(r['src'].split('#')[1]) if 'src' in r else -1
+def rose(P):
+    mv=[r for r in P[1] if n_(r) in (57,59)]; P[1]=[r for r in P[1] if n_(r) not in (57,58,59)]; o=[]
+    for r in P[2]:
+        o.append(r)
+        if n_(r)==55: o+=mv
+    P[2]=o; return sum(P,[])
+def jj(*M):   # перенумерация поездок по частям
+    def f(P):
+        for L,m in zip(P,M):
+            for r in L: r['journey']=m.get(r['journey'],r['journey'])
+        R=sum(P,[]); return sorted(R,key=lambda r:r['journey'])
+    return f
+def atk(P):
+    for r in P[0]:
+        if 59<=n_(r)<=87:   # Южный Урал: по тексту скорее лето 1853 года, отдельная поездка
+            r['journey']=6; r['date']='' if (r['date'] or '').startswith('1847') else r['date']
+    return jj({},{},{1:3,2:4,3:5})(P)
+EDIT=dict(rose1837=rose,atkinson1858=atk,atkinson1860=jj({},{1:1},{1:4,2:5,3:6}),ujfalvy1879=ujf,castren1856=cas,vaydevaya1906=vay)
 def seam(R):
     out=[]
     for r in R:

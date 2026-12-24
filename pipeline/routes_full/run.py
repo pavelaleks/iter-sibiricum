@@ -8,12 +8,12 @@ for w,v in d.items():
     for s in v['stops']:
         if s['lat'] is not None: KN[stem(s['name'])].append((s['lat'],s['lon'],'site',s['name'],w,s.get('coord_source') or ''))
 for p in json.load(open(S+'data/places.json')): KN[stem(p['name'])].append((p['lat'],p['lon'],'site',p['name'],'',p['coord']))
-US={'niedieck1909','meakin1901'}
+US={'niedieck1909','meakin1901','gsimpson1847','hooper1853','kittlitz1858'}
 POP={'P':0,'H':1,'T':1,'S':2,'L':2}
 def cands(w,r):
     C={}
     ks=[]
-    for x,t in ((r['place_ru'],0),(r.get('modern') or '',0),(r['place_en'],1)):
+    for x,t in ((r['place_ru'],0),(re.split('[,;(]',r.get('modern') or '')[0],0),(r['place_en'],1)):
         for y in re.split(r'[;/,]| или ',x or ''):
             k=stem(y)
             if len(k)>=3 and (k,t) not in ks: ks.append((k,t))
@@ -23,7 +23,7 @@ def cands(w,r):
             C[(round(la,3),round(lo,3))]=min(C.get((round(la,3),round(lo,3)),(1e9,)),(pen,'site:'+n+('|'+cs if cs else ''),la,lo))
         for i in I.get(k,())[:4000]:
             g=rows[i]
-            if g[6]=='US' and g[2]<51 and g[5]<100000: continue
+            if g[6]=='US' and g[2]<51 and g[5]<100000 and not (w=='gsimpson1847' and g[2]<23 and g[3]<-150): continue
             if w not in US and g[6] in('US','CA'): continue
             if '(historical)' in g[1]: continue
             nm=r['place_ru'].lower(); water=bool(re.match(r'(р\.|река|оз|озеро)',nm)); 
@@ -36,8 +36,8 @@ def cands(w,r):
             key=(round(g[2],3),round(g[3],3)); v=(pen,f'geonames:{g[0]}|{g[1]}|{g[4]}',g[2],g[3])
             if key not in C or v<C[key]: C[key]=v
     return sorted(C.values())[:1500]
-RIV=re.compile(r'(^|[ ,(])(р\.|река|переправ|перевоз|брод)|^(Обь|Иртыш|Кама|Волга|Лена|Енисей|Ангара|Томь|Кан|Алдан|Амга|Анга|Омь|Кута|Тобол|Тура|Чарыш|Талица|Уба|Ока)(,| \(|$)',re.I)
-AREA=re.compile(r'(^|[ ,(])(степь|степи|море|хребет|пролив|губа|лиман|пустыня|архипелаг|острова|истоки|водораздел|полуостров|протока|граница|берег)([ ,)]|$)|Уральск(ие|ий) (горы|хребет|перевал)|через Урал|^Урал$|^Ямал|^(озеро )?Байкал( \((?!стан)|$)|Онежское озеро|Курляндия|Жмудь|Каттегат|Темз|лагерь|^земля ',re.I)
+RIV=re.compile(r'(^|[ ,(])(р\.|река|переправ|перевоз|брод)|^(Бия|Иркут|Селенга|Катунь|Бухтарма|Чулым|Ингода|Исеть|Тавда|Белая|Чусовая|Пышма|Северная Сосьва|Чепца|Онон|Аргунь|Шилка|Коргон|Чарыш|Обь|Иртыш|Кама|Волга|Лена|Енисей|Ангара|Томь|Кан|Алдан|Амга|Анга|Омь|Кута|Тобол|Тура|Чарыш|Талица|Уба|Ока)(,| \(|$)',re.I)
+AREA=re.compile(r'(^|[ ,(])(долина|аул|перевал|степь|степи|море|хребет|пролив|губа|лиман|пустыня|архипелаг|острова|истоки|водораздел|полуостров|протока|граница|берег)([ ,)]|$)|Уральск(ие|ий) (горы|хребет|перевал)|через Урал|^Урал$|^Ямал|^(озеро )?Байкал( \((?!стан)|$)|Онежское озеро|Курляндия|Жмудь|Каттегат|Темз|лагерь|^земля ',re.I)
 def solve(w,R,ban):
     CC=[[] if any(r['place_ru'].startswith(b) for b in ban) or AREA.search(r['place_ru']) or (RIV.search(r['place_ru']) and not re.match('усть',r['place_ru'].lower())) else cands(w,r) for r in R]; SK={'high':230,'medium':190,'low':150}
     # DP: выбрать кандидата или пропуск; цена = расстояние между соседними выбранными *a + штраф
@@ -74,7 +74,7 @@ if __name__=='__main__':
             r['lat'],r['lon'],r['geo']=(round(p[2],5),round(p[3],5),p[1]) if p else (None,None,'')
             r['ncand']=len(C); r['exact']=False
             if p and p[1].startswith('geonames:'):
-                names={core(x) for x in (r['place_ru'],r.get('modern') or '',r['place_en']) if x}
+                names={core(x) for x in (r['place_ru'],re.split('[,;(]',r.get('modern') or '')[0],r['place_en']) if x}
                 i=int(p[1].split(':')[1].split('|')[0]); near=[c for c in C if c[1].startswith('geonames') and '|P' in c[1] and km((c[2],c[3]),(p[2],p[3]))<150 and c[1]!=p[1]]
                 r['exact']=(core(p[1].split('|')[1]) in names or any(stem(x)==stem(p[1].split('|')[1]) for x in (r['place_en'],))) and '|P' in p[1] and not near
         json.dump(R,open(f'../fin/{w}_geo.json','w'),ensure_ascii=False,indent=0)
