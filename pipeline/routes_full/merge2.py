@@ -76,7 +76,17 @@ def atk(P):
         if 59<=n_(r)<=87:   # Южный Урал: по тексту скорее лето 1853 года, отдельная поездка
             r['journey']=6; r['date']='' if (r['date'] or '').startswith('1847') else r['date']
     return jj({},{},{1:3,2:4,3:5})(P)
-EDIT=dict(radloff1893=rad,niemojowski1883=nie,lansdell1883=lan,muller1882=mul,rose1837=rose,atkinson1858=atk,atkinson1860=jj({},{1:1},{1:4,2:5,3:6}),ujfalvy1879=ujf,castren1856=cas,vaydevaya1906=vay)
+def sim(P):   # две части — тематические главы об одной поездке
+    a={n_(r):r for r in P[0]}; b={n_(r):r for r in P[1]}
+    o=[a[i] for i in range(1,12)]+[b[2]]+[a[i] for i in range(12,23)]+[b[4]]+[a[i] for i in range(25,30)]+[b[i] for i in range(5,13)]+[a[32],a[33],a[34],b[13],b[14],a[35],b[15]]+[a[i] for i in (37,38,39)]+[b[16],a[40],a[41],b[17]]+[a[i] for i in range(43,51)]
+    return o
+def bou(P):   # вылазка из Екатеринбурга рассказана задним числом
+    x=[r for r in P[1] if n_(r)<=4]; P[1]=[r for r in P[1] if n_(r)>4]; o=[]
+    for r in P[0]:
+        o.append(r)
+        if n_(r)==9: o+=x
+    return o+P[1]+P[2]
+EDIT=dict(simpson1898=sim,boulangier1891=bou,gowing1889=jj({1:2,2:1},{1:2}),radloff1893=rad,niemojowski1883=nie,lansdell1883=lan,muller1882=mul,rose1837=rose,atkinson1858=atk,atkinson1860=jj({},{1:1},{1:4,2:5,3:6}),ujfalvy1879=ujf,castren1856=cas,vaydevaya1906=vay)
 def seam(R):
     out=[]
     for r in R:
