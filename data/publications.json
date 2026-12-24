@@ -76,6 +76,20 @@
   ]
  },
  {
+  "type": "conference",
+  "status": "published",
+  "year": 2026,
+  "authors": "Алексеев П. В.",
+  "title": "Рецепция русского присутствия в Казахской Степи: от викторианского прагматизма второй половины XIX века к истокам космизма и евразийства (А. Мичи и М. Пришвин) : тезисы доклада",
+  "venue": "Новые российские гуманитарные исследования",
+  "pages": "Т. 21, № 3",
+  "url": "https://nrgumis.ru/index.php/journal/article/view/132",
+  "title_en": "The reception of the Russian presence in the Kazakh Steppe: from Victorian pragmatism of the second half of the 19th century to the origins of cosmism and Eurasianism (A. Michie and M. Prishvin): conference abstract",
+  "works": [
+   "michie1864"
+  ]
+ },
+ {
   "type": "article",
   "status": "published",
   "year": 2025,
