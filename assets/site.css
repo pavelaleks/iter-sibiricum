@@ -717,6 +717,8 @@ html:not([lang=en]) .en-only,html[lang=en] .ru-only{display:none}
 /* продолжение абзаца после разрыва страницы — внутри головного абзаца; его номер — маленькая метка в строке */
 .rd-text .jc .pid{position:static;display:none;width:auto;padding:0 2px;margin:0 2px;vertical-align:.15em;font-size:10px;opacity:1}.rdx.show-pid .rd-text .jc .pid{display:inline}
 .rd-text p.aux{font-size:calc(var(--rd-fs) * .82);color:var(--mute)}
+.rd-text p.ednote{font-size:calc(var(--rd-fs) * .86);border-left:3px solid var(--line);padding-left:14px}
+.rd-text .edn-by{display:block;font-size:.88em;color:var(--mute);margin-bottom:2px}
 .rd-text p.sib .pid{left:-30px}
 .rd-text .pgm{float:right;margin:0 0 4px 10px;font-family:var(--sans);font-size:11px;color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:0 5px;line-height:1.6}
 .rdx.no-pg .rd-text .pgm{display:none}

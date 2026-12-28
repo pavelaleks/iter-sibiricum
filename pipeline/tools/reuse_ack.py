@@ -5,7 +5,7 @@
 или в начале цитаты, разорванной границей страницы. Тогда совпадение ошибочно попадало в «без указания источника».
 
 Скрипт пересматривает data/reuse.json: для отрывков без указания автора берёт абзац позднейшей книги целиком
-(с продолжениями после разрыва страницы, см. textsio.merged), четыре предыдущих и два следующих абзаца
+(с продолжениями после разрыва страницы, см. textsio.merged), четыре предыдущих (не считая подписей и колонтитулов) и два следующих абзаца
 и ищет там фамилию автора-источника (с заглавной буквы, целым словом). Найдено — вид меняется на
 «цитата с указанием автора», в записи остаётся пометка ack="рядом" и номер абзаца, где названа фамилия.
 Повторный запуск ничего не меняет. Запускать до network_data.py.
@@ -15,7 +15,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from textsio import load  # noqa: E402
 
 SITE = pathlib.Path(__file__).resolve().parents[2]
-BEFORE, AFTER = 4, 2
+BEFORE, AFTER, SHORT = 4, 2, 20
 ACK = 'цитата с указанием автора'
 
 
@@ -49,7 +49,13 @@ def main():
             continue
         i = idx[n]
         rx = re.compile(r'(?<![\w-])' + re.escape(sn) + r'(?![\w-])')
-        for j in range(max(0, i - BEFORE), min(len(P), i + AFTER + 1)):
+        # подписи к вклейкам и колонтитулы (короче SHORT слов) просматриваются, но в счёт абзацев не идут
+        near, left, j = [], BEFORE, i - 1
+        while j >= 0 and left:
+            near.append(j)
+            left -= P[j][1] not in ('c', 'x') and len(P[j][4].split()) >= SHORT
+            j -= 1
+        for j in near[::-1] + list(range(i, min(len(P), i + AFTER + 1))):
             if P[j][1] == 'c':
                 continue
             if rx.search(P[j][4]):
