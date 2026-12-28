@@ -109,6 +109,7 @@ def segment(wid):
     return refine(recs)
 
 TL = {'text': 't', 'heading': 'h', 'note': 'n'}
+EDN = json.load(open(pathlib.Path(__file__).resolve().parents[1] / 'data/editor_notes.json', encoding='utf-8'))
 
 def refine(recs):
     """Склейка разорванных абзацев, служебные строки и служебный текст оцифровщика (segfix.py). Номера абзацев сохраняются."""
@@ -116,6 +117,10 @@ def refine(recs):
     P = [[r['pid'].rsplit('_p', 1)[1], TL[r['type']], None, None, r['text']] for r in recs if r['type'] in TL]
     skip = set(boilerplate(P))
     join, aux = joins_aux(P, skip)
+    # примечания редактора, сверенные по скану: сноска, разорванная границей страницы, собирается в один абзац
+    for e in EDN.get(recs[0]['work_id'], []) if recs else []:
+        byn[e['p']]['type'] = 'note'
+        join.update({c: e['p'] for c in e['cont']})
     for n in skip: byn[n]['type'] = 'boiler'
     for n in aux: byn[n]['type'] = 'aux'
     heads = {}

@@ -346,7 +346,7 @@ window.LibInit = (X) => {
     const SKIP = new Set(BK.skip || []);
     // абзацы, разорванные границей страницы: продолжение показывается внутри головного абзаца (номер продолжения сохраняется как якорь);
     // служебные строки — оглавления, предметные указатели, колонтитулы — приглушены
-    const JOIN = BK.join || {}, AUX = new Set(BK.aux || []);
+    const JOIN = BK.join || {}, AUX = new Set(BK.aux || []), EDN = BK.ednote || {};
     const joinedText = (n) => [n, ...(CONTS[n] || [])].map((x) => (PARA[IDX[x]] || [])[4] || '').filter(Boolean).reduce((a, t) => (!a ? t : /[^-]-\s*$/.test(a) ? a.replace(/-\s*$/, '') + t.trimStart() : a.trimEnd() + ' ' + t.trimStart()), '');
     const CONTS = {}; Object.entries(JOIN).sort((a, z) => a[0].localeCompare(z[0])).forEach(([c, h]) => (CONTS[h] ||= []).push(c));
     const GN = Object.fromEntries(groups.map((g) => [g.id, g.name])), GE = Object.fromEntries(groups.map((g) => [g.id, EN ? g.name_en : g.name]));
@@ -420,7 +420,7 @@ window.LibInit = (X) => {
         const pg = starts.has(+n) ? pageOf(n) : null;
         const mk = pg ? `<a class="pgm" href="https://archive.org/details/${encodeURIComponent(PG.v[pg[1]])}/page/n${pg[2]}/mode/1up" target="_blank" rel="noopener" data-v="${pg[1]}" data-n="${pg[2]}" title="${T('Страница скана в Internet Archive', 'Scanned page in the Internet Archive')}">${PG.v.length > 1 ? T('т.', 'v.') + (pg[1] + 1) + ' ' : ''}${T('с.', 'p.')} ${pg[2] + 1}</a>` : '';
         if (JOIN[n]) return `\u0001${JOIN[n]}\u0002<span id="p${n}" class="jc${sib ? ' sib' : ''}"><button class="pid" data-p="${n}" aria-label="${T('Абзац', 'Paragraph')} ${+n} (${T('продолжение после разрыва страницы', 'continued after a page break')}): ${T('ссылка, цитирование', 'link, citation')}">${+n}</button>${mk}${out}</span>`;
-        return `${FRONT.has(n) && n === [...FRONT][0] ? `<details class="rd-front" id="rdFront"><summary>${(b.ocr === 'pg' ? T('Титульный лист, посвящение', 'Title page, dedication') : T('Титульные листы, штампы библиотек, посвящение', 'Title pages, library stamps, dedication'))} (${FRONT.size} ${T('абз.', 'para.')})</summary>` : ''}<p id="p${n}" class="${type === 'h' ? 'h' : ''}${sib ? ' sib' : ''}${AUX.has(n) ? ' aux' : ''}"><button class="pid" data-p="${n}" aria-label="${T('Абзац', 'Paragraph')} ${+n}: ${T('ссылка, цитирование', 'link, citation')}">${+n}</button>${mk}${out}</p>${FRONT.has(n) && n === [...FRONT][FRONT.size - 1] ? '</details>' : ''}`;
+        return `${FRONT.has(n) && n === [...FRONT][0] ? `<details class="rd-front" id="rdFront"><summary>${(b.ocr === 'pg' ? T('Титульный лист, посвящение', 'Title page, dedication') : T('Титульные листы, штампы библиотек, посвящение', 'Title pages, library stamps, dedication'))} (${FRONT.size} ${T('абз.', 'para.')})</summary>` : ''}<p id="p${n}" class="${type === 'h' ? 'h' : ''}${sib ? ' sib' : ''}${AUX.has(n) ? ' aux' : ''}${EDN[n] ? ' ednote' : ''}"><button class="pid" data-p="${n}" aria-label="${T('Абзац', 'Paragraph')} ${+n}: ${T('ссылка, цитирование', 'link, citation')}">${+n}</button>${mk}${EDN[n] ? `<span class="edn-by" lang="${EN ? 'en' : 'ru'}">${esc(T(EDN[n][0], EDN[n][1]))}</span>` : ''}${out}</p>${FRONT.has(n) && n === [...FRONT][FRONT.size - 1] ? '</details>' : ''}`;
       }).reduce((acc, h) => {
         // продолжение вставляется в головной абзац (между ними могут стоять сноски и подписи к иллюстрациям — они остаются после абзаца)
         if (h[0] !== '\u0001') { const m = h.match(/<p id="p(\d+)"/); if (m) at[m[1]] = acc.length; acc.push(h); return acc; }
